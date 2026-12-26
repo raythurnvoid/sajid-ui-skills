@@ -57,6 +57,8 @@ For softer corners like app icons there is a new property: `corner-shape: squirc
 12. **Line up prices and buttons of all cards.** If the button is the last thing, `margin-top: auto` on the button is enough. If the features are under the button, use `subgrid` ([8:06](https://youtu.be/FAGDMbL5SHQ?t=486), [8:15](https://youtu.be/FAGDMbL5SHQ?t=495)).
 13. **Four equal cards give no place to start. Make one bigger.** A bigger card can also change its layout: in the video the photo goes from above the text to beside it when the card is 416px wide ([8:20](https://youtu.be/FAGDMbL5SHQ?t=500), [8:36](https://youtu.be/FAGDMbL5SHQ?t=516)).
 14. **Equal padding can look unequal at the top.** A text line is taller than its letters, and that adds to the padding. `text-box: trim-both cap alphabetic;` cuts the line down to the letters ([3:28](https://youtu.be/FAGDMbL5SHQ?t=208), [3:44](https://youtu.be/FAGDMbL5SHQ?t=224)).
+15. **Options to pick from can be cards.** Put them side by side, give each one a lighter fill and an icon that fits the meaning, like a shield for "Safe" ([7:23](https://youtu.be/wcZ6jSlZqDc?t=443), [7:29](https://youtu.be/wcZ6jSlZqDc?t=449)). Make the number or name easy to spot, and mark the selected one ([8:36](https://youtu.be/qyomWr_C_jA?t=516)).
+16. **When something becomes a card, arrange its content again.** Use the free corners. He moves the avatar to the top right and removes the row with the name ([6:29](https://youtu.be/wcZ6jSlZqDc?t=389)). Cards in one column get the same width ([7:54](https://youtu.be/wcZ6jSlZqDc?t=474)).
 
 A card does not make a design better by itself. Layout and hierarchy inside the card do that ([6:50](https://youtu.be/FAGDMbL5SHQ?t=410)).
 

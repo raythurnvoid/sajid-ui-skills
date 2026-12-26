@@ -24,6 +24,7 @@ A responsive layout is mostly about moving boxes into other rows and columns whe
 4. **Break the page into rows and columns.** Wider screens get more and wider columns ([2:49](https://youtu.be/l04dDYW-QaI?t=169)). Going down in size, move the last column to the next row on a tablet, then the second column on a phone ([7:18](https://youtu.be/NJGLR5gl6m4?t=438)). A heading stays with its cards ([7:10](https://youtu.be/NJGLR5gl6m4?t=430)).
 5. **Write the boxes as a family tree,** from top to bottom, before the HTML: which box is the parent, which are its children ([14:31](https://youtu.be/l04dDYW-QaI?t=871)). Content that belongs together gets its own parent box ([0:43](https://youtu.be/l04dDYW-QaI?t=43)).
 6. **Give each box a unique name that describes it,** like `header-left` or `main-bottom`. It is easier to debug and names do not clash ([9:42](https://youtu.be/l04dDYW-QaI?t=582)).
+7. **While you build, make the boxes visible:** one border color for the parent, another one for its children ([10:02](https://youtu.be/l04dDYW-QaI?t=602)). Remove the borders at the end.
 
 ## Rules for the build
 

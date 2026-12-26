@@ -32,7 +32,7 @@ Start with the basic styles. Add more only when you need them ([5:53](https://yo
 1. **Find the repeating elements first.** On a product page he finds two types of buttons, three colors, one font, and one kind of section: heading, subheading, two buttons and an image ([4:03](https://youtu.be/Kkjpvfwhv-c?t=243)). In a video app it is the sidebar button, the text button and the card ([4:55](https://youtu.be/Kkjpvfwhv-c?t=295)).
 2. **Never write a fixed value like `black` or `40px` in a style.** Use the variables ([5:45](https://youtu.be/-uyI0TjhXdk?t=345)). Later you change one value, and the whole site follows ([7:43](https://youtu.be/OjEg0IBR_ak?t=463)). A dark mode button is also much easier ([8:04](https://youtu.be/OjEg0IBR_ak?t=484)).
 3. **One variable holds the complete text style:** weight, size, line height and font ([5:12](https://youtu.be/-uyI0TjhXdk?t=312)).
-4. **Make two types of buttons and two types of links:** one for the primary action and one for the secondary action ([5:46](https://youtu.be/qyomWr_C_jA?t=346)). Use the body text size and the accent color for them ([5:43](https://youtu.be/qyomWr_C_jA?t=343)).
+4. **Make two types of buttons and two types of links:** one for the primary action and one for the secondary action ([5:46](https://youtu.be/qyomWr_C_jA?t=346)). Use the body text size and the accent color for them ([5:43](https://youtu.be/qyomWr_C_jA?t=343)). A marketing page also needs each text style and button in two sizes: big for main sections, small for the others ([4:31](https://youtu.be/Kkjpvfwhv-c?t=271)).
 5. **Start the CSS with a reset:** no margin, no padding, `box-sizing: border-box` ([4:55](https://youtu.be/-uyI0TjhXdk?t=295)). Then style headings, links and buttons one time for the whole site ([5:38](https://youtu.be/-uyI0TjhXdk?t=338)).
 6. **Keep the utility classes few and name them yourself,** for example container, text align, flex, padding and margin ([6:15](https://youtu.be/-uyI0TjhXdk?t=375)).
 7. **Do not copy the same HTML for each section.** Each copy lives on its own. To add one link to the header of ten pages you must edit ten files ([7:50](https://youtu.be/-uyI0TjhXdk?t=470), [8:19](https://youtu.be/-uyI0TjhXdk?t=499)). Make it a component.
@@ -84,6 +84,24 @@ a:hover { color: var(--text-hover); }
 ```
 
 In the video the row has `min-width: 400px`. `min(400px, 100%)` is added here, so it does not overflow a phone. He uses the same trick in a grid ([16:20](https://youtu.be/l04dDYW-QaI?t=980)).
+
+**Two buttons** ([6:33](https://youtu.be/Kkjpvfwhv-c?t=393)). Both have the same padding, radius and font. The main one is filled. The second one has the page color, and a line and text in the accent color. On hover the main one gets lighter, and the second one gets filled ([6:34](https://youtu.be/Kkjpvfwhv-c?t=394)). The padding and the radius are from the video, the variables are new:
+
+```css
+:root { --accent-hover: hsl(31, 80%, 80%); }   /* the accent, 10% lighter */
+.button {
+  display: inline-block; padding: 16px 28px; border-radius: 30px;
+  border: 1px solid var(--accent); font: var(--type-body);
+}
+.button.small { padding: 12px 20px; }
+.button, .button:hover { color: var(--text); }   /* wins over a:hover */
+.button-primary { background: var(--accent); }
+.button-primary:hover { background: var(--accent-hover); }
+.button-secondary { background: var(--page); }
+.button-secondary:hover { background: var(--accent); }
+```
+
+In the video the text of the second button is blue, like its line. The accent of this starter is too light for text, so the text uses `--text`. With a dark or strong accent, give the second button `color: var(--accent)`, and white text on hover.
 
 ## Before and after
 

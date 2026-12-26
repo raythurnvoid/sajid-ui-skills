@@ -59,7 +59,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 20. **Numbers go to the right side of their column,** so people can compare them from top to bottom ([6:22](https://youtu.be/H0hhK4wP7pU?t=382)).
 21. **Rows get a hover state,** so the user does not lose the place ([6:19](https://youtu.be/H0hhK4wP7pU?t=379)).
 22. **Use rows, not cards, for things people compare** ([6:55](https://youtu.be/FAGDMbL5SHQ?t=415)).
-23. **Add the logo of known sites or brands.** People find Google faster by its logo ([6:47](https://youtu.be/H0hhK4wP7pU?t=407)).
+23. **Add the logo of known sites or brands.** People find Google faster by its logo ([6:47](https://youtu.be/H0hhK4wP7pU?t=407)). A filled header row and thin lines between the rows are enough. Use a color for the status and tags for the types ([8:34](https://youtu.be/qyomWr_C_jA?t=514)).
 
 ### What a real app has
 

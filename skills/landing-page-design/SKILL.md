@@ -47,7 +47,7 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 | Header | logo, a few links, one button | [7:14](https://youtu.be/-uyI0TjhXdk?t=434) |
 | Hero | heading, two or three sentences, main button, and an image, video or demo of the product | [4:01](https://youtu.be/OjEg0IBR_ak?t=241) |
 | Details | features, benefits, price. No fluff | [5:04](https://youtu.be/OjEg0IBR_ak?t=304) |
-| Trust | quotes with photo, name and handle, all in the same card | [2:20](https://youtu.be/-uyI0TjhXdk?t=140) |
+| Trust | quotes with photo, name and handle, all in the same card. For one single quote, use the heading font and put the name below in small text ([10:16](https://youtu.be/qyomWr_C_jA?t=616)) | [2:20](https://youtu.be/-uyI0TjhXdk?t=140) |
 | Last call | heading, one line, one button, centered | [11:11](https://youtu.be/-uyI0TjhXdk?t=671) |
 | Footer | the same on the whole site | [11:23](https://youtu.be/-uyI0TjhXdk?t=683) |
 
@@ -55,8 +55,8 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 
 1. **The heading answers one question:** which problem of the visitor do you solve? People do not care about you. They care about the solution ([3:48](https://youtu.be/OjEg0IBR_ak?t=228)). Visitors decide in seconds if they stay ([3:33](https://youtu.be/OjEg0IBR_ak?t=213)).
 2. **A good heading is often an offer that others do not have** ([5:50](https://youtu.be/OjEg0IBR_ak?t=350)), or the answer to a common question, like "No ads, no privacy risks" ([6:06](https://youtu.be/OjEg0IBR_ak?t=366)).
-3. **Put your goal in the main button:** sign up, buy now, learn more ([4:22](https://youtu.be/OjEg0IBR_ak?t=262)). A second button gets a quieter style ([9:36](https://youtu.be/PgxT1wItu8M?t=576)).
-4. **Two columns are the easy choice,** text on one side and media on the other. They work on every screen, because the second column moves below ([4:35](https://youtu.be/OjEg0IBR_ak?t=275), [7:58](https://youtu.be/NJGLR5gl6m4?t=478)). One column is fine too, if it works on all screens ([4:46](https://youtu.be/OjEg0IBR_ak?t=286)).
+3. **Put your goal in the main button:** sign up, buy now, learn more ([4:22](https://youtu.be/OjEg0IBR_ak?t=262)). A second button gets a quieter style ([9:36](https://youtu.be/PgxT1wItu8M?t=576)). On a product page two actions are enough for each section: learn more or buy ([2:46](https://youtu.be/Kkjpvfwhv-c?t=166)).
+4. **Two columns are the easy choice,** text on one side and media on the other. They work on every screen, because the second column moves below ([4:35](https://youtu.be/OjEg0IBR_ak?t=275), [7:58](https://youtu.be/NJGLR5gl6m4?t=478)). One column is fine too, if it works on all screens ([4:46](https://youtu.be/OjEg0IBR_ak?t=286)). For a free photo he names Unsplash, Freepik, Pexels and Pixabay ([6:25](https://youtu.be/OjEg0IBR_ak?t=385)).
 
 ### Next sections
 

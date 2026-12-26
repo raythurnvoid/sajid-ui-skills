@@ -19,6 +19,9 @@ Put a lighter shade on top of a darker one. Each step is 0.1 lighter in OKLCH ([
 
 The values are on screen at [0:32](https://youtu.be/wcZ6jSlZqDc?t=32). The second number is 0, so these are plain grays. You can also use the HSL values of the `ui-color` skill. Do not mix the two sets.
 
+- **You already have a background?** Keep it as the middle layer. Make one darker and one lighter shade from it ([5:51](https://youtu.be/wcZ6jSlZqDc?t=351)).
+- **Want color? Do it at the end.** Take tones of one color in place of the grays, in the same order from dark to light, also for the shadows ([5:31](https://youtu.be/wcZ6jSlZqDc?t=331)).
+
 ## Step 2: shadows
 
 Each level has three parts: a light line inside the top edge, a dark short shadow and a soft long shadow. Soft and dark together look more real than one shadow ([0:35](https://youtu.be/wcZ6jSlZqDc?t=35)). The full code is on screen at [0:50](https://youtu.be/wcZ6jSlZqDc?t=50).
@@ -49,9 +52,9 @@ Each level has three parts: a light line inside the top edge, a dark short shado
 1. **Raise what is important, lower what is not.** What feels closer gets more attention ([5:10](https://youtu.be/wcZ6jSlZqDc?t=310), [8:14](https://youtu.be/qyomWr_C_jA?t=494)). If every block is white with a shadow, all of them ask for attention. Take some back to a darker shade ([4:40](https://youtu.be/wcZ6jSlZqDc?t=280)).
 2. **Raise the selected option.** Give it a lighter fill plus the small shadow. The other options stay darker ([2:46](https://youtu.be/wcZ6jSlZqDc?t=166)).
 3. **When a background gets lighter, make its text and icons lighter too.** If you do not, they look muted ([1:54](https://youtu.be/wcZ6jSlZqDc?t=114)). This is for dark mode.
-4. **Remove borders where the color already makes the layer** ([4:52](https://youtu.be/wcZ6jSlZqDc?t=292)). A shadow can also replace a solid border ([8:11](https://youtu.be/qyomWr_C_jA?t=491)).
+4. **Remove borders where the color already makes the layer** ([4:52](https://youtu.be/wcZ6jSlZqDc?t=292)). A shadow can also replace a solid border ([8:11](https://youtu.be/qyomWr_C_jA?t=491)), or a thin light line at the top edge plus a dark shadow below ([8:03](https://youtu.be/OCgt_ESKHk4?t=483)). A small tag like "PRO" needs only a lighter fill ([6:33](https://youtu.be/wcZ6jSlZqDc?t=393)).
 5. **Light comes from above.** So the top edge is light, the shadow is at the bottom, and a gradient is lighter at the top ([2:16](https://youtu.be/wcZ6jSlZqDc?t=136)).
-6. **To push something into the page, turn it around:** a dark inset shadow at the top and a light inset shadow at the bottom, on a slightly darker fill. He does this with a table and with the track of a progress bar. The bar in the track is raised ([5:12](https://youtu.be/wcZ6jSlZqDc?t=312), [5:21](https://youtu.be/wcZ6jSlZqDc?t=321), [6:44](https://youtu.be/wcZ6jSlZqDc?t=404)).
+6. **To push something into the page, turn it around:** a dark inset shadow at the top and a light inset shadow at the bottom, on a slightly darker fill. He does this with a table and with the track of a progress bar. The bar in the track is raised ([5:12](https://youtu.be/wcZ6jSlZqDc?t=312), [5:21](https://youtu.be/wcZ6jSlZqDc?t=321), [6:44](https://youtu.be/wcZ6jSlZqDc?t=404)). Tabs work the same way: the container is pushed in, and the active tab is a raised pill in it ([2:45](https://youtu.be/OCgt_ESKHk4?t=165)).
 7. **In dark mode, shadows are weak.** Use a lighter shade for the depth ([1:37](https://youtu.be/H0hhK4wP7pU?t=97)). A bigger shadow on hover works best in light mode ([1:26](https://youtu.be/wcZ6jSlZqDc?t=86)).
 8. **Make the gradient from two background shades you already have:** `linear-gradient(0deg, var(--bg), var(--bg-light))`. If it is too much, show only a thin part at rest and all of it on hover ([5:38](https://youtu.be/vvPklRN0Tco?t=338), [5:41](https://youtu.be/vvPklRN0Tco?t=341)).
 9. **Test both themes.** Light mode is what most people use, so do not skip it ([1:33](https://youtu.be/wcZ6jSlZqDc?t=93)).

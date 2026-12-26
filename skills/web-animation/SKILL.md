@@ -13,6 +13,7 @@ Motion must have a job. It shows something true about the product or tells the u
 |---|---|---|
 | Hover changes | `transition: all 0.3s ease-in-out` in one variable | [5:57](https://youtu.be/hZh-CiPt91w?t=357) |
 | Lift of a link on hover | `translateY(-0.25rem)` | [3:47](https://youtu.be/hZh-CiPt91w?t=227) |
+| Button that grows on hover | `scale: 1.05` with a color change | [10:33](https://youtu.be/OjEg0IBR_ak?t=633) |
 | Curve that goes a little too far and comes back | `cubic-bezier(0.3, 0.8, 0.2, 1.3)` | [3:21](https://youtu.be/hZh-CiPt91w?t=201) |
 | Click on a like icon | 0.7s, up to `scale(1.2)` | [7:15](https://youtu.be/hZh-CiPt91w?t=435) |
 | Card flip | 1s with the curve above, `perspective: 800px` | [8:12](https://youtu.be/hZh-CiPt91w?t=492) |
@@ -31,6 +32,7 @@ Motion must have a job. It shows something true about the product or tells the u
    - `linear` has the same speed all the time ([2:27](https://youtu.be/hZh-CiPt91w?t=147)). He uses it for endless spinning and for loops on a path.
    - `ease-in` starts slowly, `ease-out` ends slowly ([2:33](https://youtu.be/hZh-CiPt91w?t=153)).
    - A custom `cubic-bezier` looks smoother than the default words ([3:19](https://youtu.be/hZh-CiPt91w?t=199)). His favorite goes a little past the end and settles, so the element feels like it has weight ([9:45](https://youtu.be/hZh-CiPt91w?t=585)).
+   - To make your own curve, drag the handles on cubic-bezier.com. Time goes from left to right, progress from bottom to top. A flat part is slow, a steep part is fast ([2:44](https://youtu.be/hZh-CiPt91w?t=164) to [3:03](https://youtu.be/hZh-CiPt91w?t=183)).
 5. **Save the transition as a variable** and use it everywhere ([5:57](https://youtu.be/hZh-CiPt91w?t=357)).
 6. **Change values with JavaScript, move with CSS.** JavaScript alone jumps to the new place. The transition makes it slide ([5:19](https://youtu.be/hZh-CiPt91w?t=319)).
 7. **Time the feedback to the motion.** The cart number changes when the item arrives, not at the click ([12:32](https://youtu.be/hZh-CiPt91w?t=752)).
@@ -200,6 +202,30 @@ The doors are `::before` and `::after` ([16:30](https://youtu.be/hZh-CiPt91w?t=9
 2. **Every frame needs the same number of points.** Only their places change ([19:08](https://youtu.be/hZh-CiPt91w?t=1148)). For two different shapes, let the free tool Shape Shifter add the missing points ([19:26](https://youtu.be/hZh-CiPt91w?t=1166)).
 3. Animate `d` with `element.animate()`: 600ms, the overshoot curve, `fill: "forwards"`. JavaScript makes the way back easier ([17:50](https://youtu.be/hZh-CiPt91w?t=1070)).
 4. Hide the button text at the click. Show the card text when the motion ends ([18:31](https://youtu.be/hZh-CiPt91w?t=1111)).
+5. On the next click, first call `cancel()` on the animation that still runs. Then play the same frames with `direction: "reverse"` ([18:00](https://youtu.be/hZh-CiPt91w?t=1080)).
+
+**A panel that stands up when it scrolls into view** ([9:56](https://youtu.be/hZh-CiPt91w?t=596))
+
+He builds it in Framer, with no code. The start and end values are from there ([10:28](https://youtu.be/hZh-CiPt91w?t=628) to [10:43](https://youtu.be/hZh-CiPt91w?t=643)). This CSS version, its time and its script are ours. He uses a spring, the overshoot curve is the nearest one here.
+
+```css
+.panel { transition: transform 1s var(--overshoot), opacity 1s ease-in-out; }
+.panel.is-waiting { opacity: 0.5; transform: perspective(800px) translateY(50px) rotateX(90deg) scale(0.5); }
+```
+
+```js
+const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+  if (!entry.isIntersecting) return;
+  entry.target.firstElementChild.classList.remove("is-waiting");
+  seen.unobserve(entry.target);
+}), { threshold: 0.3 });
+document.querySelectorAll(".panel-place").forEach((place) => {
+  place.firstElementChild.classList.add("is-waiting");   // without JavaScript the panel is just there
+  seen.observe(place);
+});
+```
+
+Observe the parent (`.panel-place`), not the panel. The turned panel has nearly no height, so the browser may never see it.
 
 ## Check before you finish
 

@@ -13,12 +13,14 @@ He does this with a boarding pass from [6:15](https://youtu.be/OCgt_ESKHk4?t=375
 
 1. **Make everything the same muted style.** Now nothing screams, and you can think ([6:30](https://youtu.be/OCgt_ESKHk4?t=390)).
 2. **Ask: what does the user need first?** Put it at the top and give it a stronger color ([6:39](https://youtu.be/OCgt_ESKHk4?t=399), [6:57](https://youtu.be/OCgt_ESKHk4?t=417)).
-3. **Drop labels that add nothing.** The logo says the airline. "SIN → MXP" needs no "From" and "To" ([6:49](https://youtu.be/OCgt_ESKHk4?t=409), [7:06](https://youtu.be/OCgt_ESKHk4?t=426)).
+3. **Drop labels that add nothing.** The logo says the airline. "SIN → MXP" needs no "From" and "To" ([6:49](https://youtu.be/OCgt_ESKHk4?t=409), [7:06](https://youtu.be/OCgt_ESKHk4?t=426)). A heading can go too, when the section explains itself ([7:44](https://youtu.be/wcZ6jSlZqDc?t=464)).
 4. **Emphasize the short, important part.** The city code is strong. The full city name is not needed ([7:09](https://youtu.be/OCgt_ESKHk4?t=429)).
 5. **Put less important pairs in a small line below** ([7:17](https://youtu.be/OCgt_ESKHk4?t=437)).
 6. **For important pairs, put a strong value above a muted label.** Use the same style for all of them ([7:22](https://youtu.be/OCgt_ESKHk4?t=442)).
 7. **Use color for a status that people already know,** such as green for "On time" ([7:34](https://youtu.be/OCgt_ESKHk4?t=454)).
 8. **Space the groups.** The card is now a few pockets of information, not one block ([7:41](https://youtu.be/OCgt_ESKHk4?t=461)).
+
+He does the same with a doctor's appointment, a package and a yoga class ([8:30](https://youtu.be/OCgt_ESKHk4?t=510) to [8:47](https://youtu.be/OCgt_ESKHk4?t=527)). There you also see: a note with its own icon box, a status as a pill at the top right, a rule as one full sentence ("Free cancellation before 9:00 PM, July 27"), and the way of a package as two points with a line, start muted and goal white ([8:39](https://youtu.be/OCgt_ESKHk4?t=519)).
 
 ## Emphasis
 
@@ -41,6 +43,7 @@ He does this with a boarding pass from [6:15](https://youtu.be/OCgt_ESKHk4?t=375
 - Things that look alike or are close to each other read as one group. Use shape, size, color and space ([1:43](https://youtu.be/qyomWr_C_jA?t=103)).
 - One signal alone is often not clear. Use size, color and space together ([1:36](https://youtu.be/9-oefwZ6Z74?t=96) to [2:11](https://youtu.be/9-oefwZ6Z74?t=131)).
 - The title belongs to the image. Channel, views and date are a second group ([1:11](https://youtu.be/9-oefwZ6Z74?t=71)).
+- Shape does not help with text. There, use the weight ([2:23](https://youtu.be/9-oefwZ6Z74?t=143)).
 - Show the group in the control too. In his example "Code" and "Terminal" share one container and "Preview" stands alone ([2:28](https://youtu.be/OCgt_ESKHk4?t=148)).
 - Not sure? Show it to someone and ask which groups they see ([2:04](https://youtu.be/9-oefwZ6Z74?t=124)).
 
@@ -53,6 +56,8 @@ He does this with a boarding pass from [6:15](https://youtu.be/OCgt_ESKHk4?t=375
 5. **Say exactly what to do.** "Take the exit" is better than "continue straight" when the road splits ([1:51](https://youtu.be/9zt__YPULm8?t=111)).
 6. **Ask of each element: does it add value, or is it a distraction?** Do you need three buttons, or is one clear button better? ([4:53](https://youtu.be/9zt__YPULm8?t=293) to [5:10](https://youtu.be/9zt__YPULm8?t=310), [0:57](https://youtu.be/OCgt_ESKHk4?t=57))
 7. **Remove a step.** Put the product categories in the first menu, so the user reaches the catalog in two clicks. Add a search bar for people who know what they want ([7:06](https://youtu.be/9zt__YPULm8?t=426), [7:34](https://youtu.be/9zt__YPULm8?t=454)).
+8. **Show what changed after a click.** The thumb is filled, "Subscribe" becomes "Subscribed", and a short message comes up ([0:13](https://youtu.be/9zt__YPULm8?t=13)).
+9. **Help with the search.** Suggest words while people type ([0:59](https://youtu.be/9zt__YPULm8?t=59)). Show each active filter above the results, so it can be removed there ([1:06](https://youtu.be/9zt__YPULm8?t=66)).
 
 ## Less is not always more
 
