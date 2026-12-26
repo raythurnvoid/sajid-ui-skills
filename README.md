@@ -9,6 +9,7 @@ Each skill is a folder with a `SKILL.md`. It says when to use it, gives the rule
 | Skill | What it does |
 |---|---|
 | [ui-spacing](skills/ui-spacing/SKILL.md) | Picks padding, margins and gaps from one scale, and groups things with space |
+| [ui-states](skills/ui-states/SKILL.md) | Designs loading, empty, error, saving and overflow states |
 
 More skills are on the way.
 

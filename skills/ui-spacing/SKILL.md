@@ -59,7 +59,7 @@ He does this with a settings panel from [6:33](https://youtu.be/-O1ds-kPUZg?t=39
 
 ## Before and after
 
-The code is written for this skill. The values are from the video.
+The code is written for this skill. The spacing values are from the video. `display`, `align-items` and class names are only setup, so that `gap` works.
 
 **Settings panel** ([before and after, 9:57](https://youtu.be/-O1ds-kPUZg?t=597))
 
@@ -89,11 +89,21 @@ The code is written for this skill. The values are from the video.
 .actions { display: flex; gap: 1rem; }    /* or 2rem if there is room */
 ```
 
-**Button** ([1:47](https://youtu.be/-O1ds-kPUZg?t=107))
+**Button with an icon** ([1:47](https://youtu.be/-O1ds-kPUZg?t=107), padding at [3:00](https://youtu.be/-O1ds-kPUZg?t=180))
+
+```html
+<button class="button"><svg aria-hidden="true" width="16" height="16"></svg>Save</button>
+```
 
 ```css
-/* Before */
-.button { padding: 1rem; gap: 1rem; }
+/* Setup, not a rule of Sajid: gap works only in a flex or grid box */
+.button { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Before: the inner gap is bigger than the sides */
+.button { padding: 0.5rem; gap: 1rem; }
+
+/* Before: equal padding, the button looks bloated */
+.button { padding: 1rem; gap: 0.5rem; }
 
 /* After */
 .button { padding: 0.5rem 1rem; gap: 0.5rem; }
