@@ -71,6 +71,8 @@ The values are from the videos. The code is written for this skill, with its own
 .nav a:hover::after { transform: scaleX(1); }
 ```
 
+In a vertical list he does it sideways: each link has a short dash (`0.5rem`) before the text. On hover the link moves `translateX(0.5rem)`, and the dash grows to `1rem` to the left and gets the main color ([6:08](https://youtu.be/hZh-CiPt91w?t=368)).
+
 **Tab background that slides to the hovered link** ([3:53](https://youtu.be/hZh-CiPt91w?t=233))
 
 An empty element lies behind the links. JavaScript gives it the size and place of the hovered link. CSS makes it slide.
@@ -226,6 +228,8 @@ document.querySelectorAll(".panel-place").forEach((place) => {
 ```
 
 Observe the parent (`.panel-place`), not the panel. The turned panel has nearly no height, so the browser may never see it.
+
+A line of text can come in the same way, one letter after the other out of a blur ([10:56](https://youtu.be/hZh-CiPt91w?t=656)).
 
 ## Check before you finish
 

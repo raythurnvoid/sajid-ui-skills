@@ -53,11 +53,11 @@ He does the same with a doctor's appointment, a package and a yoga class ([8:30]
 2. **Keep main actions in the same place on every page** ([2:53](https://youtu.be/9zt__YPULm8?t=173), [3:55](https://youtu.be/9zt__YPULm8?t=235)).
 3. **Show what can be clicked.** Underline clickable text ([9:04](https://youtu.be/9zt__YPULm8?t=544), [9:19](https://youtu.be/9zt__YPULm8?t=559)). Give a button a lighter background than its card ([7:21](https://youtu.be/9-oefwZ6Z74?t=441)).
 4. **Show where the user is.** The active tab and the active filter have their own style ([0:18](https://youtu.be/9-oefwZ6Z74?t=18)).
-5. **Say exactly what to do.** "Take the exit" is better than "continue straight" when the road splits ([1:51](https://youtu.be/9zt__YPULm8?t=111)).
+5. **Say exactly what to do.** "Take the exit" is better than "continue straight" when the road splits ([1:51](https://youtu.be/9zt__YPULm8?t=111)). The map helps too: the chosen road is a bold line, the other roads are gray ([2:01](https://youtu.be/9zt__YPULm8?t=121)). Google shows one search field in the middle, two buttons, and the rest at the edges ([0:43](https://youtu.be/9zt__YPULm8?t=43)).
 6. **Ask of each element: does it add value, or is it a distraction?** Do you need three buttons, or is one clear button better? ([4:53](https://youtu.be/9zt__YPULm8?t=293) to [5:10](https://youtu.be/9zt__YPULm8?t=310), [0:57](https://youtu.be/OCgt_ESKHk4?t=57))
 7. **Remove a step.** Put the product categories in the first menu, so the user reaches the catalog in two clicks. Add a search bar for people who know what they want ([7:06](https://youtu.be/9zt__YPULm8?t=426), [7:34](https://youtu.be/9zt__YPULm8?t=454)).
 8. **Show what changed after a click.** The thumb is filled, "Subscribe" becomes "Subscribed", and a short message comes up ([0:13](https://youtu.be/9zt__YPULm8?t=13)).
-9. **Help with the search.** Suggest words while people type ([0:59](https://youtu.be/9zt__YPULm8?t=59)). Show each active filter above the results, so it can be removed there ([1:06](https://youtu.be/9zt__YPULm8?t=66)).
+9. **Help with the search.** Suggest words while people type ([0:59](https://youtu.be/9zt__YPULm8?t=59)). Make only the new part of each suggestion bold ([4:06](https://youtu.be/NJGLR5gl6m4?t=246), [10:28](https://youtu.be/NJGLR5gl6m4?t=628)). Every result has the same parts: icon, name and address, then the title as a link, then a short text ([10:39](https://youtu.be/NJGLR5gl6m4?t=639)). Show each active filter above the results, so it can be removed there ([1:06](https://youtu.be/9zt__YPULm8?t=66)).
 
 ## Less is not always more
 

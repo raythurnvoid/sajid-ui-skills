@@ -41,6 +41,8 @@ If you need more sizes, these six cover almost every app: 12, 14, 16, 18, 20, 24
 2. Design everything in the base size.
 3. Only when you really need it, go 2px up or down.
 
+For a website he works in the same order. All text starts at the body size ([13:00](https://youtu.be/NJGLR5gl6m4?t=780)). Then the most important text gets bigger, mostly the headings. Then the next one. Most text stays at the body size, and the least important parts get smaller ([13:06](https://youtu.be/NJGLR5gl6m4?t=786) to [13:18](https://youtu.be/NJGLR5gl6m4?t=798)).
+
 ## Scale for a landing page
 
 A landing page needs much bigger headings. His example is on screen at [4:50](https://youtu.be/qyomWr_C_jA?t=290).
@@ -76,7 +78,7 @@ To make another scale from your body size, he uses a type scale website such as 
 ## Which font
 
 - One font per website is the best choice. Two or at most three only with experience ([7:22](https://youtu.be/OjEg0IBR_ak?t=442)).
-- Any popular font works. Google Fonts has them for free ([9:28](https://youtu.be/9-oefwZ6Z74?t=568)). He shows Inter, Lexend, Open Sans, Source Sans 3, Work Sans and DM Sans ([4:53](https://youtu.be/qyomWr_C_jA?t=293)).
+- Any popular font works. Google Fonts has them for free ([9:28](https://youtu.be/9-oefwZ6Z74?t=568)). He shows Inter, Lexend, Open Sans, Source Sans 3, Work Sans and DM Sans ([4:53](https://youtu.be/qyomWr_C_jA?t=293)). When you are not sure, his five for websites are Inter, Montserrat, DM Sans, Raleway and Roboto ([13:39](https://youtu.be/NJGLR5gl6m4?t=819)).
 - **For a landing page that must stand out, pick a font with a job.** Inter for everything says nothing. Take one face with personality for headlines, and one for the body that is easy to read all day ([2:23](https://youtu.be/DBJoepxxQdg?t=143)). The headline font must say something true about the product: Space Grotesk for a precise design tool, with JetBrains Mono for code ([2:05](https://youtu.be/DBJoepxxQdg?t=125)), a high contrast serif for a vinyl music app ([7:48](https://youtu.be/DBJoepxxQdg?t=468)).
 
 ## Before and after

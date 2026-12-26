@@ -11,12 +11,22 @@ Good design is as little design as possible. Pick the important features and mak
 
 1. **Who is it for, and which problem does it solve for them?** Then headings, pictures and structure are much easier to find ([1:42](https://youtu.be/OjEg0IBR_ak?t=102)).
 2. **Name the main task.** Do not start with the header and go down. Do not start with the style of the buttons. Ask: what is the key function? Often it is one heading, one field and one button ([1:05](https://youtu.be/qyomWr_C_jA?t=65)). Build that first. Maybe it is all you need ([1:19](https://youtu.be/qyomWr_C_jA?t=79)).
-3. **Website or app?** A website for marketing lives from words and images, and has room for a more creative look ([2:13](https://youtu.be/Kkjpvfwhv-c?t=133)). An app must be simple, fast and easy to use ([2:03](https://youtu.be/Kkjpvfwhv-c?t=123)). For a website, first look at the audience, the competition and the words people search for ([1:27](https://youtu.be/Kkjpvfwhv-c?t=87)). For an app, also check that people really want it, because it is much more work ([1:36](https://youtu.be/Kkjpvfwhv-c?t=96)).
+3. **Website or app?** A website for marketing lives from words and images, and has room for a more creative look ([2:13](https://youtu.be/Kkjpvfwhv-c?t=133)). An app must be simple, fast and easy to use ([2:03](https://youtu.be/Kkjpvfwhv-c?t=123)). Some sites are both, like a library of photos or music ([0:22](https://youtu.be/Kkjpvfwhv-c?t=22)). For a website, first look at the audience, the competition and the words people search for ([1:27](https://youtu.be/Kkjpvfwhv-c?t=87)). For an app, also check that people really want it, because it is much more work ([1:36](https://youtu.be/Kkjpvfwhv-c?t=96)).
 4. **Draw the user flow** (below).
 5. **Look at real products and at the competition.** Search for the exact part you need ([9:01](https://youtu.be/qyomWr_C_jA?t=541)). Look at it like a user, and write down what you like and what you do not like ([10:02](https://youtu.be/qyomWr_C_jA?t=602)).
 6. **Design first, with the real content. Code later** ([1:38](https://youtu.be/OjEg0IBR_ak?t=98), [8:54](https://youtu.be/OjEg0IBR_ak?t=534)). A rough sketch for each screen width is enough ([7:11](https://youtu.be/l04dDYW-QaI?t=431)). In an app, the content comes from a database. There he designs with gray boxes and sample text ([5:22](https://youtu.be/Kkjpvfwhv-c?t=322)). Then test it with long and missing values (`ui-states`).
 7. **Fix one problem at a time,** and start with the one that hurts the user most ([0:12](https://youtu.be/H0hhK4wP7pU?t=12)). First the place of things, then their look ([0:50](https://youtu.be/H0hhK4wP7pU?t=50)).
 8. **Test it, then change it** (below).
+
+**What do people come for?** Ask this as a visitor, before you choose a layout ([2:40](https://youtu.be/NJGLR5gl6m4?t=160)). Useful is the goal, not beautiful ([1:58](https://youtu.be/NJGLR5gl6m4?t=118)). People come and stay for the content, even when the design is weak ([16:04](https://youtu.be/NJGLR5gl6m4?t=964)). Only an artist or a design award needs another goal ([17:43](https://youtu.be/NJGLR5gl6m4?t=1063)).
+
+| Site | People want to | So show |
+|---|---|---|
+| Courses | pick the right course | filters beside the course list ([0:50](https://youtu.be/NJGLR5gl6m4?t=50)) |
+| Blog | read, then find the next text | the next stories with a preview and the reading time ([0:53](https://youtu.be/NJGLR5gl6m4?t=53)) |
+| Shop | find, compare, order | suggestions while typing, then photos, prices and ratings ([4:01](https://youtu.be/NJGLR5gl6m4?t=241)). A click on the number of ratings jumps to the reviews ([4:12](https://youtu.be/NJGLR5gl6m4?t=252)) |
+| Videos | see something they like | videos that fit the user, with the actions next to the video ([2:52](https://youtu.be/NJGLR5gl6m4?t=172)) |
+| Search | get an answer fast | results in a simple layout, or the answer itself ([3:14](https://youtu.be/NJGLR5gl6m4?t=194)) |
 
 ## User flow
 
@@ -64,6 +74,8 @@ A good order for one screen: hierarchy, spacing, typography, gray layers, one co
 3. **Compare with the start.** Show two screenshots and ask which one is easier to read ([7:51](https://youtu.be/OCgt_ESKHk4?t=471)).
 4. **Stop at good.** From average to good is little work. From good to perfect is a lot of work that few people see ([8:25](https://youtu.be/wcZ6jSlZqDc?t=505)).
 5. **Stuck?** Collect ideas, then do something else. New ideas come when you return ([10:30](https://youtu.be/qyomWr_C_jA?t=630)). Then finish something, good or bad ([11:35](https://youtu.be/qyomWr_C_jA?t=695)).
+6. **Publish when it is good enough.** Version one is never perfect ([17:20](https://youtu.be/NJGLR5gl6m4?t=1040)). Then collect feedback and data, and change it ([17:15](https://youtu.be/NJGLR5gl6m4?t=1035)).
+7. **Do a real task on a phone too,** for example track an order ([4:17](https://youtu.be/NJGLR5gl6m4?t=257)).
 
 ## Before and after
 

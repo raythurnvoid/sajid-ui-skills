@@ -18,6 +18,7 @@ Look for these first ([1:20](https://youtu.be/DBJoepxxQdg?t=80)). Remove every o
 - big stats that nobody checked, like "10k+ users"
 - the same neutral font for everything
 - a headline that fits every product, like "Ship faster than ever"
+- many long dashes in the text ([0:48](https://youtu.be/DBJoepxxQdg?t=48))
 
 ## The six steps
 
@@ -37,6 +38,7 @@ Do them in this order. He uses the same steps for a light, technical tool and fo
    - the spacing tool has a slider, and all values and a sample card change live ([5:23](https://youtu.be/DBJoepxxQdg?t=323)). A switch shows the same card with random values, so people see the difference ([6:18](https://youtu.be/DBJoepxxQdg?t=378))
    - the music app has a record player. A tap on a cover changes the color of the whole page ([8:29](https://youtu.be/DBJoepxxQdg?t=509))
 6. **Craft: carry the same quality down the page** ([6:45](https://youtu.be/DBJoepxxQdg?t=405)). Three equal cards become tiles of different sizes, and each one shows a real part of the product ([6:53](https://youtu.be/DBJoepxxQdg?t=413)). Motion shows something true about the product ([7:09](https://youtu.be/DBJoepxxQdg?t=429)).
+   - In the music app, the plain cards and the stats become a shop with records, quotes from the people who pick them, one plan with one price, a running line of track names and a big last sentence ([8:48](https://youtu.be/DBJoepxxQdg?t=528) to [9:02](https://youtu.be/DBJoepxxQdg?t=542)).
 
 ## Sections
 
@@ -48,7 +50,7 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 | Hero | heading, two or three sentences, main button, and an image, video or demo of the product | [4:01](https://youtu.be/OjEg0IBR_ak?t=241) |
 | Details | features, benefits, price. No fluff | [5:04](https://youtu.be/OjEg0IBR_ak?t=304) |
 | Trust | quotes with photo, name and handle, all in the same card. For one single quote, use the heading font and put the name below in small text ([10:16](https://youtu.be/qyomWr_C_jA?t=616)) | [2:20](https://youtu.be/-uyI0TjhXdk?t=140) |
-| Last call | heading, one line, one button, centered | [11:11](https://youtu.be/-uyI0TjhXdk?t=671) |
+| Last call | heading, one line, one button, centered. For a developer tool, the install command stands above the button ([7:21](https://youtu.be/DBJoepxxQdg?t=441)) | [11:11](https://youtu.be/-uyI0TjhXdk?t=671) |
 | Footer | the same on the whole site | [11:23](https://youtu.be/-uyI0TjhXdk?t=683) |
 
 ### Hero
@@ -63,6 +65,7 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 5. **Repeat a pattern.** Sections with text and picture have the same parts. In every second one, the picture is on the other side ([3:23](https://youtu.be/-uyI0TjhXdk?t=203)). See the skill `design-system`.
 6. **Use the words of your users.** Answer questions that many of them have. Talk to them and look at your competition ([5:40](https://youtu.be/OjEg0IBR_ak?t=340)).
 7. **Study real pages before you write code.** Ask what good pages do differently, not only how they look ([4:40](https://youtu.be/DBJoepxxQdg?t=280)).
+8. **Use few pictures, and only strong ones.** People skim pictures and headings, but each picture makes the page slower ([15:35](https://youtu.be/NJGLR5gl6m4?t=935)). A picture must say something to the visitor. Do not add one only to fill space ([15:47](https://youtu.be/NJGLR5gl6m4?t=947)). Convert photos to WebP ([15:30](https://youtu.be/NJGLR5gl6m4?t=930)).
 
 ## Before and after
 

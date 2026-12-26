@@ -65,6 +65,15 @@ These values are a start and not a law. In a dashboard he tints all grays a litt
 | tertiary (a bit of personality) | `hsl(H+60 80% 20%)` | `hsl(H+60 80% 80%)` |
 | accent (important elements) | `hsl(H-60 80% 20%)` | `hsl(H-60 80% 80%)` |
 
+- **A ready palette,** for a website. He takes one from the trending list on Coolors ([14:05](https://youtu.be/NJGLR5gl6m4?t=845)). Then each color gets a role. The example is a travel page with photos, because photos bring color too ([13:59](https://youtu.be/NJGLR5gl6m4?t=839)):
+
+| Role | Example | Rule |
+|---|---|---|
+| primary | `#283618`, dark green | the default color for text ([14:15](https://youtu.be/NJGLR5gl6m4?t=855)) |
+| secondary | `#FEFAE0`, cream | the background. A dark primary needs a light secondary ([14:23](https://youtu.be/NJGLR5gl6m4?t=863)) |
+| accent | `#606C38`, olive | buttons, icons, graphics, about 5 or 10 percent ([14:35](https://youtu.be/NJGLR5gl6m4?t=875)). In the example one section also has it as background ([14:43](https://youtu.be/NJGLR5gl6m4?t=883)) |
+| accent 2 | `#283618`, dark green | hover, a darker shade of the accent. The label stays white ([14:47](https://youtu.be/NJGLR5gl6m4?t=887), [14:57](https://youtu.be/NJGLR5gl6m4?t=897)) |
+
 To try hues with your eyes, use the free color tools on [his site](https://www.iamsajid.com).
 
 ## HSL or OKLCH
