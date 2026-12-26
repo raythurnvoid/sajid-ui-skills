@@ -15,6 +15,8 @@ Each skill is a folder with a `SKILL.md`. It says when to use it, gives the rule
 | [ui-depth](skills/ui-depth/SKILL.md) | Fixes flat screens with color layers, shadows, highlights and gradients |
 | [ui-cards](skills/ui-cards/SKILL.md) | Designs cards and card grids: radius, padding, what to show, cards or rows |
 | [ui-states](skills/ui-states/SKILL.md) | Designs loading, empty, error, saving and overflow states |
+| [responsive-layout](skills/responsive-layout/SKILL.md) | Builds layouts that work from phone to wide screen with flex, grid and few media queries |
+| [web-animation](skills/web-animation/SKILL.md) | Adds motion with a purpose: hover, sliding tabs, card flip, fly to cart, SVG lines, morphing |
 
 More skills are on the way.
 

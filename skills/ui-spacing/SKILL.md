@@ -92,11 +92,16 @@ The code is written for this skill. The spacing values are from the video. `disp
 **Button with an icon** ([1:47](https://youtu.be/-O1ds-kPUZg?t=107), padding at [3:00](https://youtu.be/-O1ds-kPUZg?t=180))
 
 ```html
-<button class="button"><svg aria-hidden="true" width="16" height="16"></svg>Save</button>
+<button class="button">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M3 8.5 6.5 12 13 4.5" />
+  </svg>
+  Save
+</button>
 ```
 
 ```css
-/* Setup, not a rule of Sajid: gap works only in a flex or grid box */
+/* Setup for this button, not a rule of Sajid: here, gap needs a flex box */
 .button { display: inline-flex; align-items: center; justify-content: center; }
 
 /* Before: the inner gap is bigger than the sides */
