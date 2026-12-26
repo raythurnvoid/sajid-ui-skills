@@ -6,8 +6,14 @@ Each skill is a folder with a `SKILL.md`. It says when to use it, gives the rule
 
 ## Skills
 
+Not sure where to start? Take `ui-design-process`. It gives the order of work and names the skill for each problem.
+
 | Skill | What it does |
 |---|---|
+| [ui-design-process](skills/ui-design-process/SKILL.md) | Plans UI work: main task, user flow, order of work, tests, and which skill comes next |
+| [design-system](skills/design-system/SKILL.md) | Sets up variables, global styles and components, with a starter stylesheet |
+| [landing-page-design](skills/landing-page-design/SKILL.md) | Turns a generic marketing page into one that fits the product, in six steps |
+| [dashboard-design](skills/dashboard-design/SKILL.md) | Designs numbers, charts, filters and tables that answer questions fast |
 | [ui-spacing](skills/ui-spacing/SKILL.md) | Picks padding, margins and gaps from one scale, and groups things with space |
 | [ui-typography](skills/ui-typography/SKILL.md) | Sets up a few text styles, with a scale for app UIs and one for landing pages |
 | [ui-hierarchy](skills/ui-hierarchy/SKILL.md) | Decides what the user sees first and makes a crowded screen easy to scan |
@@ -16,9 +22,8 @@ Each skill is a folder with a `SKILL.md`. It says when to use it, gives the rule
 | [ui-cards](skills/ui-cards/SKILL.md) | Designs cards and card grids: radius, padding, what to show, cards or rows |
 | [ui-states](skills/ui-states/SKILL.md) | Designs loading, empty, error, saving and overflow states |
 | [responsive-layout](skills/responsive-layout/SKILL.md) | Builds layouts that work from phone to wide screen with flex, grid and few media queries |
+| [native-html-features](skills/native-html-features/SKILL.md) | Uses what the browser already has: dialog, details, datalist, picture, dark mode |
 | [web-animation](skills/web-animation/SKILL.md) | Adds motion with a purpose: hover, sliding tabs, card flip, fly to cart, SVG lines, morphing |
-
-More skills are on the way.
 
 ## Install
 

@@ -1,0 +1,127 @@
+---
+name: landing-page-design
+description: Design or fix a landing page, marketing site, product page or hero section so it does not look like a generic AI template. Use when a page has a purple gradient, centered headline, three emoji cards, fake logos or made up stats, when the copy could fit any product, or when you need the order and content of the sections. Gives six steps, section rules and before and after examples.
+---
+
+# Landing page design
+
+A generic page is built only from defaults. To stand out, replace every default with a decision for this product ([1:39](https://youtu.be/DBJoepxxQdg?t=99)). The rules come from Sajid's videos. Each link opens the video at the right second.
+
+## Signs of a generic page
+
+Look for these first ([1:20](https://youtu.be/DBJoepxxQdg?t=80)). Remove every one of them.
+
+- a wash from indigo to purple behind the hero
+- everything centered: headline, text, buttons
+- three equal cards, each with an emoji in a rounded square
+- gray logos of companies that do not exist
+- big stats that nobody checked, like "10k+ users"
+- the same neutral font for everything
+- a headline that fits every product, like "Ship faster than ever"
+
+## The six steps
+
+Do them in this order. He uses the same steps for a light, technical tool and for a dark music app. The two results look completely different ([9:13](https://youtu.be/DBJoepxxQdg?t=553)).
+
+1. **Type: a font with a job** ([1:49](https://youtu.be/DBJoepxxQdg?t=109)). One display font for headlines that says something true about the product. One calm font for the text that is easy to read all day ([2:23](https://youtu.be/DBJoepxxQdg?t=143)).
+   - Tool for design systems, about precision: Space Grotesk for headlines, JetBrains Mono for small labels and code ([2:05](https://youtu.be/DBJoepxxQdg?t=125)).
+   - Music app about vinyl records, warm: a serif with high contrast ([7:56](https://youtu.be/DBJoepxxQdg?t=476)).
+2. **Layout: move it off the center** ([2:30](https://youtu.be/DBJoepxxQdg?t=150)). Align logo, headline, text and buttons on one left edge. This opens the right side of the hero for step 5 ([8:03](https://youtu.be/DBJoepxxQdg?t=483)).
+3. **Color: grays plus one accent** ([2:45](https://youtu.be/DBJoepxxQdg?t=165)). Go back to gray. Add one color that fits the product, and use it only where it has a job, like the main button. Two colors at most ([3:18](https://youtu.be/DBJoepxxQdg?t=198)). The accent can come from the content, like the cover of the album ([8:12](https://youtu.be/DBJoepxxQdg?t=492)).
+4. **Content: say something specific** ([3:27](https://youtu.be/DBJoepxxQdg?t=207)). This step does the most work, and most people skip it.
+   - Replace each sentence that could be on any page ([3:41](https://youtu.be/DBJoepxxQdg?t=221)).
+   - Replace fake logos with something true, for example the formats the tool exports to ([3:56](https://youtu.be/DBJoepxxQdg?t=236)).
+   - Replace made up stats with proof people can look at, for example real output of the tool ([4:01](https://youtu.be/DBJoepxxQdg?t=241)).
+   - Note for agents: if you do not know a fact, ask for it or leave a clear placeholder. Do not invent logos, numbers or quotes.
+5. **Signature: the main thing in the hero shows the product at work** ([5:13](https://youtu.be/DBJoepxxQdg?t=313)). A nice picture is only decoration ([6:00](https://youtu.be/DBJoepxxQdg?t=360)). Build the thing people came for, and let them use it:
+   - the spacing tool has a slider, and all values and a sample card change live ([5:23](https://youtu.be/DBJoepxxQdg?t=323)). A switch shows the same card with random values, so people see the difference ([6:18](https://youtu.be/DBJoepxxQdg?t=378))
+   - the music app has a record player. A tap on a cover changes the color of the whole page ([8:29](https://youtu.be/DBJoepxxQdg?t=509))
+6. **Craft: carry the same quality down the page** ([6:45](https://youtu.be/DBJoepxxQdg?t=405)). Three equal cards become tiles of different sizes, and each one shows a real part of the product ([6:53](https://youtu.be/DBJoepxxQdg?t=413)). Motion shows something true about the product ([7:09](https://youtu.be/DBJoepxxQdg?t=429)).
+
+## Sections
+
+Break the page into sections and work on one at a time ([3:23](https://youtu.be/OjEg0IBR_ak?t=203)). For each one ask: what is its purpose? Then do only that ([5:24](https://youtu.be/OjEg0IBR_ak?t=324)).
+
+| Section | What goes in | Video |
+|---|---|---|
+| Header | logo, a few links, one button | [7:14](https://youtu.be/-uyI0TjhXdk?t=434) |
+| Hero | heading, two or three sentences, main button, and an image, video or demo of the product | [4:01](https://youtu.be/OjEg0IBR_ak?t=241) |
+| Details | features, benefits, price. No fluff | [5:04](https://youtu.be/OjEg0IBR_ak?t=304) |
+| Trust | quotes with photo, name and handle, all in the same card | [2:20](https://youtu.be/-uyI0TjhXdk?t=140) |
+| Last call | heading, one line, one button, centered | [11:11](https://youtu.be/-uyI0TjhXdk?t=671) |
+| Footer | the same on the whole site | [11:23](https://youtu.be/-uyI0TjhXdk?t=683) |
+
+### Hero
+
+1. **The heading answers one question:** which problem of the visitor do you solve? People do not care about you. They care about the solution ([3:48](https://youtu.be/OjEg0IBR_ak?t=228)). Visitors decide in seconds if they stay ([3:33](https://youtu.be/OjEg0IBR_ak?t=213)).
+2. **A good heading is often an offer that others do not have** ([5:50](https://youtu.be/OjEg0IBR_ak?t=350)), or the answer to a common question, like "No ads, no privacy risks" ([6:06](https://youtu.be/OjEg0IBR_ak?t=366)).
+3. **Put your goal in the main button:** sign up, buy now, learn more ([4:22](https://youtu.be/OjEg0IBR_ak?t=262)). A second button gets a quieter style ([9:36](https://youtu.be/PgxT1wItu8M?t=576)).
+4. **Two columns are the easy choice,** text on one side and media on the other. They work on every screen, because the second column moves below ([4:35](https://youtu.be/OjEg0IBR_ak?t=275), [7:58](https://youtu.be/NJGLR5gl6m4?t=478)). One column is fine too, if it works on all screens ([4:46](https://youtu.be/OjEg0IBR_ak?t=286)).
+
+### Next sections
+
+5. **Repeat a pattern.** Sections with text and picture have the same parts. In every second one, the picture is on the other side ([3:23](https://youtu.be/-uyI0TjhXdk?t=203)). See the skill `design-system`.
+6. **Use the words of your users.** Answer questions that many of them have. Talk to them and look at your competition ([5:40](https://youtu.be/OjEg0IBR_ak?t=340)).
+7. **Study real pages before you write code.** Ask what good pages do differently, not only how they look ([4:40](https://youtu.be/DBJoepxxQdg?t=280)).
+
+## Before and after
+
+**The words** ([3:33](https://youtu.be/DBJoepxxQdg?t=213) to [4:07](https://youtu.be/DBJoepxxQdg?t=247))
+
+| Part | Before | After |
+|---|---|---|
+| Heading | Ship your design system faster than ever | Spacing that never breaks. |
+| Text | The all-in-one platform for design systems | Set one base value. Ratio builds your whole scale |
+| Section title | Everything your design system needs | One scale behind everything you ship. |
+| Card title | Consistent by default | Modular scale generator |
+| Button | Learn more | Read the docs |
+| Proof | Trusted by Acme, Globex, Initech | Exports to Tailwind, CSS variables, SwiftUI, Compose, Figma |
+
+**The hero** ([3:45](https://youtu.be/DBJoepxxQdg?t=225) for the left edge, [5:40](https://youtu.be/DBJoepxxQdg?t=340) for the demo)
+
+The code is written for this skill, for another product: a bakery that delivers bread before 7 in the morning. `min(400px, 100%)` and the sizes are setup, not values from this video.
+
+```html
+<!-- Before -->
+<section class="hero-centered">
+  <span class="pill">✨ Powered by AI</span>
+  <h1>Your bread, reimagined</h1>
+  <p>The all-in-one platform for bread lovers.</p>
+  <a href="/start">Get started</a> <a href="/more">Learn more</a>
+</section>
+
+<!-- After: a real offer on the left, the product at work on the right -->
+<section class="hero">
+  <div>
+    <h1>Warm bread at your door before 7.</h1>
+    <p>Order until 9 in the evening. We bake at 4 and bring it by bike.</p>
+    <a class="button-primary" href="/order">Choose your bread</a>
+    <a class="button-secondary" href="/streets">See if we come to your street</a>
+  </div>
+  <form class="delivery-demo">
+    <label for="street">Your street</label>
+    <input id="street" list="streets">
+    <output>Next delivery: tomorrow, 6:40</output>
+  </form>
+</section>
+```
+
+```css
+/* Before */
+.hero-centered { text-align: center; background: linear-gradient(135deg, #6366f1, #a855f7); }
+
+/* After: gray page, one accent, one left edge */
+.hero { display: flex; flex-wrap: wrap; gap: 4rem; align-items: center; background: var(--page); }
+.hero > * { flex: 1; min-width: min(400px, 100%); }
+.button-primary { background: var(--accent); color: var(--on-accent); }
+.button-secondary { border: 1px solid var(--border); color: var(--text); }
+```
+
+## Check before you finish
+
+- Hide the logo. Can you still say which product this page is for?
+- No text could be on the page of another company.
+- Every logo, number, quote and customer name is real, or it is not there.
+- There is one accent color, and it marks what people should click.
+- The biggest thing in the hero shows the product doing its job.
+- The last section looks as finished as the first one.
