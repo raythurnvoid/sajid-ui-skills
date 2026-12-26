@@ -9,6 +9,9 @@ Each skill is a folder with a `SKILL.md`. It says when to use it, gives the rule
 | Skill | What it does |
 |---|---|
 | [ui-spacing](skills/ui-spacing/SKILL.md) | Picks padding, margins and gaps from one scale, and groups things with space |
+| [ui-color](skills/ui-color/SKILL.md) | Sets up a small palette for dark and light mode, in gray first and then with one color |
+| [ui-depth](skills/ui-depth/SKILL.md) | Fixes flat screens with color layers, shadows, highlights and gradients |
+| [ui-cards](skills/ui-cards/SKILL.md) | Designs cards and card grids: radius, padding, what to show, cards or rows |
 | [ui-states](skills/ui-states/SKILL.md) | Designs loading, empty, error, saving and overflow states |
 
 More skills are on the way.
