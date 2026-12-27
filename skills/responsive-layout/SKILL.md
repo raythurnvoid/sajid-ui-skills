@@ -13,6 +13,7 @@ A responsive layout is mostly about moving boxes into other rows and columns whe
 |---|---|---|
 | Boxes in a row, each with its own size | Flexbox on the parent | [5:44](https://youtu.be/l04dDYW-QaI?t=344) |
 | Equal boxes in straight columns | Grid with `repeat()` and `minmax()` | [6:22](https://youtu.be/l04dDYW-QaI?t=382) |
+| One box in the middle of its parent | `display: grid; place-items: center` on the parent | [1:45](https://youtu.be/PgxT1wItu8M?t=105) |
 | You are not sure | Flexbox. Take grid only when you want a strict grid | [11:46](https://youtu.be/l04dDYW-QaI?t=706) |
 | Change what is shown, or move a part to another place | A media query | [10:44](https://youtu.be/l04dDYW-QaI?t=644) |
 

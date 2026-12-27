@@ -15,7 +15,7 @@ Motion must have a job. It shows something true about the product or tells the u
 | Lift of a link on hover | `translateY(-0.25rem)` | [3:47](https://youtu.be/hZh-CiPt91w?t=227) |
 | Button that grows on hover | `scale: 1.05` with a color change | [10:33](https://youtu.be/OjEg0IBR_ak?t=633), [1:08](https://youtu.be/xyA-1YBXNB4?t=68) |
 | Fill on hover | an outlined SVG icon gets `fill` (not possible with a PNG or JPEG), hollow text gets `color` | [1:14](https://youtu.be/xyA-1YBXNB4?t=74), [5:01](https://youtu.be/xyA-1YBXNB4?t=301) |
-| Text that appears on hover | `opacity` from 0 to 1 | [5:19](https://youtu.be/xyA-1YBXNB4?t=319) |
+| Text that appears on hover | `opacity` from 0 to 1. The hidden words have their space from the start, so nothing moves ([5:21](https://youtu.be/xyA-1YBXNB4?t=321)) | [5:19](https://youtu.be/xyA-1YBXNB4?t=319) |
 | Smooth curve without a bounce, also good for closing | `cubic-bezier(0.4, 0, 0.2, 1)` or `cubic-bezier(0.6, 0, 0.2, 1)` | [3:23](https://youtu.be/hZh-CiPt91w?t=203) |
 | Curve that goes a little too far and comes back | `cubic-bezier(0.3, 0.8, 0.2, 1.3)` | [3:21](https://youtu.be/hZh-CiPt91w?t=201) |
 | Click on a like icon | 0.7s. At 25% `scale(0.9) translateY(2px) rotate(5deg)`, at 50% `scale(1.2) translateY(-4px) rotate(-5deg)` with a glow of 10px, then back | [7:15](https://youtu.be/hZh-CiPt91w?t=435) |
@@ -175,7 +175,7 @@ function flyToCart(image, cart, onArrive) {
 
 **Line that draws itself** ([14:34](https://youtu.be/hZh-CiPt91w?t=874))
 
-`pathLength="1"` makes the whole path one unit long. One dash of size 1 covers it. Move the dash from 1 (hidden) to 0 (visible).
+`pathLength="1"` makes the whole path one unit long. One dash of size 1 covers it. Move the dash from 1 (hidden) to 0 (visible). From 0 to 1, the line disappears again ([15:08](https://youtu.be/hZh-CiPt91w?t=908)). You do not need to write the path yourself: copy the SVG from Figma or from an icon site like Lucide ([13:52](https://youtu.be/hZh-CiPt91w?t=832)).
 
 ```html
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">

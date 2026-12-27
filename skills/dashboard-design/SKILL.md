@@ -59,14 +59,15 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 20. **Numbers go to the right side of their column,** so people can compare them from top to bottom ([6:22](https://youtu.be/H0hhK4wP7pU?t=382)).
 21. **Rows get a hover state,** so the user does not lose the place ([6:19](https://youtu.be/H0hhK4wP7pU?t=379)). In another list the row gets a soft gray background and bold text ([3:47](https://youtu.be/OCgt_ESKHk4?t=227)). Below the table: "1 to 5 of 42 pages", and "…" for page numbers that you leave out, like 1 2 3 … 9 ([6:25](https://youtu.be/H0hhK4wP7pU?t=385)).
 22. **Use rows, not cards, for things people compare** ([6:55](https://youtu.be/FAGDMbL5SHQ?t=415)).
-23. **Add the logo of known sites or brands.** People find Google faster by its logo ([6:47](https://youtu.be/H0hhK4wP7pU?t=407)). A filled header row and thin lines between the rows are enough. Use a color for the status and tags for the types ([8:34](https://youtu.be/qyomWr_C_jA?t=514)).
+23. **Add the logo of known sites or brands.** People find Google faster by its logo ([6:47](https://youtu.be/H0hhK4wP7pU?t=407)). A filled header row and thin lines between the rows are enough. Use a color for the status and tags for the types ([8:34](https://youtu.be/qyomWr_C_jA?t=514)). In his dark example only the amounts are bold. The other cells are regular, and a second line in a cell is small and gray ([11:12](https://youtu.be/9-oefwZ6Z74?t=672)).
+24. **A short list of counts is not a table.** "Upcoming 06, Open 58, Closed 69": one row for each, a small dot in its own shade, the word in gray, the number at the right edge ([10:36](https://youtu.be/9-oefwZ6Z74?t=636)).
 
 ### What a real app has
 
-24. **Hover state on everything you can click** ([6:13](https://youtu.be/H0hhK4wP7pU?t=373)).
-25. **Sidebar:** workspace switcher and search with its shortcut (⌘K) at the top, links with icons in groups with a small label ([6:44](https://youtu.be/H0hhK4wP7pU?t=404)), then settings and a profile with photo at the bottom, where most people look for them ([6:26](https://youtu.be/H0hhK4wP7pU?t=386), [6:40](https://youtu.be/H0hhK4wP7pU?t=400)).
-26. **Breadcrumbs,** so people know where they are ([6:31](https://youtu.be/H0hhK4wP7pU?t=391)).
-27. **Light and dark mode,** or at least follow the system ([7:03](https://youtu.be/H0hhK4wP7pU?t=423)).
+25. **Hover state on everything you can click** ([6:13](https://youtu.be/H0hhK4wP7pU?t=373)).
+26. **Sidebar:** workspace switcher and search with its shortcut (⌘K) at the top, links with icons in groups with a small label ([6:44](https://youtu.be/H0hhK4wP7pU?t=404)), then settings and a profile with photo at the bottom, where most people look for them ([6:26](https://youtu.be/H0hhK4wP7pU?t=386), [6:40](https://youtu.be/H0hhK4wP7pU?t=400)).
+27. **Breadcrumbs,** so people know where they are ([6:31](https://youtu.be/H0hhK4wP7pU?t=391)).
+28. **Light and dark mode,** or at least follow the system ([7:03](https://youtu.be/H0hhK4wP7pU?t=423)).
 
 ## Example: the page from the video
 

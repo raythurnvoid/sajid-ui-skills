@@ -12,8 +12,8 @@ A UI needs only a few colors, in many shades ([0:34](https://youtu.be/vvPklRN0Tc
 | Group | Use it for | Video |
 |---|---|---|
 | Neutral: `bg-dark`, `bg`, `bg-light`, `border`, `text`, `text-muted` | most of the UI | [0:21](https://youtu.be/vvPklRN0Tco?t=21) |
-| One primary (brand) color | the main action, a bit of character | [0:24](https://youtu.be/vvPklRN0Tco?t=24) |
-| Semantic: `danger`, `warning`, `success`, `info` | to show a state | [0:30](https://youtu.be/vvPklRN0Tco?t=30) |
+| One primary (brand) color | the main action, a bit of character. The second action stays neutral ([0:29](https://youtu.be/vvPklRN0Tco?t=29)) | [0:24](https://youtu.be/vvPklRN0Tco?t=24) |
+| Semantic: `danger`, `warning`, `success`, `info` | to show a state. In his cards the heading has this color: "Payment failed" in red, "Plan expires soon" in yellow. The card and the text stay neutral ([0:31](https://youtu.be/vvPklRN0Tco?t=31)) | [0:30](https://youtu.be/vvPklRN0Tco?t=30) |
 
 ## The neutral palette
 

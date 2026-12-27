@@ -15,7 +15,7 @@ A screen that loads data has five versions: **loading, empty, error, overflow an
 4. **Build the skeleton from the real content.** The card keeps its size, and each gray row has the height and the columns of a real row. A few generic bars make the page jump when the data comes. This is layout shift, and Google measures it (CLS) ([1:37](https://youtu.be/3OxMNHG4usM?t=97)).
 5. **Do not gray out what you know.** Title, sidebar and labels stay as real text ([2:00](https://youtu.be/3OxMNHG4usM?t=120)).
 6. **On a refresh, keep the old rows, faded, until the new ones are here.** A skeleton would take away something the user already had ([2:30](https://youtu.be/3OxMNHG4usM?t=150)).
-7. **Small actions that almost never fail: show the result at once and save in the background** (optimistic update). If it fails, undo it and tell the user. Never do this for payments or deletes ([2:08](https://youtu.be/3OxMNHG4usM?t=128)).
+7. **Small actions that almost never fail: show the result at once and save in the background** (optimistic update). If it fails, undo it and tell the user: "Couldn't mark AWS Free Tier paid", with the reason and "Try again" ([2:24](https://youtu.be/3OxMNHG4usM?t=144)). Never do this for payments or deletes ([2:08](https://youtu.be/3OxMNHG4usM?t=128)).
 
 ## Empty
 

@@ -10,7 +10,7 @@ A card is everything about one thing, grouped together ([0:16](https://youtu.be/
 ## Is it a card?
 
 - **It must make sense alone.** Move it to another page in your head. If it is still clear, it is a card. A menu is not a card, even with a box, border and shadow ([0:52](https://youtu.be/FAGDMbL5SHQ?t=52)).
-- **Take the box away.** If the content falls apart without the box, fix the layout first. A box makes any content look organized, so it can hide a bad layout ([0:21](https://youtu.be/FAGDMbL5SHQ?t=21), [0:34](https://youtu.be/FAGDMbL5SHQ?t=34)).
+- **Take the box away.** If the content falls apart without the box, fix the layout first. A box makes any content look organized, so it can hide a bad layout ([0:21](https://youtu.be/FAGDMbL5SHQ?t=21), [0:34](https://youtu.be/FAGDMbL5SHQ?t=34)). His bad example is a list of labels like "Price: $91 per night", all with the same size and gap. In the good one the title and "$91" are big and bold. "a night", the rating and the bed are small, gray and close together. The button takes the full width ([0:22](https://youtu.be/FAGDMbL5SHQ?t=22)).
 - **A box is not always needed.** An image with its own edge and neat text under it already reads as a card. Without the box the text also gets more room ([0:40](https://youtu.be/FAGDMbL5SHQ?t=40), [5:18](https://youtu.be/FAGDMbL5SHQ?t=318)). A radius and a shadow on the image already make a big difference ([4:32](https://youtu.be/xyA-1YBXNB4?t=272)).
 
 **Cards or rows?** Ask what the user is doing right now ([7:19](https://youtu.be/FAGDMbL5SHQ?t=439)).
@@ -20,7 +20,7 @@ A card is everything about one thing, grouped together ([0:16](https://youtu.be/
 | picks with the eyes | cards | video thumbnails, album covers |
 | compares numbers or reads names | rows, with the numbers in one column | flights by price, songs, search results |
 
-The same content can need both: YouTube has a grid when you browse and rows when you search ([7:11](https://youtu.be/FAGDMbL5SHQ?t=431)). The rule is at [7:30](https://youtu.be/FAGDMbL5SHQ?t=450). The flight example is at [6:58](https://youtu.be/FAGDMbL5SHQ?t=418).
+The same content can need both: YouTube has a grid when you browse and rows when you search ([7:11](https://youtu.be/FAGDMbL5SHQ?t=431)). The rule is at [7:30](https://youtu.be/FAGDMbL5SHQ?t=450). The flight example is at [6:58](https://youtu.be/FAGDMbL5SHQ?t=418). As rows, each flight has the time at the left in bold, the airline and the duration in gray, and the price at the right edge ([7:04](https://youtu.be/FAGDMbL5SHQ?t=424)). A list of songs has a quiet number, the name, and the length at the right edge ([7:24](https://youtu.be/FAGDMbL5SHQ?t=444)).
 
 ## Radius and padding
 
@@ -46,7 +46,7 @@ For softer corners like app icons there is a new property: `corner-shape: squirc
 1. **The strongest card is for the most interactive element.** On a detail page the booking form gets the lighter fill and the shadow. An info box gets only a thin border ([1:14](https://youtu.be/FAGDMbL5SHQ?t=74), [1:27](https://youtu.be/FAGDMbL5SHQ?t=87)).
 2. **Delete every field that does not help the click.** For each one ask: would users still click without this? On a listing card only photo, title, price, rating and one badge are left. Host, description and amenities stay on the detail page ([4:46](https://youtu.be/FAGDMbL5SHQ?t=286), [5:02](https://youtu.be/FAGDMbL5SHQ?t=302)).
 3. **Answer the worry right beside the button.** People get nervous before a click. Write "You won't be charged yet", "All fees included", "Cancel anytime" or "No card needed", if it is true for the product ([3:54](https://youtu.be/FAGDMbL5SHQ?t=234), [4:17](https://youtu.be/FAGDMbL5SHQ?t=257)).
-4. **Keep the main form in view on a long page** with `position: sticky` ([4:27](https://youtu.be/FAGDMbL5SHQ?t=267)).
+4. **Keep the main form in view on a long page** with `position: sticky` ([4:27](https://youtu.be/FAGDMbL5SHQ?t=267)). On the same page a long list shows only its first items, with icons, and a quiet button "Show all 9 amenities" ([4:24](https://youtu.be/FAGDMbL5SHQ?t=264)).
 5. **Do not put padding around the photo.** It makes the photo smaller. Put the padding only on the text ([5:12](https://youtu.be/FAGDMbL5SHQ?t=312)).
 6. **Plan for missing and long content.** Cut a long title with "…", so the rating keeps its place. Show a placeholder of the same size when there is no image. Show "New" and not "0.0" when there is no rating ([5:30](https://youtu.be/FAGDMbL5SHQ?t=330) to [5:49](https://youtu.be/FAGDMbL5SHQ?t=349)). The `ui-states` skill has more on this.
 7. **An icon on a photo must work on bright and dark photos.** Give it a dark fill and a white edge, or the other way round, or put it in a circle ([5:58](https://youtu.be/FAGDMbL5SHQ?t=358)).

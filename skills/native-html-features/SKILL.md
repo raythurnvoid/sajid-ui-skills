@@ -40,7 +40,7 @@ An area with `inert` looks the same as before, but its buttons, links and fields
 3. **Every phone input gets an `inputmode`** that fits: `email` for a mail address, `numeric` for numbers ([4:39](https://youtu.be/AmY3db_Qs94?t=279)).
 4. **Hover effects go into `@media (hover: hover)`.** They can cause problems on touch screens, so touch gets its own version ([5:00](https://youtu.be/AmY3db_Qs94?t=300)). There is an example below.
 5. **Images are WebP,** with the same quality at about half the size ([1:42](https://youtu.be/AmY3db_Qs94?t=102)). For phones, crop the image too ([1:51](https://youtu.be/AmY3db_Qs94?t=111)).
-6. **Icons and illustrations are SVG.** They are light, you can style them like other elements, and they can change color in dark mode ([2:09](https://youtu.be/AmY3db_Qs94?t=129)).
+6. **Icons and illustrations are SVG.** They are light, you can style them like other elements, and they can change color in dark mode ([2:09](https://youtu.be/AmY3db_Qs94?t=129)). An icon that reacts to the mouse is SVG code inside the link. A PNG stays black on hover ([9:42](https://youtu.be/OjEg0IBR_ak?t=582)).
 7. **Colors are variables, and dark mode only changes the variables.** Swap text and background, and make the accent color lighter for contrast: 59% becomes 79% ([2:36](https://youtu.be/AmY3db_Qs94?t=156)).
 8. **Move underlines away from the text** with `text-underline-offset: 4px` ([4:51](https://youtu.be/AmY3db_Qs94?t=291)).
 9. **Put a `favicon.ico` in the root or public folder.** Browsers ask for it also without a link in the HTML ([2:51](https://youtu.be/AmY3db_Qs94?t=171)).
