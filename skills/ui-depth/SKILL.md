@@ -9,13 +9,15 @@ Depth is the easy way from an average design to a good one ([8:19](https://youtu
 
 ## Step 1: layers
 
-Put a lighter shade on top of a darker one. Each step is 0.1 lighter in OKLCH ([0:11](https://youtu.be/wcZ6jSlZqDc?t=11)).
+Put a lighter shade on top of a darker one. In dark mode, each step is 0.1 lighter in OKLCH ([0:11](https://youtu.be/wcZ6jSlZqDc?t=11)). In light mode a step of 0.04 is enough.
 
 | Layer | Dark | Light | Example |
 |---|---|---|---|
 | `--bg-dark`, bottom | `oklch(0.1 0 264)` | `oklch(0.92 0 264)` | page |
 | `--bg`, middle | `oklch(0.2 0 264)` | `oklch(0.96 0 264)` | nav bar, card |
 | `--bg-light`, top | `oklch(0.3 0 264)` | `oklch(1 0 264)` | search field, selected tab, button |
+| `--text` | `oklch(0.96 0 264)` | `oklch(0.15 0 264)` | headings |
+| `--text-muted` | `oklch(0.76 0 264)` | `oklch(0.4 0 264)` | the rest of the text |
 
 The values are on screen at [0:32](https://youtu.be/wcZ6jSlZqDc?t=32). The second number is 0, so these are plain grays. You can also use the HSL values of the `ui-color` skill. Do not mix the two sets.
 
@@ -49,8 +51,8 @@ Each level has three parts: a light line inside the top edge, a dark short shado
 
 ## Rules
 
-1. **Raise what is important, lower what is not.** What feels closer gets more attention ([5:10](https://youtu.be/wcZ6jSlZqDc?t=310), [8:14](https://youtu.be/qyomWr_C_jA?t=494)). If every block is white with a shadow, all of them ask for attention. Take some back to a darker shade ([4:40](https://youtu.be/wcZ6jSlZqDc?t=280)).
-2. **Raise the selected option.** Give it a lighter fill plus the small shadow. The other options stay darker ([2:46](https://youtu.be/wcZ6jSlZqDc?t=166)).
+1. **Raise what is important, lower what is not.** What feels closer gets more attention ([5:10](https://youtu.be/wcZ6jSlZqDc?t=310), [8:14](https://youtu.be/qyomWr_C_jA?t=494)). If every block is white with a shadow, all of them ask for attention. Take some back to a darker shade ([4:40](https://youtu.be/wcZ6jSlZqDc?t=280)). A small card can have the small shadow and a big card the big one. In another context it is the other way round ([4:58](https://youtu.be/wcZ6jSlZqDc?t=298)).
+2. **Raise the selected option.** Give it a lighter fill plus the small shadow. The other options stay darker ([2:46](https://youtu.be/wcZ6jSlZqDc?t=166)). If the options sit on a card, the three layers are used up. In dark mode, add a fourth shade: his page, card, option and selected option are about 0, 5, 10 and 15% lightness ([3:02](https://youtu.be/wcZ6jSlZqDc?t=182)). In light mode all options are white, and a filled check mark shows the choice ([7:30](https://youtu.be/wcZ6jSlZqDc?t=450)).
 3. **When a background gets lighter, make its text and icons lighter too.** If you do not, they look muted ([1:54](https://youtu.be/wcZ6jSlZqDc?t=114)). This is for dark mode.
 4. **Remove borders where the color already makes the layer** ([4:52](https://youtu.be/wcZ6jSlZqDc?t=292)). A shadow can also replace a solid border ([8:11](https://youtu.be/qyomWr_C_jA?t=491)), or a thin light line at the top edge plus a dark shadow below ([8:03](https://youtu.be/OCgt_ESKHk4?t=483)). A small tag like "PRO" needs only a lighter fill ([6:33](https://youtu.be/wcZ6jSlZqDc?t=393)).
 5. **Light comes from above.** So the top edge is light, the shadow is at the bottom, and a gradient is lighter at the top ([2:16](https://youtu.be/wcZ6jSlZqDc?t=136)).
@@ -58,24 +60,26 @@ Each level has three parts: a light line inside the top edge, a dark short shado
 7. **In dark mode, shadows are weak.** Use a lighter shade for the depth ([1:37](https://youtu.be/H0hhK4wP7pU?t=97)). A bigger shadow on hover works best in light mode ([1:26](https://youtu.be/wcZ6jSlZqDc?t=86)).
 8. **Make the gradient from two background shades you already have:** `linear-gradient(0deg, var(--bg), var(--bg-light))`. If it is too much, show only a thin part at rest and all of it on hover ([5:38](https://youtu.be/vvPklRN0Tco?t=338), [5:41](https://youtu.be/vvPklRN0Tco?t=341)).
 9. **Test both themes.** Light mode is what most people use, so do not skip it ([1:33](https://youtu.be/wcZ6jSlZqDc?t=93)).
-10. **Stop at good.** The step from average to good is small work. The step from good to perfect is a lot of work that few people see ([8:30](https://youtu.be/wcZ6jSlZqDc?t=510)).
 
 ## The other way: border, gradient, highlight, shadow
 
-In the color video he builds the same look with a border in place of the inset line ([5:28](https://youtu.be/vvPklRN0Tco?t=328) to [6:51](https://youtu.be/vvPklRN0Tco?t=411)). Take one of the two ways, not both.
+In the color video he builds the same look with a border in place of the inset line ([5:28](https://youtu.be/vvPklRN0Tco?t=328) to [6:51](https://youtu.be/vvPklRN0Tco?t=411)). Do not use this border and the inset line of `--shadow-s` together. The gradient fits both ways.
 
 | Variable | Dark | Light | Video |
 |---|---|---|---|
-| `--border-card` | `solid 1px hsl(0 0% 30%)` | `solid 1px` in the card color, so the line is gone | [6:26](https://youtu.be/vvPklRN0Tco?t=386) |
+| `--border-card` | `solid 1px hsl(0 0% 30%)` | `solid 1px` in the card color, so the line is gone | [6:34](https://youtu.be/vvPklRN0Tco?t=394) |
 | `--highlight` (top border) | `hsl(0 0% 60%)` | `hsl(0 0% 100%)` | [5:50](https://youtu.be/vvPklRN0Tco?t=350), [6:15](https://youtu.be/vvPklRN0Tco?t=375) |
 | `--gradient` | `linear-gradient(0deg, var(--bg) 95%, var(--bg-light))` | the same line | [5:42](https://youtu.be/vvPklRN0Tco?t=342) |
+| `--shadow` | `0 2px 2px hsla(0, 0%, 0%, 0.07), 0 4px 4px hsla(0, 0%, 0%, 0.15)` | the same line | [6:51](https://youtu.be/vvPklRN0Tco?t=411) |
 
 ```css
-.card {
-  background: var(--gradient);
+.card, .card button {
   border: var(--border-card);
   border-top: 1px solid var(--highlight);   /* after border, or it is lost */
+  box-shadow: var(--shadow);
 }
+.card { background: var(--gradient); }
+.card button { background: var(--bg-light); }
 ```
 
 In light mode, a dark border next to a white highlight looks ugly. That is why the border takes the color of the card there ([6:22](https://youtu.be/vvPklRN0Tco?t=382)).

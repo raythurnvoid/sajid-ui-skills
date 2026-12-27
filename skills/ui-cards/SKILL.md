@@ -45,7 +45,7 @@ For softer corners like app icons there is a new property: `corner-shape: squirc
 
 1. **The strongest card is for the most interactive element.** On a detail page the booking form gets the lighter fill and the shadow. An info box gets only a thin border ([1:14](https://youtu.be/FAGDMbL5SHQ?t=74), [1:27](https://youtu.be/FAGDMbL5SHQ?t=87)).
 2. **Delete every field that does not help the click.** For each one ask: would users still click without this? On a listing card only photo, title, price, rating and one badge are left. Host, description and amenities stay on the detail page ([4:46](https://youtu.be/FAGDMbL5SHQ?t=286), [5:02](https://youtu.be/FAGDMbL5SHQ?t=302)).
-3. **Answer the worry right beside the button.** People get nervous before a click. Write "You won't be charged yet", "All fees included", "Cancel anytime" or "No card needed" ([3:54](https://youtu.be/FAGDMbL5SHQ?t=234), [4:17](https://youtu.be/FAGDMbL5SHQ?t=257)).
+3. **Answer the worry right beside the button.** People get nervous before a click. Write "You won't be charged yet", "All fees included", "Cancel anytime" or "No card needed", if it is true for the product ([3:54](https://youtu.be/FAGDMbL5SHQ?t=234), [4:17](https://youtu.be/FAGDMbL5SHQ?t=257)).
 4. **Keep the main form in view on a long page** with `position: sticky` ([4:27](https://youtu.be/FAGDMbL5SHQ?t=267)).
 5. **Do not put padding around the photo.** It makes the photo smaller. Put the padding only on the text ([5:12](https://youtu.be/FAGDMbL5SHQ?t=312)).
 6. **Plan for missing and long content.** Cut a long title with "…", so the rating keeps its place. Show a placeholder of the same size when there is no image. Show "New" and not "0.0" when there is no rating ([5:30](https://youtu.be/FAGDMbL5SHQ?t=330) to [5:49](https://youtu.be/FAGDMbL5SHQ?t=349)). The `ui-states` skill has more on this.
@@ -54,7 +54,7 @@ For softer corners like app icons there is a new property: `corner-shape: squirc
 9. **In a grid of cards like the YouTube home page, the gap between rows is bigger than the gap between columns.** He usually takes exactly double ([6:17](https://youtu.be/FAGDMbL5SHQ?t=377)).
 10. **On a stat card, show one number big.** Put the change next to it, the other numbers in columns with a small label above, then a line for the trend. Do the polish last ([6:29](https://youtu.be/FAGDMbL5SHQ?t=389)).
 11. **Mark one plan as the chosen one.** Use a filled button, then a colored border, then a lighter fill. The other plans keep outline buttons ([7:43](https://youtu.be/FAGDMbL5SHQ?t=463)).
-12. **Line up prices and buttons of all cards.** If the button is the last thing, `margin-top: auto` on the button is enough. If the features are under the button, use `subgrid` ([8:06](https://youtu.be/FAGDMbL5SHQ?t=486), [8:15](https://youtu.be/FAGDMbL5SHQ?t=495)).
+12. **Line up prices and buttons of all cards.** If the button is the last thing, `margin-top: auto` pushes it to the bottom of its card. For this the card must be a column: `display: flex; flex-direction: column`. If the features are under the button, use `subgrid` ([8:06](https://youtu.be/FAGDMbL5SHQ?t=486), [8:15](https://youtu.be/FAGDMbL5SHQ?t=495)).
 13. **Four equal cards give no place to start. Make one bigger.** A bigger card can also change its layout: in the video the photo goes from above the text to beside it when the card is 416px wide ([8:20](https://youtu.be/FAGDMbL5SHQ?t=500), [8:36](https://youtu.be/FAGDMbL5SHQ?t=516)).
 14. **Equal padding can look unequal at the top.** A text line is taller than its letters, and that adds to the padding. `text-box: trim-both cap alphabetic;` cuts the line down to the letters ([3:28](https://youtu.be/FAGDMbL5SHQ?t=208), [3:44](https://youtu.be/FAGDMbL5SHQ?t=224)).
 15. **Options to pick from can be cards.** Put them side by side, give each one a lighter fill and an icon that fits the meaning, like a shield for "Safe" ([7:23](https://youtu.be/wcZ6jSlZqDc?t=443), [7:29](https://youtu.be/wcZ6jSlZqDc?t=449)). Make the number or name easy to spot, and mark the selected one ([8:36](https://youtu.be/qyomWr_C_jA?t=516)).
@@ -66,7 +66,7 @@ A card does not make a design better by itself. Layout and hierarchy inside the 
 
 The code is written for this skill, from what the video shows. Class names are free.
 
-**Clickable card with a save button** ([6:12](https://youtu.be/FAGDMbL5SHQ?t=372))
+**Clickable card with a save button** ([6:12](https://youtu.be/FAGDMbL5SHQ?t=372)). The three CSS rules are on screen at [6:13](https://youtu.be/FAGDMbL5SHQ?t=373).
 
 ```html
 <!-- Before: a button inside a link is not valid HTML -->

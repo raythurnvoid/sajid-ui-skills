@@ -26,9 +26,26 @@ He starts with dark mode. Hue and saturation are 0, so only the lightness change
 | `--bg-light` | `hsl(0 0% 10%)` | `hsl(0 0% 100%)` | raised or most important parts |
 | `--text` | `hsl(0 0% 95%)` | `hsl(0 0% 5%)` | headings, important text |
 | `--text-muted` | `hsl(0 0% 70%)` | `hsl(0 0% 30%)` | the rest of the text |
-| `--border` | `hsl(0 0% 30%)` | see `ui-depth` skill | thin line, visible but not distracting ([5:34](https://youtu.be/vvPklRN0Tco?t=334)) |
+| `--border` | `hsl(0 0% 30%)` | 53% lightness, see the next table | thin line, visible but not distracting ([5:34](https://youtu.be/vvPklRN0Tco?t=334)). For the edge of a card in light mode, see `ui-depth` |
 
 These values are a start and not a law. In a dashboard he tints all grays a little with blue ([1:25](https://youtu.be/H0hhK4wP7pU?t=85)).
+
+## Borders, primary and alert colors
+
+These are the values of his finished palette, with a purple hue ([dark](https://youtu.be/vvPklRN0Tco?t=565), [light](https://youtu.be/vvPklRN0Tco?t=563)). Take your own hue for the first three.
+
+| Name | Dark | Light |
+|---|---|---|
+| `--border` | `hsl(253 11% 30%)` | `hsl(252 8% 53%)` |
+| `--border-muted` | `hsl(254 16% 20%)` | `hsl(252 11% 65%)` |
+| `--primary` | `hsl(254 63% 78%)` | `hsl(258 34% 35%)` |
+| `--danger` | `hsl(9 26% 64%)` | `hsl(9 21% 41%)` |
+| `--warning` | `hsl(52 19% 57%)` | `hsl(52 23% 34%)` |
+| `--success` | `hsl(146 17% 59%)` | `hsl(147 19% 36%)` |
+| `--info` | `hsl(217 28% 65%)` | `hsl(217 22% 41%)` |
+
+- The same colors in OKLCH show the system. Primary: lightness 0.76 in dark and 0.4 in light mode, chroma 0.1. All four alert colors: 0.7 and 0.5, chroma 0.05, and only the hue changes: 30, 100, 160, 260 ([7:39](https://youtu.be/vvPklRN0Tco?t=459)).
+- The label on a primary button is dark in dark mode and light in light mode ([7:25](https://youtu.be/vvPklRN0Tco?t=445), [7:31](https://youtu.be/vvPklRN0Tco?t=451)).
 
 ## Rules
 
@@ -62,8 +79,8 @@ These values are a start and not a law. In a dashboard he tints all grays a litt
 |---|---|---|
 | primary (background) | `hsl(H 50% 90%)` | `hsl(H 50% 10%)` |
 | secondary (text) | `hsl(H 50% 10%)` | `hsl(H 50% 90%)` |
-| tertiary (a bit of personality) | `hsl(H+60 80% 20%)` | `hsl(H+60 80% 80%)` |
-| accent (important elements) | `hsl(H-60 80% 20%)` | `hsl(H-60 80% 80%)` |
+| tertiary (a bit of personality) | `hsl(H-60 80% 20%)` | `hsl(H-60 80% 80%)` |
+| accent (important elements) | `hsl(H+60 80% 20%)` | `hsl(H+60 80% 80%)` |
 
 - **A ready palette,** for a website. He takes one from the trending list on Coolors ([14:05](https://youtu.be/NJGLR5gl6m4?t=845)). Then each color gets a role. The example is a travel page with photos, because photos bring color too ([13:59](https://youtu.be/NJGLR5gl6m4?t=839)):
 
@@ -106,7 +123,7 @@ When a flat color is not enough, a gradient of two colors helps ([0:21](https://
 
 ## Before and after
 
-**One gray for all, no theme** (code from [4:47](https://youtu.be/vvPklRN0Tco?t=287) and [4:58](https://youtu.be/vvPklRN0Tco?t=298), shortened)
+**One gray for all, no theme.** The code after is from [4:47](https://youtu.be/vvPklRN0Tco?t=287) and [4:58](https://youtu.be/vvPklRN0Tco?t=298), shortened. The code before is ours.
 
 ```css
 /* Before */

@@ -10,7 +10,7 @@ A screen that loads data has five versions: **loading, empty, error, overflow an
 ## Loading
 
 1. **Keep the page. Swap only the box that holds the data.** Sidebar, title and search are already known, so they stay ([0:44](https://youtu.be/3OxMNHG4usM?t=44)).
-2. **Wait 0.5 seconds before you show a spinner. Then keep it for at least 200ms.** Most requests are back in a third of a second, and a spinner that blinks looks broken ([0:52](https://youtu.be/3OxMNHG4usM?t=52)).
+2. **Wait 0.5 seconds before you show a spinner** ([1:04](https://youtu.be/3OxMNHG4usM?t=64)). **Then keep it for at least 200ms** ([1:14](https://youtu.be/3OxMNHG4usM?t=74)). Most requests are back in a third of a second, and a spinner that blinks looks broken ([0:52](https://youtu.be/3OxMNHG4usM?t=52)).
 3. **For a long wait, say what happens and how far it is.** Example from the screen: "Syncing your accounts", a progress bar, "2 of 5 done. Now syncing Meme Stocks" ([1:25](https://youtu.be/3OxMNHG4usM?t=85)). Another one: "Verifying with your bank…", "Reconciling 214 of 340 transactions" ([5:58](https://youtu.be/OCgt_ESKHk4?t=358)).
 4. **Build the skeleton from the real content.** The card keeps its size, and each gray row has the height and the columns of a real row. A few generic bars make the page jump when the data comes. This is layout shift, and Google measures it (CLS) ([1:37](https://youtu.be/3OxMNHG4usM?t=97)).
 5. **Do not gray out what you know.** Title, sidebar and labels stay as real text ([2:00](https://youtu.be/3OxMNHG4usM?t=120)).
@@ -19,7 +19,7 @@ A screen that loads data has five versions: **loading, empty, error, overflow an
 
 ## Empty
 
-8. **Find out why the box is empty. Each reason gets its own text** ([2:47](https://youtu.be/3OxMNHG4usM?t=167)).
+8. **Find out why the box is empty. Each reason gets its own text** ([2:47](https://youtu.be/3OxMNHG4usM?t=167)). A blank screen with "No data" is correct, but it does not help ([5:42](https://youtu.be/OCgt_ESKHk4?t=342)).
 
 | Reason | Text on the screen | Button |
 |---|---|---|
@@ -27,14 +27,14 @@ A screen that loads data has five versions: **loading, empty, error, overflow an
 | Search found nothing ([3:18](https://youtu.be/3OxMNHG4usM?t=198)) | "No bills match "gym"", with the word they typed | "Clear search" |
 | All done ([3:23](https://youtu.be/3OxMNHG4usM?t=203)) | "All paid for December". Let it feel good. | "Show all bills" |
 
-9. **The form of an empty state:** a headline of 3 or 4 words, one sentence of about 13 words that says what goes here and how it gets here, and one main button that does exactly that. He counted this on 16 real apps, and 14 of them have one main button ([3:01](https://youtu.be/3OxMNHG4usM?t=181)).
+9. **The form of an empty state has three parts.** First a headline of 3 or 4 words. Then one sentence of about 13 words: what goes here, and how does it get here? Then one main button that does exactly that. He counted this on 16 real empty states, and 14 of them have one main button ([3:01](https://youtu.be/3OxMNHG4usM?t=181)).
 10. **After a typing mistake, offer the right word.** "0 results found. Did you mean "wire transfer"?" and a few related pages. Do not make the user type again ([4:26](https://youtu.be/OCgt_ESKHk4?t=266)).
 11. **Start the data as `null`, not as an empty array.** `null` means "still loading". `[]` means "the server said zero". If you start with `[]`, every returning user first reads that they have nothing ([3:27](https://youtu.be/3OxMNHG4usM?t=207)). After a failed request do not set `[]` either ([3:49](https://youtu.be/3OxMNHG4usM?t=229)).
 
 ## Error
 
 12. **Say what failed, in plain words, and whose fault it is.** "Couldn't load your bills. Copilot's servers didn't answer. Your accounts are fine, this one's on us." ([4:10](https://youtu.be/3OxMNHG4usM?t=250))
-13. **Give a "Try again" button.** All 12 error screens he looked at had one. Below it, show an error ID with a copy button for the support chat ([4:17](https://youtu.be/3OxMNHG4usM?t=257)).
+13. **Give a "Try again" button.** All 12 error screens he looked at had one ([4:17](https://youtu.be/3OxMNHG4usM?t=257)). If that does not help either, add an error ID with a copy button below it, for the support chat ([4:21](https://youtu.be/3OxMNHG4usM?t=261)).
 14. **Break only the box that broke.** If the price chart fails, the price and the rules stay ([4:28](https://youtu.be/3OxMNHG4usM?t=268)).
 15. **If a part fails, say which part.** Not "Sync failed", but "Couldn't sync Chase Checking. 4 of 5 accounts are up to date. Chase needs you to sign in again." with a "Reconnect" button ([4:43](https://youtu.be/3OxMNHG4usM?t=283)).
 16. **A toast goes away, the problem does not.** Leave a small warning icon on the item itself, for example in the sidebar ([4:56](https://youtu.be/3OxMNHG4usM?t=296)).
@@ -64,7 +64,9 @@ Break the design on purpose with bad data ([6:15](https://youtu.be/3OxMNHG4usM?t
 // Before: the empty screen flashes for every returning user
 let bills = [];
 if (bills.length === 0) showEmpty();
+```
 
+```js
 // After
 let bills = null;
 if (bills === null) showGrayRows();
@@ -77,7 +79,9 @@ else if (bills.length === 0) showEmpty();
 ```js
 // Before
 if (loading) showOnlySpinner();   // the whole page is gone
+```
 
+```js
 // After: show after 500ms, then keep it for at least 200ms
 async function withSpinner(request, show, hide) {
   let shownAt = 0;

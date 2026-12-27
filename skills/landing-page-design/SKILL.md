@@ -18,7 +18,8 @@ Look for these first ([1:20](https://youtu.be/DBJoepxxQdg?t=80)). Remove every o
 - big stats that nobody checked, like "10k+ users"
 - the same neutral font for everything
 - a headline that fits every product, like "Ship faster than ever"
-- many long dashes in the text ([0:48](https://youtu.be/DBJoepxxQdg?t=48))
+
+Many long dashes in the text also show that an AI wrote it ([0:48](https://youtu.be/DBJoepxxQdg?t=48)). He says this, but he keeps some.
 
 ## The six steps
 
@@ -32,13 +33,13 @@ Do them in this order. He uses the same steps for a light, technical tool and fo
 4. **Content: say something specific** ([3:27](https://youtu.be/DBJoepxxQdg?t=207)). This step does the most work, and most people skip it.
    - Replace each sentence that could be on any page ([3:41](https://youtu.be/DBJoepxxQdg?t=221)).
    - Replace fake logos with something true, for example the formats the tool exports to ([3:56](https://youtu.be/DBJoepxxQdg?t=236)).
-   - Replace made up stats with proof people can look at, for example real output of the tool ([4:01](https://youtu.be/DBJoepxxQdg?t=241)).
+   - Replace made up stats with proof people can look at, for example real output of the tool ([4:01](https://youtu.be/DBJoepxxQdg?t=241)). "10 million songs" on the music page is a made up stat too ([7:41](https://youtu.be/DBJoepxxQdg?t=461)).
    - Note for agents: if you do not know a fact, ask for it or leave a clear placeholder. Do not invent logos, numbers or quotes.
 5. **Signature: the main thing in the hero shows the product at work** ([5:13](https://youtu.be/DBJoepxxQdg?t=313)). A nice picture is only decoration ([6:00](https://youtu.be/DBJoepxxQdg?t=360)). Build the thing people came for, and let them use it:
-   - the spacing tool has a slider, and all values and a sample card change live ([5:23](https://youtu.be/DBJoepxxQdg?t=323)). A switch shows the same card with random values, so people see the difference ([6:18](https://youtu.be/DBJoepxxQdg?t=378))
+   - the spacing tool has a slider, and all values and a sample card change live ([5:23](https://youtu.be/DBJoepxxQdg?t=323)). Hover a value, and the card shows where it is used, for example "card padding" ([6:06](https://youtu.be/DBJoepxxQdg?t=366)). A switch shows the same card with random values, so people see the difference ([6:18](https://youtu.be/DBJoepxxQdg?t=378))
    - the music app has a record player. A tap on a cover changes the color of the whole page ([8:29](https://youtu.be/DBJoepxxQdg?t=509))
 6. **Craft: carry the same quality down the page** ([6:45](https://youtu.be/DBJoepxxQdg?t=405)). Three equal cards become tiles of different sizes, and each one shows a real part of the product ([6:53](https://youtu.be/DBJoepxxQdg?t=413)). Motion shows something true about the product ([7:09](https://youtu.be/DBJoepxxQdg?t=429)).
-   - In the music app, the plain cards and the stats become a shop with records, quotes from the people who pick them, one plan with one price, a running line of track names and a big last sentence ([8:48](https://youtu.be/DBJoepxxQdg?t=528) to [9:02](https://youtu.be/DBJoepxxQdg?t=542)).
+   - In the music app, the plain cards and the stats go away. Now there is a shop with records, with quotes from the people who pick them. Then come one plan with a price per month and per year, a running line of track names and a big last sentence ([8:48](https://youtu.be/DBJoepxxQdg?t=528) to [9:02](https://youtu.be/DBJoepxxQdg?t=542)).
 
 ## Sections
 
@@ -47,9 +48,9 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 | Section | What goes in | Video |
 |---|---|---|
 | Header | logo, a few links, one button | [7:14](https://youtu.be/-uyI0TjhXdk?t=434) |
-| Hero | heading, two or three sentences, main button, and an image, video or demo of the product | [4:01](https://youtu.be/OjEg0IBR_ak?t=241) |
+| Hero (the top section) | heading, a short text of up to three sentences, main button, and an image, video or demo of the product | [4:01](https://youtu.be/OjEg0IBR_ak?t=241) |
 | Details | features, benefits, price. No fluff | [5:04](https://youtu.be/OjEg0IBR_ak?t=304) |
-| Trust | quotes with photo, name and handle, all in the same card. For one single quote, use the heading font and put the name below in small text ([10:16](https://youtu.be/qyomWr_C_jA?t=616)) | [2:20](https://youtu.be/-uyI0TjhXdk?t=140) |
+| Trust | two or three real quotes in simple words, with a face. Not a wall of reviews without feelings ([10:10](https://youtu.be/qyomWr_C_jA?t=610), [10:21](https://youtu.be/qyomWr_C_jA?t=621)). One at a time: big photo, quote in the heading font, name below in small text ([10:16](https://youtu.be/qyomWr_C_jA?t=616)). Side by side: photo, name and user name, all in the same card | [2:20](https://youtu.be/-uyI0TjhXdk?t=140) |
 | Last call | heading, one line, one button, centered. For a developer tool, the install command stands above the button ([7:21](https://youtu.be/DBJoepxxQdg?t=441)) | [11:11](https://youtu.be/-uyI0TjhXdk?t=671) |
 | Footer | the same on the whole site | [11:23](https://youtu.be/-uyI0TjhXdk?t=683) |
 
@@ -57,15 +58,15 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 
 1. **The heading answers one question:** which problem of the visitor do you solve? People do not care about you. They care about the solution ([3:48](https://youtu.be/OjEg0IBR_ak?t=228)). Visitors decide in seconds if they stay ([3:33](https://youtu.be/OjEg0IBR_ak?t=213)).
 2. **A good heading is often an offer that others do not have** ([5:50](https://youtu.be/OjEg0IBR_ak?t=350)), or the answer to a common question, like "No ads, no privacy risks" ([6:06](https://youtu.be/OjEg0IBR_ak?t=366)).
-3. **Put your goal in the main button:** sign up, buy now, learn more ([4:22](https://youtu.be/OjEg0IBR_ak?t=262)). A second button gets a quieter style ([9:36](https://youtu.be/PgxT1wItu8M?t=576)). On a product page two actions are enough for each section: learn more or buy ([2:46](https://youtu.be/Kkjpvfwhv-c?t=166)).
-4. **Two columns are the easy choice,** text on one side and media on the other. They work on every screen, because the second column moves below ([4:35](https://youtu.be/OjEg0IBR_ak?t=275), [7:58](https://youtu.be/NJGLR5gl6m4?t=478)). One column is fine too, if it works on all screens ([4:46](https://youtu.be/OjEg0IBR_ak?t=286)). For a free photo he names Unsplash, Freepik, Pexels and Pixabay ([6:25](https://youtu.be/OjEg0IBR_ak?t=385)).
+3. **Put your goal in the main button:** sign up, buy now, learn more ([4:22](https://youtu.be/OjEg0IBR_ak?t=262)). A second button gets a quieter style ([9:36](https://youtu.be/PgxT1wItu8M?t=576)). In his example "Sign Up" is filled and "Log In" has only an outline ([6:19](https://youtu.be/OjEg0IBR_ak?t=379)). On a product page two actions are enough for each section: learn more or buy ([2:46](https://youtu.be/Kkjpvfwhv-c?t=166)).
+4. **Two columns are the easy choice,** text on one side and media on the other. They work on every screen, because the second column moves below ([4:35](https://youtu.be/OjEg0IBR_ak?t=275), [7:58](https://youtu.be/NJGLR5gl6m4?t=478)). One column is fine too, if it works on all screens ([4:46](https://youtu.be/OjEg0IBR_ak?t=286)). With a good heading, a clear illustration or a strong photo is enough ([6:24](https://youtu.be/OjEg0IBR_ak?t=384)). For a free photo he names Unsplash, Freepik, Pexels and Pixabay ([6:36](https://youtu.be/OjEg0IBR_ak?t=396)).
 
 Values to start with, from a simple hero in two columns that he builds:
 
 | Part | Value | Video |
 |---|---|---|
 | Heading | bold 64px, line height 72px | [8:34](https://youtu.be/PgxT1wItu8M?t=514) |
-| Text | 18px, line height 30px, 20px below the heading | [12:30](https://youtu.be/PgxT1wItu8M?t=750), [3:03](https://youtu.be/PgxT1wItu8M?t=183) |
+| Text | 18px, line height 30px, 20px below the heading | [12:30](https://youtu.be/PgxT1wItu8M?t=750), [3:27](https://youtu.be/PgxT1wItu8M?t=207) |
 | Both buttons | padding 20px 40px, radius 10px. The first one is filled, the second one has only a 2px line in the same accent color | [10:40](https://youtu.be/PgxT1wItu8M?t=640) |
 | Columns | `flex: 1` on both, gap 40px, `align-items: center` | [12:14](https://youtu.be/PgxT1wItu8M?t=734) |
 | Page | `max-width: 1280px; margin: 100px auto` | [12:30](https://youtu.be/PgxT1wItu8M?t=750) |
@@ -92,7 +93,7 @@ Values to start with, from a simple hero in two columns that he builds:
 
 **The hero** ([3:45](https://youtu.be/DBJoepxxQdg?t=225) for the left edge, [5:40](https://youtu.be/DBJoepxxQdg?t=340) for the demo)
 
-The code is written for this skill, for another product: a bakery that delivers bread before 7 in the morning. `min(400px, 100%)` and the sizes are setup, not values from this video.
+The code is written for this skill, for another product: a bakery that delivers bread before 7 in the morning. `min(400px, 100%)` and the sizes are setup, not values from this video. The buttons are the two from `design-system`, the colors are the names of `ui-color`. The streets and times are made up for the example. A real page asks the shop.
 
 ```html
 <!-- Before -->
@@ -108,14 +109,15 @@ The code is written for this skill, for another product: a bakery that delivers 
   <div>
     <h1>Warm bread at your door before 7.</h1>
     <p>Order until 9 in the evening. We bake at 4 and bring it by bike.</p>
-    <a class="button-primary" href="/order">Choose your bread</a>
-    <a class="button-secondary" href="/streets">See if we come to your street</a>
+    <a class="button button-primary" href="/order">Choose your bread</a>
+    <a class="button button-secondary" href="/streets">See all streets</a>
   </div>
-  <form class="delivery-demo">
+  <div class="delivery-demo">
     <label for="street">Your street</label>
-    <input id="street" list="streets">
-    <output>Next delivery: tomorrow, 6:40</output>
-  </form>
+    <input id="street" list="streets" autocomplete="off">
+    <datalist id="streets"><option value="Mill Lane"></option><option value="Station Road"></option></datalist>
+    <output for="street">Type your street to see the time.</output>
+  </div>
 </section>
 ```
 
@@ -123,11 +125,20 @@ The code is written for this skill, for another product: a bakery that delivers 
 /* Before */
 .hero-centered { text-align: center; background: linear-gradient(135deg, #6366f1, #a855f7); }
 
-/* After: gray page, one accent, one left edge */
-.hero { display: flex; flex-wrap: wrap; gap: 4rem; align-items: center; background: var(--page); }
+/* After: gray page, one left edge. The accent is only on the main button */
+.hero { display: flex; flex-wrap: wrap; gap: 4rem; align-items: center; background: var(--bg-dark); }
 .hero > * { flex: 1; min-width: min(400px, 100%); }
-.button-primary { background: var(--accent); color: var(--on-accent); }
-.button-secondary { border: 1px solid var(--border); color: var(--text); }
+```
+
+```js
+const times = { "mill lane": "6:20", "station road": "6:40" };
+document.querySelector("#street").addEventListener("input", (event) => {
+  const street = event.target.value.trim();
+  const time = times[street.toLowerCase()];
+  document.querySelector(".delivery-demo output").textContent =
+    !street ? "Type your street to see the time." :
+    time ? `Next delivery to ${street}: tomorrow, ${time}` : "Not on our list yet. Check the spelling, or see all streets.";
+});
 ```
 
 ## Check before you finish

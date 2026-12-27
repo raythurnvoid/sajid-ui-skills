@@ -16,8 +16,9 @@ Motion must have a job. It shows something true about the product or tells the u
 | Button that grows on hover | `scale: 1.05` with a color change | [10:33](https://youtu.be/OjEg0IBR_ak?t=633), [1:08](https://youtu.be/xyA-1YBXNB4?t=68) |
 | Fill on hover | an outlined SVG icon gets `fill` (not possible with a PNG or JPEG), hollow text gets `color` | [1:14](https://youtu.be/xyA-1YBXNB4?t=74), [5:01](https://youtu.be/xyA-1YBXNB4?t=301) |
 | Text that appears on hover | `opacity` from 0 to 1 | [5:19](https://youtu.be/xyA-1YBXNB4?t=319) |
+| Smooth curve without a bounce, also good for closing | `cubic-bezier(0.4, 0, 0.2, 1)` or `cubic-bezier(0.6, 0, 0.2, 1)` | [3:23](https://youtu.be/hZh-CiPt91w?t=203) |
 | Curve that goes a little too far and comes back | `cubic-bezier(0.3, 0.8, 0.2, 1.3)` | [3:21](https://youtu.be/hZh-CiPt91w?t=201) |
-| Click on a like icon | 0.7s, up to `scale(1.2)` | [7:15](https://youtu.be/hZh-CiPt91w?t=435) |
+| Click on a like icon | 0.7s. At 25% `scale(0.9) translateY(2px) rotate(5deg)`, at 50% `scale(1.2) translateY(-4px) rotate(-5deg)` with a glow of 10px, then back | [7:15](https://youtu.be/hZh-CiPt91w?t=435) |
 | Card flip | 1s with the curve above, `perspective: 800px` | [8:12](https://youtu.be/hZh-CiPt91w?t=492) |
 | Item flies to the cart | 800ms. The number changes after 700ms | [12:39](https://youtu.be/hZh-CiPt91w?t=759) |
 | Pulse of the cart icon | 300ms, `scale(1.2)` and back | [12:46](https://youtu.be/hZh-CiPt91w?t=766) |
@@ -41,8 +42,8 @@ Motion must have a job. It shows something true about the product or tells the u
 8. **In a sequence, each step waits for the one before.** Set the delays one after the other ([16:38](https://youtu.be/hZh-CiPt91w?t=998)).
 9. **Animate a copy when the original must stay.** Moving the real product image breaks the grid ([11:22](https://youtu.be/hZh-CiPt91w?t=682)).
 10. **Trigger with a real button,** not with the SVG itself. This is for accessibility. A transparent button on top of the SVG works too ([18:50](https://youtu.be/hZh-CiPt91w?t=1130)).
-11. **Put hover effects in `@media (hover: hover)`** and make a separate version for touch screens ([5:08](https://youtu.be/AmY3db_Qs94?t=308)).
-12. **Ask for less motion when the user wants less:** `@media (prefers-reduced-motion: reduce)`. He shows this query on a slide and does not explain it ([10:53](https://youtu.be/l04dDYW-QaI?t=653)).
+11. **Touch screens have no hover.** `native-html-features` shows how to make one version for touch and one for the mouse.
+12. **Ask for less motion when the user wants less:** `@media (prefers-reduced-motion: reduce)`. He shows this query on a slide and does not explain it ([10:53](https://youtu.be/l04dDYW-QaI?t=653)). There is code for it below.
 13. **To check an effect, slow it down or make it visible.** He sets the time to 3s ([7:27](https://youtu.be/hZh-CiPt91w?t=447)) and the opacity of the shine to 1 ([7:51](https://youtu.be/hZh-CiPt91w?t=471)).
 
 ## Patterns
@@ -56,7 +57,14 @@ The values are from the videos. The code is written for this skill, with its own
   --transition: all 0.3s ease-in-out;
   --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
 }
+
+/* ours: no motion for users who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
 ```
+
+This does not stop `element.animate()`. In JavaScript, ask first: `matchMedia("(prefers-reduced-motion: reduce)").matches`.
 
 **Links: lift or underline** ([3:33](https://youtu.be/hZh-CiPt91w?t=213), [5:48](https://youtu.be/hZh-CiPt91w?t=348))
 
@@ -77,7 +85,7 @@ In a vertical list he does it sideways: each link has a short dash (`0.5rem`) be
 
 **Tab background that slides to the hovered link** ([3:53](https://youtu.be/hZh-CiPt91w?t=233))
 
-An empty element lies behind the links. JavaScript gives it the size and place of the hovered link. CSS makes it slide.
+An empty element lies behind the links. JavaScript gives it the size and place of the hovered link. CSS makes it slide. It has a color only while the mouse or the focus is in the menu ([5:40](https://youtu.be/hZh-CiPt91w?t=340)). If not, the last hovered link looks like the open page.
 
 ```html
 <nav class="tabs">
@@ -91,7 +99,8 @@ An empty element lies behind the links. JavaScript gives it the size and place o
 ```css
 .tabs { position: relative; display: flex; }
 .tab { z-index: 1; padding: 0.5rem 1rem; }              /* a flex item can use z-index */
-.tab-highlight { position: absolute; z-index: 0; border-radius: 0.5rem; background: var(--bg-light); transition: var(--transition); }
+.tab-highlight { position: absolute; z-index: 0; border-radius: 0.5rem; transition: var(--transition); }
+.tabs:hover .tab-highlight, .tabs:focus-within .tab-highlight { background: var(--bg-light); }
 ```
 
 ```js
@@ -104,7 +113,10 @@ function moveTo(tab) {
   highlight.style.height = `${tab.clientHeight}px`;
 }
 moveTo(tabs[0]);
-tabs.forEach((tab) => tab.addEventListener("mouseover", () => moveTo(tab)));
+tabs.forEach((tab) => {
+  tab.addEventListener("mouseover", () => moveTo(tab));
+  tab.addEventListener("focus", () => moveTo(tab));   // ours: for the keyboard
+});
 ```
 
 **One button that opens more options** ([6:28](https://youtu.be/hZh-CiPt91w?t=388))
@@ -139,6 +151,7 @@ Without `perspective` the card only gets narrow and wide again ([8:16](https://y
 
 ```js
 function flyToCart(image, cart, onArrive) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return onArrive();
   const from = image.getBoundingClientRect();
   const to = cart.getBoundingClientRect();
   const copy = image.cloneNode();
@@ -177,7 +190,7 @@ function flyToCart(image, cart, onArrive) {
 
 **More with SVG paths**
 
-- Move an element along the edge of its own box with `offset-path: content-box` and animate `offset-distance` from 0% to 100% ([13:01](https://youtu.be/hZh-CiPt91w?t=781)). For another shape, put a path there ([14:01](https://youtu.be/hZh-CiPt91w?t=841)).
+- Move an element along the edge of its parent box with `offset-path: content-box` and animate `offset-distance` from 0% to 100% ([13:01](https://youtu.be/hZh-CiPt91w?t=781)). For another shape, put a path there ([14:01](https://youtu.be/hZh-CiPt91w?t=841)).
 - Inside an SVG, `<animateMotion>` with `<mpath>` lets a circle follow a path. It gets bigger together with the SVG ([14:07](https://youtu.be/hZh-CiPt91w?t=847)).
 - Colors that run along a line: use a gradient as the stroke and rotate the gradient with `<animateTransform>`. The center is the middle of the viewBox: `12 12` for a 24 x 24 icon ([15:21](https://youtu.be/hZh-CiPt91w?t=921)).
 

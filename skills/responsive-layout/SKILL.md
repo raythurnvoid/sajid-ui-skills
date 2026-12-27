@@ -40,9 +40,9 @@ A responsive layout is mostly about moving boxes into other rows and columns whe
 10. **On tablets and phones the open sidebar lies over the page.** It must not push the page away ([12:23](https://youtu.be/l04dDYW-QaI?t=743)). Use `position: absolute` with a background and padding, so the text stays readable ([13:40](https://youtu.be/l04dDYW-QaI?t=820)). Give the parent `position: relative` ([14:14](https://youtu.be/l04dDYW-QaI?t=854)).
 11. **On a small screen, make the header simpler:** hide the search field, push its icon to the right with `margin-left: auto`, and hide the text of the button ([11:07](https://youtu.be/l04dDYW-QaI?t=667)).
 12. **Put the media queries at the end of the CSS file.** If not, later rules overwrite them ([14:00](https://youtu.be/l04dDYW-QaI?t=840)).
-13. **Limit the page width and center it:** `max-width: 1280px` and `margin: auto` on the sides ([12:24](https://youtu.be/PgxT1wItu8M?t=744)). Long lines of text are hard to read ([2:35](https://youtu.be/l04dDYW-QaI?t=155)).
-14. **Every image gets `width: 100%`,** so it fills its box and does not leave the screen ([10:54](https://youtu.be/PgxT1wItu8M?t=654)). Keep a fixed shape with `aspect-ratio`, for example `16/9` ([3:39](https://youtu.be/AmY3db_Qs94?t=219)). Load a smaller picture on phones with `<picture>` ([1:56](https://youtu.be/AmY3db_Qs94?t=116)).
-15. **Let big headings grow with the screen.** `font-size: max(36px, 4vw)` never gets smaller than 36px ([9:27](https://youtu.be/OjEg0IBR_ak?t=567)). `clamp(24px, 5vw, 72px)` also sets an upper limit ([1:25](https://youtu.be/xyA-1YBXNB4?t=85)).
+13. **Limit the page width and center it:** `max-width: 1280px` and `margin: auto` on the sides ([12:24](https://youtu.be/PgxT1wItu8M?t=744)). Long lines of text are hard to read ([2:35](https://youtu.be/l04dDYW-QaI?t=155)). On two other sites he takes 1080px. Take one width for the whole site.
+14. **Every image gets `width: 100%`,** so it fills its box and does not leave the screen ([10:54](https://youtu.be/PgxT1wItu8M?t=654)). Keep a fixed shape with `aspect-ratio`, for example `16/9` ([3:39](https://youtu.be/AmY3db_Qs94?t=219)). Add `object-fit: cover`, so a photo is cut and not squeezed (our note). Load a smaller picture on phones with `<picture>` ([1:56](https://youtu.be/AmY3db_Qs94?t=116)).
+15. **Let big headings grow with the screen.** `font-size: max(36px, 4vw)` never gets smaller than 36px. The line height grows too: `max(48px, 5vw)` ([9:27](https://youtu.be/OjEg0IBR_ak?t=567)). `clamp(24px, 5vw, 72px)` also sets an upper limit ([1:25](https://youtu.be/xyA-1YBXNB4?t=85)).
 16. **Tables get `width: 100%`,** so they fill their column ([15:50](https://youtu.be/l04dDYW-QaI?t=950)).
 17. **Follow the color scheme of the user,** or add a theme button ([17:12](https://youtu.be/l04dDYW-QaI?t=1032)).
 
@@ -69,7 +69,10 @@ The property values are from the videos. The class names and the short comments 
 ```
 
 ```css
-.page-header { display: flex; justify-content: space-between; position: sticky; top: 0; }
+.page-header {
+  display: flex; justify-content: space-between; position: sticky; top: 0;
+  z-index: 10; background: var(--bg-dark);   /* setup: or the page scrolls over the header */
+}
 .header-middle { flex-grow: 1; max-width: 25%; }
 
 .container { display: flex; gap: 4rem; position: relative; }
@@ -83,14 +86,17 @@ main { flex: 3 1 300px; }              /* the chart is the most important part *
 @media (max-width: 50rem) {
   .search-field, .button-text { display: none; }
   .header-middle { flex-grow: 0; margin-left: auto; margin-right: 1.5rem; }
-  aside {                              /* closed by default, a button opens it */
-    position: absolute; top: 0; left: -2.5%; height: 100vh;
+  aside {                              /* closed. The menu button switches the class is-open */
+    display: none; position: absolute; top: 0; left: -2.5%; height: 100vh; z-index: 5;
     padding: 0 5% 0 2.5%; background: var(--bg-dark);
   }
+  aside.is-open { display: block; }
 }
 ```
 
-`left: -2.5%` and the padding belong to his page, which has a side space of 2.5%. Change them to the side space of your page. Hide the closed sidebar with `display: none` and switch a class on click ([12:15](https://youtu.be/l04dDYW-QaI?t=735)).
+- `left: -2.5%` and the padding belong to his page, which has a side space of 2.5%. Change them to the side space of your page.
+- On a wide screen the sidebar is open. The same button can hide it with `display: none` ([12:15](https://youtu.be/l04dDYW-QaI?t=735)).
+- On a long page, the user may open the sidebar after scrolling. Then it is above the visible part. Take `position: fixed; top: 80px; left: 0` for this case (our note).
 
 **Cards or tables that go from one to many columns** ([16:03](https://youtu.be/l04dDYW-QaI?t=963))
 
@@ -128,8 +134,10 @@ He uses 300px for small cards and 400px for tables ([16:16](https://youtu.be/l04
 
 ```css
 html { scroll-snap-type: y mandatory; }
-.section { height: 100vh; scroll-snap-align: start; max-width: 1080px; margin: 0 auto; }
+.section { min-height: 100vh; scroll-snap-align: start; max-width: 1080px; margin: 0 auto; }
 ```
+
+In the video it is `height`. With `min-height`, a long section on a phone does not run over the next one.
 
 ## Check before you finish
 

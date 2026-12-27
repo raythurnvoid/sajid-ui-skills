@@ -13,7 +13,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 
 1. **Places:** the data comes first, the filters beside it.
 2. **One look:** the same font, radius and grays for everything.
-3. **Numbers:** each one gets something to compare to.
+3. **Numbers:** the main ones get something to compare to.
 4. **Charts:** scale, exact value, last period.
 5. **Controls:** remove the ones that do the same job.
 6. **Real app parts:** hover, icons, search, profile, light mode.
@@ -37,7 +37,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 ### Numbers
 
 9. **The number is the biggest text. The label is small and gray** ([2:27](https://youtu.be/H0hhK4wP7pU?t=147)). The page title is only medium ([10:21](https://youtu.be/9-oefwZ6Z74?t=621)).
-10. **A number alone means nothing. Add something to compare to:** the change, "vs last week", and a small line ([2:16](https://youtu.be/H0hhK4wP7pU?t=136), [4:00](https://youtu.be/H0hhK4wP7pU?t=240)).
+10. **A main number alone means nothing. Is 24k visitors good or bad? Add something to compare to:** the change, "vs last week", and a small line ([2:16](https://youtu.be/H0hhK4wP7pU?t=136), [4:01](https://youtu.be/H0hhK4wP7pU?t=241)). The numbers in a table do not need this. There, people compare the rows.
 11. **Say if the change is good, not only if it goes up.** Lower bounce rate is good, lower visit time is bad. The arrow shows the direction, a brighter or dimmer gray shows good or bad ([2:37](https://youtu.be/H0hhK4wP7pU?t=157)). With color it works too: the same +100% is green for views and red for bounces ([3:24](https://youtu.be/H0hhK4wP7pU?t=204)).
 12. **Test long values.** $3,782.48 can become $1,633,782.48. Leave space, or take a smaller size ([10:57](https://youtu.be/9-oefwZ6Z74?t=657)). If a big bold number is too loud, keep the size and lower the weight ([10:50](https://youtu.be/9-oefwZ6Z74?t=650)).
 
@@ -52,7 +52,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 
 17. **Remove each control that does the same job as another one.** A device filter next to a Devices tab, three ways to pick a date ([5:03](https://youtu.be/H0hhK4wP7pU?t=303)). Each extra control is one more thing to read ([5:18](https://youtu.be/H0hhK4wP7pU?t=318)).
 18. **Changes work at once.** Then you do not need an Apply button ([5:29](https://youtu.be/H0hhK4wP7pU?t=329)). Do not offer a chart type picker when you can pick the right chart yourself ([5:08](https://youtu.be/H0hhK4wP7pU?t=308)).
-19. **Take the right kind of control:** a toggle for on or off, checkboxes when the user can pick more than one, a slider with words at both ends, like "Faster" and "Accurate", and the value between them, like "82%" ([5:39](https://youtu.be/H0hhK4wP7pU?t=339), [5:49](https://youtu.be/H0hhK4wP7pU?t=349)). Style them all. No browser defaults ([5:14](https://youtu.be/H0hhK4wP7pU?t=314)).
+19. **Take the right kind of control.** A toggle is for on or off. Checkboxes are for more than one choice. A slider gets words at both ends, like "Faster" and "Accurate", and the value between them, like "82%" ([5:39](https://youtu.be/H0hhK4wP7pU?t=339), [5:49](https://youtu.be/H0hhK4wP7pU?t=349)). Style them all. No browser defaults ([5:14](https://youtu.be/H0hhK4wP7pU?t=314)).
 
 ### Tables
 
@@ -70,7 +70,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 
 ## Example: the page from the video
 
-The finished page in light mode is at [7:08](https://youtu.be/H0hhK4wP7pU?t=428), the first version at [0:45](https://youtu.be/H0hhK4wP7pU?t=45). Colors and widths are measured on the frames, so they are about right.
+The finished page is at [7:03](https://youtu.be/H0hhK4wP7pU?t=423) in dark mode and at [7:08](https://youtu.be/H0hhK4wP7pU?t=428) in light mode. The first version is at [0:25](https://youtu.be/H0hhK4wP7pU?t=25). Colors and widths are measured on the frames, so they are about right.
 
 | Part | Dark | Light |
 |---|---|---|
@@ -88,9 +88,9 @@ The finished page in light mode is at [7:08](https://youtu.be/H0hhK4wP7pU?t=428)
 
 ## Before and after
 
-The code is written for this skill. It shows the structure from the video. Sizes are examples from the app scale in `ui-typography`.
+The code is written for this skill. It shows the structure from the video. Sizes are examples from the app scale in `ui-typography`. The color variables are the ones of `ui-color`.
 
-**Stat** ([2:12](https://youtu.be/H0hhK4wP7pU?t=132))
+**Stat** ([before](https://youtu.be/H0hhK4wP7pU?t=25), [after](https://youtu.be/H0hhK4wP7pU?t=147))
 
 ```html
 <!-- Before -->
@@ -106,7 +106,7 @@ The code is written for this skill. It shows the structure from the video. Sizes
 ```
 
 ```css
-.stat { padding: 1.25rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--surface); }
+.stat { padding: 1.25rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--bg); }
 .stat h3 { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
 .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--text); }
 .stat-change { font-size: 0.75rem; color: var(--text-muted); }      /* bad: dim */
@@ -115,7 +115,7 @@ The code is written for this skill. It shows the structure from the video. Sizes
 .stat-line { width: 100%; fill: none; stroke: var(--text-muted); }
 ```
 
-**Filters** ([5:01](https://youtu.be/H0hhK4wP7pU?t=301))
+**Filters** ([before](https://youtu.be/H0hhK4wP7pU?t=25), [after](https://youtu.be/H0hhK4wP7pU?t=354))
 
 - Before: nine filters above the data, three ways to pick a date, a chart type picker, Apply and Reset.
 - After: one date button at the top right of the page. In the right column only environment, country, compare, metrics and sampling. Every change works at once.
@@ -124,7 +124,7 @@ The code is written for this skill. It shows the structure from the video. Sizes
 
 ```css
 th.number, td.number { text-align: right; font-variant-numeric: tabular-nums; }
-tbody tr:hover { background: var(--row-hover); }
+tbody tr:hover { background: var(--bg-light); }
 ```
 
 `tabular-nums` is added here. It gives all digits the same width.
@@ -132,7 +132,7 @@ tbody tr:hover { background: var(--row-hover); }
 ## Check before you finish
 
 - The first thing you see is a number, not a filter.
-- For each number you can say if it is good or bad.
+- For each main number you can say if it is good or bad.
 - You can read the exact value of one day from the chart.
 - No two controls do the same job, and nothing waits for Apply.
 - With all colors removed, the page still has a clear order.

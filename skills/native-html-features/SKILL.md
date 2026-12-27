@@ -26,16 +26,19 @@ Before you build a component or add a library, look if HTML or one line of CSS d
 | Own list markers | `list-style: "😎 "` | pseudo elements | [4:27](https://youtu.be/AmY3db_Qs94?t=267), [1:56](https://youtu.be/xyA-1YBXNB4?t=116) |
 | Code or text with exact spaces | `<pre>` | line break tags | [7:15](https://youtu.be/AmY3db_Qs94?t=435) |
 | Small text above a word | `<ruby>` and `<rt>` | positioned spans | [7:29](https://youtu.be/AmY3db_Qs94?t=449) |
-| Objects with the same properties | a table | a list of text blocks | [5:34](https://youtu.be/AmY3db_Qs94?t=334) |
 
 He says that `progress` and `meter` are for different things, but he does not explain it. In the HTML standard, `progress` shows how far a task is, and `meter` shows a value in a known range, like disk use.
+
+`showModal()` opens in the middle and blocks the page. For a small panel at a button, like a menu or a list of messages, the `popover` attribute fits better. This is our note, it is not in the videos.
+
+An area with `inert` looks the same as before, but its buttons, links and fields do nothing, and screen readers skip it ([3:29](https://youtu.be/AmY3db_Qs94?t=209)). So make it paler yourself.
 
 ## Rules
 
 1. **Write the content first, then wrap it.** For a popup: write everything that is in it, put it in `<dialog>`, add a button that opens it ([3:52](https://youtu.be/AmY3db_Qs94?t=232)).
 2. **A popup needs two ways out:** the Escape key, which works by itself with `showModal()`, and a Close button ([4:15](https://youtu.be/AmY3db_Qs94?t=255)).
 3. **Every phone input gets an `inputmode`** that fits: `email` for a mail address, `numeric` for numbers ([4:39](https://youtu.be/AmY3db_Qs94?t=279)).
-4. **Hover effects go into `@media (hover: hover)`.** They can cause problems on touch screens, so touch gets its own version ([5:00](https://youtu.be/AmY3db_Qs94?t=300)).
+4. **Hover effects go into `@media (hover: hover)`.** They can cause problems on touch screens, so touch gets its own version ([5:00](https://youtu.be/AmY3db_Qs94?t=300)). There is an example below.
 5. **Images are WebP,** with the same quality at about half the size ([1:42](https://youtu.be/AmY3db_Qs94?t=102)). For phones, crop the image too ([1:51](https://youtu.be/AmY3db_Qs94?t=111)).
 6. **Icons and illustrations are SVG.** They are light, you can style them like other elements, and they can change color in dark mode ([2:09](https://youtu.be/AmY3db_Qs94?t=129)).
 7. **Colors are variables, and dark mode only changes the variables.** Swap text and background, and make the accent color lighter for contrast: 59% becomes 79% ([2:36](https://youtu.be/AmY3db_Qs94?t=156)).
@@ -59,6 +62,8 @@ The features and values are from the video. The texts and names are examples of 
   <button type="button" onclick="deletePopup.close()">Close</button>
 </dialog>
 ```
+
+If your CSS has a reset with `* { margin: 0; }`, the popup opens in the top left corner. Add `dialog { margin: auto; }` after the reset. This is our note.
 
 **FAQ** ([5:21](https://youtu.be/AmY3db_Qs94?t=321))
 
@@ -119,7 +124,7 @@ The features and values are from the video. The texts and names are examples of 
 **Thumbnails with the same shape** ([3:39](https://youtu.be/AmY3db_Qs94?t=219))
 
 ```css
-.thumb { width: 100%; aspect-ratio: 16/9; }
+.thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; }   /* object-fit is ours: it cuts a photo and does not squeeze it */
 ```
 
 ## Check before you finish

@@ -11,13 +11,15 @@ Most UIs are only text and buttons with some icons, so text styles give most of 
 
 Three sizes with weight and color are enough for a whole UI ([8:01](https://youtu.be/9-oefwZ6Z74?t=481)).
 
-| Style | Size | Weight | Color (dark mode) | Use it for |
+| Style | Size | Weight | Color | Use it for |
 |---|---|---|---|---|
-| `--h1` | 18px, 1.125rem | bold | 100% lightness | headings and key elements |
-| `--h2` | 16px, 1rem | bold | 100% | headings and key elements |
-| `--p` | 16px, 1rem | regular | 100% | default text |
-| `--p` + muted color | 16px, 1rem | regular | 70% | secondary information |
-| `--p2` + muted color | 14px, 0.875rem | regular | 70% | secondary information |
+| `--h1` | 18px, 1.125rem | bold | `--text` | headings and key elements |
+| `--h2` | 16px, 1rem | bold | `--text` | headings and key elements |
+| `--p` | 16px, 1rem | regular | `--text` | default text |
+| `--p` + muted color | 16px, 1rem | regular | `--text-muted` | secondary information |
+| `--p2` + muted color | 14px, 0.875rem | regular | `--text-muted` | secondary information |
+
+The two text colors are in the `ui-color` skill: 95% and 70% lightness in dark mode. In this video he takes 100% and 70%. In the color video he says that 100% is too harsh for headings ([2:31](https://youtu.be/vvPklRN0Tco?t=151)).
 
 The five styles are at [9:14](https://youtu.be/9-oefwZ6Z74?t=554), the code at [10:05](https://youtu.be/9-oefwZ6Z74?t=605):
 
@@ -57,6 +59,8 @@ A landing page needs much bigger headings. His example is on screen at [4:50](ht
 | text | 1rem | 1.6em |
 | small text | 0.75rem | 2em |
 
+Next to it he shows a smaller scale for UIs with big titles: headings of 3, 2.25, 1.5 and 1.12rem, text of 1, 0.8 and 0.75rem ([4:51](https://youtu.be/qyomWr_C_jA?t=291)). For most app screens the three sizes of the first scale are enough.
+
 To make another scale from your body size, he uses a type scale website such as typescale.com ([12:43](https://youtu.be/NJGLR5gl6m4?t=763)).
 
 ## Rules
@@ -79,7 +83,7 @@ To make another scale from your body size, he uses a type scale website such as 
 
 - One font per website is the best choice. Two or at most three only with experience ([7:22](https://youtu.be/OjEg0IBR_ak?t=442)).
 - Any popular font works. Google Fonts has them for free ([9:28](https://youtu.be/9-oefwZ6Z74?t=568)). He shows Inter, Lexend, Open Sans, Source Sans 3, Work Sans and DM Sans ([4:53](https://youtu.be/qyomWr_C_jA?t=293)). When you are not sure, his five for websites are Inter, Montserrat, DM Sans, Raleway and Roboto ([13:39](https://youtu.be/NJGLR5gl6m4?t=819)).
-- **For a landing page that must stand out, pick a font with a job.** Inter for everything says nothing. Take one face with personality for headlines, and one for the body that is easy to read all day ([2:23](https://youtu.be/DBJoepxxQdg?t=143)). The headline font must say something true about the product: Space Grotesk for a precise design tool, with JetBrains Mono for code ([2:05](https://youtu.be/DBJoepxxQdg?t=125)), a high contrast serif for a vinyl music app ([7:48](https://youtu.be/DBJoepxxQdg?t=468)).
+- **For a landing page that must stand out, pick a font with a job.** Inter for everything says nothing. Take one face with personality for headlines, and one for the body that is easy to read all day ([2:23](https://youtu.be/DBJoepxxQdg?t=143)). `landing-page-design` has two examples.
 
 ## Before and after
 
@@ -89,11 +93,11 @@ The code is written for this skill. The values are from the videos.
 
 ```css
 /* Before: three lines that look the same */
-.title, .channel, .views { font: var(--p2); color: hsl(0 0% 100%); }
+.title, .channel, .views { font: var(--p2); color: var(--text); }
 
 /* After: the title is bigger and bolder, the rest is weaker */
-.title { font: var(--h2); color: hsl(0 0% 100%); }
-.channel, .views { font: var(--p2); color: hsl(0 0% 60%); }
+.title { font: var(--h2); color: var(--text); }
+.channel, .views { font: var(--p2); color: var(--text-muted); }
 ```
 
 **Stat card** ([10:21](https://youtu.be/9-oefwZ6Z74?t=621) to [10:27](https://youtu.be/9-oefwZ6Z74?t=627))
@@ -105,7 +109,7 @@ h1 { font: var(--h1); }                  /* Dashboard */
 
 /* After: the style follows what the user looks for */
 h1 { font: var(--h2); }
-.label { font: var(--p); color: hsl(0 0% 70%); }
+.label { font: var(--p); color: var(--text-muted); }
 .amount { font: var(--h1); }
 ```
 
