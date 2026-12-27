@@ -113,7 +113,7 @@ h1 { font: var(--h2); }
 .amount { font: var(--h1); }
 ```
 
-**Controls** ([1:10](https://youtu.be/H0hhK4wP7pU?t=70)). The line of code is ours.
+**Controls** ([1:00](https://youtu.be/H0hhK4wP7pU?t=60)). The line of code is ours.
 
 ```css
 button, input, select, textarea { font: inherit; }

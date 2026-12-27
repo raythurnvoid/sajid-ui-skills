@@ -107,7 +107,7 @@ body    { background: var(--bg-dark); }
 - Second step: he splits the text of each option, and the four rows become four cards side by side ([2:41](https://youtu.be/wcZ6jSlZqDc?t=161)). "Medium - 18 pixels (Laptops)" is now "Medium", small and gray, with the radio button beside it. Below it "18px", big and bold with a smaller "px". Then "Laptops", muted.
 - Last step: the selected card gets the small shadow ([2:49](https://youtu.be/wcZ6jSlZqDc?t=169)).
 
-**Progress bar** ([6:44](https://youtu.be/wcZ6jSlZqDc?t=404)). He also fixes the text above it: "$3,847 remaining of $10,000" becomes a big "$3,847" and a small, muted line below ([6:50](https://youtu.be/wcZ6jSlZqDc?t=410)). He shows the bar without code. The numbers are ours.
+**Progress bar** ([6:44](https://youtu.be/wcZ6jSlZqDc?t=404)). He also fixes the text under the bar: "$3,847 remaining of $10,000" becomes a big "$3,847" and a small, muted line below ([6:50](https://youtu.be/wcZ6jSlZqDc?t=410)). He shows the bar without code. The numbers are ours.
 
 ```css
 .track {

@@ -31,6 +31,7 @@ A screen that loads data has five versions: **loading, empty, error, overflow an
    - The look is calm: centered text on the plain page, with no drawing and no box. The headline is white, the sentence is gray ([3:19](https://youtu.be/3OxMNHG4usM?t=199)).
    - "Clear search" and "Show all bills" are dark gray buttons. The blue accent is only for a button that moves the work forward, like "Add a bill" or "Try again" ([4:18](https://youtu.be/3OxMNHG4usM?t=258)).
    - "All paid" has one small violet check mark above the headline ([3:25](https://youtu.be/3OxMNHG4usM?t=205)).
+   - In another video "No invoices yet" has one simple gray icon above the headline. Beside the filled "Create invoice" stands a second, quiet button with a thin line: "Import from CSV" ([5:53](https://youtu.be/OCgt_ESKHk4?t=353)).
    - A side panel with nothing selected needs even less: one gray icon and one gray line, "Select to view details" ([0:14](https://youtu.be/3OxMNHG4usM?t=14)).
 10. **After a typing mistake, offer the right word.** "0 results found. Did you mean "wire transfer"?" and a few related pages. Do not make the user type again ([4:26](https://youtu.be/OCgt_ESKHk4?t=266)).
 11. **Start the data as `null`, not as an empty array.** `null` means "still loading". `[]` means "the server said zero". If you start with `[]`, every returning user first reads that they have nothing ([3:27](https://youtu.be/3OxMNHG4usM?t=207)). After a failed request do not set `[]` either ([3:49](https://youtu.be/3OxMNHG4usM?t=229)).
@@ -57,7 +58,7 @@ Break the design on purpose with bad data ([6:15](https://youtu.be/3OxMNHG4usM?t
 21. **Missing icon:** use the icon of the category. **Missing price:** write "Not set", and add up only the prices you have. The user never sees `undefined` or `NaN` ([6:25](https://youtu.be/3OxMNHG4usM?t=385)).
 22. **Very long number:** show the exact number below 1,000 and round above it, so 1,302,447,016 is 1.3B ([6:43](https://youtu.be/3OxMNHG4usM?t=403)). In the same screen $4,179 still stands in full. So do this where the number takes the place of the name.
 23. **Long word with no space, like a domain:** `overflow-wrap: anywhere`. Then cut it after two lines ([7:02](https://youtu.be/3OxMNHG4usM?t=422)).
-24. **The ellipsis does nothing in a flex row?** The box around the text does not shrink below its text. Give that box `min-width: 0` ([7:18](https://youtu.be/3OxMNHG4usM?t=438)). Two lines are for a title in a panel. In a list, each name stays on one line and ends with "...", so category and price keep their place ([6:41](https://youtu.be/3OxMNHG4usM?t=401)).
+24. **The ellipsis does nothing in a flex row?** The box around the text does not shrink below its text. Give that box `min-width: 0` ([7:18](https://youtu.be/3OxMNHG4usM?t=438)). A card in a grid needs the same line. Two lines are for a title in a panel. In a list, each name stays on one line and ends with "...", so category and price keep their place ([6:41](https://youtu.be/3OxMNHG4usM?t=401)).
 25. **"One results":** write own words for zero, one and many: "No bills match", "1 bill", "7 bills" ([7:35](https://youtu.be/3OxMNHG4usM?t=455)).
 
 ## Loaded

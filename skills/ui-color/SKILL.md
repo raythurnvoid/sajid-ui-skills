@@ -13,7 +13,7 @@ A UI needs only a few colors, in many shades ([0:34](https://youtu.be/vvPklRN0Tc
 |---|---|---|
 | Neutral: `bg-dark`, `bg`, `bg-light`, `border`, `text`, `text-muted` | most of the UI | [0:21](https://youtu.be/vvPklRN0Tco?t=21) |
 | One primary (brand) color | the main action, a bit of character. The second action stays neutral ([0:29](https://youtu.be/vvPklRN0Tco?t=29)) | [0:24](https://youtu.be/vvPklRN0Tco?t=24) |
-| Semantic: `danger`, `warning`, `success`, `info` | to show a state. In his cards the heading has this color: "Payment failed" in red, "Plan expires soon" in yellow. The card and the text stay neutral ([0:31](https://youtu.be/vvPklRN0Tco?t=31)) | [0:30](https://youtu.be/vvPklRN0Tco?t=30) |
+| Semantic: `danger`, `warning`, `success`, `info` | to show a state. In his cards the heading has this color: "Payment failed" in red, "Plan expires soon" in yellow. The card and the text stay neutral ([0:31](https://youtu.be/vvPklRN0Tco?t=31)). A short alert on top of the page can also be filled with the color, with an icon, a bold title and light text ([7:34](https://youtu.be/vvPklRN0Tco?t=454)) | [0:30](https://youtu.be/vvPklRN0Tco?t=30) |
 
 ## The neutral palette
 
@@ -32,19 +32,20 @@ These values are a start and not a law. In a dashboard he tints all grays a litt
 
 ## Borders, primary and alert colors
 
-These are the values of his finished palette, with a purple hue ([dark](https://youtu.be/vvPklRN0Tco?t=565), [light](https://youtu.be/vvPklRN0Tco?t=563)). Take your own hue for the first three.
+These are the values of his finished palette, with a purple hue ([dark](https://youtu.be/vvPklRN0Tco?t=565), [light](https://youtu.be/vvPklRN0Tco?t=563)). Take your own hue for the first four. `--secondary` has the opposite hue of `--primary`. In his tool the primary button gets this color on hover ([7:32](https://youtu.be/vvPklRN0Tco?t=452)).
 
 | Name | Dark | Light |
 |---|---|---|
 | `--border` | `hsl(253 11% 30%)` | `hsl(252 8% 53%)` |
 | `--border-muted` | `hsl(254 16% 20%)` | `hsl(252 11% 65%)` |
 | `--primary` | `hsl(254 63% 78%)` | `hsl(258 34% 35%)` |
+| `--secondary` | `hsl(68 35% 58%)` | `hsl(64 100% 12%)` |
 | `--danger` | `hsl(9 26% 64%)` | `hsl(9 21% 41%)` |
 | `--warning` | `hsl(52 19% 57%)` | `hsl(52 23% 34%)` |
 | `--success` | `hsl(146 17% 59%)` | `hsl(147 19% 36%)` |
 | `--info` | `hsl(217 28% 65%)` | `hsl(217 22% 41%)` |
 
-- The same colors in OKLCH show the system. Primary: lightness 0.76 in dark and 0.4 in light mode, chroma 0.1. All four alert colors: 0.7 and 0.5, chroma 0.05, and only the hue changes: 30, 100, 160, 260 ([7:39](https://youtu.be/vvPklRN0Tco?t=459)).
+- The same colors in OKLCH show the system. Primary: lightness 0.76 in dark and 0.4 in light mode, chroma 0.1. All four alert colors: 0.7 and 0.5, chroma 0.05, and only the hue changes: 30, 100, 160, 260 ([light](https://youtu.be/vvPklRN0Tco?t=459), [dark](https://youtu.be/vvPklRN0Tco?t=567)).
 - The label on a primary button is dark in dark mode and light in light mode ([7:25](https://youtu.be/vvPklRN0Tco?t=445), [7:31](https://youtu.be/vvPklRN0Tco?t=451)).
 
 ## Rules
