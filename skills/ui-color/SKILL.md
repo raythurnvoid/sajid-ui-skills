@@ -72,7 +72,7 @@ These are the values of his finished palette, with a purple hue ([dark](https://
 ## Add color
 
 - **Tint the neutrals.** When contrast is right in gray, add a little saturation and pick one hue. Low saturation looks neutral, high saturation looks vibrant. The hue makes it warm or cool ([7:13](https://youtu.be/vvPklRN0Tco?t=433)). Change only the hue and keep the lightness ([8:20](https://youtu.be/OCgt_ESKHk4?t=500)).
-- **A colored card** uses one hue in three lightness steps: `hsl(222 76% 10%)` card, `hsl(222 76% 70%)` text, `hsl(222 76% 90%)` title ([5:58](https://youtu.be/9-oefwZ6Z74?t=358) to [6:22](https://youtu.be/9-oefwZ6Z74?t=382)).
+- **A colored card** uses one hue in three lightness steps: `hsl(222 76% 10%)` card, `hsl(222 76% 70%)` text, `hsl(222 76% 90%)` title ([5:58](https://youtu.be/9-oefwZ6Z74?t=358) to [6:22](https://youtu.be/9-oefwZ6Z74?t=382)). If the smaller text is hard to read on the card, make it a bit lighter ([6:18](https://youtu.be/9-oefwZ6Z74?t=378)).
 - **Four colors from one hue,** for a page with more personality ([0:53](https://youtu.be/AmY3db_Qs94?t=53)). He moves 60 degrees to both sides ([1:20](https://youtu.be/AmY3db_Qs94?t=80)):
 
 | Color | Light mode | Dark mode |

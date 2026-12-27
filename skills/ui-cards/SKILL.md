@@ -20,7 +20,7 @@ A card is everything about one thing, grouped together ([0:16](https://youtu.be/
 | picks with the eyes | cards | video thumbnails, album covers |
 | compares numbers or reads names | rows, with the numbers in one column | flights by price, songs, search results |
 
-The rule is at [7:30](https://youtu.be/FAGDMbL5SHQ?t=450). The flight example is at [6:58](https://youtu.be/FAGDMbL5SHQ?t=418).
+The same content can need both: YouTube has a grid when you browse and rows when you search ([7:11](https://youtu.be/FAGDMbL5SHQ?t=431)). The rule is at [7:30](https://youtu.be/FAGDMbL5SHQ?t=450). The flight example is at [6:58](https://youtu.be/FAGDMbL5SHQ?t=418).
 
 ## Radius and padding
 

@@ -23,7 +23,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 ### Layout
 
 1. **Fix where things go before you fix how they look** ([0:50](https://youtu.be/H0hhK4wP7pU?t=50)). The numbers must be the first thing on the page.
-2. **Put the filters in a column on the right, beside the data.** Above the data, they push it down. Below it, the user must scroll down to change a filter and up again to see the result ([0:33](https://youtu.be/H0hhK4wP7pU?t=33)).
+2. **Put the filters in a column on the right, beside the data.** Above the data, they push it down. Below it, the user must scroll down to change a filter and up again to see the result ([0:33](https://youtu.be/H0hhK4wP7pU?t=33)). When the middle scrolls, the sidebar and the filters stay in place ([6:19](https://youtu.be/H0hhK4wP7pU?t=379)).
 3. **Put related tables next to each other,** so almost all of the dashboard fits on one screen ([6:52](https://youtu.be/H0hhK4wP7pU?t=412)). Each one has "View all" at the right of its title ([6:55](https://youtu.be/H0hhK4wP7pU?t=415)).
 
 ### Look
@@ -45,7 +45,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 
 13. **A chart answers a question in one second** ([4:53](https://youtu.be/H0hhK4wP7pU?t=293)). Test it with a real one: how many visitors on Sunday?
 14. **Add three things:** an axis with soft grid lines, a tooltip with the exact number, and the last period as a dashed gray line ([4:25](https://youtu.be/H0hhK4wP7pU?t=265)). Beside the title, a filled dot names this period and an empty circle the last one ([4:27](https://youtu.be/H0hhK4wP7pU?t=267)).
-15. **Color the current period, keep the last period gray.** A thin blue line has weak contrast in dark mode, so he takes yellow there ([4:43](https://youtu.be/H0hhK4wP7pU?t=283)). In light mode it is blue, because yellow is hard to see on white ([7:06](https://youtu.be/H0hhK4wP7pU?t=426)).
+15. **Color the current period, keep the last period gray.** A thin blue line has weak contrast in dark mode, so he takes yellow there ([4:43](https://youtu.be/H0hhK4wP7pU?t=283)). In light mode it is blue, because yellow is hard to see on white ([7:06](https://youtu.be/H0hhK4wP7pU?t=426)). Below the line, the color fades out to the bottom ([4:29](https://youtu.be/H0hhK4wP7pU?t=269)).
 16. **Do not show a wall of numbers where a chart is easier.** The clean version is easy to design, the one with axes and context is easy to use ([3:46](https://youtu.be/OCgt_ESKHk4?t=226)).
 
 ### Controls
@@ -64,7 +64,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 ### What a real app has
 
 24. **Hover state on everything you can click** ([6:13](https://youtu.be/H0hhK4wP7pU?t=373)).
-25. **Sidebar:** workspace switcher and search at the top, links with icons in groups with a small label ([6:44](https://youtu.be/H0hhK4wP7pU?t=404)), then settings and a profile with photo at the bottom, where most people look for them ([6:26](https://youtu.be/H0hhK4wP7pU?t=386), [6:40](https://youtu.be/H0hhK4wP7pU?t=400)).
+25. **Sidebar:** workspace switcher and search with its shortcut (⌘K) at the top, links with icons in groups with a small label ([6:44](https://youtu.be/H0hhK4wP7pU?t=404)), then settings and a profile with photo at the bottom, where most people look for them ([6:26](https://youtu.be/H0hhK4wP7pU?t=386), [6:40](https://youtu.be/H0hhK4wP7pU?t=400)).
 26. **Breadcrumbs,** so people know where they are ([6:31](https://youtu.be/H0hhK4wP7pU?t=391)).
 27. **Light and dark mode,** or at least follow the system ([7:03](https://youtu.be/H0hhK4wP7pU?t=423)).
 
