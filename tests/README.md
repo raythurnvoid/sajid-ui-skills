@@ -65,7 +65,7 @@ All scores per check and grader are in [results.json](results.json).
 
 ### With or without the skills: which page is better?
 
-Three requests were built twice, with and without the skills. The three graders also said which of the two pages is better for the user. They saw the pages as X and Y and did not know which one had the skills.
+Three requests were built twice, with and without the skills. The three graders also said which of the two pages is better for the user. They saw the pages as X and Y, and nobody told them which one had the skills.
 
 | Request | Score with skills | Score without | Better with skills | Better without | The same |
 |---|---|---|---|---|---|
@@ -96,7 +96,7 @@ What the graders wrote. Only the names X and Y are replaced:
 - Claude Opus 5.6 likes the page with skills better. "Close. The page with skills puts the whole decision in one card, shows each color on the shoe, and separates choices from buttons better. The page without skills has cleaner edges, writes 'Sold out' in the box itself, and is nearer to the reference."
 - GPT 6.3 Astra likes the page with skills better. "The page with skills shows the shoe in each color and keeps the review, date and Change it button together. The page without skills has a clearer sold-out label inside the size grid and shows delivery again in the cart."
 
-After the scores, each grader guessed which page had the skills. 7 of 9 guesses were right. So the skills leave marks that a grader can see, and the graders were not fully blind for these pairs.
+After the scores, each grader guessed which page had the skills. 7 of 9 guesses were right. So we cannot say that the graders were fully blind for these pairs.
 
 All of this is in [results-pairs.json](results-pairs.json).
 
@@ -244,11 +244,26 @@ The builders were Claude Opus 5.6 and GPT 6.3 Astra, both with the reasoning eff
 - **Designs on the same page depend on each other.** They come from one build, so one bad idea can lower several scores.
 - **Some checks came later.** 52 designs are parts of the pages of set 1. Their checks were written after those pages were built, by an agent that knew these pages. So the checks can be easier than they should be. 81% of these designs pass and none is a miss. Of the designs with checks from before the build, 72% pass. The results mark them, and the table above counts them apart.
 - **The middle score can hide a doubt.** One of three graders can see a difference, and the check still has full points. Example: on the [finance dashboard](examples/d3-finance-dashboard.html) of set 1, "Overview" and "Predictions" stand above the chart. In the video they are below it. Two graders gave 1 point, one gave 0.5.
-- **Three designs and nine smaller parts are not tested.** The three designs were left out by mistake: the first screen of a personal website, six text panels in three layouts, and a row of three boxes with the widths 1 to 2 to 3. [DESIGNS.md](DESIGNS.md#found-later-not-tested-yet) has their place in the videos. The nine parts are in the videos too, but our requests did not ask for them. [PARTS.md](PARTS.md) names them.
+- **Three designs and nine smaller parts are not tested.** The three designs were left out by mistake: the first screen of a personal website, six text panels in three layouts, and a row of three boxes that share the free width 1 to 2 to 3. [DESIGNS.md](DESIGNS.md#found-later-not-tested-yet) has their place in the videos. The nine parts are in the videos too, but our requests did not ask for them. [PARTS.md](PARTS.md) names them.
 - **Some frames show a step on the way.** For example, Sajid first shows three equal feature cards and later replaces them with tiles. A build that looks like his last version loses points against the earlier frame. The list says so at these designs.
 - **Some designs have no rule in the skills.** Sajid shows them, but he never explains how he made them. An example is his own portfolio page. The skills only have what he explains, so the agent had to guess the look of these designs.
 - **A retest shows less than a first test.** After the first results, the skills got more detail from the same videos. For the number card, the info cards and the music page, the new text describes the same finished design that the test compares with. So a better second result can come from this text. It can also be chance, because there is only one build each time. It does not show that agents get better with every request. First results and retests are never mixed in the numbers.
 - **No build has tested the newest text of the skills.** After the last build (revision `7599a09`), the skills got more details from the videos, for example how an empty screen, a list of bills and a warning look. These details come from the weak results of this test.
+
+### Another agent can give another score
+
+An example is [the three plans on the travel site](examples/w3-travel-site.html#plans). The three graders gave 5, 5 and 3.5 of 5. The score takes the middle mark of each check, so it is 5 of 5. Later, three new agents reviewed the skills and the tests, and each of them scored this design again. They gave 4, 4 and 3.5.
+
+| Check | Three graders | Three later reviewers | The differences that the reviewers saw |
+|---|---|---|---|
+| 1 Parts | 1, 1, 1 | 1, 1, 1 | |
+| 2 Layout | 1, 1, 0.5 | 0.5, 0.5, 0.5 | The name stands above the price. In the video the price comes first, with a short text below the name. |
+| 3 What the eye sees first | 1, 1, 1 | 1, 1, 1 | |
+| 4 Look | 1, 1, 0.5 | 0.5, 0.5, 0.5 | Cream background, orange edge and round buttons. In the video: white background, only a shadow, and buttons with small corners. |
+| 5 The lesson: the same order of rows, and one plan in front | 1, 1, 0.5 | 1, 1, 0.5 | One reviewer: the lists have two, three and four rows, so a benefit does not have the same row in each card. |
+| **Sum** | **5, 5, 3.5** | **4, 4, 3.5** | |
+
+With the middle marks of the reviewers it would be 4 of 5, which is also a pass. One reviewer alone gives 70%, which is only close. The first score stays in all numbers, as for every other design.
 
 ### The blind grading
 
@@ -257,7 +272,7 @@ The instructions of the graders did not have the build number, the model, the sk
 - **The graders are AI agents.** Two of the three are the same model as some of the builders. When they did not agree, the middle score counts. [results-designs.json](results-designs.json) has every single score.
 - **The label "First build".** Many comparison pictures of the first 127 designs had this title. All six graders of these designs could see it, and two of them wrote that they did. All results in these groups were first builds. The pictures of all later groups say "The result".
 - **Titles of commits.** The tool that starts the agents shows the titles of the last five commits of this repo to each Claude agent. The GPT agents did not get them. So the Claude builders and the Claude graders could read titles like "Fix the skills after the first judge round" or "Describe the finished stat card in full". The Claude builders without skills could read that skills exist. The graders of the last group, which mixes first builds and retests, could read "Show how calm Sajid's finished sections and cards are". No title says which page is a retest. One grader of set 1 wrote that the tool also showed the names of changed files, for example `ui-depth`.
-- **The pages with skills look different.** For the three pairs of set 1, the graders guessed after the scores which page had the skills. 7 of 9 guesses were right. One grader had this idea already before the scores were written, from the names in the code.
+- **The graders could guess which page had the skills.** For the three pairs of set 1, 7 of 9 guesses were right. They were written after the scores. But one grader wrote that the first idea came before all scores were written, from reading the code.
 - **Names.** The folder and the job have the word "sajid" in their name, so all agents could see it.
 - **Folders were not locked.** Other folders were on the same computer. The agents had the rule not to open them, but nothing blocked it.
 

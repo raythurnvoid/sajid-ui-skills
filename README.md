@@ -40,7 +40,7 @@ New AI agents got a normal product request and these skills. They never saw Saji
 
 These are four of the first tries, not changed. The most common mistake: the agent adds a drawing, a box or a bright button where Sajid has plain text.
 
-**The tests do not prove that the skills are the reason.** Three requests were also built without the skills, and these pages were good too. When three graders picked the better page without knowing which was which, 5 votes went to the pages without the skills, 3 to the pages with them, and one said they are the same. [See the three pairs](tests/README.md#with-or-without-the-skills-which-page-is-better).
+**The tests do not prove that the skills are the reason.** Three requests were also built without the skills, and these pages were good too. Three graders picked the better page of each pair. Nobody told them which page had the skills. 5 votes went to the pages without the skills, 3 to the pages with them, and one said they are the same. [See the three pairs](tests/README.md#with-or-without-the-skills-which-page-is-better).
 
 - **[All 319 tested designs with pictures, scores and differences](tests/DESIGNS.md)**. Three more designs from the videos [have no test yet](tests/DESIGNS.md#found-later-not-tested-yet).
 - **Gallery with filters:** clone this repo and open `tests/gallery.html` in a browser. It filters by result and by video. (GitHub only shows [the code of this page](tests/gallery.html).)

@@ -1,6 +1,6 @@
 # The smaller ones inside the designs
 
-Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own picture and mark, and 1 has its own request. 6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [Back to all designs](DESIGNS.md)
+Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own mark. They have 222 pictures, because three pairs share one. One has its own request.6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [Back to all designs](DESIGNS.md)
 
 A mark is the middle one of three blind graders: yes, partly or no. It does not change the result of the design. The question was always: does this small thing look and work as in the video?
 

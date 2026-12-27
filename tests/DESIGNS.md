@@ -2,7 +2,7 @@
 
 We looked for every UI design that Sajid builds, redesigns or shows as his own finished example in the 21 UI videos. This list has 319 different designs with a test. If he shows the same example again, it counts once. **3 more designs have no test yet.** A last check of the videos found them. [They are below](#found-later-not-tested-yet).
 
-Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own picture and mark, and 1 has its own request. 6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [PARTS.md](PARTS.md) lists all 246.
+Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own mark. They have 222 pictures, because three pairs share one. One has its own request.6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [PARTS.md](PARTS.md) lists all 246.
 
 Each design has its own picture, its own checks and its own score. Only these 5 or 6 checks decide if it is a pass, a close or a miss. The marks of the smaller parts do not change the result. "Near" says how near the result is to the video, from 1 to 5.
 
@@ -71,7 +71,7 @@ These 3 designs belong in the list above, but they have no build and no score:
 |---|---|---|
 | First screen of a personal website | [2:18](https://youtu.be/AmY3db_Qs94?t=138) | A page that he redesigned, as a picture in his project list: name, three short facts and two outlined buttons on the left, a big portrait on the right, all on black. We left it out by mistake. Only the list row around it is tested. |
 | Six text panels of different length: under each other, in wrapping rows, and in a grid | [2:16](https://youtu.be/l04dDYW-QaI?t=136) | We first took it for a drawing that explains flexbox and grid. But it is a working page with real sentences, and it changes with the window. The finished rows are at 4:39, the grid is at 5:54. |
-| Row of three boxes L, XL and XXL with the widths 1 to 2 to 3 | [1:31](https://youtu.be/xyA-1YBXNB4?t=91) | We first took it for a drawing that explains flexbox. But it is a working example that keeps the ratio when the window changes. The headings above it are tested. |
+| Row of three boxes L, XL and XXL that share the free width 1 to 2 to 3 | [1:31](https://youtu.be/xyA-1YBXNB4?t=91) | We first took it for a drawing that explains flexbox. But it is a working example of its own. When the window gets wider, the boxes grow by 1 to 2 to 3. Their full widths are not exactly 1 to 2 to 3, because each box also has the same padding and border. The headings above it are another example and are tested. |
 
 ## Looked at, but not tested
 
