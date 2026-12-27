@@ -134,4 +134,5 @@ for (const what of ["room", "bookmark"]) {
 }
 await p.close();
 writeFileSync(`${out}/log.json`, JSON.stringify(log, null, 1));
-for (const l of log) console.log(l.ok ?? "", l.step, l.ok ? "" : JSON.stringify(l).slice(0, 300));
+for (const l of log)
+  console.log(l.ok === undefined ? "    " : l.ok ? "yes" : "NO ", l.step, l.ok ? "" : JSON.stringify(l).slice(0, 300));
