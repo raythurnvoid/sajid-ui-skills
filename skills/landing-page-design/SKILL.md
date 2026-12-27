@@ -30,7 +30,7 @@ Do them in this order. He uses the same steps for a light, technical tool and fo
    - Music app about vinyl records, warm: a serif with high contrast ([7:56](https://youtu.be/DBJoepxxQdg?t=476)). The logo, the titles and the big numbers get it. Descriptions and controls stay sans ([7:51](https://youtu.be/DBJoepxxQdg?t=471)).
    - Look at your words in more than one weight before you choose ([1:59](https://youtu.be/DBJoepxxQdg?t=119)).
 2. **Layout: move it off the center** ([2:30](https://youtu.be/DBJoepxxQdg?t=150)). Align logo, headline, text and buttons on one left edge. Do the same with section headings and the text in each card ([2:40](https://youtu.be/DBJoepxxQdg?t=160)). This opens the right side of the hero for step 5 ([8:03](https://youtu.be/DBJoepxxQdg?t=483)).
-3. **Color: grays plus one accent** ([2:45](https://youtu.be/DBJoepxxQdg?t=165)). Go back to gray. Add one color that fits the product, and use it only where it has a job, like the main button. Two colors at most ([3:18](https://youtu.be/DBJoepxxQdg?t=198)). The accent can come from the content, like the cover of the album ([8:12](https://youtu.be/DBJoepxxQdg?t=492)).
+3. **Color: grays plus one accent** ([2:45](https://youtu.be/DBJoepxxQdg?t=165)). Go back to gray. Add one color that fits the product, and use it only where it has a job, like the main button. Two colors at most ([3:18](https://youtu.be/DBJoepxxQdg?t=198)). The accent is for about 5 or 10 percent of the page: buttons, icons and small graphics. Most of the page has the calm main color ([14:21](https://youtu.be/NJGLR5gl6m4?t=861), [14:35](https://youtu.be/NJGLR5gl6m4?t=875)). The accent can come from the content, like the cover of the album ([8:12](https://youtu.be/DBJoepxxQdg?t=492)).
 4. **Content: say something specific** ([3:27](https://youtu.be/DBJoepxxQdg?t=207)). This step does the most work, and most people skip it.
    - Replace each sentence that could be on any page ([3:41](https://youtu.be/DBJoepxxQdg?t=221)).
    - Replace fake logos with something true, for example the formats the tool exports to ([3:56](https://youtu.be/DBJoepxxQdg?t=236)).
@@ -175,6 +175,7 @@ document.querySelector("#street").addEventListener("input", (event) => {
 - Hide the logo. Can you still say which product this page is for?
 - No text could be on the page of another company.
 - Every logo, number, quote and customer name is real, or it is not there.
-- There is one accent color, and it marks what people should click.
+- There is one accent color, and it marks what people should click. It covers about 5 or 10 percent of the page, not half of a section.
+- In each section one thing is bold, one thing is colored and the rest is muted ([3:37](https://youtu.be/OCgt_ESKHk4?t=217)). Big type, filled color and a drawing do not compete.
 - The biggest thing in the hero shows the product doing its job.
 - The last section looks as finished as the first one.
