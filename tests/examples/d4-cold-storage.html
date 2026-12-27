@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Shift overview · Coldline</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-dark: hsl(215 33% 95%);
+      --bg: hsl(215 32% 97.5%);
+      --bg-light: hsl(215 32% 100%);
+      --text: hsl(217 43% 15%);
+      --muted: hsl(216 16% 40%);
+      --line: hsl(215 26% 90%);
+      --edge: hsl(215 22% 82%);
+      --accent: hsl(218 82% 48%);
+      --brand: hsl(218 82% 48%);
+      --ink: hsl(217 43% 16%);
+      --ink-hover: hsl(217 43% 27%);
+      --on-ink: hsl(217 43% 100%);
+      --warning: hsl(20 91% 36%);
+      --alert-line: hsl(23 92% 51%);
+      --success: hsl(162 77% 29%);
+      --mist: color-mix(in hsl, var(--accent) 8%, var(--bg-light));
+      --warm: color-mix(in srgb, var(--alert-line) 12%, var(--bg-light));
+      --track: hsl(216 25% 91%);
+      --shine: hsl(0 0% 100% / .65);
+      --shadow: hsl(218 40% 22% / .1);
+      --shade: hsl(218 40% 22% / .055);
+      --backdrop: hsl(219 48% 8% / .48);
+      --thin: 1px;
+      --shadow-s: inset 0 1px 1px var(--shine), 0 1px 2px var(--shadow), 0 3px 8px var(--shade);
+      --shadow-m: inset 0 1px 1px var(--shine), 0 2px 4px var(--shadow), 0 6px 16px var(--shade);
+      --inset: inset 0 1px 2px var(--shadow), inset 0 -1px 1px var(--shine);
+      --s1: .25rem;
+      --s2: .5rem;
+      --s3: .75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+      --pad: var(--s5);
+      --gap: var(--s5);
+      --gutter: var(--s6);
+      --card-radius: .875rem;
+      --radius: .5rem;
+      --touch: 2.75rem;
+      --ff: Inter, "Segoe UI", system-ui, sans-serif;
+      --body: 400 .875rem/1.4 var(--ff);
+      --small: 500 .75rem/1.4 var(--ff);
+      --heading: 600 1.125rem/1.4 var(--ff);
+      --number: 600 1.5rem/1.2 var(--ff);
+      --lead: 700 2.5rem/1.15 var(--ff);
+      --transition: all .3s ease-in-out;
+    }
+    body { font: var(--body); color: var(--text); background: var(--bg-dark); }
+    button, input { font: inherit; color: inherit; }
+    button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: .15rem solid var(--accent); outline-offset: .15rem; }
+    h1, h2, h3 { font: var(--heading); letter-spacing: -.025em; }
+    strong, th { font-weight: 600; }
+    small, .small { font: var(--small); color: var(--muted); }
+    .muted { color: var(--muted); }
+    .warm { color: var(--warning); }
+    .row { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+    .spread { justify-content: space-between; }
+    .wrap { flex-wrap: wrap; }
+    .icon {
+      width: var(--s5); height: var(--s5); flex: none;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .defs { position: absolute; width: 0; height: 0; }
+    .sr {
+      width: var(--thin); height: var(--thin); overflow: hidden;
+      position: absolute; clip-path: inset(50%); white-space: nowrap;
+    }
+    .shell { max-width: 80rem; width: calc(100% - 2 * var(--gutter)); margin-inline: auto; }
+    .top { background: var(--bg-light); border-bottom: var(--thin) solid var(--line); }
+    .top .shell { min-height: 4.25rem; gap: var(--s4); }
+    .identity, .shift { gap: var(--s5); }
+    .brand { gap: var(--s2); font: var(--heading); font-weight: 700; letter-spacing: -.04em; }
+    .brand .icon { width: var(--s8); height: var(--s8); color: var(--brand); }
+    h1 { font: var(--body); font-weight: 500; letter-spacing: 0; }
+    .identity h1, .manager { padding-left: var(--s5); border-left: var(--thin) solid var(--line); }
+    .clock .icon { width: var(--s4); color: var(--muted); }
+    .manager { gap: var(--s3); }
+    .avatar {
+      display: grid; place-items: center; width: 2.25rem; aspect-ratio: 1;
+      border-radius: 50%; background: var(--mist); color: var(--accent);
+      font: var(--small); font-weight: 700;
+    }
+    .manager small { display: block; }
+    .board {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-areas: "alerts trucks" "rooms tasks" "rooms stats";
+      gap: var(--gap); margin-block: var(--gap);
+    }
+    .card {
+      min-width: 0; border-radius: var(--card-radius);
+      background: var(--bg-light); box-shadow: var(--shadow-s);
+    }
+    .panel-head { padding: var(--pad) var(--pad) var(--s4); gap: var(--s3); }
+    .panel-head h2 { gap: var(--s3); }
+    .panel-head .icon, .stat h2 .icon { color: var(--muted); }
+    .panel-head p { font: var(--small); color: var(--muted); }
+    .panel-head p .icon { width: var(--s4); color: var(--success); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--s2); padding: var(--s2) var(--s4); min-height: var(--touch);
+      border-radius: var(--radius); border: var(--thin) solid var(--edge);
+      background: var(--bg-light); box-shadow: 0 var(--thin) var(--thin) var(--shade);
+      font-weight: 600; transition: var(--transition);
+    }
+    .button .icon, .actions .icon { width: 1.125rem; height: 1.125rem; }
+    .button.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+    .button:active, .call:active { transform: scale(.97); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--s4); }
+    .seen { min-width: 9.5rem; }
+    .seen[aria-pressed="true"] { color: var(--muted); background: var(--bg); box-shadow: none; }
+    .seen[aria-pressed="true"] .icon { color: var(--success); }
+    .alerts {
+      grid-area: alerts; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-m); container-type: inline-size;
+    }
+    .risk {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+      gap: var(--s6); padding: var(--s6); flex: auto;
+    }
+    .risk h2 .icon, .watch h2 .icon { color: var(--alert-line); width: var(--s6); height: var(--s6); }
+    .risk h2 span, .watch h2 span { font: var(--body); color: var(--muted); letter-spacing: 0; }
+    .deadline { margin: var(--s3) 0 var(--s2); gap: var(--s3); font-weight: 600; }
+    .deadline strong { font: var(--lead); letter-spacing: -.055em; }
+    .deadline time {
+      background: var(--warm); color: var(--warning); border-radius: var(--radius);
+      padding: var(--s1) var(--s2); font-variant-numeric: tabular-nums;
+    }
+    .reading { gap: var(--s3); }
+    .separator { color: var(--edge); }
+    .door-note { margin: var(--s1) 0 var(--s5); font-weight: 500; }
+    .door-note .icon, .door .icon { width: var(--s4); height: var(--s4); }
+    .watch {
+      border-top: var(--thin) solid var(--line); background: var(--bg);
+      border-radius: 0 0 var(--card-radius) var(--card-radius);
+      padding: var(--s4) var(--s6); gap: var(--s4);
+    }
+    .watch h2 { font: var(--body); font-weight: 600; letter-spacing: 0; }
+    .watch h2 .warm { color: var(--warning); font: var(--small); font-weight: 600; }
+    .watch p { margin: var(--s1) 0 0 var(--s8); color: var(--muted); font: var(--small); }
+    .watch .actions { margin-left: auto; }
+    .save-note { padding: var(--s3) var(--pad); color: var(--warning); }
+
+    /* The chart spans −22 to −18 °C. Each interval is 15 minutes. */
+    figure { min-width: 0; }
+    figcaption { color: var(--muted); font: var(--small); }
+    figcaption .row { gap: var(--s1); color: var(--warning); }
+    figcaption .icon { width: var(--s4); }
+    .plot {
+      position: relative; height: 7.75rem; margin: var(--s6) var(--s4) var(--s8) 2.25rem;
+      font: var(--small); font-variant-numeric: tabular-nums; color: var(--muted);
+    }
+    .axis { position: absolute; top: var(--y); width: 100%; border-top: var(--thin) solid var(--line); }
+    .axis span { position: absolute; right: calc(100% + var(--s2)); transform: translateY(-55%); }
+    .axis.limit { color: var(--warning); border-top: .1rem dashed var(--alert-line); }
+    .limit b {
+      position: absolute; top: 0; left: var(--s2); transform: translateY(-55%);
+      padding-inline: var(--s1); background: var(--bg-light); font-weight: 600;
+    }
+    .series { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
+    .series stop { stop-color: var(--accent); }
+    .tick { position: absolute; top: calc(100% + var(--s3)); left: var(--x); transform: translateX(-50%); }
+    .point {
+      position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+      width: min(12.5%, var(--touch)); height: var(--touch); display: grid; place-items: center;
+      border-radius: var(--radius); cursor: crosshair;
+    }
+    .point::before {
+      content: ""; width: .5rem; height: .5rem; border-radius: 50%;
+      background: var(--bg-light); border: .125rem solid var(--accent); transition: var(--transition);
+    }
+    .point.latest::before, .point:focus::before {
+      width: .75rem; height: .75rem; background: var(--accent);
+      border-color: var(--bg-light); box-shadow: 0 0 0 var(--s1) var(--mist);
+    }
+    .point::after {
+      content: attr(aria-label); position: absolute; bottom: calc(50% + var(--s3));
+      background: var(--ink); color: var(--on-ink); padding: var(--s1) var(--s2);
+      border-radius: var(--radius); white-space: nowrap; pointer-events: none; opacity: 0;
+      font: var(--small); transition: var(--transition);
+    }
+    .point.early::after { left: 0; }
+    .point.late::after { right: 0; }
+    .point:focus { z-index: 1; }
+    .point:focus::after { opacity: 1; }
+
+    /* Rooms and deliveries */
+    .rooms { grid-area: rooms; }
+    .trucks { grid-area: trucks; }
+    .rooms, .trucks {
+      container-type: inline-size; display: grid; grid-template-rows: auto 1fr;
+      padding-bottom: var(--s2);
+    }
+    table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; text-align: left; }
+    th, td { padding-inline: var(--s2); text-align: left; }
+    tr > :first-child { padding-left: var(--pad); }
+    tr > :last-child { padding-right: var(--pad); }
+    thead th {
+      height: 2rem; background: var(--bg); color: var(--muted); font: var(--small);
+      white-space: nowrap; box-shadow: inset 0 var(--thin) var(--line), inset 0 calc(-1 * var(--thin)) var(--line);
+    }
+    tbody tr { height: 3.375rem; transition: var(--transition); }
+    tbody tr + tr > * { border-top: var(--thin) solid var(--line); }
+    .num { text-align: right; white-space: nowrap; }
+    .center { text-align: center; }
+    .rooms tbody th { width: 31%; }
+    .room-label { gap: var(--s3); }
+    .room-label .icon {
+      width: 2.25rem; height: 2.25rem; padding: var(--s2); background: var(--bg);
+      color: var(--muted); border-radius: var(--radius); stroke-width: 1.65;
+    }
+    .room-label small { display: block; overflow-wrap: anywhere; }
+    .room-limit, .door { color: var(--muted); }
+    .room-temp { font-weight: 600; }
+    .margin { justify-content: flex-end; gap: var(--s3); white-space: nowrap; }
+    .margin span { min-width: 3.25rem; text-align: right; }
+    .warning-row .room-temp, .warning-row .margin, .door.open { color: var(--warning); font-weight: 600; }
+    .door .row { white-space: nowrap; gap: var(--s1); }
+    .call-col { width: var(--touch); }
+    .call {
+      width: var(--touch); aspect-ratio: 1; display: grid; place-items: center;
+      color: var(--muted); border-radius: var(--radius); transition: var(--transition);
+    }
+    .call .icon { width: 1.125rem; height: 1.125rem; }
+    .trucks tbody tr { height: 3.5rem; }
+    .trucks tbody th { font-weight: 600; }
+    .trucks tbody tr:first-child th { color: var(--accent); }
+    .carrier { font-weight: 500; overflow-wrap: anywhere; }
+    .load span { display: inline-block; width: 1.5rem; color: var(--muted); text-align: left; }
+    .load .unit { display: none; }
+    .bay {
+      display: inline-grid; place-items: center; width: var(--s8); height: var(--s8);
+      border-radius: var(--radius); background: var(--bg-dark); font-weight: 700;
+    }
+    .status { color: var(--success); white-space: nowrap; font: var(--small); }
+    .status .icon { width: var(--s4); height: var(--s4); }
+    .status.late { color: var(--warning); }
+    .status .row { gap: var(--s1); }
+    .tasks { grid-area: tasks; display: flex; flex-direction: column; container-type: inline-size; }
+    .count {
+      color: var(--muted); font: var(--small); border-radius: var(--radius);
+      padding: var(--s1) var(--s2); background: var(--bg-dark);
+    }
+    .tasks ul { display: grid; flex: 1; grid-template-rows: repeat(3, 1fr); padding: 0 var(--pad) var(--s2); }
+    .tasks li { min-height: 3.5rem; padding-block: var(--s2); gap: var(--s4); }
+    .tasks li + li { border-top: var(--thin) solid var(--line); }
+    .tasks li p { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+    .tasks li small { gap: var(--s1); margin-top: var(--s1); }
+    .tasks li .icon { width: .875rem; height: .875rem; }
+    .due { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stats {
+      grid-area: stats; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12.5rem,100%),1fr));
+      padding: var(--pad); gap: var(--pad); background: var(--bg);
+    }
+    .stat { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s2); min-width: 0; }
+    .stat h2 { font: var(--body); font-weight: 600; letter-spacing: 0; }
+    .stat h2 .icon { width: 1.125rem; }
+    .value { font: var(--number); letter-spacing: -.04em; }
+    .value span { color: var(--muted); font: var(--body); letter-spacing: 0; }
+    .compare { color: var(--muted); font: var(--small); }
+    .compare strong { color: var(--text); }
+    .compare .icon { width: var(--s4); height: var(--s4); }
+    meter {
+      display: block; width: 100%; height: var(--s2); border: none; border-radius: var(--s2);
+      background: var(--track); box-shadow: var(--inset); overflow: hidden; appearance: none;
+      --fill: var(--accent);
+    }
+    meter::-webkit-meter-bar { background: transparent; border: 0; height: 100%; }
+    meter::-webkit-meter-optimum-value { background: var(--fill); border-radius: var(--s2); }
+    meter::-moz-meter-bar { background: var(--fill); border-radius: var(--s2); }
+    .margin meter { width: 4rem; height: .375rem; }
+    .warning-row meter { --fill: var(--alert-line); }
+    dialog {
+      margin: auto; padding: var(--s6); width: min(26rem, 92vw); border: 0;
+      border-radius: var(--card-radius); background: var(--bg-light); color: var(--text);
+      box-shadow: var(--shadow-m);
+    }
+    dialog::backdrop { background: var(--backdrop); }
+    dialog p { color: var(--muted); margin: var(--s2) 0 var(--s5); }
+    dialog label { font-weight: 600; }
+    dialog input {
+      display: block; padding: var(--s2) var(--s4); min-height: var(--touch); width: 100%;
+      background: var(--bg); border: var(--thin) solid var(--edge); font-size: 1rem;
+      border-radius: var(--radius); margin: var(--s2) 0 var(--s5);
+    }
+    dialog .actions { justify-content: flex-end; }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-dark: hsl(217 33% 7%);
+        --bg: hsl(217 28% 11%);
+        --bg-light: hsl(217 26% 15%);
+        --text: hsl(216 32% 95%);
+        --muted: hsl(216 18% 72%);
+        --line: hsl(215 20% 22%);
+        --edge: hsl(215 19% 34%);
+        --accent: hsl(214 95% 73%);
+        --brand: hsl(214 95% 73%);
+        --ink: hsl(214 40% 94%);
+        --ink-hover: hsl(214 40% 84%);
+        --on-ink: hsl(217 43% 13%);
+        --warning: hsl(30 98% 73%);
+        --alert-line: hsl(28 98% 64%);
+        --success: hsl(162 62% 65%);
+        --track: hsl(217 19% 24%);
+        --shine: hsl(216 30% 95% / .08);
+        --shadow: hsl(218 48% 3% / .3);
+        --shade: hsl(218 48% 3% / .16);
+      }
+    }
+    @media (hover: hover) {
+      .button:hover { color: var(--text); background: var(--bg-dark); border-color: var(--muted); }
+      .button.primary:hover { color: var(--on-ink); background: var(--ink-hover); border-color: var(--ink-hover); }
+      .call:hover { color: var(--accent); background: var(--mist); }
+      tbody tr:hover { background: var(--bg); }
+      .point:hover { z-index: 2; }
+      .point:hover::before { transform: scale(1.35); }
+      .point:hover::after { opacity: 1; }
+      .plot:has(.point:hover) .point:not(:hover)::after { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { :root { --transition: none; } }
+    @media (max-width: 74rem) {
+      :root { --gutter: var(--s5); --gap: var(--s4); }
+      .board {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        grid-template-areas: "alerts alerts" "trucks tasks" "rooms rooms" "stats stats";
+      }
+      .stats { gap: var(--s8); }
+    }
+    @media (max-width: 43rem) {
+      :root { --gutter: var(--s3); --gap: var(--s3); --pad: var(--s4); }
+      .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: "alerts" "trucks" "rooms" "tasks" "stats"; }
+      .top .shell { min-height: 4rem; gap: var(--s2); }
+      .identity h1 { position: absolute; clip-path: inset(50%); width: var(--thin); height: var(--thin); overflow: hidden; padding: 0; }
+      .avatar, .clock .icon { display: none; }
+      .shift { flex-direction: column; gap: var(--s1); align-items: flex-end; }
+      .manager { padding: 0; border: 0; font: var(--small); color: var(--muted); }
+      .manager small { display: inline; }
+      .manager small::before { content: " · "; }
+      .stats { gap: var(--s6); }
+      .panel-head h2 { gap: var(--s2); }
+    }
+    @container (max-width: 42rem) {
+      .risk, .watch { padding: var(--s4); gap: var(--s5); }
+      .actions { gap: var(--s3); }
+      .watch { gap: var(--s3); }
+      .watch .actions { margin: 0; }
+      .margin meter, .room-label .icon { display: none; }
+    }
+    @container (max-width: 38rem) {
+      .risk { grid-template-columns: minmax(0, 1fr); }
+      .risk .actions, .watch .actions { width: 100%; }
+      .actions .button { flex: 1 1 auto; }
+      .watch { flex-direction: column; align-items: stretch; }
+      .plot { height: 6rem; }
+      .deadline { gap: var(--s2); }
+      .door-note { margin-bottom: var(--s4); }
+      .rooms tr > * { padding-inline: var(--s1); }
+      .rooms tr > :first-child { padding-left: var(--pad); }
+      .rooms tr > :last-child { padding-right: var(--s2); }
+      .rooms th, .rooms td { font-size: .75rem; }
+      .rooms .room-temp, .rooms tbody th { font-size: .875rem; }
+      .rooms .door .icon { display: none; }
+    }
+    @container (max-width: 30rem) {
+      .trucks tr {
+        display: grid; grid-template-columns: 2.875rem minmax(0,1fr) 2.25rem 5.75rem;
+        padding-inline: var(--pad); column-gap: var(--s2); align-items: center; height: auto;
+      }
+      .trucks tr > * { padding: 0; height: auto; border: 0; box-shadow: none; background: none; }
+      .trucks thead tr { min-height: var(--s8); background: var(--bg); }
+      .trucks thead th:nth-child(3) { display: none; }
+      .trucks tbody tr { min-height: 3.75rem; grid-template-rows: 1fr 1fr; }
+      .trucks tbody tr + tr { border-top: var(--thin) solid var(--line); }
+      .trucks tbody th { grid-area: 1 / 1 / 3; }
+      .carrier { grid-area: 1 / 2; align-self: end; }
+      .trucks .load { grid-area: 2 / 2; align-self: start; color: var(--muted); font: var(--small); text-align: left; }
+      .load .unit, .load span { display: inline; }
+      .trucks tbody .center { grid-area: 1 / 3 / 3; }
+      .status { grid-area: 1 / 4 / 3; }
+      .trucks .panel-head, .rooms .panel-head { flex-wrap: wrap; }
+      .rooms thead { position: absolute; clip-path: inset(50%); width: var(--thin); overflow: hidden; }
+      .rooms tbody { display: block; }
+      .rooms tr {
+        display: grid; grid-template-columns: minmax(0,1fr) auto var(--touch);
+        gap: var(--s1) var(--s2); height: auto; align-items: center;
+        padding: var(--s3) var(--s2) var(--s3) var(--pad);
+      }
+      .rooms tbody tr + tr { border-top: var(--thin) solid var(--line); }
+      .rooms tbody tr > * { padding: 0; border: none; width: auto; }
+      .rooms tbody th { grid-area: 1 / 1; }
+      .room-temp { grid-area: 1 / 2; }
+      .room-limit { grid-area: 2 / 2; }
+      .room-limit::before { content: "Limit "; }
+      .rooms .door { grid-area: 2 / 1; }
+      .door .row::before { content: "Door"; }
+      .rooms td:last-child { grid-area: 1 / 3 / 3; }
+      .rooms .margin-cell { display: none; }
+      .room-label small { display: inline; }
+      .room-label small::before { content: " · "; }
+    }
+    @container (max-width: 22rem) {
+      .actions .button { padding-inline: var(--s3); min-width: auto; }
+      .watch p { margin-left: 0; }
+      .trucks tr { column-gap: var(--s1); grid-template-columns: 2.5rem minmax(0,1fr) 2rem 5.75rem; }
+      .trucks .carrier { font-size: .8125rem; }
+      .panel-head h2 { font-size: 1rem; }
+    }
+    @container (max-width: 20rem) {
+      .trucks .status .icon { display: none; }
+      .trucks tr { grid-template-columns: 2.5rem minmax(0,1fr) 2rem 4.5rem; }
+      .load .unit { display: none; }
+      .deadline strong { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="brand" viewBox="0 0 32 32">
+        <path fill="currentColor" stroke="none" d="M16 0 30 8v16l-14 8L2 24V8Z"/>
+        <g stroke="var(--bg-light)" stroke-width="1.85">
+          <path id="arm" d="M16 5v22M12.5 7.5 16 11l3.5-3.5M12.5 24.5 16 21l3.5 3.5"/>
+          <use href="#arm" transform="rotate(60 16 16)"/><use href="#arm" transform="rotate(120 16 16)"/>
+        </g>
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
+      <symbol id="warning" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0L22 18a2 2 0 0 1-1.7 3H3.7A2 2 0 0 1 2 18Z"/><path d="M12 9v4m0 3.5v.1" stroke-width="2.4"/></symbol>
+      <symbol id="rise" viewBox="0 0 24 24"><path d="m3 17 6.5-6.5 4 4L21 7m-6 0h6v6"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v3c0 1.2-.9 2.1-2.1 2C10.7 20.2 3.8 13.3 3 5.1A2 2 0 0 1 5 3Z"/></symbol>
+      <symbol id="open" viewBox="0 0 24 24"><path d="M3 21h18M5 21V4h14v17M5 4l9-2v20l-9-1m6-9v1"/></symbol>
+      <symbol id="closed" viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h14v18m-4-9v1"/></symbol>
+      <symbol id="truck" viewBox="0 0 24 24"><path d="M3 17H2V5h12v12H8m6-9h4l4 5v4h-1m-7 0h2m6-4h-8"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></symbol>
+      <symbol id="thermometer" viewBox="0 0 24 24"><path d="M9 12.8V5a3 3 0 0 1 6 0v7.8a5 5 0 1 1-6 0ZM12 17V9m6-4h2m-2 4h1"/><circle cx="12" cy="17" r="1"/></symbol>
+      <symbol id="tasks-icon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 4H5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M8 13l3 3 5-6"/></symbol>
+      <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2"/></symbol>
+      <symbol id="pallet" viewBox="0 0 24 24"><path d="M2 19h20M4 19v2m8-2v2m8-2v2M4 16V4h16v12Zm8-11v5m-2 0h4"/></symbol>
+      <symbol id="energy" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8Z"/></symbol>
+      <symbol id="fish" viewBox="0 0 24 24"><path d="M6 12 2 8v8Zm0 0c4-7 12-7 16 0-4 7-12 7-16 0Zm9-5c-2 3-2 7 0 10"/><circle cx="17.5" cy="11.5" r=".6"/></symbol>
+      <symbol id="cone" viewBox="0 0 24 24"><path d="M7 11 12 22l5-11H7ZM6 7a6 6 0 0 1 12 0 2 2 0 0 1 0 4H6a2 2 0 0 1 0-4Zm3 9 5-5"/></symbol>
+      <symbol id="carrot" viewBox="0 0 24 24"><path d="M3 21c1-5 5-13 8-14a5 5 0 0 1 6 6C16 16 8 20 3 21ZM16 8l5-5m-6 4V2m2 7h5M8 10l2 2m1 4 1 1"/></symbol>
+      <symbol id="milk" viewBox="0 0 24 24"><path d="M7 6V3h10v3l3 4v11H4V10Zm0 0h10l-3 4v11M4 10h10"/></symbol>
+      <symbol id="meat" viewBox="0 0 24 24"><path d="M4 10c3-4 7-7 11-7 7 0 9 10 3 13-3 1-5 0-8 3-6 5-11-3-6-9Z"/><circle cx="15" cy="9" r="2.5"/><path d="m6 14 2-2"/></symbol>
+      <symbol id="apple" viewBox="0 0 24 24"><path d="M12 8c8-5 12 3 6 12-2 3-4 0-6 0s-4 3-6 0C0 11 4 3 12 8Zm0 0c0-3 1-5 5-6-1 3-2 5-5 6Zm0 0-2-5"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="shell row spread">
+      <div class="identity row">
+        <div class="brand row"><svg class="icon" aria-hidden="true"><use href="#brand"/></svg>Coldline</div>
+        <h1>Shift overview</h1>
+      </div>
+      <div class="shift row">
+        <p class="clock row"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Tuesday <strong><time datetime="14:20">14:20</time></strong></p>
+        <div class="manager row">
+          <span class="avatar" aria-hidden="true">PN</span>
+          <div><strong>Priya Nair</strong><small>Shift 2</small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell board">
+    <section class="alerts card" aria-label="Temperature alerts">
+      <div class="risk">
+        <div>
+          <h2 class="row wrap"><svg class="icon" aria-hidden="true"><use href="#warning"/></svg>Room 3 <span>· Frozen vegetables</span></h2>
+          <p class="deadline row wrap"><strong>15 min</strong> to limit <time datetime="14:35" aria-label="Estimated at 14:35">≈ 14:35</time></p>
+          <p class="reading row wrap"><span><strong>−18.6 °C</strong> now</span><span class="separator">/</span><span class="muted">−18 °C limit</span></p>
+          <p class="door-note row warm"><svg class="icon" aria-hidden="true"><use href="#open"/></svg>Door open for 11 min</p>
+          <div class="actions">
+              <button class="button primary" data-call="3"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call Room 3</button>
+              <button class="button seen" data-seen="3" aria-pressed="false" aria-label="Mark Room 3 alarm as seen"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Mark as seen</span></button>
+            </div>
+        </div>
+        <figure aria-label="Room 3 temperatures in degrees Celsius over two hours">
+          <figcaption class="row spread wrap">
+            <span>Last 2 hours</span><span class="row"><svg class="icon" aria-hidden="true"><use href="#rise"/></svg>+0.4 °C every 10 min</span>
+          </figcaption>
+          <div class="plot">
+            <div class="axis limit" style="--y:0%"><span>−18°</span><b>Limit</b></div>
+            <div class="axis" style="--y:25%"><span>−19°</span></div>
+            <div class="axis" style="--y:50%"><span>−20°</span></div>
+            <div class="axis" style="--y:75%"><span>−21°</span></div>
+            <div class="axis" style="--y:100%"><span>−22°</span></div>
+            <svg class="series" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-opacity=".21"/><stop offset="1" stop-opacity=".015"/>
+                </linearGradient>
+              </defs>
+              <polygon points="0,100 0,80 12.5,75 25,77.5 37.5,70 50,57.5 62.5,47.5 75,35 87.5,25 100,15 100,100" fill="url(#area)"/>
+              <polyline points="0,80 12.5,75 25,77.5 37.5,70 50,57.5 62.5,47.5 75,35 87.5,25 100,15" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="tick" style="--x:0%">12:20</span>
+            <button type="button" class="point early" style="--x:0%;--y:80%" aria-label="12:20 · −21.2 °C"></button>
+            <button type="button" class="point early" style="--x:12.5%;--y:75%" aria-label="12:35 · −21.0 °C"></button>
+            <span class="tick" style="--x:25%">12:50</span>
+            <button type="button" class="point" style="--x:25%;--y:77.5%" aria-label="12:50 · −21.1 °C"></button>
+            <button type="button" class="point" style="--x:37.5%;--y:70%" aria-label="13:05 · −20.8 °C"></button>
+            <span class="tick" style="--x:50%">13:20</span>
+            <button type="button" class="point" style="--x:50%;--y:57.5%" aria-label="13:20 · −20.3 °C"></button>
+            <button type="button" class="point" style="--x:62.5%;--y:47.5%" aria-label="13:35 · −19.9 °C"></button>
+            <span class="tick" style="--x:75%">13:50</span>
+            <button type="button" class="point" style="--x:75%;--y:35%" aria-label="13:50 · −19.4 °C"></button>
+            <button type="button" class="point late" style="--x:87.5%;--y:25%" aria-label="14:05 · −19.0 °C"></button>
+            <span class="tick" style="--x:100%">14:20</span>
+            <button type="button" class="point late latest" style="--x:100%;--y:15%" aria-label="14:20 · −18.6 °C"></button>
+          </div>
+        </figure>
+      </div>
+      <div class="watch row spread wrap">
+        <div>
+          <h2 class="row wrap"><svg class="icon" aria-hidden="true"><use href="#warning"/></svg>Room 6 <span>· Fruit</span><span class="warm">0.1 °C below limit</span></h2>
+          <p>6.8 → 7.9 °C in 2 hours · Door closed</p>
+          <p>Time to 8 °C unknown</p>
+        </div>
+        <div class="actions">
+              <button class="button" data-call="6"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call Room 6</button>
+              <button class="button seen" data-seen="6" aria-pressed="false" aria-label="Mark Room 6 alarm as seen"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Mark as seen</span></button>
+            </div>
+      </div>
+      <p class="save-note" role="status" hidden></p>
+    </section>
+
+    <section class="trucks card" aria-labelledby="trucks-title">
+      <div class="panel-head row spread">
+        <h2 class="row" id="trucks-title"><svg class="icon" aria-hidden="true"><use href="#truck"/></svg>Upcoming trucks</h2>
+        <p>Next in 15 min</p>
+      </div>
+      <table aria-labelledby="trucks-title">
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Carrier</th><th scope="col" class="num">Pallets</th><th scope="col" class="center">Door</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><time datetime="14:35">14:35</time></th>
+            <td class="carrier">Nordfisk</td>
+            <td class="num load">18 <span class="unit">pallets </span><span>in</span></td>
+            <td class="center"><span class="bay">B</span></td>
+            <td class="status"><span class="row"><svg class="icon" aria-hidden="true"><use href="#ok"/></svg>On time</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="15:10">15:10</time></th>
+            <td class="carrier">Greenline</td>
+            <td class="num load">24 <span class="unit">pallets </span><span>out</span></td>
+            <td class="center"><span class="bay">A</span></td>
+            <td class="status late"><span class="row"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>20 min late</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="15:45">15:45</time></th>
+            <td class="carrier">Molina Dairy</td>
+            <td class="num load">12 <span class="unit">pallets </span><span>in</span></td>
+            <td class="center"><span class="bay">C</span></td>
+            <td class="status"><span class="row"><svg class="icon" aria-hidden="true"><use href="#ok"/></svg>On time</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="16:30">16:30</time></th>
+            <td class="carrier">FreshMart</td>
+            <td class="num load">30 <span class="unit">pallets </span><span>out</span></td>
+            <td class="center"><span class="bay">A</span></td>
+            <td class="status"><span class="row"><svg class="icon" aria-hidden="true"><use href="#ok"/></svg>On time</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="rooms card" aria-labelledby="rooms-title">
+      <div class="panel-head row spread">
+        <h2 class="row" id="rooms-title"><svg class="icon" aria-hidden="true"><use href="#thermometer"/></svg>Room temperatures</h2>
+        <p class="row"><svg class="icon" aria-hidden="true"><use href="#ok"/></svg>6 of 6 below limit</p>
+      </div>
+      <table aria-labelledby="rooms-title">
+        <thead>
+          <tr>
+            <th scope="col">Room</th>
+            <th scope="col" class="num">Current</th>
+            <th scope="col" class="num">Limit</th>
+            <th scope="col" class="num">Below limit</th>
+            <th scope="col">Door</th>
+            <th scope="col" class="call-col"><span class="sr">Call room</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><div class="room-label row"><svg class="icon" aria-hidden="true"><use href="#fish"/></svg><div>Room 1<small>Frozen fish</small></div></div></th>
+            <td class="room-temp num">−21.4 °C</td>
+            <td class="room-limit num">−18 °C</td>
+            <td class="margin-cell"><div class="margin row"><meter min="0" max="3.4" value="3.4" aria-hidden="true"></meter><span>3.4 °C</span></div></td>
+            <td class="door"><span class="row"><svg class="icon" aria-hidden="true"><use href="#closed"/></svg>Closed</span></td>
+            <td><button class="call" data-call="1" aria-label="Call Room 1" title="Call Room 1"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button></td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="room-label row"><svg class="icon" aria-hidden="true"><use href="#cone"/></svg><div>Room 2<small>Ice cream</small></div></div></th>
+            <td class="room-temp num">−24.8 °C</td>
+            <td class="room-limit num">−22 °C</td>
+            <td class="margin-cell"><div class="margin row"><meter min="0" max="3.4" value="2.8" aria-hidden="true"></meter><span>2.8 °C</span></div></td>
+            <td class="door"><span class="row"><svg class="icon" aria-hidden="true"><use href="#closed"/></svg>Closed</span></td>
+            <td><button class="call" data-call="2" aria-label="Call Room 2" title="Call Room 2"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button></td>
+          </tr>
+          <tr class="warning-row">
+            <th scope="row"><div class="room-label row"><svg class="icon" aria-hidden="true"><use href="#carrot"/></svg><div>Room 3<small>Frozen vegetables</small></div></div></th>
+            <td class="room-temp num">−18.6 °C</td>
+            <td class="room-limit num">−18 °C</td>
+            <td class="margin-cell"><div class="margin row"><meter min="0" max="3.4" value="0.6" aria-hidden="true"></meter><span>0.6 °C</span></div></td>
+            <td class="door open"><span class="row"><svg class="icon" aria-hidden="true"><use href="#open"/></svg>Open · 11 min</span></td>
+            <td><button class="call" data-call="3" aria-label="Call Room 3" title="Call Room 3"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button></td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="room-label row"><svg class="icon" aria-hidden="true"><use href="#milk"/></svg><div>Room 4<small>Dairy</small></div></div></th>
+            <td class="room-temp num">3.1 °C</td>
+            <td class="room-limit num">5 °C</td>
+            <td class="margin-cell"><div class="margin row"><meter min="0" max="3.4" value="1.9" aria-hidden="true"></meter><span>1.9 °C</span></div></td>
+            <td class="door"><span class="row"><svg class="icon" aria-hidden="true"><use href="#closed"/></svg>Closed</span></td>
+            <td><button class="call" data-call="4" aria-label="Call Room 4" title="Call Room 4"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button></td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="room-label row"><svg class="icon" aria-hidden="true"><use href="#meat"/></svg><div>Room 5<small>Meat</small></div></div></th>
+            <td class="room-temp num">1.2 °C</td>
+            <td class="room-limit num">2 °C</td>
+            <td class="margin-cell"><div class="margin row"><meter min="0" max="3.4" value="0.8" aria-hidden="true"></meter><span>0.8 °C</span></div></td>
+            <td class="door"><span class="row"><svg class="icon" aria-hidden="true"><use href="#closed"/></svg>Closed</span></td>
+            <td><button class="call" data-call="5" aria-label="Call Room 5" title="Call Room 5"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button></td>
+          </tr>
+          <tr class="warning-row">
+            <th scope="row"><div class="room-label row"><svg class="icon" aria-hidden="true"><use href="#apple"/></svg><div>Room 6<small>Fruit</small></div></div></th>
+            <td class="room-temp num">7.9 °C</td>
+            <td class="room-limit num">8 °C</td>
+            <td class="margin-cell"><div class="margin row"><meter min="0" max="3.4" value="0.1" aria-hidden="true"></meter><span>0.1 °C</span></div></td>
+            <td class="door"><span class="row"><svg class="icon" aria-hidden="true"><use href="#closed"/></svg>Closed</span></td>
+            <td><button class="call" data-call="6" aria-label="Call Room 6" title="Call Room 6"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tasks card" aria-labelledby="tasks-title">
+      <div class="panel-head row spread">
+        <h2 class="row" id="tasks-title"><svg class="icon" aria-hidden="true"><use href="#tasks-icon"/></svg>Open tasks <span class="count">3</span></h2>
+        <p>Due</p>
+      </div>
+      <ul>
+        <li class="row spread">
+          <p>Check the seal on door 3<small class="row"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>Jonas</small></p>
+          <span class="due warm">14:30</span>
+        </li>
+        <li class="row spread">
+          <p>Defrost fan 2 in Room 5<small class="row"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>Aiko</small></p>
+          <span class="due">16:00</span>
+        </li>
+        <li class="row spread">
+          <p>Count stock in Room 1<small class="row"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>Unassigned</small></p>
+          <span class="due">Today</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="stats card" aria-label="Warehouse use">
+      <div class="stat">
+        <h2 class="row"><svg class="icon" aria-hidden="true"><use href="#pallet"/></svg>Pallet spaces</h2>
+        <p class="value">1,184 <span>of 1,400</span></p>
+        <meter min="0" max="1400" value="1184" aria-label="Pallet spaces used">84.6%</meter>
+        <p class="compare"><strong>216 free</strong> · 84.6% used</p>
+      </div>
+      <div class="stat">
+        <h2 class="row"><svg class="icon" aria-hidden="true"><use href="#energy"/></svg>Energy today</h2>
+        <p class="value">2,310 <span>kWh</span></p>
+        <p class="compare row"><svg class="icon" aria-hidden="true"><use href="#rise"/></svg><strong>7.9% higher</strong> than yesterday</p>
+        <p class="compare">2,140 kWh yesterday at 14:20</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="call-room" aria-labelledby="call-title" aria-describedby="call-help">
+    <form>
+      <h2 id="call-title">Call room</h2>
+      <p id="call-help">Enter the number of someone near this room. Your phone app will open with that number.</p>
+      <label for="number">Phone number</label>
+      <input id="number" type="tel" inputmode="tel" autocomplete="off" required autofocus>
+      <div class="actions">
+        <button class="button" type="button" id="close">Close</button>
+        <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Open dialer</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const callDialog = document.querySelector('#call-room');
+    const phone = document.querySelector('#number');
+    const contacts = new Map();
+    let room;
+
+    for (const button of document.querySelectorAll('[data-call]')) {
+      button.addEventListener('click', () => {
+        room = button.dataset.call;
+        document.querySelector('#call-title').textContent = 'Call Room ' + room;
+        phone.value = contacts.get(room) || '';
+        phone.setCustomValidity('');
+        callDialog.showModal();
+      });
+    }
+    document.querySelector('#close').addEventListener('click', () => callDialog.close());
+    phone.addEventListener('input', () => phone.setCustomValidity(''));
+    callDialog.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      const number = phone.value.replace(/[\s()-]/g, '');
+      if (!/^\+?\d+$/.test(number)) {
+        phone.setCustomValidity('Enter a number using digits and an optional + at the start.');
+        phone.reportValidity();
+        return;
+      }
+      contacts.set(room, phone.value);
+      callDialog.close();
+      window.location.href = 'tel:' + number;
+    });
+
+    for (const button of document.querySelectorAll('[data-seen]')) {
+      const id = button.dataset.seen;
+      const key = 'coldline:tue-1420:priya:room-' + id;
+      function displaySeen(seen) {
+        button.setAttribute('aria-pressed', String(seen));
+        button.querySelector('span').textContent = seen ? 'Seen · Undo' : 'Mark as seen';
+        button.setAttribute('aria-label', seen ? 'Undo seen for Room ' + id : 'Mark Room ' + id + ' alarm as seen');
+      }
+      try {
+        displaySeen(sessionStorage.getItem(key) === 'true');
+      } catch {
+        displaySeen(false);
+      }
+      button.addEventListener('click', () => {
+        const seen = button.getAttribute('aria-pressed') !== 'true';
+        displaySeen(seen);
+        try {
+          sessionStorage.setItem(key, String(seen));
+        } catch {
+          const note = document.querySelector('.save-note');
+          note.hidden = false;
+          note.textContent = 'This browser cannot save alarm changes. They will reset when you reload.';
+        }
+      });
+    }
+
+    for (const point of document.querySelectorAll('.point')) {
+      point.addEventListener('click', () => point.focus({ preventScroll: true }));
+      point.addEventListener('keydown', event => {
+        if (event.key === 'Escape') point.blur();
+      });
+    }
+  </script>
+</body>
+</html>

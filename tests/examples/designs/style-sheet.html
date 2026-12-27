@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style sheet</title>
+<meta name="description" content="Colors, space, text sizes, buttons and links for our landing pages and apps.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+/* ---------- 1. Variables: the style itself ---------- */
+:root {
+  color-scheme: dark;
+
+  /* neutral: one hue, only the lightness makes the layers */
+  --bg-dark: hsl(220 0% 0%);       /* Page */
+  --bg: hsl(220 20% 8%);           /* Card */
+  --bg-light: hsl(220 18% 15%);    /* Raised */
+  --line: hsl(220 14% 30%);
+  --text-muted: hsl(220 12% 70%);  /* Soft text */
+  --text: hsl(220 20% 95%);
+
+  /* brand: yellow leads, blue is second. Light = hover, 10% lighter */
+  --yellow: hsl(43 100% 62%);
+  --yellow-light: hsl(43 100% 72%);
+  --blue: hsl(215 95% 68%);
+  --blue-light: hsl(215 95% 78%);
+  --navy: hsl(215 95% 14%);
+
+  /* space: the name is the size in px */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+
+  --radius: 0.5rem;        /* buttons, swatches */
+  --radius-card: 1rem;     /* cards */
+
+  /* text: weight, width, size / line height, family */
+  --font: "Instrument Sans", system-ui, sans-serif;
+
+  --landing-title: 700 semi-condensed 4rem/1em var(--font);
+  --landing-heading: 700 semi-condensed 3rem/1.2em var(--font);
+  --landing-subheading: 700 semi-condensed 2.25rem/1.2em var(--font);
+  --landing-card-title: 700 semi-condensed 1.5rem/1.6em var(--font);
+  --landing-lead: 400 1.25rem/1.6em var(--font);
+  --landing-text: 400 1rem/1.6em var(--font);
+  --landing-note: 400 0.75rem/2em var(--font);
+
+  --app-title: 700 semi-condensed 2rem/1.2em var(--font);
+  --app-heading: 700 semi-condensed 1.5rem/1.3em var(--font);
+  --app-subheading: 700 semi-condensed 1.25rem/1.4em var(--font);
+  --app-card-title: 700 semi-condensed 1.125rem/1.4em var(--font);
+  --app-lead: 400 1rem/1.5em var(--font);
+  --app-text: 400 0.875rem/1.5em var(--font);
+  --app-note: 400 0.75rem/1.5em var(--font);
+
+  --label: 600 1rem/1.5em var(--font);           /* buttons and links, landing page */
+  --label-small: 600 0.875rem/1.5em var(--font); /* buttons and links, app */
+
+  --transition: all 0.3s ease-in-out;
+}
+
+/* Buttons and links read these. A surface changes only the variables. */
+:root, .on-page {
+  --first-fill: var(--yellow);
+  --first-fill-hover: var(--yellow-light);
+  --first-text: var(--bg-dark);
+  --second-fill: transparent;
+  --second-line: var(--blue);
+  --second-text: var(--blue);
+  --second-fill-hover: var(--blue);
+  --second-text-hover: var(--bg-dark);
+  --first-link: var(--yellow);
+  --first-link-hover: var(--yellow-light);
+  --second-link: var(--blue);
+  --second-link-hover: var(--blue-light);
+  --surface: var(--bg-dark);
+  --surface-line: var(--line);
+  --surface-text: var(--text);
+  --surface-note: var(--text-muted);
+  --focus: var(--text);
+}
+.on-app {
+  --second-fill: var(--navy);
+  --second-line: transparent;
+  --surface: var(--bg);
+  --surface-line: transparent;
+}
+.on-photo {
+  --second-fill: hsl(220 0% 0% / 0.6);
+  --second-line: var(--text);
+  --second-text: var(--text);
+  --second-fill-hover: var(--text);
+  --surface-line: transparent;
+  --surface-note: var(--text);
+}
+.on-yellow {
+  --first-fill: var(--bg-dark);
+  --first-fill-hover: var(--bg-light);
+  --first-text: var(--yellow);
+  --second-line: var(--bg-dark);
+  --second-text: var(--bg-dark);
+  --second-fill-hover: var(--bg-dark);
+  --second-text-hover: var(--yellow);
+  --first-link: var(--bg-dark);
+  --first-link-hover: var(--bg-dark);
+  --second-link: var(--navy);
+  --second-link-hover: var(--bg-dark);
+  --surface: var(--yellow);
+  --surface-line: transparent;
+  --surface-text: var(--bg-dark);
+  --surface-note: var(--bg-dark);
+  --focus: var(--bg-dark);
+}
+
+/* ---------- 2. Global ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: var(--app-text); color: var(--text-muted); background: var(--bg-dark); }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1 { font: var(--app-title); color: var(--text); }
+h2 { font: var(--app-card-title); color: var(--text); }
+strong { font-weight: 600; color: var(--text); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.sprite { position: absolute; width: 0; height: 0; }
+
+/* ---------- 3. Buttons and links ---------- */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: var(--space-12) var(--space-24);
+  border: 1px solid transparent; border-radius: var(--radius);
+  font: var(--label); white-space: nowrap;
+  transition: var(--transition);
+}
+.button:active { scale: 0.98; }
+.button-small { padding: var(--space-8) var(--space-16); font: var(--label-small); }
+
+.button-primary { background: var(--first-fill); color: var(--first-text); }
+.button-secondary { background: var(--second-fill); border-color: var(--second-line); color: var(--second-text); }
+.button-tertiary { background: var(--bg-light); color: var(--text-muted); }
+
+.link {
+  display: inline-flex; align-items: center; gap: var(--space-4);
+  font: var(--label); text-decoration: none; transition: var(--transition);
+}
+.link span { text-decoration: underline; text-underline-offset: 4px; }
+.link svg { width: 1em; height: 1em; transition: var(--transition); }
+.link-small { font: var(--label-small); }
+
+.link-primary { color: var(--first-link); }
+.link-primary span { text-decoration-thickness: 2px; }
+.link-secondary { color: var(--second-link); font-weight: 500; }
+.link-tertiary { color: var(--text-muted); font-weight: 400; }
+.link-tertiary span { text-decoration-color: var(--line); }
+
+/* ---------- 4. Page layout, phone first ---------- */
+#page {
+  max-width: 90rem; margin: 0 auto;
+  padding: var(--space-24) var(--space-16);
+  display: grid; gap: var(--space-32);
+}
+.band, .parts { display: grid; gap: var(--space-32); }
+.band > *, .parts > * { min-width: 0; }
+
+.section { display: flex; flex-direction: column; gap: var(--space-8); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-8); }
+.section-head p { font: var(--app-note); }
+.intro p { margin-top: var(--space-4); max-width: 34rem; }
+
+/* Colors */
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.swatch {
+  width: 100%; height: 4.5rem; padding: var(--space-8);
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  border-radius: var(--radius); background: var(--fill); color: var(--ink, var(--text));
+  box-shadow: inset 0 0 0 1px hsl(220 0% 100% / 0.14);   /* shows the black one on black */
+  text-align: left; transition: var(--transition);
+}
+.swatch-name { font: var(--label-small); }
+.swatch-value { font: var(--app-note); font-variant-numeric: tabular-nums; }
+
+/* Space */
+.steps { display: flex; justify-content: space-between; align-items: flex-end; min-height: 4.5rem; max-width: 24rem; }
+.steps li {
+  min-width: var(--space-16);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
+  font: var(--app-note); font-variant-numeric: tabular-nums;
+}
+.steps i { display: block; width: var(--size); height: var(--size); background: var(--blue); border-radius: 1px; }
+
+/* Text sizes. Phone: name and both sizes in one line, the two samples below */
+.type-head { display: none; }
+.type-list { display: grid; gap: var(--space-24); }
+.type-row { display: grid; grid-template-columns: 1fr auto auto; column-gap: var(--space-16); align-items: baseline; }
+.type-name { grid-area: 1 / 1; color: var(--text-muted); }
+.type-size { font: var(--app-note); font-variant-numeric: tabular-nums; }
+.size-landing { grid-area: 1 / 2; }
+.size-app { grid-area: 1 / 3; }
+.sample { color: var(--text); text-wrap: balance; }
+.sample-landing { grid-area: 2 / 1 / auto / -1; }
+.sample-app { grid-area: 3 / 1 / auto / -1; }
+
+.landing-title { font: var(--landing-title); letter-spacing: -0.02em; }
+.landing-heading { font: var(--landing-heading); letter-spacing: -0.02em; }
+.landing-subheading { font: var(--landing-subheading); letter-spacing: -0.01em; }
+.landing-card-title { font: var(--landing-card-title); }
+.landing-lead { font: var(--landing-lead); }
+.landing-text { font: var(--landing-text); }
+.landing-note { font: var(--landing-note); color: var(--text-muted); }
+.app-title { font: var(--app-title); letter-spacing: -0.01em; }
+.app-heading { font: var(--app-heading); }
+.app-subheading { font: var(--app-subheading); }
+.app-card-title { font: var(--app-card-title); }
+.app-lead { font: var(--app-lead); }
+.app-text { font: var(--app-text); }
+.app-note { font: var(--app-note); color: var(--text-muted); }
+
+/* Example */
+.example-card {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--bg); border-radius: var(--radius-card); overflow: hidden;
+}
+.photo { position: relative; aspect-ratio: 16 / 10; background: var(--navy); }
+.photo svg, .on-photo > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.example-text { padding: var(--space-20); display: flex; flex-direction: column; align-items: flex-start; }
+.example-text h3 { font: var(--landing-subheading); letter-spacing: -0.01em; color: var(--text); }
+.example-text p { font: var(--landing-text); margin: var(--space-8) 0 var(--space-16); }
+
+/* Three levels */
+.levels { display: grid; gap: var(--space-16); }
+.levels li { display: grid; gap: var(--space-8); }
+.level-parts { display: grid; grid-template-columns: 9.25rem 1fr; gap: var(--space-16); align-items: center; }
+.level-parts .link { justify-self: start; }
+
+/* Pairs: the tile is the place where the pair is used */
+.places { flex: 1; display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+.place {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-12);
+  padding: var(--space-16); border-radius: var(--radius-card);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--surface-line);
+}
+.on-photo > svg { z-index: -2; }
+.on-photo::before {   /* dark layer, so the text is readable on every photo */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, hsl(220 0% 0% / 0.8), hsl(220 0% 0% / 0.35));
+}
+.place-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-8); font: var(--app-note); color: var(--surface-note); }
+.place-name strong { font: var(--label-small); color: var(--surface-text); }
+.pair { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
+
+.link-places { display: grid; gap: var(--space-12); }
+.link-places .pair { column-gap: var(--space-24); row-gap: var(--space-8); }
+
+/* ---------- 5. Hover only with a mouse, bigger targets for fingers ---------- */
+@media (hover: hover) {
+  .button-primary:hover { background: var(--first-fill-hover); }
+  .button-secondary:hover { background: var(--second-fill-hover); border-color: var(--second-fill-hover); color: var(--second-text-hover); }
+  .button-tertiary:hover { background: var(--line); color: var(--text); }
+  .link-primary:hover { color: var(--first-link-hover); }
+  .link-primary:hover svg { translate: var(--space-4) 0; }
+  .link-secondary:hover { color: var(--second-link-hover); }
+  .link-tertiary:hover { color: var(--text); }
+  .swatch:hover { box-shadow: inset 0 0 0 2px hsl(220 0% 100% / 0.6); }
+}
+@media (pointer: coarse) {
+  .button { min-height: 2.75rem; }
+  .link { min-height: 2.75rem; }
+}
+
+/* ---------- 6. Wider screens ---------- */
+@media (min-width: 40rem) {
+  #page { padding-inline: var(--space-32); }
+  .band { grid-template-columns: minmax(0, 1fr) 16rem; }
+  .intro { grid-area: 1 / 1; }
+  .space { grid-area: 1 / 2; }
+  .colors { grid-area: 2 / 1 / auto / -1; }
+  .link-places .place { flex-direction: row; align-items: center; }
+}
+
+@media (min-width: 60rem) {
+  .swatches { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "type type" "example levels" "pairs links";
+  }
+  #p1 { grid-area: levels; }
+  #p2 { grid-area: example; }
+  #p3 { grid-area: type; }
+  #p4 { grid-area: pairs; }
+  #p5 { grid-area: links; }
+
+  .photo { aspect-ratio: auto; flex: 1; min-height: 10rem; }
+
+  /* one line for each step: name, landing page, app */
+  .type-head, .type-row {
+    display: grid; column-gap: var(--space-12); align-items: baseline;
+    grid-template-columns: 4.75rem 2.25rem minmax(0, 1.55fr) 2.25rem minmax(0, 1fr);
+  }
+  .type-head strong:first-child { grid-column: 2 / 4; }
+  .type-head strong:last-child { grid-column: 4 / 6; }
+  .type-list { gap: var(--space-4); }
+  .type-name, .size-landing, .size-app, .sample-landing, .sample-app { grid-area: auto; }
+  .where { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* the overview: everything on one screen of 1440 x 900 */
+@media (min-width: 88rem) {
+  #page, .parts { row-gap: var(--space-24); }
+  .band { grid-template-columns: 15rem minmax(0, 1fr) 16rem; }
+  .intro, .space, .colors { grid-area: auto; }
+
+  .parts {
+    grid-template-columns: 16.75rem minmax(0, 1fr) 26.25rem;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "type   type  example"
+      "levels pairs example"
+      "levels pairs links";
+  }
+  .places { grid-template-columns: 1.2fr 1fr; grid-auto-rows: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- The drawn photo and the arrow, used in more than one place -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="hsl(222 75% 8%)"/>
+      <stop offset="0.45" stop-color="hsl(217 70% 26%)"/>
+      <stop offset="0.78" stop-color="hsl(212 50% 50%)"/>
+      <stop offset="1" stop-color="hsl(38 95% 68%)"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="hsl(212 55% 40%)"/>
+      <stop offset="0.35" stop-color="hsl(217 65% 22%)"/>
+      <stop offset="1" stop-color="hsl(222 75% 8%)"/>
+    </linearGradient>
+    <radialGradient id="sun-glow">
+      <stop offset="0" stop-color="hsl(43 100% 75%)" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="hsl(38 100% 65%)" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="hsl(38 100% 60%)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp-glow">
+      <stop offset="0" stop-color="hsl(46 100% 85%)" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="hsl(43 100% 65%)" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="hsl(43 100% 60%)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam-left" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="hsl(46 100% 82%)" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="hsl(46 100% 75%)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="hsl(46 100% 82%)" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="hsl(46 100% 75%)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tower-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="hsl(38 100% 60%)" stop-opacity="0.35"/>
+      <stop offset="0.35" stop-color="hsl(222 60% 10%)" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="hsl(222 70% 8%)" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="hsl(220 40% 16%)"/>
+      <stop offset="1" stop-color="hsl(224 60% 5%)"/>
+    </linearGradient>
+    <clipPath id="tower-shape"><path d="M441 134h34l13 160h-60z"/></clipPath>
+    <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+
+  <symbol id="scene" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="640" height="264" fill="url(#sky)"/>
+    <g fill="hsl(220 60% 92%)">
+      <circle cx="62" cy="66" r="1.3"/><circle cx="128" cy="98" r="1"/><circle cx="204" cy="58" r="1.5"/>
+      <circle cx="268" cy="88" r="1"/><circle cx="338" cy="56" r="1.2"/><circle cx="392" cy="82" r="0.9"/>
+      <circle cx="534" cy="60" r="1.4"/><circle cx="588" cy="100" r="1"/><circle cx="612" cy="54" r="1.1"/>
+    </g>
+
+    <!-- sun and clouds -->
+    <circle cx="186" cy="262" r="210" fill="url(#sun-glow)"/>
+    <g filter="url(#soft)">
+      <ellipse cx="96" cy="196" rx="92" ry="7" fill="hsl(30 80% 66%)" opacity="0.55"/>
+      <ellipse cx="292" cy="212" rx="118" ry="6" fill="hsl(36 90% 70%)" opacity="0.5"/>
+      <ellipse cx="560" cy="188" rx="96" ry="8" fill="hsl(214 45% 58%)" opacity="0.5"/>
+      <ellipse cx="240" cy="168" rx="70" ry="5" fill="hsl(214 45% 62%)" opacity="0.4"/>
+    </g>
+    <circle cx="186" cy="256" r="25" fill="hsl(46 100% 84%)"/>
+
+    <!-- far coast, sea, sun on the water -->
+    <path d="M318 264c40-10 70-9 104-20 46-15 80-10 120-24 36-12 66-10 98-18v62z" fill="hsl(217 45% 24%)"/>
+    <rect y="262" width="640" height="138" fill="url(#sea)"/>
+    <g fill="hsl(43 100% 72%)">
+      <rect x="150" y="265" width="72" height="3" rx="1.5" opacity="0.9"/>
+      <rect x="160" y="273" width="58" height="3" rx="1.5" opacity="0.75"/>
+      <rect x="142" y="282" width="80" height="3" rx="1.5" opacity="0.6"/>
+      <rect x="168" y="293" width="52" height="3" rx="1.5" opacity="0.5"/>
+      <rect x="138" y="305" width="70" height="4" rx="2" opacity="0.4"/>
+      <rect x="164" y="320" width="74" height="4" rx="2" opacity="0.3"/>
+      <rect x="146" y="338" width="60" height="4" rx="2" opacity="0.22"/>
+      <rect x="170" y="358" width="70" height="5" rx="2.5" opacity="0.16"/>
+    </g>
+    <g fill="none" stroke="hsl(213 70% 70%)" stroke-width="1.6" stroke-linecap="round" opacity="0.35">
+      <path d="M22 284q14-4 28 0t28 0M262 278q12-3 24 0t24 0M40 316q18-5 36 0t36 0M272 312q16-4 32 0t32 0M14 350q22-6 44 0t44 0M262 352q20-5 40 0t40 0"/>
+    </g>
+
+    <!-- light of the lamp -->
+    <path d="M458 111 0 14v128z" fill="url(#beam-left)"/>
+    <path d="M458 111 640 78v66z" fill="url(#beam-right)"/>
+
+    <!-- rock -->
+    <path d="M326 400c8-22 22-28 34-48 10-16 28-20 40-38 10-14 24-22 46-24 34-4 60 4 92 0 38-4 66 2 102-6v116z" fill="url(#rock)"/>
+    <path d="M326 400c8-22 22-28 34-48 10-16 28-20 40-38 10-14 24-22 46-24" fill="none" stroke="hsl(38 100% 66%)" stroke-width="2" opacity="0.55"/>
+    <path d="M384 400c10-26 34-30 44-52M470 400c4-30 30-36 38-64M572 400c-2-28 18-40 22-68" fill="none" stroke="hsl(218 40% 26%)" stroke-width="2" opacity="0.6"/>
+
+    <!-- house -->
+    <path d="M506 262h62v30h-62z" fill="hsl(220 25% 40%)"/>
+    <path d="M498 264l16-22h44l18 22z" fill="hsl(222 50% 14%)"/>
+    <path d="M516 271h10v11h-10zM534 271h10v11h-10z" fill="hsl(43 100% 66%)"/>
+
+    <!-- lighthouse -->
+    <g clip-path="url(#tower-shape)">
+      <rect x="426" y="132" width="64" height="164" fill="hsl(40 45% 92%)"/>
+      <rect x="426" y="170" width="64" height="34" fill="hsl(215 80% 42%)"/>
+      <rect x="426" y="240" width="64" height="30" fill="hsl(215 80% 42%)"/>
+      <rect x="426" y="132" width="64" height="164" fill="url(#tower-shade)"/>
+    </g>
+    <path d="M454 148h8v12h-8zM454 216h8v13h-8z" fill="hsl(43 100% 66%)"/>
+    <path d="M451 294v-15a7 7 0 0 1 14 0v15z" fill="hsl(222 60% 10%)"/>
+    <circle cx="458" cy="111" r="52" fill="url(#lamp-glow)"/>
+    <rect x="445" y="96" width="26" height="32" fill="hsl(46 100% 80%)"/>
+    <path d="M445 96v32M454 96v32M462 96v32M471 96v32" stroke="hsl(222 55% 16%)" stroke-width="1.6"/>
+    <path d="M438 98c4-14 12-21 20-23 8 2 16 9 20 23z" fill="hsl(222 55% 14%)"/>
+    <path d="M458 76V64" stroke="hsl(222 55% 14%)" stroke-width="2.5"/>
+    <rect x="432" y="127" width="52" height="7" rx="1.5" fill="hsl(222 55% 14%)"/>
+    <path d="M434 127v-11h48v11M442 116v11M474 116v11" fill="none" stroke="hsl(222 55% 14%)" stroke-width="1.4"/>
+
+    <path d="M296 128q6-6 11 0 5-6 11 0M330 146q5-5 9 0 4-5 9 0" fill="none" stroke="hsl(222 60% 12%)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="arrow" viewBox="0 0 16 16">
+    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<div id="page">
+
+  <div class="band">
+    <header class="intro">
+      <h1>Style sheet</h1>
+      <p>Take every part from here, so our landing pages and our apps look like one family.</p>
+    </header>
+
+    <section class="section colors" aria-labelledby="colors-title">
+      <div class="section-head">
+        <h2 id="colors-title">Colors</h2>
+        <p>Yellow is for the main action, blue for the second one. Press a color to copy its HSL value.</p>
+      </div>
+      <ul class="swatches">
+        <li><button type="button" class="swatch" style="--fill: var(--yellow); --ink: var(--bg-dark)"><span class="swatch-name">Yellow</span><span class="swatch-value" aria-live="polite">43 100 62</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--blue); --ink: var(--bg-dark)"><span class="swatch-name">Blue</span><span class="swatch-value" aria-live="polite">215 95 68</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--navy)"><span class="swatch-name">Navy</span><span class="swatch-value" aria-live="polite">215 95 14</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--bg-dark)"><span class="swatch-name">Page</span><span class="swatch-value" aria-live="polite">220 0 0</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--bg)"><span class="swatch-name">Card</span><span class="swatch-value" aria-live="polite">220 20 8</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--bg-light)"><span class="swatch-name">Raised</span><span class="swatch-value" aria-live="polite">220 18 15</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--line)"><span class="swatch-name">Line</span><span class="swatch-value" aria-live="polite">220 14 30</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--text-muted); --ink: var(--bg-dark)"><span class="swatch-name">Soft text</span><span class="swatch-value" aria-live="polite">220 12 70</span></button></li>
+        <li><button type="button" class="swatch" style="--fill: var(--text); --ink: var(--bg-dark)"><span class="swatch-name">Text</span><span class="swatch-value" aria-live="polite">220 20 95</span></button></li>
+      </ul>
+    </section>
+
+    <section class="section space" aria-labelledby="space-title">
+      <div class="section-head">
+        <h2 id="space-title">Space</h2>
+        <p>Under 16 joins, over 16 splits</p>
+      </div>
+      <ul class="steps">
+        <li><i style="--size: var(--space-4)"></i>4</li>
+        <li><i style="--size: var(--space-8)"></i>8</li>
+        <li><i style="--size: var(--space-12)"></i>12</li>
+        <li><i style="--size: var(--space-16)"></i>16</li>
+        <li><i style="--size: var(--space-20)"></i>20</li>
+        <li><i style="--size: var(--space-24)"></i>24</li>
+        <li><i style="--size: var(--space-32)"></i>32</li>
+        <li><i style="--size: var(--space-48)"></i>48</li>
+      </ul>
+    </section>
+  </div>
+
+  <main class="parts">
+
+    <section class="section" id="p2" aria-labelledby="example-title">
+      <div class="section-head">
+        <h2 id="example-title">Example</h2>
+        <p>Made only with the parts on this page</p>
+      </div>
+      <article class="example-card">
+        <div class="photo">
+          <svg role="img" aria-label="A lighthouse on a rock at sunset, its lamp shines over the sea"><use href="#scene" width="100%" height="100%"/></svg>
+        </div>
+        <div class="example-text">
+          <h3>Sleep in a lighthouse</h3>
+          <p>A round room, a warm lamp and the sea on three sides. The boat leaves at nine.</p>
+          <button type="button" class="button button-primary">Book a night</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="p3" aria-labelledby="type-title">
+      <div class="section-head">
+        <h2 id="type-title">Text sizes</h2>
+        <p>Instrument Sans. The first four are bold and a little narrow, the rest is regular.</p>
+      </div>
+      <div class="type-head" aria-hidden="true"><strong>Landing pages</strong><strong>Apps</strong></div>
+      <ol class="type-list">
+        <li class="type-row">
+          <span class="type-name">Title</span>
+          <span class="type-size size-landing"><span class="where">Landing</span> 64px</span>
+          <span class="sample sample-landing landing-title">Stay a while.</span>
+          <span class="type-size size-app"><span class="where">App</span> 32px</span>
+          <span class="sample sample-app app-title">Stay a while.</span>
+        </li>
+        <li class="type-row">
+          <span class="type-name">Heading</span>
+          <span class="type-size size-landing"><span class="where">Landing</span> 48px</span>
+          <span class="sample sample-landing landing-heading">Wake by the sea.</span>
+          <span class="type-size size-app"><span class="where">App</span> 24px</span>
+          <span class="sample sample-app app-heading">Wake by the sea.</span>
+        </li>
+        <li class="type-row">
+          <span class="type-name">Subheading</span>
+          <span class="type-size size-landing"><span class="where">Landing</span> 36px</span>
+          <span class="sample sample-landing landing-subheading">Every room has a view.</span>
+          <span class="type-size size-app"><span class="where">App</span> 20px</span>
+          <span class="sample sample-app app-subheading">Every room has a view.</span>
+        </li>
+        <li class="type-row">
+          <span class="type-name">Card title</span>
+          <span class="type-size size-landing"><span class="where">Landing</span> 24px</span>
+          <span class="sample sample-landing landing-card-title">The boat leaves at nine.</span>
+          <span class="type-size size-app"><span class="where">App</span> 18px</span>
+          <span class="sample sample-app app-card-title">The boat leaves at nine.</span>
+        </li>
+        <li class="type-row">
+          <span class="type-name">Lead</span>
+          <span class="type-size size-landing"><span class="where">Landing</span> 20px</span>
+          <span class="sample sample-landing landing-lead">Bring a coat for the boat.</span>
+          <span class="type-size size-app"><span class="where">App</span> 16px</span>
+          <span class="sample sample-app app-lead">Bring a coat for the boat.</span>
+        </li>
+        <li class="type-row">
+          <span class="type-name">Text</span>
+          <span class="type-size size-landing"><span class="where">Landing</span> 16px</span>
+          <span class="sample sample-landing landing-text">The key comes by text message.</span>
+          <span class="type-size size-app"><span class="where">App</span> 14px</span>
+          <span class="sample sample-app app-text">The key comes by text message.</span>
+        </li>
+        <li class="type-row">
+          <span class="type-name">Note</span>
+          <span class="type-size size-landing"><span class="where">Landing</span> 12px</span>
+          <span class="sample sample-landing landing-note">Prices are for two people.</span>
+          <span class="type-size size-app"><span class="where">App</span> 12px</span>
+          <span class="sample sample-app app-note">Prices are for two people.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="p1" aria-labelledby="levels-title">
+      <div class="section-head">
+        <h2 id="levels-title">Buttons and links</h2>
+      </div>
+      <ul class="levels">
+        <li>
+          <p><strong>Primary</strong> One on each screen</p>
+          <div class="level-parts">
+            <button type="button" class="button button-primary">Book a stay</button>
+            <a href="#" class="link link-primary"><span>See dates</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </li>
+        <li>
+          <p><strong>Secondary</strong> The other good choice</p>
+          <div class="level-parts">
+            <button type="button" class="button button-secondary">See rooms</button>
+            <a href="#" class="link link-secondary"><span>All stories</span></a>
+          </div>
+        </li>
+        <li>
+          <p><strong>Tertiary</strong> Easy to skip</p>
+          <div class="level-parts">
+            <button type="button" class="button button-tertiary">Not now</button>
+            <a href="#" class="link link-tertiary"><span>Privacy</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="p4" aria-labelledby="pairs-title">
+      <div class="section-head">
+        <h2 id="pairs-title">Button pairs</h2>
+        <p>The main button always comes first</p>
+      </div>
+      <ul class="places">
+        <li class="place on-page">
+          <p class="place-name"><strong>Landing page</strong> large, second has a line</p>
+          <div class="pair">
+            <button type="button" class="button button-primary">Book a stay</button>
+            <button type="button" class="button button-secondary">See rooms</button>
+          </div>
+        </li>
+        <li class="place on-app">
+          <p class="place-name"><strong>App form</strong> small, second is navy</p>
+          <div class="pair">
+            <button type="button" class="button button-small button-primary">Save changes</button>
+            <button type="button" class="button button-small button-secondary">Cancel</button>
+          </div>
+        </li>
+        <li class="place on-photo">
+          <svg aria-hidden="true"><use href="#scene" width="100%" height="100%"/></svg>
+          <p class="place-name"><strong>On a photo</strong> second gets a dark fill</p>
+          <div class="pair">
+            <button type="button" class="button button-primary">Watch film</button>
+            <button type="button" class="button button-secondary">Share</button>
+          </div>
+        </li>
+        <li class="place on-yellow">
+          <p class="place-name"><strong>Yellow band</strong> black takes the lead</p>
+          <div class="pair">
+            <button type="button" class="button button-primary">Join now</button>
+            <button type="button" class="button button-secondary">Ask us</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="p5" aria-labelledby="links-title">
+      <div class="section-head">
+        <h2 id="links-title">Link pairs</h2>
+        <p>Underlined, only the main one has an arrow</p>
+      </div>
+      <ul class="link-places">
+        <li class="place on-page">
+          <p class="place-name"><strong>Landing page</strong></p>
+          <div class="pair">
+            <a href="#" class="link link-primary"><span>Read the story</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#" class="link link-secondary"><span>All stories</span></a>
+          </div>
+        </li>
+        <li class="place on-app">
+          <p class="place-name"><strong>App list</strong></p>
+          <div class="pair">
+            <a href="#" class="link link-small link-primary"><span>Change date</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#" class="link link-small link-secondary"><span>See receipt</span></a>
+          </div>
+        </li>
+        <li class="place on-yellow">
+          <p class="place-name"><strong>Yellow band</strong></p>
+          <div class="pair">
+            <a href="#" class="link link-primary"><span>Compare rooms</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#" class="link link-secondary"><span>Ask us</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// Press a color: copy it as CSS, and say so on the color itself
+document.querySelectorAll(".swatch").forEach((swatch) => {
+  const label = swatch.querySelector(".swatch-value");
+  const value = label.textContent;
+  const [hue, saturation, lightness] = value.split(" ");
+  let timer;
+  swatch.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(`hsl(${hue} ${saturation}% ${lightness}%)`);
+      label.textContent = "Copied";
+    } catch {
+      label.textContent = "Not copied";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = value; }, 1500);
+  });
+});
+
+// The links are only samples, so they do not jump to the top
+document.querySelectorAll('a[href="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => event.preventDefault());
+});
+</script>
+</body>
+</html>

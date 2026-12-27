@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b79cff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11V9.500A3.500 3.500 0 0 1 7.500 6H20M17 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H4M7 21l-3-3 3-3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* Layers: a lighter one is closer to the user */
+  --bg-dark: oklch(0.13 0.012 280);    /* page */
+  --bg: oklch(0.18 0.014 280);         /* sidebar, list, details */
+  --bg-hover: oklch(0.21 0.015 280);
+  --bg-light: oklch(0.24 0.016 280);   /* selected row, bill card */
+  --bg-top: oklch(0.31 0.018 280);     /* gray bars, tiles, message */
+  --line: oklch(0.27 0.016 280);
+  --line-strong: oklch(0.56 0.02 280); /* empty mark */
+  --text: oklch(0.96 0.005 280);
+  --text-muted: oklch(0.76 0.012 280);
+
+  /* Blue: what you can press. Purple: done, or the app is working. */
+  --primary: oklch(0.72 0.15 255);
+  --primary-hover: oklch(0.79 0.12 255);
+  --on-primary: oklch(0.16 0.03 255);
+  --second: oklch(0.76 0.14 300);
+  --second-soft: oklch(0.31 0.08 300);
+  --danger: oklch(0.78 0.12 30);
+  --danger-soft: oklch(0.32 0.07 30);
+
+  --ff: "Inter", system-ui, sans-serif;
+  --number: 700 2.25rem/1.2 var(--ff);
+  --number-small: 600 1.5rem/1.2 var(--ff);
+  --h1: 700 1.125rem/1.4 var(--ff);
+  --h2: 600 1rem/1.4 var(--ff);
+  --p: 400 1rem/1.4 var(--ff);
+  --p2: 400 0.875rem/1.4 var(--ff);
+  --p2-strong: 600 0.875rem/1.4 var(--ff);
+
+  --shadow-s: inset 0 1px 1px #ffffff1f, 0 1px 2px #00000050, 0 2px 4px #00000030;
+  --shadow-l: inset 0 1px 1px #ffffff33, 0 4px 6px #00000060, 0 12px 32px #00000080;
+
+  --radius: 0.5rem;
+  --radius-card: 1rem;
+  --transition: all 0.3s ease-in-out;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font: var(--p); color: var(--text); background: var(--bg-dark); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprite { position: absolute; width: 0; height: 0; }
+.icon {
+  flex: none; width: 1.25rem; height: 1.25rem;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- Page: three columns, each one scrolls alone ---------- */
+.app {
+  display: grid; height: 100dvh;
+  grid-template-columns: 16rem minmax(0, 1fr) 26rem;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* ---------- Side menu ---------- */
+.sidebar { display: flex; flex-direction: column; gap: 2rem; padding: 2rem 1rem; background: var(--bg); overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 0.75rem; padding-left: 0.5rem; font: var(--h1); }
+.brand-mark { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius); color: var(--second); background: var(--second-soft); }
+.pages { display: grid; gap: 0.25rem; }
+.page-link {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border-radius: var(--radius);
+  color: var(--text-muted); transition: var(--transition);
+}
+.page-link[aria-current] { color: var(--text); font: var(--h2); background: var(--bg-light); box-shadow: var(--shadow-s); }
+.accounts-title { padding: 0 0.75rem; margin-bottom: 0.5rem; font: var(--p2-strong); color: var(--text); }
+.account {
+  display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.75rem; border-radius: var(--radius);
+  font: var(--p2); color: var(--text-muted); transition: var(--transition);
+}
+.account-value { color: var(--text); font-variant-numeric: tabular-nums; }
+.account-value.is-open { color: var(--text-muted); }
+
+/* ---------- Middle column ---------- */
+.middle { position: relative; min-width: 0; }
+.middle-scroll { height: 100%; padding: 2rem; overflow-y: auto; }
+.middle-scroll > * { max-width: 60rem; margin-inline: auto; }
+.has-toast .middle-scroll { padding-bottom: 9rem; }
+
+.middle-head { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; margin-bottom: 1.5rem; }
+.middle-head h1 { flex: 1; font: var(--h1); }
+.middle-head h1 span { margin-left: 0.5rem; font: var(--p); color: var(--text-muted); }
+.fresh { font: var(--p2); color: var(--text-muted); text-align: right; }
+.icon-button {
+  display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius);
+  color: var(--text-muted); transition: var(--transition);
+}
+.middle-head .icon-button { background: var(--bg); }
+
+/* The two sums */
+.sums { display: flex; align-items: flex-end; gap: 3rem; margin-bottom: 1.5rem; padding-left: 1rem; }
+.sum-label, .sum-note { font: var(--p2); color: var(--text-muted); }
+.sum-value { font: var(--number-small); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.is-left .sum-value { font: var(--number); color: var(--text); }
+
+/* The list. The gray rows use the same grid, so nothing moves when the bills come. */
+.list { padding: 0.5rem; border-radius: var(--radius-card); background: var(--bg); }
+.row {
+  position: relative; display: grid; align-items: center; column-gap: 1rem;
+  grid-template: "date tile name amount mark" auto "date tile sub amount mark" auto / 3.5rem 2.5rem minmax(0, 1fr) auto 2.75rem;
+  padding: 0.75rem 0.5rem 0.75rem 1rem; border-radius: var(--radius); transition: var(--transition);
+}
+.row.is-selected { background: var(--bg-light); }
+.row-date { grid-area: date; font: var(--p2); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.row .tile { grid-area: tile; }
+.row-name { grid-area: name; font: 500 1rem/1.4 var(--ff); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+a.row-name::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* the whole row opens the bill */
+a.row-name:focus-visible { outline: none; }
+a.row-name:focus-visible::after { outline: 2px solid var(--primary); outline-offset: -2px; }
+.row-sub { grid-area: sub; min-width: 0; font: var(--p2); color: var(--text-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.row-amount { grid-area: amount; font: 500 1rem/1.4 var(--ff); text-align: right; font-variant-numeric: tabular-nums; }
+.is-paid .row-name, .is-paid .row-amount { color: var(--text-muted); }
+
+.tile { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius); color: var(--text); background: var(--bg-top); }
+.is-paid .tile { color: var(--text-muted); background: var(--bg-light); }
+
+.warn { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--danger); font-weight: 500; }
+.warn .icon { width: 1rem; height: 1rem; stroke-width: 2; }
+
+/* The round mark: empty, or filled with a check */
+.mark { grid-area: mark; position: relative; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.check { width: 1.75rem; height: 1.75rem; fill: none; stroke-width: 2; }
+.check circle { stroke: var(--line-strong); transition: var(--transition); }
+.check path {
+  stroke: var(--second); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.3s ease-in-out, opacity 0.1s;
+}
+.is-paid .check circle { fill: var(--second-soft); stroke: var(--second-soft); }
+.is-paid .check path { stroke-dashoffset: 0; opacity: 1; }
+.is-back .mark { animation: shake 0.4s ease-in-out; }
+
+/* ---------- Details ---------- */
+.detail { padding: 2rem 1.5rem; background: var(--bg); overflow-y: auto; }
+.detail-title { display: flex; align-items: center; min-height: 2.5rem; margin-bottom: 1.5rem; font: var(--h2); }
+.bill-card { display: grid; padding: 1.25rem; border-radius: var(--radius-card); background: var(--bg-light); box-shadow: var(--shadow-s); }
+.bill-head { display: flex; align-items: center; gap: 0.75rem; }
+.bill-head > div { min-width: 0; }
+.bill-name { font: var(--h1); overflow-wrap: anywhere; }
+.bill-category, .bill-note { font: var(--p2); color: var(--text-muted); }
+.bill-amount { margin: 1.25rem 0; font: var(--number-small); font-variant-numeric: tabular-nums; }
+.bill-note { margin-top: 0.75rem; text-align: center; }
+.facts { margin: 1.5rem 0; }
+.facts > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--text-muted); }
+.facts dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+.same-title { margin-bottom: 0.5rem; font: var(--p2-strong); }
+.same-row {
+  display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 0.5rem; margin-inline: -0.5rem; padding: 0.5rem;
+  border-radius: var(--radius); font: var(--p2); color: var(--text-muted); transition: var(--transition);
+}
+.same-name { color: var(--text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.same-amount { font-variant-numeric: tabular-nums; }
+.same-none { font: var(--p2); color: var(--text-muted); }
+
+/* ---------- Buttons ---------- */
+.button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem;
+  padding: 0.5rem 1.25rem; border-radius: var(--radius); font: var(--h2); white-space: nowrap;
+  background: var(--bg-top); box-shadow: var(--shadow-s); transition: var(--transition);
+}
+.button.is-primary { color: var(--on-primary); background: var(--primary); }
+/* Busy: the label keeps the width, the spinner lies on top */
+.button.is-busy { cursor: default; }
+.button.is-busy .button-label { visibility: hidden; }
+.button .spinner { position: absolute; width: 1.25rem; height: 1.25rem; border-color: oklch(0.16 0.03 255 / 0.3); border-top-color: var(--on-primary); }
+
+/* ---------- Waiting ---------- */
+.spinner {
+  display: block; width: 2rem; height: 2rem; border: 3px solid var(--second-soft); border-top-color: var(--second);
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+
+/* Bills on their way, look not known: one small sign in the middle column */
+.wait { display: grid; justify-items: center; gap: 1rem; padding-top: min(22vh, 12rem); text-align: center; animation: appear 0.3s ease-in-out; }
+.wait-more { display: grid; justify-items: center; gap: 1rem; color: var(--text-muted); }
+.detail-wait { display: grid; justify-items: center; gap: 1rem; padding-top: min(22vh, 12rem); font: var(--p2); color: var(--text-muted); text-align: center; text-wrap: balance; animation: appear 0.3s ease-in-out; }
+.detail-wait .tile { color: var(--text-muted); background: var(--bg-light); }
+
+/* First sync */
+.sync { padding: 2rem; border-radius: var(--radius-card); background: var(--bg); }
+.sync h2 { font: var(--h1); }
+.sync-text { margin-top: 0.5rem; color: var(--text-muted); }
+.sync-now { margin: 1.5rem 0 0.75rem; }
+.sync-now strong { font-weight: 600; }
+.sync-now span { color: var(--text-muted); }
+.sync progress {
+  appearance: none; display: block; width: 100%; height: 0.75rem; border: 0; border-radius: 99px; overflow: hidden;
+  background: var(--bg-dark); box-shadow: inset 0 1px 2px #00000080, inset 0 -1px 1px #ffffff1a;
+}
+.sync progress::-webkit-progress-bar { background: transparent; }
+.sync progress::-webkit-progress-value { background: var(--second); border-radius: 99px; }
+.sync progress::-moz-progress-bar { background: var(--second); border-radius: 99px; }
+.sync-list { margin-top: 1.5rem; }
+.sync-row { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; border-top: 1px solid var(--line); color: var(--text-muted); }
+.sync-row .spinner { width: 1.75rem; height: 1.75rem; }
+.sync-row.is-now { color: var(--text); font-weight: 600; }
+.sync-row.is-paid .sync-name { color: var(--text); }
+.sync-state { margin-left: auto; font: var(--p2); }
+.is-now .sync-state { font: var(--p2-strong); }
+
+/* Bills on their way, look known: gray bars in the real rows */
+.bar { display: inline-block; max-width: 100%; height: 0.75em; border-radius: 0.25rem; vertical-align: middle; background: var(--bg-top); }
+.bar, .is-bar { animation: appear 0.3s ease-in-out 0.1s backwards, pulse 1.8s ease-in-out 0.4s infinite; }
+.is-bar { background: var(--bg-light); box-shadow: none; }
+.bill-card .is-bar, .bill-card .bar { background: var(--bg-top); }
+.mark .bar { width: 1.75rem; height: 1.75rem; border-radius: 50%; }
+
+/* Newer bills on their way: the old ones stay, a bit weaker */
+.data { transition: opacity 0.3s ease-in-out, filter 0.3s ease-in-out; }
+.is-refreshing .data { opacity: 0.7; filter: saturate(0.2); }
+.is-refreshing #refresh { color: var(--second); cursor: default; }
+.is-refreshing #refresh .icon { animation: spin 1s linear infinite; }
+
+/* ---------- Message after a failed save ---------- */
+.toast-place { position: absolute; z-index: 4; left: 2rem; right: 2rem; bottom: 1.5rem; }
+.toast {
+  display: flex; align-items: center; gap: 1rem; max-width: 46rem; margin: 0 auto; padding: 1rem;
+  border-radius: var(--radius-card); background: var(--bg-top); box-shadow: var(--shadow-l); animation: rise 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.toast-icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--radius); color: var(--danger); background: var(--danger-soft); }
+.toast-text { flex: 1; min-width: 0; }
+.toast-title { font: var(--h2); overflow-wrap: anywhere; }
+.toast-body { margin-top: 0.25rem; font: var(--p2); color: oklch(0.84 0.01 280); }
+.toast-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes shake { 0%, 100% { translate: 0; } 25%, 75% { translate: -4px; } 50% { translate: 4px; } }
+
+@media (hover: hover) {
+  .page-link:hover, .account:hover { color: var(--text); background: var(--bg-hover); }
+  .page-link[aria-current]:hover { background: var(--bg-light); }
+  .row:has(a):hover:not(.is-selected) { background: var(--bg-hover); }
+  .same-row:hover { background: var(--bg-hover); }
+  .mark:hover .check circle { stroke: var(--second); }
+  .icon-button:hover { color: var(--text); background: var(--bg-light); }
+  .toast .icon-button:hover { background: var(--bg-light); }
+  .button:hover { background: oklch(0.36 0.018 280); }
+  .button.is-primary:hover { background: var(--primary-hover); }
+}
+
+/* Less motion: the spinner only gets lighter and darker */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important;
+    transition-duration: 0.01ms !important; transition-delay: 0s !important;
+  }
+  .spinner, .is-refreshing #refresh .icon { animation: pulse 2s ease-in-out infinite !important; }
+}
+
+/* Tablet: the details go below the list */
+@media (max-width: 75rem) {
+  .app { height: auto; min-height: 100dvh; grid-template-columns: 14rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .sidebar { position: sticky; top: 0; grid-row: 1 / span 2; height: 100dvh; }
+  .middle-scroll { height: auto; overflow: visible; }
+  .has-toast .middle-scroll { padding-bottom: 2rem; }
+  .has-toast .detail { padding-bottom: 9rem; }
+  .detail { grid-column: 2; overflow: visible; }
+  .detail > * { max-width: 60rem; margin-inline: auto; }
+  .wait { min-height: 50vh; align-content: start; }
+  .detail-wait { padding-top: 0; }
+  .toast-place { position: fixed; left: 16rem; }
+}
+
+/* Phone: the pages move into a bar with icons at the bottom */
+@media (max-width: 48rem) {
+  .app { display: block; padding-bottom: 4rem; }
+  .sidebar { position: fixed; z-index: 5; inset: auto 0 0; height: 4rem; padding: 0.5rem; box-shadow: 0 -1px 0 var(--line); }
+  .brand, .accounts, .page-name { display: none; }
+  .pages { display: flex; justify-content: space-between; }
+  .page-link { justify-content: center; width: 3rem; height: 3rem; padding: 0; }
+  .middle-scroll, .has-toast .middle-scroll { padding: 1rem; }
+  .middle-head h1 span { display: block; margin-left: 0; font: var(--p2); }
+  .sums { gap: 2rem; padding-left: 0.5rem; }
+  .list { padding: 0.25rem; }
+  .row {
+    column-gap: 0.5rem; padding: 0.75rem 0.25rem 0.75rem 0.5rem;
+    grid-template: "name name amount mark" auto "date sub amount mark" auto / auto minmax(0, 1fr) auto 2.75rem;
+  }
+  .row .tile { display: none; }
+  .detail { padding: 1.5rem 1rem; }
+  .sync { padding: 1.25rem; }
+  .toast-place { left: 1rem; right: 1rem; bottom: 5rem; }
+  .toast { flex-wrap: wrap; }
+  .toast-actions { width: 100%; }
+  .toast-actions .button { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z"/></symbol>
+  <symbol id="i-transactions" viewBox="0 0 24 24"><path d="M7 20V4M3.500 7.500 7 4l3.500 3.500M17 4v16M13.500 16.500 17 20l3.500-3.500"/></symbol>
+  <symbol id="i-accounts" viewBox="0 0 24 24"><path d="M3.500 9.500 12 4l8.500 5.500zM5.500 10v7.500M10 10v7.500M14 10v7.500M18.500 10v7.500M3.500 20h17"/></symbol>
+  <symbol id="i-investments" viewBox="0 0 24 24"><path d="m3.500 17 6-6 4 4 7-8M15.500 7h5v5"/></symbol>
+  <symbol id="i-categories" viewBox="0 0 24 24"><path d="M4 4h7.500l8.500 8.500-7.500 7.500L4 11.500zM8 8h.01"/></symbol>
+  <symbol id="i-recurring" viewBox="0 0 24 24"><path d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H20M17 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H4M7 21l-3-3 3-3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.9 5M20 5v6h-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.500 5.500l4 4M14.500 14.500l4 4M18.500 5.500l-4 4M9.500 14.500l-4 4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.500a4 4 0 0 1-.5-8A6 6 0 0 1 18 10.600a4 4 0 0 1-.5 7.900z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c3 2.500 3.500 5.500 3.500 8.500s-.5 6-3.500 8.500c-3-2.500-3.500-5.500-3.500-8.500s.5-6 3.500-8.500z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9.700h4M4 14.300h4M16 9.700h4M16 14.300h4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.500h12V21l-3-2-3 2-3-2-3 2zM9.500 8.500h5M9.500 12.500h5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4.500M12 17.300v.1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div id="page" class="app">
+
+  <aside class="sidebar" aria-label="Menu">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-recurring"/></svg></span>
+      Recurring
+    </div>
+    <nav class="pages" aria-label="Pages">
+      <a class="page-link" href="#" aria-label="Dashboard"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="page-name">Dashboard</span></a>
+      <a class="page-link" href="#" aria-label="Transactions"><svg class="icon" aria-hidden="true"><use href="#i-transactions"/></svg><span class="page-name">Transactions</span></a>
+      <a class="page-link" href="#" aria-label="Accounts"><svg class="icon" aria-hidden="true"><use href="#i-accounts"/></svg><span class="page-name">Accounts</span></a>
+      <a class="page-link" href="#" aria-label="Investments"><svg class="icon" aria-hidden="true"><use href="#i-investments"/></svg><span class="page-name">Investments</span></a>
+      <a class="page-link" href="#" aria-label="Categories"><svg class="icon" aria-hidden="true"><use href="#i-categories"/></svg><span class="page-name">Categories</span></a>
+      <a class="page-link" href="#" aria-label="Recurring" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-recurring"/></svg><span class="page-name">Recurring</span></a>
+    </nav>
+    <section class="accounts">
+      <h2 class="accounts-title">Your accounts</h2>
+      <ul id="accounts" role="list"></ul>
+    </section>
+  </aside>
+
+  <main id="p1" class="middle">
+    <div class="middle-scroll">
+      <header class="middle-head">
+        <h1>Recurring <span>December</span></h1>
+        <p class="fresh" id="fresh"></p>
+        <button class="icon-button" id="refresh" type="button" aria-label="Get the newest bills" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+      </header>
+      <div id="view"></div>
+    </div>
+    <div class="toast-place" role="alert">
+      <div id="p2" class="toast" hidden>
+        <span class="toast-icon"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg></span>
+        <div class="toast-text">
+          <p class="toast-title" id="toast-title"></p>
+          <p class="toast-body" id="toast-body"></p>
+        </div>
+        <div class="toast-actions">
+          <button class="button is-primary" id="toast-retry" type="button"><span class="button-label">Try again</span></button>
+          <button class="icon-button" id="toast-close" type="button" aria-label="Close this message"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="detail" id="bill" aria-labelledby="detail-title">
+    <h2 class="detail-title" id="detail-title">Bill details</h2>
+    <div id="detail-body"></div>
+  </section>
+
+  <p class="sr-only" id="say" role="status"></p>
+</div>
+
+<script>
+const accounts = [
+  { name: "Oak Checking", balance: 4179 },
+  { name: "Roth IRA", balance: 13566 },
+  { name: "Meme Stocks", balance: 69 },
+  { name: "Student Loan", balance: 27450 },
+  { name: "Cash", balance: 288 },
+];
+
+const serverBills = [
+  { id: "rent", day: 1, name: "Rent Payment", category: "Housing", amount: 1350, paid: true, icon: "home" },
+  { id: "claude", day: 3, name: "Claude Pro", category: "Software", amount: 20, paid: true, icon: "spark" },
+  { id: "music", day: 5, name: "Music Premium", category: "Fun", amount: 11.99, paid: true, icon: "music" },
+  { id: "power", day: 9, name: "Electricity Bill", category: "Utilities", amount: 67, paid: true, icon: "bolt" },
+  { id: "cloud", day: 15, name: "Cloud Free Tier", category: "Software", amount: 312.48, paid: false, icon: "cloud", rowId: "p3" },
+  { id: "domain", day: 20, name: "nextbigidea.dev Renewal", category: "Software", amount: 12, paid: false, icon: "globe" },
+  { id: "films", day: 28, name: "Films Standard", category: "Fun", amount: 17.99, paid: false, icon: "film" },
+];
+
+// Widths of the gray bars: name, category, amount
+const grayRows = [[11, 7, 8], [9, 7, 5], [12, 3, 5], [12, 7, 5], [13, 7, 6], [20, 7, 5], [12, 3, 5]];
+
+// The waiting pages stay open, so you can look at them.
+// Add &done=300 to the address and the answer comes after 300ms.
+const params = new URLSearchParams(location.search);
+const state = params.get("state");
+const done = params.has("done") ? Number(params.get("done")) : null;
+
+let bills = null;              // null: still on the way. []: the server said zero.
+let selected = null;           // id of the open bill
+let synced = accounts.length;
+let failure = null;            // the save that the message talks about
+const saving = new Set();      // ids of the bills that are being saved
+
+const $ = (id) => document.getElementById(id);
+const page = $("page"), view = $("view"), detail = $("detail-body");
+
+const wait = (ms) => new Promise((resolve) => { if (ms !== null) setTimeout(resolve, ms); });
+const money = (value) => value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+const dollars = (value) => money(Math.round(value)).replace(".00", "");
+const billCount = (n) => (n === 0 ? "No bills" : n === 1 ? "1 bill" : `${n} bills`);
+const total = (list) => list.reduce((sum, bill) => sum + bill.amount, 0);
+const say = (text) => { $("say").textContent = text; };
+
+const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const check = `<svg class="check" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path pathLength="1" d="M9 14.500 12.500 18 19 10.500"/></svg>`;
+const bar = (width) => `<span class="bar" style="width:${width}ch"></span>`;
+
+/* ---------- Side menu ---------- */
+
+function showAccounts() {
+  $("accounts").innerHTML = accounts.map((account, i) => {
+    const text = i < synced ? dollars(account.balance) : i === synced ? "Syncing…" : "Waiting";
+    return `<li><a class="account" href="#"><span>${account.name}</span><span class="account-value ${i < synced ? "" : "is-open"}">${text}</span></a></li>`;
+  }).join("");
+}
+
+/* ---------- List of bills. Without bills it draws the gray rows. ---------- */
+
+function sums() {
+  if (!bills) return { left: bar(4), leftNote: bar(5), paid: bar(5), paidNote: bar(5) };
+  const open = bills.filter((bill) => !bill.paid);
+  const paid = bills.filter((bill) => bill.paid);
+  return { left: dollars(total(open)), leftNote: billCount(open.length), paid: dollars(total(paid)), paidNote: billCount(paid.length) };
+}
+
+function grayRow([name, category, amount]) {
+  return `<li class="row" aria-hidden="true">
+    <span class="row-date">${bar(5)}</span>
+    <span class="tile is-bar"></span>
+    <span class="row-name">${bar(name)}</span>
+    <span class="row-sub">${bar(category)}</span>
+    <span class="row-amount">${bar(amount)}</span>
+    <span class="mark"><span class="bar"></span></span>
+  </li>`;
+}
+
+const warning = (text) => `<span class="warn">${icon("warn")}${text}</span>`;
+const subLine = (bill) => (bill.failed ? warning("Not saved") : bill.category);
+const markLabel = (bill) => (bill.paid ? `${bill.name} is paid. Mark as not paid` : `Mark ${bill.name} as paid`);
+
+function billRow(bill) {
+  return `<li class="row ${bill.paid ? "is-paid" : ""} ${bill.id === selected ? "is-selected" : ""}" data-row="${bill.id}" ${bill.rowId ? `id="${bill.rowId}"` : ""}>
+    <span class="row-date">Dec ${bill.day}</span>
+    <span class="tile">${icon(bill.icon)}</span>
+    <a class="row-name" href="#bill" data-open="${bill.id}" title="${bill.name}">${bill.name}</a>
+    <span class="row-sub">${subLine(bill)}</span>
+    <span class="row-amount">${money(bill.amount)}</span>
+    <button class="mark" type="button" data-mark="${bill.id}" aria-label="${markLabel(bill)}">${check}</button>
+  </li>`;
+}
+
+function showList() {
+  const sum = sums();
+  view.setAttribute("aria-busy", String(!bills));
+  view.innerHTML = `
+    <section class="sums" aria-label="Sums for December">
+      <div class="is-left"><p class="sum-label">Left to pay</p><p class="sum-value data" data-sum="left">${sum.left}</p><p class="sum-note data" data-sum="leftNote">${sum.leftNote}</p></div>
+      <div><p class="sum-label">Paid</p><p class="sum-value data" data-sum="paid">${sum.paid}</p><p class="sum-note data" data-sum="paidNote">${sum.paidNote}</p></div>
+    </section>
+    <ul class="list data" role="list">${bills ? bills.map(billRow).join("") : grayRows.map(grayRow).join("")}</ul>`;
+}
+
+/* ---------- Details of one bill ---------- */
+
+function showDetail() {
+  const bill = bills && bills.find((one) => one.id === selected);
+  const others = bill ? bills.filter((one) => one.category === bill.category && one !== bill) : [];
+  const hadFocus = document.activeElement?.closest("#detail-body [data-mark]");
+  const facts = [
+    ["Due", bill && `Dec ${bill.day}`, 5],
+    ["Repeats", "Every month", 0],
+    ["Status", bill && (bill.paid ? "Paid" : "Not paid"), 7],
+    ["Part of all December bills", bill && `${Math.round((bill.amount / total(bills)) * 100)}%`, 3],
+  ];
+
+  detail.innerHTML = `
+    <div class="bill-card">
+      <div class="bill-head">
+        <span class="tile ${bill ? "" : "is-bar"}">${bill ? icon(bill.icon) : ""}</span>
+        <div>
+          <h3 class="bill-name">${bill ? bill.name : bar(14)}</h3>
+          <p class="bill-category">${bill ? bill.category : bar(8)}</p>
+        </div>
+      </div>
+      <p class="bill-amount data">${bill ? money(bill.amount) : bar(7)}</p>
+      ${bill
+        ? `<button class="button ${bill.paid ? "" : "is-primary"}" type="button" data-mark="${bill.id}">${bill.paid ? "Mark as not paid" : "Mark as paid"}</button>`
+        : `<span class="button is-bar"></span>`}
+      <p class="bill-note">${bill && bill.failed ? warning("Not saved. Our server didn't answer.") : "Only a note for you. No money moves."}</p>
+    </div>
+    <dl class="facts">${facts.map(([label, value, width]) => `<div><dt>${label}</dt><dd class="data">${value || bar(width)}</dd></div>`).join("")}</dl>
+    <h3 class="same-title">Same category in December</h3>
+    <div class="data">${
+      !bill ? [12, 18].map((width) => `<div class="same-row"><span>${bar(5)}</span><span>${bar(width)}</span><span>${bar(5)}</span></div>`).join("")
+      : others.length ? others.map((one) => `<a class="same-row" href="#bill" data-open="${one.id}"><span>Dec ${one.day}</span><span class="same-name">${one.name}</span><span class="same-amount">${money(one.amount)}</span></a>`).join("")
+      : `<p class="same-none">No other ${bill.category} bills.</p>`
+    }</div>`;
+
+  if (hadFocus) detail.querySelector("[data-mark]").focus();
+}
+
+function openBill(id) {
+  selected = id;
+  view.querySelectorAll("[data-row]").forEach((row) => row.classList.toggle("is-selected", row.dataset.row === id));
+  showDetail();
+}
+
+// After a change: update the row in place, so the check can draw itself and the focus stays
+function updateBill(bill) {
+  const row = view.querySelector(`[data-row="${bill.id}"]`);
+  row.classList.toggle("is-paid", bill.paid);
+  row.classList.toggle("is-back", Boolean(bill.failed));
+  row.querySelector(".row-sub").innerHTML = subLine(bill);
+  row.querySelector(".mark").setAttribute("aria-label", markLabel(bill));
+  Object.entries(sums()).forEach(([key, text]) => { view.querySelector(`[data-sum="${key}"]`).textContent = text; });
+  showDetail();
+}
+
+/* ---------- The moments in which people wait ---------- */
+
+// Nothing in the first 500ms. After that the spinner stays for at least 200ms, so it never blinks.
+async function withSpinner(request, show) {
+  let shownAt = 0;
+  const timer = setTimeout(() => { shownAt = Date.now(); show(); }, 500);
+  await request;
+  clearTimeout(timer);
+  if (shownAt) await wait(Math.max(0, 200 - (Date.now() - shownAt)));
+}
+
+function showDetailWait(text) {
+  detail.innerHTML = `<div class="detail-wait"><span class="tile">${icon("receipt")}</span><p>${text}</p></div>`;
+}
+
+async function openStart() {
+  view.setAttribute("aria-busy", "true");
+  const slow = setTimeout(() => {
+    view.querySelector(".wait-more").hidden = false;
+    say("This takes longer than usual.");
+  }, 8000);
+
+  await withSpinner(wait(done), () => {
+    view.innerHTML = `<div class="wait">
+      <span class="spinner"></span>
+      <p>Loading your bills…</p>
+      <div class="wait-more" hidden><p>This takes longer than usual.</p><button class="button" type="button" id="start-again">Try again</button></div>
+    </div>`;
+    showDetailWait("The next bill to pay opens here.");
+    say("Loading your bills…");
+  });
+
+  clearTimeout(slow);
+  if (!bills) showReady();
+}
+
+function showSync() {
+  const now = accounts[synced].name;
+  const rows = accounts.map((account, i) => {
+    if (i < synced) return `<li class="sync-row is-paid">${check}<span class="sync-name">${account.name}</span><span class="sync-state">Done</span></li>`;
+    if (i === synced) return `<li class="sync-row is-now"><span class="spinner"></span><span class="sync-name">${account.name}</span><span class="sync-state">Syncing now</span></li>`;
+    return `<li class="sync-row">${check}<span class="sync-name">${account.name}</span><span class="sync-state">Waiting</span></li>`;
+  });
+  view.setAttribute("aria-busy", "true");
+  view.innerHTML = `<section class="sync" aria-labelledby="sync-title">
+    <h2 id="sync-title">Syncing your accounts</h2>
+    <p class="sync-text">This takes up to a minute. Your bills show up here when it is done.</p>
+    <p class="sync-now"><strong>${synced} of ${accounts.length} done.</strong> <span>Now syncing ${now}</span></p>
+    <progress value="${synced}" max="${accounts.length}" aria-label="Accounts that are done"></progress>
+    <ul class="sync-list" role="list">${rows.join("")}</ul>
+  </section>`;
+  say(`Syncing your accounts. ${synced} of ${accounts.length} done. Now syncing ${now}.`);
+  showAccounts();
+}
+
+async function openSync() {
+  showDetailWait("The next bill to pay opens here when the sync is done.");
+  for (synced = 2; synced < accounts.length; synced++) {
+    showSync();
+    await wait(done);
+  }
+  showAccounts();
+  showReady();
+}
+
+async function openLoad() {
+  showList();
+  showDetail();
+  say("Loading your bills…");
+  await wait(done);
+  showReady();
+}
+
+function showReady() {
+  bills = serverBills.map((bill) => ({ ...bill }));
+  selected = bills.find((bill) => !bill.paid).id;
+  showList();
+  showDetail();
+  $("refresh").hidden = false;
+  showTime();
+  say("Your bills are here.");
+}
+
+function showTime() {
+  $("fresh").textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+}
+
+async function refresh(ms) {
+  if (page.classList.contains("is-refreshing")) return;
+  page.classList.add("is-refreshing");
+  $("refresh").setAttribute("aria-disabled", "true");
+  $("fresh").textContent = "Getting the newest bills…";
+  say("Getting the newest bills…");
+  await wait(ms);
+  page.classList.remove("is-refreshing");
+  $("refresh").removeAttribute("aria-disabled");
+  showTime();
+  say("Your bills are up to date.");
+}
+
+/* ---------- Mark as paid ---------- */
+
+// In this version the server needs a second and then always fails
+async function sendToServer() {
+  await wait(1000);
+  throw new Error("The server didn't answer");
+}
+
+// Show the result at once and save in the background. If it fails, undo it and say so.
+async function setPaid(bill, paid) {
+  if (saving.has(bill.id)) return;   // three clicks, one request
+  saving.add(bill.id);
+  hideMessage();
+  bill.paid = paid;
+  bill.failed = false;
+  updateBill(bill);
+  say(`${bill.name} is marked as ${paid ? "paid" : "not paid"}.`);
+  try {
+    await sendToServer();
+  } catch {
+    bill.paid = !paid;
+    bill.failed = true;
+    updateBill(bill);
+    failure = { bill, paid };
+    showMessage(`Our server didn't answer, so the bill is back to ${paid ? "not paid" : "paid"}. This one's on us.`);
+  }
+  saving.delete(bill.id);
+}
+
+// The second try is not shown as done before the server says yes. The button shows the wait.
+async function tryAgain() {
+  const current = failure;
+  if (!current || saving.has(current.bill.id)) return;
+  const { bill, paid } = current;
+  const button = $("toast-retry");
+  saving.add(bill.id);
+  button.classList.add("is-busy");
+  button.setAttribute("aria-disabled", "true");
+  button.insertAdjacentHTML("beforeend", `<span class="spinner"></span>`);
+  say("Trying again…");
+  try {
+    await sendToServer();
+    bill.paid = paid;
+    bill.failed = false;
+    updateBill(bill);
+    if (failure === current) hideMessage();
+  } catch {
+    if (failure === current) showMessage(`Still no answer from our server. The bill stays ${paid ? "not paid" : "paid"}. Wait a minute, then try again.`);
+  }
+  button.querySelector(".spinner").remove();
+  button.classList.remove("is-busy");
+  button.removeAttribute("aria-disabled");
+  saving.delete(bill.id);
+}
+
+function showMessage(text) {
+  $("toast-title").textContent = `Couldn't mark ${failure.bill.name} as ${failure.paid ? "paid" : "not paid"}`;
+  $("toast-body").textContent = text;
+  $("p2").hidden = false;
+  page.classList.add("has-toast");
+}
+
+function hideMessage() {
+  failure = null;
+  $("p2").hidden = true;
+  page.classList.remove("has-toast");
+}
+
+function closeMessage() {
+  const id = failure.bill.id;
+  const hadFocus = $("p2").contains(document.activeElement);
+  hideMessage();
+  if (hadFocus) view.querySelector(`[data-mark="${id}"]`).focus();
+}
+
+/* ---------- Clicks ---------- */
+
+document.addEventListener("click", (event) => {
+  const mark = event.target.closest("[data-mark]");
+  const open = event.target.closest("[data-open]");
+  if (mark) {
+    const bill = bills.find((one) => one.id === mark.dataset.mark);
+    setPaid(bill, !bill.paid);
+  } else if (open) {
+    openBill(open.dataset.open);
+  } else if (event.target.closest(".sidebar a")) {
+    event.preventDefault();          // the other pages are not built
+  } else if (event.target.closest("#start-again")) {
+    view.querySelector(".wait-more").hidden = true;
+    openStart();
+  }
+});
+$("refresh").addEventListener("click", () => refresh(1500));
+$("toast-retry").addEventListener("click", tryAgain);
+$("toast-close").addEventListener("click", closeMessage);
+document.addEventListener("keydown", (event) => { if (event.key === "Escape" && failure) closeMessage(); });
+
+/* ---------- Open the page ---------- */
+
+showAccounts();
+if (state === "start") openStart();
+else if (state === "sync") openSync();
+else if (state === "load") openLoad();
+else {
+  showReady();
+  if (state === "refresh") refresh(done);
+}
+</script>
+</body>
+</html>

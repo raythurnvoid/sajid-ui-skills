@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Things to press</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ffc93d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+  /* Registered, so the browser can move these values smoothly */
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --s { syntax: "<number>"; inherits: false; initial-value: 1; }
+  @property --x { syntax: "<percentage>"; inherits: true; initial-value: -30%; }
+
+  :root {
+    color-scheme: dark;
+
+    /* one warm hue, only the lightness changes */
+    --bg-dark: hsl(40 12% 4%);      /* page */
+    --bg: hsl(40 9% 9%);            /* tiles */
+    --bg-light: hsl(40 8% 18%);     /* buttons */
+    --bg-lighter: hsl(40 8% 24%);   /* button on hover */
+    --side: hsl(40 14% 5%);         /* lower side of a dark button */
+    --border: hsl(40 9% 34%);
+    --border-muted: hsl(40 9% 20%);
+    --text: hsl(45 30% 94%);
+    --text-muted: hsl(42 10% 71%);
+
+    --accent-raw: 44 100% 62%;      /* also used for the see-through glows */
+    --accent: hsl(var(--accent-raw));
+    --accent-hover: hsl(44 100% 70%);
+    --accent-side: hsl(38 85% 36%);
+    --on-accent: hsl(38 60% 9%);
+
+    --font: "Archivo", system-ui, sans-serif;
+    --type-title: 800 2.25rem/1.1 var(--font);
+    --type-text: 400 1rem/1.6 var(--font);
+    --type-label: 600 1rem/1.4 var(--font);
+    --type-small: 500 0.875rem/1.4 var(--font);
+    --type-tiny: 600 0.8125rem/1.2 var(--font);
+
+    --radius: 1.5rem;
+
+    --hover: 0.3s ease-in-out;
+    --press: 0.16s ease-out;
+    --smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
+
+    --shadow-tile:
+      inset 0 1px 1px hsl(45 60% 90% / 0.1),
+      0 2px 4px hsl(40 30% 2% / 0.5),
+      0 12px 24px hsl(40 30% 2% / 0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: var(--type-text); color: var(--text); background: var(--bg-dark); overflow-x: clip; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  ul { list-style: none; }
+  svg { display: block; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+
+  .icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------- Layout, phone first ---------- */
+
+  .page { min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; justify-items: center; padding: 1rem; }
+  .board { width: 100%; max-width: 28rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+
+  .tile {
+    container-type: inline-size;   /* sizes in cqi follow the width of the tile */
+    position: relative; overflow: hidden;
+    display: grid; place-items: center;
+    width: 100%;
+    border-radius: var(--radius);
+    background: linear-gradient(0deg, var(--bg), hsl(40 9% 12%));
+    box-shadow: var(--shadow-tile);
+  }
+  .tile > * { grid-area: 1 / 1; }
+
+  .sos-tile { aspect-ratio: 1; }
+  .like-tile { aspect-ratio: 4 / 3; }
+  .shine-tile { min-height: 12rem; }
+  .film { aspect-ratio: 2 / 3; }
+
+  /* ---------- One physical button for all three tiles ----------
+     Up: the lower side is visible. Down: the button sinks onto it.
+     Move + side is always 0.25rem, so the foot never moves. */
+
+  .key {
+    position: relative;
+    translate: 0 -0.25rem;
+    background-color: var(--bg-light);
+    background-image: linear-gradient(0deg, transparent, hsl(45 60% 90% / 0.07));
+    box-shadow:
+      inset 0 1px 1px hsl(45 60% 90% / 0.25),
+      0 0.5rem 0 var(--side),
+      0 1rem 1.25rem hsl(40 30% 2% / 0.5);
+    transition: translate var(--press), box-shadow var(--press), background-color var(--hover);
+  }
+  .key.is-down {
+    translate: 0 0.125rem;
+    box-shadow:
+      inset 0 1px 1px hsl(45 60% 90% / 0.25),
+      0 0.125rem 0 var(--side),
+      0 0.375rem 0.75rem hsl(40 30% 2% / 0.5);
+  }
+  .key:active {
+    translate: 0 0.25rem;
+    box-shadow:
+      inset 0 1px 1px hsl(45 60% 90% / 0.15),
+      0 0 0 var(--side),
+      0 0.125rem 0.25rem hsl(40 30% 2% / 0.5);
+  }
+
+  /* ---------- 911 ---------- */
+
+  .sos-tile { background: radial-gradient(circle, hsl(var(--accent-raw) /0.09), transparent 55%), linear-gradient(0deg, var(--bg), hsl(40 9% 12%)); }
+
+  /* the round socket, pushed into the tile */
+  .sos-dial {
+    position: relative; isolation: isolate;
+    display: grid; place-items: center;
+    width: 40cqi; aspect-ratio: 1; border-radius: 50%;
+    background: hsl(40 14% 5%);
+    box-shadow: inset 0 3px 6px hsl(40 30% 2% / 0.9), inset 0 -1px 1px hsl(45 60% 90% / 0.12);
+  }
+
+  .sos-dial > * { grid-area: 1 / 1; }
+
+  /* a wave leaves the button and carries the choices out */
+  .sos-dial::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid var(--accent); opacity: 0;
+  }
+  .sos-dial.is-open::before { animation: wave 0.8s ease-out; }
+  @keyframes wave {
+    from { transform: scale(0.9); opacity: 0.7; }
+    to { transform: scale(2.3); opacity: 0; }
+  }
+
+  /* the line on which the choices stand */
+  .sos-dial::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 66cqi; aspect-ratio: 1; border-radius: 50%;
+    border: 1px solid var(--border-muted);
+    transform: translate(-50%, -50%) scale(0.6); opacity: 0;
+    transition: transform 0.35s var(--smooth), opacity 0.2s ease-in;
+  }
+  .sos-dial.is-open::after {
+    transform: translate(-50%, -50%) scale(1); opacity: 1;
+    transition: transform 0.65s var(--overshoot), opacity 0.4s ease-out;
+  }
+
+  .sos {
+    --side: var(--accent-side);
+    z-index: 2;
+    display: grid; place-items: center;
+    width: 34cqi; aspect-ratio: 1; border-radius: 50%;
+    color: var(--on-accent);
+    background-color: var(--accent);
+    background-image: radial-gradient(circle at 50% 15%, hsl(48 100% 88% / 0.6), transparent 60%);
+  }
+  .sos > * { grid-area: 1 / 1; }
+  .sos-number {
+    font: 800 11cqi/1 var(--font); font-stretch: 112%; letter-spacing: -0.02em;
+    transition: translate 0.4s var(--overshoot);
+  }
+  .sos-close {
+    font: var(--type-tiny);
+    translate: 0 9cqi; opacity: 0;
+    transition: translate 0.4s var(--overshoot), opacity 0.2s ease-in-out;
+  }
+  .is-open .sos-number { translate: 0 -2.5cqi; }
+  .is-open .sos-close { translate: 0 6.5cqi; opacity: 1; }
+
+  /* Every choice starts under the button. It turns around it while it moves out. */
+  .sos-choice {
+    --a: calc(var(--at) - 80deg);
+    --r: 0px;
+    --s: 0.5;
+    position: absolute; z-index: 1;
+    left: 50%; top: 50%; margin: -12.5cqi 0 0 -12.5cqi;
+    width: 25cqi; aspect-ratio: 1; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem;
+    font: var(--type-tiny);
+    background-color: var(--bg-light);
+    background-image: linear-gradient(0deg, transparent, hsl(45 60% 90% / 0.07));
+    box-shadow: inset 0 1px 1px hsl(45 60% 90% / 0.25), 0 2px 4px hsl(40 30% 2% / 0.5), 0 6px 12px hsl(40 30% 2% / 0.4);
+    transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1)) scale(var(--s));
+    opacity: 0; visibility: hidden;
+    transition:
+      --a 0.35s var(--smooth), --r 0.35s var(--smooth), --s 0.35s var(--smooth),
+      opacity 0.2s ease-in 0.12s, visibility 0s 0.35s,
+      background-color var(--hover), color var(--hover);
+  }
+  .is-open .sos-choice {
+    --a: var(--at);
+    --r: 33cqi;
+    --s: 1;
+    opacity: 1; visibility: visible;
+    transition:
+      --a 0.65s var(--overshoot) var(--wait), --r 0.65s var(--overshoot) var(--wait), --s 0.65s var(--overshoot) var(--wait),
+      opacity 0.2s ease-out var(--wait), visibility 0s,
+      background-color var(--hover), color var(--hover);
+  }
+  .sos-choice .icon { width: 8cqi; height: 8cqi; }
+  .sos-choice:active { background-color: var(--bg-lighter); }
+  .sos-choice[aria-pressed="true"] { background-color: var(--accent); color: var(--on-accent); }
+
+  /* ---------- Like ---------- */
+
+  .like-glow {
+    position: absolute; grid-area: auto;
+    left: 50%; top: 50%; margin: -48cqi 0 0 -48cqi;
+    width: 96cqi; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(closest-side, hsl(var(--accent-raw) /0.3), transparent);
+    opacity: 0; scale: 0.6; pointer-events: none;
+    transition: opacity 0.4s ease-in-out, scale 0.4s var(--smooth);
+  }
+  .is-liked .like-glow { opacity: 1; scale: 1; transition: opacity 0.4s ease-out 0.18s, scale 0.7s var(--overshoot) 0.18s; }
+
+  .like {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 48cqi; aspect-ratio: 1; border-radius: 11cqi;
+    color: var(--text-muted);
+    transition: translate var(--press), box-shadow var(--press), background-color var(--hover), color var(--hover);
+  }
+  .is-liked .like { color: var(--text); }
+
+  .like-art { width: 34cqi; height: 34cqi; margin: -8cqi 0 -4cqi; overflow: visible; }
+  .heart, .heart-fill { transform-box: fill-box; transform-origin: center; }
+  .heart-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; transition: stroke var(--hover); }
+  .heart-fill { fill: var(--accent); transform: scale(0); transition: transform 0.3s var(--smooth); }
+  .is-liked .heart-line { stroke: var(--accent); }
+  .is-liked .heart-fill { transform: scale(1); transition: transform 0.35s var(--smooth) 0.12s; }
+
+  .is-liked .heart { animation: heart-jump 0.7s ease-in-out; }
+  .is-unliked .heart { animation: heart-drop 0.35s ease-in-out; }
+  @keyframes heart-jump {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); filter: drop-shadow(0 0 0 hsl(var(--accent-raw) /0)); }
+    25% { transform: translateY(5%) rotate(5deg) scale(0.88); }
+    50% { transform: translateY(-14%) rotate(-5deg) scale(1.2); filter: drop-shadow(0 0 3px hsl(var(--accent-raw) /0.9)); }
+    78% { transform: translateY(2%) rotate(1deg) scale(0.97); }
+  }
+  @keyframes heart-drop {
+    0%, 100% { transform: scale(1); }
+    45% { transform: translateY(3%) scale(0.88); }
+  }
+
+  /* short lines shoot out when the heart is at its highest point */
+  .rays { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .is-liked .rays { animation: rays 0.5s ease-out 0.28s; }
+  @keyframes rays {
+    0% { stroke-dashoffset: 1; opacity: 1; }
+    90% { opacity: 1; }
+    100% { stroke-dashoffset: -1; opacity: 0; }
+  }
+
+  .like-label { display: grid; overflow: hidden; font: var(--type-label); text-align: center; }
+  .like-label > * { grid-area: 1 / 1; transition: translate 0.4s var(--smooth); }
+  .like-label > :last-child { translate: 0 110%; }
+  .is-liked .like-label > :first-child { translate: 0 -110%; }
+  .is-liked .like-label > :last-child { translate: 0 0; }
+
+  /* ---------- Shiny button ----------
+     --x is the place of the light. The face, the edge, the text and the
+     floor all read it, so one light passes over all of them. */
+
+  .shine {
+    border: 1.5px solid transparent; border-radius: 1.25rem;
+    background:
+      linear-gradient(110deg,
+        transparent calc(var(--x) - 20%),
+        hsl(var(--accent-raw) /0.14) calc(var(--x) - 8%),
+        hsl(46 100% 76% / 0.45) var(--x),
+        hsl(var(--accent-raw) /0.14) calc(var(--x) + 8%),
+        transparent calc(var(--x) + 20%)) padding-box,
+      linear-gradient(0deg, hsl(40 8% 13%), hsl(40 8% 20%)) padding-box,
+      linear-gradient(110deg, transparent calc(var(--x) - 25%), hsl(46 100% 72%) var(--x), transparent calc(var(--x) + 25%)) border-box,
+      linear-gradient(0deg, var(--border-muted), var(--border)) border-box;
+    transition: translate var(--press), box-shadow var(--press), --x 0.9s var(--smooth);
+  }
+  .shine-label {
+    display: block; padding: 1.5rem 3.5rem;
+    font: 650 1.375rem/1.2 var(--font); white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(110deg,
+      hsl(45 25% 84%) calc(var(--x) - 16%),
+      hsl(48 100% 96%) var(--x),
+      hsl(45 25% 84%) calc(var(--x) + 16%));
+    -webkit-background-clip: text; background-clip: text;
+  }
+  /* the light on the floor under the button */
+  .shine::after {
+    content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 0.75rem); height: 2rem;
+    background: radial-gradient(4.5rem 1rem at var(--x) 50%, hsl(var(--accent-raw) /0.4), transparent);
+    pointer-events: none;
+  }
+  .shine:focus-visible { --x: 130%; }
+  .shine.is-running { animation: run 0.9s var(--smooth); }   /* click and touch */
+  @keyframes run { from { --x: -30%; } to { --x: 130%; } }
+
+  /* ---------- Film card ---------- */
+
+  .film { --pad: 1.5rem; position: relative; width: 100%; perspective: 1400px; }
+  .film-inner {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--turn, 0deg));
+    transition: transform 1s var(--overshoot);
+  }
+  .film-front, .film-back {
+    position: absolute; inset: 0; overflow: hidden;
+    border-radius: var(--radius);
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    box-shadow: var(--shadow-tile);
+  }
+  .film-flip { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border-radius: var(--radius); }
+
+  .film-chip {
+    position: absolute; right: var(--pad); bottom: var(--pad);
+    display: grid; place-items: center;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background-color: hsl(40 12% 8% / 0.85); color: var(--text);
+    box-shadow: 0 0 0 1px hsl(45 30% 94% / 0.35);
+    transition: background-color var(--hover), color var(--hover), box-shadow var(--hover);
+  }
+  .film-chip .icon { width: 1.5rem; height: 1.5rem; }
+
+  .poster { width: 100%; height: 100%; }
+  .poster-title { font-family: var(--font); font-weight: 900; font-stretch: 62%; fill: var(--text); }
+  .ink { fill: hsl(36 20% 6%); }
+  .ink-line { fill: none; stroke: hsl(36 20% 6%); stroke-linecap: round; }
+
+  .film-back {
+    transform: rotateY(180deg);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+    padding: var(--pad);
+    background:
+      radial-gradient(120% 60% at 100% 0, hsl(var(--accent-raw) /0.13), transparent),
+      linear-gradient(0deg, var(--bg), hsl(40 9% 15%));
+  }
+  .film-head { display: grid; gap: 0.5rem; }
+  .film-head h2 { font: var(--type-title); font-stretch: 80%; }
+  .film-meta, .film-votes { font: var(--type-small); color: var(--text-muted); }
+  .film-score { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .film-number { font: 800 4.5rem/1 var(--font); font-stretch: 80%; letter-spacing: -0.02em; }
+  .film-of { font: var(--type-label); color: var(--text-muted); margin-left: 0.25rem; }
+  .film-votes { margin-left: auto; }
+
+  /* ten steps, 7.5 of them are on */
+  .film-bar {
+    flex: 0 0 calc(100% + 0.25rem); height: 0.5rem; margin-top: 0.75rem;
+    background: var(--border-muted);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 0.25rem), transparent calc(10% - 0.25rem) 10%);
+    mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 0.25rem), transparent calc(10% - 0.25rem) 10%);
+  }
+  .film-bar span { display: block; width: 74.5%; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0s 0.6s; }
+  .is-flipped .film-bar span { transform: scaleX(1); transition: transform 0.9s var(--smooth) 0.45s; }
+
+  .film-story { color: var(--text); text-wrap: pretty; }
+  .film-genres { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding-right: 3rem; }
+  .film-genres li { font: var(--type-tiny); color: var(--text-muted); background: var(--bg-light); padding: 0.5rem 0.75rem; border-radius: 99px; }
+
+  /* The details come in one after the other while the card turns.
+     On the way back they stay until the card has turned away. */
+  .film-row { opacity: 0; translate: 0 0.75rem; transition: opacity 0s 0.6s, translate 0s 0.6s; }
+  .is-flipped .film-row {
+    opacity: 1; translate: 0 0;
+    transition:
+      opacity 0.4s ease-out calc(0.25s + var(--i) * 0.07s),
+      translate 0.6s var(--smooth) calc(0.25s + var(--i) * 0.07s);
+  }
+
+  /* ---------- Mouse only ---------- */
+
+  @media (hover: hover) {
+    .sos:hover { background-color: var(--accent-hover); }
+    .sos-choice:hover { background-color: var(--bg-lighter); }
+    .sos-choice[aria-pressed="true"]:hover { background-color: var(--accent-hover); }
+    .like:hover { background-color: var(--bg-lighter); color: var(--text); }
+    .shine:hover { --x: 130%; }
+    .film:hover .film-chip { background-color: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 1px var(--accent); }
+  }
+
+  /* ---------- Wider screens ---------- */
+
+  /* tablet: two squares beside the poster, the shiny button below */
+  @media (min-width: 45rem) {
+    .page { padding: 2.5rem; }
+    .board {
+      max-width: 75rem; gap: 1.5rem;
+      grid-template: "sos film" auto "like film" auto "shine shine" auto / minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+    .sos-tile { grid-area: sos; }
+    .like-tile { grid-area: like; aspect-ratio: 1; }
+    .shine-tile { grid-area: shine; min-height: 14rem; }
+    .film { grid-area: film; aspect-ratio: auto; --pad: 1.75rem; }
+  }
+
+  /* desktop: everything on one screen, the poster keeps 2:3 */
+  @media (min-width: 67.5rem) {
+    .board {
+      height: 40rem;
+      grid-template: "sos like film" auto "shine shine film" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr) 26.625rem;
+    }
+    .shine-tile { min-height: 0; }
+    .film { --pad: 2rem; }
+    .film-number { font-size: 6rem; }
+    .film-story { font: 400 1.125rem/1.6 var(--font); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important;
+      transition-duration: 0.01ms !important; transition-delay: 0s !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main id="page" class="page">
+  <h1 class="visually-hidden">Things to press</h1>
+
+  <div class="board">
+
+    <section id="p1" class="tile sos-tile" aria-label="Emergency button">
+      <div class="sos-dial">
+        <button class="key sos" type="button" aria-expanded="false" aria-controls="sos-choices">
+          <span class="sos-number">911</span>
+          <span class="sos-close" aria-hidden="true">Close</span>
+        </button>
+        <div id="sos-choices" role="group" aria-label="Who do you need?">
+          <button class="sos-choice" type="button" aria-pressed="false" style="--at: -60deg; --wait: 0s">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 5 5.8v5.4c0 4.4 2.9 8 7 9.8 4.1-1.8 7-5.4 7-9.8V5.8L12 3Z" />
+              <path d="m12 8.2 1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3L12 8.2Z" fill="currentColor" stroke="none" />
+            </svg>
+            Police
+          </button>
+          <button class="sos-choice" type="button" aria-pressed="false" style="--at: 60deg; --wait: 0.06s">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21c-3.6 0-6.3-2.6-6.3-6.1 0-2.6 1.4-4.2 2.7-5.7.4 1.3 1 2 1.9 2.4C10 8.3 11 5.1 13.6 3c.2 2.9 1.4 4.3 2.7 5.9 1.2 1.5 2 3.2 2 5.6 0 3.8-2.7 6.5-6.3 6.5Z" />
+            </svg>
+            Fire
+          </button>
+          <button class="sos-choice" type="button" aria-pressed="false" style="--at: 180deg; --wait: 0.12s">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4Z" />
+            </svg>
+            Medical
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="p2" class="tile like-tile" aria-label="Like button">
+      <span class="like-glow" aria-hidden="true"></span>
+      <button class="key like" type="button" aria-label="Like" aria-pressed="false">
+        <svg class="like-art" viewBox="0 0 48 48" aria-hidden="true">
+          <g class="rays">
+            <path pathLength="1" d="M24 6V1" />
+            <path pathLength="1" d="M24 6V1" transform="rotate(45 24 24)" />
+            <path pathLength="1" d="M24 6V1" transform="rotate(90 24 24)" />
+            <path pathLength="1" d="M24 6V1" transform="rotate(135 24 24)" />
+            <path pathLength="1" d="M24 6V1" transform="rotate(180 24 24)" />
+            <path pathLength="1" d="M24 6V1" transform="rotate(225 24 24)" />
+            <path pathLength="1" d="M24 6V1" transform="rotate(270 24 24)" />
+            <path pathLength="1" d="M24 6V1" transform="rotate(315 24 24)" />
+          </g>
+          <g transform="translate(6 5.5) scale(1.5)">
+            <g class="heart">
+              <path class="heart-fill" d="M12 20.5C7 16.6 3 13.3 3 9.1 3 6.3 5.2 4.2 7.8 4.2c1.7 0 3.3.9 4.2 2.4.9-1.5 2.5-2.4 4.2-2.4 2.6 0 4.8 2.1 4.8 4.9 0 4.2-4 7.5-9 11.4Z" />
+              <path class="heart-line" d="M12 20.5C7 16.6 3 13.3 3 9.1 3 6.3 5.2 4.2 7.8 4.2c1.7 0 3.3.9 4.2 2.4.9-1.5 2.5-2.4 4.2-2.4 2.6 0 4.8 2.1 4.8 4.9 0 4.2-4 7.5-9 11.4Z" />
+            </g>
+          </g>
+        </svg>
+        <span class="like-label" aria-hidden="true"><span>Like</span><span>Liked</span></span>
+      </button>
+    </section>
+
+    <section id="p3" class="tile shine-tile" aria-label="Shiny button">
+      <button class="key shine" type="button"><span class="shine-label">Shiny button</span></button>
+    </section>
+
+    <article id="p4" class="film" aria-label="Film card">
+      <div class="film-inner">
+
+        <div class="film-front">
+          <svg class="poster" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Poster of Night Courier: a courier on a scooter rides into the city, toward a big yellow moon. Light comes out of the box on the back.">
+            <defs>
+              <linearGradient id="nc-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0.1" stop-color="hsl(40, 14%, 6%)" />
+                <stop offset="0.75" stop-color="hsl(34, 50%, 18%)" />
+              </linearGradient>
+              <radialGradient id="nc-glow">
+                <stop offset="0.5" stop-color="hsl(42, 100%, 60%)" stop-opacity="0.4" />
+                <stop offset="1" stop-color="hsl(42, 100%, 60%)" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="nc-moon" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="hsl(47, 100%, 72%)" />
+                <stop offset="1" stop-color="hsl(34, 96%, 54%)" />
+              </linearGradient>
+              <linearGradient id="nc-road" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="hsl(37, 72%, 36%)" />
+                <stop offset="0.75" stop-color="hsl(38, 14%, 10%)" />
+              </linearGradient>
+              <linearGradient id="nc-leak" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="hsl(44, 100%, 62%)" stop-opacity="0.6" />
+                <stop offset="1" stop-color="hsl(44, 100%, 62%)" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="nc-tail">
+                <stop offset="0" stop-color="hsl(44, 100%, 62%)" stop-opacity="0.6" />
+                <stop offset="1" stop-color="hsl(44, 100%, 62%)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <rect width="400" height="600" fill="url(#nc-sky)" />
+            <circle cx="200" cy="348" r="200" fill="url(#nc-glow)" />
+            <circle cx="200" cy="348" r="118" fill="url(#nc-moon)" />
+
+            <!-- city: far, then near -->
+            <path fill="hsl(33, 58%, 31%)" d="M60 440V404h22v-16h20v20h18v-30h16v22h22v-12h14v20h20v-10h16v14h18v-26h20v16h16v-22h18v30h20v-12h20v24h20V440Z" />
+            <path class="ink" d="M0 440V262h34v-14h22v52h26v36h20v30h18v74Z" />
+            <path class="ink" d="M400 440V280h-30v-24h-30v62h-24v30h-20v24h-16v68Z" />
+            <path fill="hsl(44, 100%, 62%)" opacity="0.8" d="M10 280h6v8h-6zM22 280h6v8h-6zM10 300h6v8h-6zM42 268h6v8h-6zM42 288h6v8h-6zM22 322h6v8h-6zM64 318h6v8h-6zM42 332h6v8h-6zM64 340h6v8h-6zM10 352h6v8h-6zM88 354h6v8h-6zM52 366h6v8h-6zM22 380h6v8h-6zM74 384h6v8h-6zM106 388h6v8h-6zM378 298h6v8h-6zM388 320h6v8h-6zM348 274h6v8h-6zM358 294h6v8h-6zM348 316h6v8h-6zM322 334h6v8h-6zM378 348h6v8h-6zM358 352h6v8h-6zM322 364h6v8h-6zM342 382h6v8h-6zM302 368h6v8h-6zM386 388h6v8h-6zM286 392h6v8h-6z" />
+
+            <!-- road -->
+            <rect class="ink" y="439" width="400" height="161" />
+            <path fill="url(#nc-road)" d="M168 440h64l188 160H-20Z" />
+            <path fill="none" stroke="hsl(44, 100%, 62%)" stroke-opacity="0.55" stroke-width="2" d="M168 440-20 600M232 440l188 160" />
+            <path fill="hsl(45, 40%, 80%)" opacity="0.6" d="M196 562h8l5 38h-18Z" />
+
+            <!-- courier, seen from behind -->
+            <g transform="translate(200 0)">
+              <ellipse cy="547" rx="60" ry="7" fill="hsl(36, 20%, 3%)" opacity="0.7" />
+              <g id="nc-side">
+                <path class="ink-line" stroke-width="4" d="M-72 394-86 360" />
+                <ellipse class="ink" cx="-90" cy="353" rx="14" ry="9" />
+                <path class="ink-line" stroke-width="20" d="M-36 348C-54 354-66 372-76 392" />
+                <path class="ink-line" stroke-width="9" d="M-90 398h28" />
+                <path class="ink-line" stroke-width="22" d="M-24 438C-44 446-52 464-49 496" />
+                <path class="ink-line" stroke-width="12" d="M-62 508h24" />
+              </g>
+              <use href="#nc-side" transform="scale(-1 1)" />
+              <rect x="-12" y="476" width="24" height="70" rx="12" fill="hsl(36, 12%, 4%)" stroke="hsl(36, 14%, 26%)" stroke-width="2" />
+              <path fill="hsl(36, 14%, 15%)" d="M-36 436h72l-10 48c-2 10-8 16-16 16h-20c-8 0-14-6-16-16Z" />
+              <ellipse cy="474" rx="54" ry="26" fill="url(#nc-tail)" />
+              <rect x="-18" y="469" width="36" height="9" rx="4.5" fill="hsl(46, 100%, 70%)" />
+              <path class="ink" d="M-54 380C-54 352-34 338-14 336h28c20 2 40 16 40 44v30h-108Z" />
+              <rect class="ink" x="-11" y="322" width="22" height="20" />
+              <circle cy="308" r="27" fill="hsl(36, 16%, 9%)" />
+              <path fill="none" stroke="hsl(47, 100%, 86%)" stroke-opacity="0.85" stroke-width="2.5" stroke-linecap="round" d="M-20 293A25 25 0 0 1 20 293" />
+              <rect x="-46" y="362" width="92" height="78" rx="8" fill="hsl(36, 14%, 18%)" />
+              <rect x="-46" y="371" width="92" height="38" fill="url(#nc-leak)" />
+              <rect x="14" y="412" width="22" height="14" rx="2" fill="hsl(45, 35%, 80%)" />
+              <rect x="-50" y="352" width="100" height="18" rx="6" fill="hsl(36, 14%, 24%)" />
+              <rect x="-44" y="369.5" width="88" height="3" rx="1.5" fill="hsl(47, 100%, 78%)" />
+            </g>
+
+            <text class="poster-title" x="32" y="138" font-size="146" textLength="336" lengthAdjust="spacingAndGlyphs">NIGHT</text>
+            <text class="poster-title" x="32" y="222" font-size="104" textLength="336" lengthAdjust="spacingAndGlyphs">COURIER</text>
+          </svg>
+          <span class="film-chip" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 15.8C5.5 15.3 3 13.8 3 12c0-2.2 4-4 9-4s9 1.8 9 4c0 1.8-2.6 3.3-6.2 3.8M6.8 13.2l2.6 2.7-2.7 2.5" /></svg>
+          </span>
+        </div>
+
+        <div class="film-back" inert>
+          <header class="film-row film-head" style="--i: 0">
+            <h2>Night Courier</h2>
+            <p class="film-meta">2014 · 1h 41m · Rated R</p>
+          </header>
+          <div class="film-row film-score" style="--i: 1">
+            <span class="film-number">7.5</span><span class="film-of">/10</span>
+            <span class="film-votes">807K votes</span>
+            <div class="film-bar" aria-hidden="true"><span></span></div>
+          </div>
+          <p class="film-row film-story" style="--i: 2">A retired courier takes one last ride through the city when an old friend goes missing. The package is not what it seems, and by sunrise half the town wants it.</p>
+          <ul class="film-row film-genres" style="--i: 3">
+            <li>Action</li>
+            <li>Crime</li>
+            <li>Thriller</li>
+          </ul>
+          <span class="film-chip" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 15.8C5.5 15.3 3 13.8 3 12c0-2.2 4-4 9-4s9 1.8 9 4c0 1.8-2.6 3.3-6.2 3.8M6.8 13.2l2.6 2.7-2.7 2.5" /></svg>
+          </span>
+        </div>
+
+      </div>
+      <button class="film-flip" type="button" aria-label="Show the details of Night Courier"></button>
+    </article>
+
+  </div>
+</main>
+
+<script>
+  // JavaScript only changes the state. CSS does all the motion.
+
+  // 911: open and close the choices
+  const dial = document.querySelector(".sos-dial");
+  const sos = document.querySelector(".sos");
+  const choices = document.querySelectorAll(".sos-choice");
+
+  function setOpen(open) {
+    dial.classList.toggle("is-open", open);
+    sos.classList.toggle("is-down", open);
+    sos.setAttribute("aria-expanded", open);
+    if (!open) choices.forEach((choice) => choice.setAttribute("aria-pressed", "false"));
+  }
+  sos.addEventListener("click", () => setOpen(!dial.classList.contains("is-open")));
+  dial.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    setOpen(false);
+    sos.focus();
+  });
+
+  // One choice can be picked. A second click on it takes it back.
+  choices.forEach((choice) => {
+    choice.addEventListener("click", () => {
+      const pick = choice.getAttribute("aria-pressed") !== "true";
+      choices.forEach((other) => other.setAttribute("aria-pressed", "false"));
+      choice.setAttribute("aria-pressed", pick);
+    });
+  });
+
+  // Like
+  const likeTile = document.querySelector(".like-tile");
+  const like = document.querySelector(".like");
+  like.addEventListener("click", () => {
+    const liked = likeTile.classList.toggle("is-liked");
+    likeTile.classList.toggle("is-unliked", !liked);
+    like.classList.toggle("is-down", liked);
+    like.setAttribute("aria-pressed", liked);
+  });
+
+  // Shiny button: a click or a tap also sends the light, but never while it runs
+  const shine = document.querySelector(".shine");
+  shine.addEventListener("click", () => {
+    const running = shine.getAnimations().some((a) => a.animationName === "run" || a.transitionProperty === "--x");
+    if (!running) shine.classList.add("is-running");
+  });
+  shine.addEventListener("animationend", () => shine.classList.remove("is-running"));
+
+  // Film card: it turns away from the side that you press
+  const film = document.querySelector(".film");
+  const filmInner = document.querySelector(".film-inner");
+  const filmFront = document.querySelector(".film-front");
+  const filmBack = document.querySelector(".film-back");
+  const flip = document.querySelector(".film-flip");
+  let turn = 0;
+  flip.addEventListener("click", (event) => {
+    const box = flip.getBoundingClientRect();
+    const fromKeyboard = event.detail === 0;
+    const onLeft = !fromKeyboard && event.clientX < box.left + box.width / 2 - 1;
+    turn += onLeft ? -180 : 180;
+    filmInner.style.setProperty("--turn", `${turn}deg`);
+
+    const flipped = film.classList.toggle("is-flipped");
+    filmFront.inert = flipped;
+    filmBack.inert = !flipped;
+    flip.setAttribute("aria-label", flipped ? "Show the poster of Night Courier" : "Show the details of Night Courier");
+  });
+</script>
+</body>
+</html>

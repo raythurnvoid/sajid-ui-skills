@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Men’s Oxford Shoes | Shooz</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;650;700;1000&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(0 0% 0%);
+      --bg: hsl(0 0% 5%);
+      --bg-light: hsl(0 0% 10%);
+      --selected: hsl(0 0% 16%);
+      --border: hsl(0 0% 30%);
+      --line: hsl(0 0% 17%);
+      --text: hsl(0 0% 95%);
+      --muted: hsl(0 0% 70%);
+      --accent: hsl(38 89% 68%);
+      --studio: linear-gradient(160deg, hsl(36 10% 96%), hsl(36 7% 89%) 75%, hsl(36 7% 91%));
+      --veil: hsl(0 0% 0% / .65);
+      --paper: hsl(0 0% 100% / .8);
+      --raised: inset 0 1px 2px hsl(0 0% 100% / .11), 0 1px 2px hsl(0 0% 0% / .19), 0 2px 4px hsl(0 0% 0% / .08);
+      --floating: inset 0 1px 2px hsl(0 0% 100% / .16), 0 2px 4px hsl(0 0% 0% / .2), 0 12px 32px hsl(0 0% 0% / .5);
+      --s1: .25rem;
+      --s2: .5rem;
+      --s3: .75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+      --s10: 2.5rem;
+      --s12: 3rem;
+      --radius: .5rem;
+      --tile: .75rem;
+      --width: 80rem;
+      --bar: 5rem;
+      --font: "DM Sans", "Segoe UI", Arial, sans-serif;
+      --heading: 650 clamp(1.5rem, 3vw, 2.25rem)/1.2 var(--font);
+      --title: 650 1.125rem/1.4 var(--font);
+      --label: 600 1rem/1.4 var(--font);
+      --body: 400 1rem/1.4 var(--font);
+      --small: 450 .875rem/1.4 var(--font);
+      --logo: 1000 2.25rem/1 var(--font);
+      --transition: all .3s ease-in-out;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: var(--body); color: var(--text); background: var(--bg-dark); }
+    button, input, select { font: inherit; color: inherit; border: 0; background: none; }
+    button, select, summary, label:has(input[type=checkbox]) { cursor: pointer; }
+    button, summary, a, .option, .shoe, .icon, .sort { transition: var(--transition); }
+    a { color: inherit; text-decoration: none; }
+    button { text-align: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: var(--s1); }
+    h1 { font: var(--heading); letter-spacing: -.045em; }
+    h2 { font: var(--title); letter-spacing: -.025em; }
+    h3 { font: var(--label); }
+    [hidden] { display: none !important; }
+    .wrap { width: min(90%, var(--width)); margin-inline: auto; }
+    .row { display: flex; align-items: center; gap: var(--s2); }
+    .between { justify-content: space-between; }
+    .muted { color: var(--muted); }
+    .icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow { width: 1rem; height: 1rem; color: var(--muted); }
+    .square { width: var(--s10); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
+    .action, .sort, .chip { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); border-radius: var(--radius); background: var(--bg-light); padding: var(--s2) var(--s4); min-height: var(--s10); font: var(--label); }
+    .primary { color: var(--bg-dark); background: var(--accent); }
+    .link { font: var(--small); color: var(--muted); text-decoration: underline; text-underline-offset: var(--s1); }
+    .mobile, .open-filters { display: none; }
+
+    /* Shop navigation */
+    #p1 { position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: var(--raised); border-bottom: 1px solid var(--line); }
+    .topbar { height: calc(var(--bar) - 1px); gap: var(--s6); }
+    .brand-nav { gap: var(--s12); height: 100%; }
+    .logo { display: inline-block; font: var(--logo); letter-spacing: -.08em; transform: skew(-10deg); padding-right: var(--s1); }
+    .departments { height: 100%; gap: var(--s8); }
+    .department { position: relative; height: 100%; color: var(--muted); font: var(--label); gap: var(--s1); }
+    .department::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: var(--transition); }
+    .department[aria-current], .department[aria-expanded=true] { color: var(--text); }
+    .department[aria-current]::after, .department[aria-expanded=true]::after { transform: scaleX(1); }
+    .department[aria-expanded=true] .arrow, details[open] .arrow { transform: rotate(180deg); }
+    .search { margin-left: auto; flex-grow: 1; max-width: 25%; min-width: 0; }
+    .search-box { width: 100%; background: var(--bg-light); color: var(--muted); padding: var(--s2) var(--s4); border-radius: var(--radius); box-shadow: var(--raised); gap: var(--s3); }
+    .search-box:focus-within { outline: 1px solid var(--muted); }
+    .search-box input { flex: 1; min-width: 0; height: 1.75rem; outline: 0; color: var(--text); }
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box input::-webkit-calendar-picker-indicator { display: none !important; }
+    .actions { gap: var(--s5); }
+    .actions .icon { width: 1.5rem; height: 1.5rem; }
+    .account { font: var(--label); min-height: var(--s10); }
+    .account span { max-width: 7rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #favorites { position: relative; }
+    #favorites.has-saved::after { content: ""; position: absolute; top: var(--s1); right: var(--s1); width: .625rem; aspect-ratio: 1; background: var(--accent); border: 2px solid var(--bg); border-radius: 50%; }
+    #favorites[aria-pressed=true] .icon { fill: currentColor; }
+    #p2 { position: fixed; top: var(--bar); left: max(5%, calc(50% - 32rem)); width: min(90%, 48rem); max-height: calc(100dvh - var(--bar) - var(--s4)); overflow: auto; padding: var(--s8); border-radius: 0 0 var(--tile) var(--tile); border: 0; background: var(--bg-light); color: var(--text); box-shadow: var(--floating); }
+    .groups { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--s6); }
+    .groups h2 { margin-bottom: var(--s3); }
+    .groups button { display: block; padding-block: var(--s2); min-height: var(--s10); width: 100%; color: var(--muted); }
+    .groups [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: var(--s1); font-weight: 600; }
+
+    /* Catalog controls */
+    main { padding-block: var(--s10) var(--s12); }
+    .catalog-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s4); margin-bottom: var(--s8); }
+    .heading { gap: var(--s4); align-items: baseline; flex-wrap: wrap; }
+    #count { color: var(--muted); white-space: nowrap; }
+    .sort { position: relative; font: var(--body); box-shadow: var(--raised); min-height: 2.75rem; }
+    .sort span:first-child { color: var(--muted); }
+    .sort strong { font: var(--label); }
+    .sort .arrow { margin-left: var(--s1); color: var(--text); }
+    .sort select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+    .sort option { background: var(--bg-light); color: var(--text); }
+    .sort:focus-within { outline: 2px solid var(--accent); }
+    .catalog { display: flex; align-items: flex-start; gap: var(--s10); }
+    #p4 { position: sticky; top: calc(var(--bar) + var(--s4)); width: 18%; max-height: calc(100dvh - var(--bar) - var(--s8)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .filter-head { padding-bottom: var(--s4); }
+    .filter-head h2 { gap: var(--s3); }
+    .filter-head .icon { width: 1.375rem; height: 1.375rem; }
+    #p4 details { border-top: 1px solid var(--line); }
+    #p4 summary { min-height: 3.25rem; list-style: none; font-weight: 500; }
+    summary::-webkit-details-marker { display: none; }
+    summary .arrow { width: 1.125rem; height: 1.125rem; }
+    summary .chosen { font: var(--small); color: var(--accent); margin-left: auto; }
+    .options { display: grid; gap: var(--s1); padding-bottom: var(--s4); }
+    .option { position: relative; display: flex; align-items: center; gap: var(--s3); min-height: 2.25rem; color: var(--muted); font: var(--small); }
+    .option input { appearance: none; width: 1.125rem; height: 1.125rem; cursor: pointer; border: 1px solid var(--border); border-radius: var(--s1); background: var(--bg-light); }
+    .option input:checked { background: var(--accent); border-color: var(--accent); }
+    .option input:checked::before { content: ""; display: block; height: .625rem; width: .375rem; border: solid var(--bg-dark); border-width: 0 2px 2px 0; transform: translate(.3125rem,.125rem) rotate(45deg); }
+    .option:has(:checked) { color: var(--text); }
+    .swatch { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--leather); box-shadow: 0 0 0 1px var(--border); }
+    .sizes { grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s2); }
+    .sizes .option { justify-content: center; background: var(--bg-light); border-radius: var(--radius); min-height: var(--s10); }
+    .sizes input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
+    .sizes .option:has(:checked) { color: var(--bg-dark); background: var(--accent); font-weight: 700; }
+    .sizes .option:focus-within { outline: 2px solid var(--text); }
+    .results { min-width: 0; flex: 1; }
+    #chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    #chips:not(:empty) { margin-bottom: var(--s5); }
+    .chip { font: var(--small); min-height: var(--s8); background: var(--selected); padding: var(--s1) var(--s3); overflow-wrap: anywhere; }
+    .chip .icon { width: 1rem; height: 1rem; }
+
+    /* Product grid */
+    #products { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: var(--s12) var(--s6); }
+    .product { position: relative; min-width: 0; }
+    .photo { width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--tile); background: var(--studio); box-shadow: var(--raised); }
+    .shoe { display: block; width: 100%; height: 100%; }
+    .save { position: absolute; z-index: 1; top: var(--s3); right: var(--s3); background: var(--paper); color: var(--bg-light); width: 2.25rem; }
+    .save[aria-pressed=true] { background: var(--bg-light); color: var(--text); }
+    .save[aria-pressed=true] .icon { fill: currentColor; }
+    .save.pulse .icon { animation: save .7s ease-in-out; }
+    @keyframes save {
+      25% { transform: scale(.9) translateY(2px) rotate(5deg); }
+      50% { transform: scale(1.2) translateY(-4px) rotate(-5deg); filter: drop-shadow(0 0 10px var(--accent)); }
+    }
+    .caption { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--s1) var(--s2); margin-top: var(--s3); }
+    .maker { color: var(--muted); font: var(--small); grid-column: 1/-1; }
+    .view, .maker { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; width: 100%; }
+    .view { letter-spacing: inherit; }
+    .view::after { content: ""; position: absolute; inset: 0; }
+    .view:focus-visible { outline: none; }
+    .view:focus-visible::after { outline: 2px solid var(--accent); border-radius: var(--tile); outline-offset: var(--s1); }
+    .price { font: var(--title); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+    .rating { position: relative; grid-column: 1/-1; width: fit-content; color: var(--muted); font: var(--small); gap: var(--s2); min-height: 1.5rem; }
+    .stars { display: inline-flex; color: var(--accent); }
+    .stars svg { width: 1.0625rem; height: 1.0625rem; fill: currentColor; }
+    .stars .off { color: var(--border); }
+    .compare { display: grid; grid-template-columns: auto 1fr; gap: var(--s2); margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); font: var(--small); }
+    .pager { margin-block: var(--s10); display: grid; justify-items: center; gap: var(--s3); font: var(--small); }
+    .pager .action { padding: var(--s3) var(--s6); }
+    .notice { padding-block: var(--s10); display: grid; justify-items: start; gap: var(--s4); }
+    .notice p { color: var(--muted); overflow-wrap: anywhere; }
+
+    /* Dialogs */
+    dialog { margin: auto; width: min(28rem, calc(100% - var(--s8))); padding: var(--s6); border: none; border-radius: var(--tile); background: var(--bg-light); color: var(--text); box-shadow: var(--floating); max-height: 90dvh; }
+    dialog::backdrop { background: var(--veil); }
+    body:has(dialog[open]) { overflow: hidden; }
+    .dialog-top { margin-bottom: var(--s4); }
+    .dialog-content { display: grid; gap: var(--s4); }
+    .dialog-content p { color: var(--muted); }
+    .dialog-content .photo { max-height: 34dvh; }
+    .dialog-content dl { display: grid; gap: var(--s2) var(--s4); grid-template-columns: auto 1fr; }
+    dt { color: var(--muted); }
+    dd { text-align: right; }
+    .dialog-content input { padding: var(--s2) var(--s4); border-radius: var(--radius); width: 100%; background: var(--bg-dark); min-height: 2.75rem; }
+    #drawer { margin: 0; width: min(23rem, 94vw); height: 100dvh; max-height: 100dvh; background: var(--bg); padding: 0; border-radius: 0; }
+    #drawer[open] { display: flex; flex-direction: column; }
+    #drawer #p4 { display: block; width: 100%; padding-inline: var(--s5); position: static; flex: 1; max-height: none; }
+    #drawer .filter-head { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: var(--s3); }
+    #drawer .primary { margin: var(--s4); min-height: 3rem; }
+    #feedback { position: fixed; z-index: 10; bottom: var(--s6); left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg-dark); padding: var(--s3) var(--s5); border-radius: var(--radius); font: var(--label); width: max-content; max-width: 90%; pointer-events: none; }
+    #feedback:empty { display: none; }
+
+    /* Leather colors and cuts */
+    [data-color="Black"] { --leather: hsl(216 7% 12%); --welt: hsl(22 11% 18%); }
+    [data-color="Cognac"] { --leather: hsl(23 65% 43%); --welt: hsl(23 50% 27%); }
+    [data-color="Brown"] { --leather: hsl(19 47% 25%); --welt: hsl(22 44% 17%); }
+    [data-color="Sand"] { --leather: hsl(32 31% 57%); --welt: hsl(30 45% 36%); }
+    [data-color="Burgundy"] { --leather: hsl(352 49% 26%); --welt: hsl(20 30% 16%); }
+    [data-color="Navy"] { --leather: hsl(215 32% 24%); --welt: hsl(23 36% 24%); }
+    [data-color="Tan"] { --leather: hsl(30 56% 51%); --welt: hsl(27 55% 28%); }
+    .shoe { --polish: 1; --grain: .11; --panel: 1; --cap: 0; --wing: 0; --brogue: 0; --toe: 0; --saddle: 0; --balmoral: 0; --punched: 0; --sole: hsl(24 9% 9%); }
+    .cut-1, .cut-5, .cut-8 { --cap: 1; }
+    .cut-2 { --wing: 1; }
+    .cut-2, .cut-5, .cut-8 { --toe: 1; }
+    .cut-2, .cut-8 { --brogue: 1; }
+    .cut-5, .cut-8 { --punched: 1; }
+    .cut-3 { --polish: .18; --grain: .52; --sole: hsl(22 40% 24%); }
+    .cut-4 { --panel: 0; }
+    .cut-6 { --saddle: 1; }
+    .cut-7 { --balmoral: 1; }
+
+    @media (hover: hover) {
+      .department:hover, .groups button:hover, .option:hover, .link:hover, .rating:hover { color: var(--text); }
+      .department:hover::after { transform: scaleX(1); }
+      .groups button:hover { transform: translateX(var(--s1)); }
+      .action:hover, .sort:hover, .chip:hover, .sizes .option:hover, .square:not(.save):hover { background: var(--selected); }
+      .primary:hover { background: var(--text); }
+      .account:hover, summary:hover .arrow { color: var(--accent); }
+      .product:has(.view:hover) .shoe { transform: scale(1.05); }
+      .rating:hover { text-decoration: underline; text-underline-offset: var(--s1); }
+      .save[aria-pressed=false]:hover { background: var(--text); }
+      .save:hover .icon { fill: currentColor; }
+    }
+    @media (max-width: 68rem) {
+      .brand-nav { gap: var(--s8); }
+      .departments, .actions { gap: var(--s4); }
+      .catalog { gap: var(--s6); }
+      #p4 { width: 22%; }
+      #products { gap: var(--s8) var(--s4); }
+    }
+    @media (max-width: 52rem) {
+      :root { --bar: 4rem; --logo: 1000 1.875rem/1 var(--font); }
+      .wrap { width: calc(100% - var(--s8)); }
+      .mobile { display: flex; }
+      .square.mobile { display: grid; }
+      .topbar, .brand-nav, .actions { gap: var(--s1); }
+      .departments, .account span, .search, .catalog > #p4 { display: none; }
+      .account { width: var(--s10); justify-content: center; }
+      .actions { margin-left: auto; }
+      .searching .search { display: flex; max-width: none; }
+      .searching .actions, .searching .brand-nav { display: none; }
+      #p2 { left: 0; width: 100%; padding: var(--s5); }
+      .mobile-nav { padding-bottom: var(--s4); margin-bottom: var(--s5); border-bottom: 1px solid var(--border); gap: var(--s6); }
+      .mobile-nav .department { height: var(--s10); }
+      .mobile-nav .square { margin-left: auto; }
+      .groups { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      main { padding-top: var(--s6); }
+      .catalog-head { margin-bottom: var(--s5); }
+      .heading { gap: var(--s3); }
+      .open-filters { display: inline-flex; min-height: 2.75rem; box-shadow: var(--raised); }
+      #products { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+    }
+    @media (max-width: 42rem) {
+      .catalog-head, .tools { width: 100%; }
+      .tools { justify-content: space-between; }
+      #count, .sort, .sort strong, .open-filters { font: var(--small); }
+      .sort strong, .open-filters { font-weight: 600; }
+      #products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s3); }
+      .photo { aspect-ratio: 6 / 5; border-radius: var(--radius); }
+      .save { width: var(--s8); top: var(--s2); right: var(--s2); }
+      .save .icon { width: 1.125rem; height: 1.125rem; }
+      .caption { display: flex; flex-direction: column; margin-top: var(--s2); }
+      .caption h2, .price { font: var(--label); letter-spacing: -.025em; }
+      .compare { grid-template-columns: 1fr; gap: var(--s1); }
+      .compare dd { text-align: left; min-height: 2.8em; }
+      .rating { gap: var(--s1); flex-wrap: wrap; }
+      .stars svg { width: .875rem; height: .875rem; }
+      .product .shoe { transform: translateY(4%); }
+    }
+    @media (max-width: 21rem) {
+      #products { grid-template-columns: 1fr; }
+      .tools { flex-wrap: wrap; }
+      .heading { gap: var(--s1); }
+      .groups { gap: var(--s3); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body id="page">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.7a5.4 5.4 0 0 0-7.7 0l-.8.9-.8-.9a5.45 5.45 0 0 0-7.7 7.7L12 21l8.5-7.6a5.45 5.45 0 0 0 0-7.7Z"/></symbol>
+      <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.25"/><path d="M3.5 21c.1-4.1 3.9-6.5 8.5-6.5s8.4 2.4 8.5 6.5"/></symbol>
+      <symbol id="filters" viewBox="0 0 24 24"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="hamburger" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path d="M11 2.5q1-2 2 0l2.7 5.4 6 1q2.1.3.6 1.8l-4.4 4.2 1 6q.4 2-1.6 1L12 19l-5.3 2.9q-2 1-1.6-1l1-6-4.4-4.2q-1.5-1.5.6-1.8l6-1Z"/></symbol>
+      <filter id="soft" x="-25%" y="-70%" width="150%" height="240%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="blur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="sole-light" x2="1" y2=".12">
+        <stop stop-color="white" stop-opacity=".05"/><stop offset=".18" stop-color="white" stop-opacity=".2"/>
+        <stop offset=".4" stop-color="black" stop-opacity=".12"/><stop offset=".59" stop-color="black" stop-opacity=".82"/>
+        <stop offset=".78" stop-color="black" stop-opacity=".15"/><stop offset=".95" stop-color="white" stop-opacity=".14"/>
+        <stop offset="1" stop-color="black" stop-opacity=".48"/>
+      </linearGradient>
+      <linearGradient id="hide" x1=".42" y1=".24" x2=".55" y2=".87">
+        <stop stop-color="black" stop-opacity=".18"/><stop offset=".24" stop-color="white" stop-opacity=".08"/>
+        <stop offset=".48" stop-color="black" stop-opacity=".06"/><stop offset=".81" stop-color="black" stop-opacity=".4"/>
+        <stop offset=".97" stop-color="black" stop-opacity=".78"/><stop offset="1" stop-color="black" stop-opacity=".42"/>
+      </linearGradient>
+      <linearGradient id="lining" x1=".04" y1=".5" x2=".99" y2=".32">
+        <stop stop-color="#21150f"/><stop offset=".38" stop-color="#59341f"/><stop offset=".85" stop-color="#b47e50"/><stop offset="1" stop-color="#e6b278"/>
+      </linearGradient>
+      <radialGradient id="glint"><stop stop-color="white" stop-opacity=".85"/><stop offset=".46" stop-color="white" stop-opacity=".36"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+      <radialGradient id="shade"><stop stop-color="black" stop-opacity=".9"/><stop offset="1" stop-color="black" stop-opacity="0"/></radialGradient>
+      <pattern id="hide-grain" width="7" height="9" patternUnits="userSpaceOnUse">
+        <path d="M1 1h1m1 4h1M6 3h.4M1 8h.4" stroke="white" stroke-opacity=".46"/>
+        <path d="M5 8h.5M2 3h.4M6 1h.5M1 6h1" stroke="black" stroke-opacity=".5"/>
+      </pattern>
+      <path id="heel" d="M303 141Q376 141 432 121L429 156Q396 175 313 179L308 176Z"/>
+      <path id="sole" d="M4 155C-1 178 31 204 107 198C195 193 253 145 315 143Q402 138 430 119Q436 120 434 135Q416 149 326 157C256 153 240 203 134 214C66 222-5 207 4 155Z"/>
+      <path id="welt" d="M4 157C0 181 34 202 108 197C201 191 243 145 317 142Q411 135 429 119"/>
+      <path id="upper" d="M9 159C11 135 53 119 95 108C136 97 158 89 179 69L222 27Q241 4 255 14L271 23C310 32 375 1 404 19C416 24 416 41 422 61C430 88 425 105 429 122Q408 140 315 145C266 147 233 174 181 187C108 207 6 199 9 159Z"/>
+      <clipPath id="upper-clip"><use href="#upper"/></clipPath>
+      <path id="cap-line" d="M87 109C140 105 172 137 158 195"/>
+      <path id="wing-line" d="M58 119C84 112 102 121 110 126Q124 111 164 112C142 128 145 149 162 156C204 174 284 92 430 112"/>
+      <path id="quarter" d="M279 27Q248 54 212 87C222 98 257 98 272 103C299 113 295 130 315 147"/>
+      <path id="heel-line" d="M392 36Q361 78 374 142"/>
+      <path id="medallion" d="M50 145Q57 127 89 132C99 133 105 143 96 146Q84 151 80 142C62 143 62 153 51 157Q48 150 38 151M52 149Q60 139 72 139M69 149Q80 156 89 150"/>
+      <path id="laces" d="M226 24Q248 22 266 38M216 34Q238 32 255 48M205 45Q227 42 244 58M194 55Q216 53 233 68M184 65Q206 63 222 78"/>
+      <g id="eyelet"><circle r="4" fill="black" opacity=".8"/><circle r="4.5" fill="none" stroke="white" stroke-opacity=".25"/></g>
+      <symbol id="oxford" viewBox="0 0 520 346">
+        <g transform="translate(40 65)">
+          <g fill="#221b17">
+            <ellipse cx="227" cy="187" rx="211" ry="28" transform="rotate(-7 227 187)" opacity=".32" filter="url(#soft)"/>
+            <path d="M24 201Q108 230 225 180L397 160Q288 165 209 201Q100 238 24 201" opacity=".52" filter="url(#blur)"/>
+            <ellipse cx="370" cy="169" rx="62" ry="7" transform="rotate(-8 370 169)" opacity=".48" filter="url(#blur)"/>
+          </g>
+          <use href="#heel" fill="var(--welt)"/>
+          <use href="#heel" fill="url(#sole-light)"/>
+          <path d="M310 160Q400 155 431 138M311 164Q400 159 430 142M312 168Q400 163 430 146" stroke="black" stroke-width="1.5" opacity=".52" fill="none"/>
+          <path d="M311 170Q394 166 430 148L429 156Q395 175 313 179Z" fill="var(--sole)"/>
+          <use href="#sole" fill="var(--sole)"/>
+          <use href="#sole" fill="url(#sole-light)"/>
+          <g fill="none">
+            <use href="#welt" stroke="var(--welt)" stroke-width="9"/>
+            <use href="#welt" transform="translate(0 3)" stroke="black" stroke-opacity=".62" stroke-width="2"/>
+            <use href="#welt" transform="translate(0 6)" stroke="#ffdbb0" stroke-opacity=".24" stroke-width="1.5"/>
+            <use href="#welt" stroke="#f6ddbb" stroke-opacity=".52" stroke-width="1.6" stroke-dasharray="3 3"/>
+          </g>
+          <use href="#upper" fill="var(--leather)"/>
+          <use href="#upper" fill="url(#hide)"/>
+          <g clip-path="url(#upper-clip)">
+            <ellipse cx="295" cy="134" rx="94" ry="54" fill="url(#shade)" opacity=".72"/>
+            <ellipse cx="405" cy="103" rx="34" ry="96" fill="url(#shade)" opacity=".35"/>
+            <ellipse cx="16" cy="177" rx="110" ry="33" fill="url(#shade)" opacity=".64"/>
+            <path d="M177 66L215 86C260 113 272 86 315 149L212 179C218 124 174 111 136 101Z" opacity="var(--saddle)" fill="#e1ceb1"/>
+            <path d="M180 64L210 86C249 106 352 67 429 70L431 45L328 9L219 42Z" opacity="var(--balmoral)" fill="black" fill-opacity=".29" stroke="#060607" stroke-width="2"/>
+            <g opacity="var(--polish)">
+              <ellipse cx="99" cy="131" rx="111" ry="31" transform="rotate(-12 99 131)" fill="url(#glint)" opacity=".63"/>
+              <ellipse cx="81" cy="128" rx="65" ry="10" transform="rotate(-15 81 128)" fill="url(#glint)" opacity=".53"/>
+              <ellipse cx="210" cy="94" rx="61" ry="22" transform="rotate(10 210 94)" fill="url(#glint)" opacity=".39"/>
+              <ellipse cx="373" cy="88" rx="57" ry="69" fill="url(#glint)" opacity=".27"/>
+              <ellipse cx="403" cy="77" rx="12" ry="63" transform="rotate(-9 403 77)" fill="url(#glint)" opacity=".39"/>
+              <ellipse cx="337" cy="61" rx="69" ry="12" transform="rotate(-12 337 61)" fill="url(#glint)" opacity=".3"/>
+              <path d="M14 163Q44 186 112 178T238 146C182 186 43 210 14 163" fill="white" opacity=".17" filter="url(#blur)"/>
+              <path d="M12 164Q32 176 69 178M123 181Q162 178 195 163" fill="none" stroke="white" stroke-width="1.4" opacity=".24"/>
+              <path d="M153 98Q196 102 205 136M159 95Q198 99 213 130" fill="none" stroke="black" opacity=".21" filter="url(#blur)" stroke-width="2"/>
+            </g>
+            <use href="#upper" fill="url(#hide-grain)" opacity="var(--grain)"/>
+            <g fill="none" stroke="black" stroke-opacity=".65">
+              <g opacity="var(--cap)">
+                <use href="#cap-line" stroke-width="3"/>
+                <use href="#cap-line" transform="translate(-2 0)" stroke="white" stroke-opacity=".32" stroke-width="1.5"/>
+                <use href="#cap-line" transform="translate(5 0)" stroke-width="1.6" stroke-dasharray="2 2"/>
+                <use href="#cap-line" transform="translate(-9 0)" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 7" opacity="var(--punched)"/>
+              </g>
+              <g opacity="var(--wing)">
+                <use href="#wing-line" stroke-width="3"/>
+                <use href="#wing-line" transform="translate(0 -2)" stroke="white" stroke-opacity=".32" stroke-width="1.5"/>
+                <use href="#wing-line" transform="translate(-3 10)" stroke-width="5" stroke-dasharray=".1 8" stroke-linecap="round"/>
+                <use href="#wing-line" transform="translate(-2 4)" stroke-width="1.4" stroke-dasharray="2 2"/>
+              </g>
+              <use href="#medallion" stroke-width="3" stroke-linecap="round" stroke-dasharray=".2 5" opacity="var(--toe)"/>
+              <g opacity="var(--panel)">
+                <use href="#quarter" stroke-width="2.5"/>
+                <use href="#quarter" transform="translate(1 -2)" stroke="white" stroke-opacity=".35"/>
+                <use href="#quarter" transform="translate(6 -4)" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <use href="#quarter" transform="translate(9 -6)" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <use href="#heel-line" stroke-width="2.5"/>
+                <use href="#heel-line" transform="translate(-1 0)" stroke="white" stroke-opacity=".3"/>
+                <use href="#heel-line" transform="translate(5 0)" stroke-dasharray="2 2"/>
+                <g opacity="var(--brogue)" stroke-linecap="round" stroke-dasharray=".1 7" stroke-width="4">
+                  <use href="#quarter" transform="translate(14 -9)"/>
+                  <use href="#heel-line" transform="translate(11 0)"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <path d="M259 21C309 34 368 1 405 21C386 33 368 50 326 52Q295 55 259 21Z" fill="url(#lining)" stroke="var(--leather)" stroke-width="4"/>
+          <path d="M267 24C314 37 376 3 404 24" fill="none" stroke="#ebba85" stroke-width="2" opacity=".7"/>
+          <path d="M271 22C308 70 363 50 408 21" fill="none" stroke="black" stroke-width="4" opacity=".68"/>
+          <path d="M270 25C308 74 365 53 410 24" fill="none" stroke="white" stroke-width="1.8" opacity=".42"/>
+          <path d="M273 33C308 79 370 58 412 28" fill="none" stroke="black" stroke-dasharray="2 2" stroke-width="1.5" opacity=".75"/>
+          <path d="M179 69L225 21Q241 3 256 15L270 29L209 86Z" fill="var(--leather)"/>
+          <path d="M179 69L225 21Q241 3 256 15L270 29L209 86Z" fill="black" opacity=".22"/>
+          <path d="M185 63L229 19Q242 7 254 18M195 74L252 16M208 84L268 29" stroke="black" stroke-width="2.5" stroke-opacity=".64" fill="none"/>
+          <use href="#eyelet" x="266" y="38"/><use href="#eyelet" x="255" y="48"/><use href="#eyelet" x="244" y="58"/><use href="#eyelet" x="233" y="68"/><use href="#eyelet" x="222" y="78"/>
+          <g fill="none" stroke-linecap="round">
+            <use href="#laces" transform="translate(-1 2)" stroke="black" stroke-width="7" opacity=".4"/>
+            <use href="#laces" stroke="black" stroke-width="5.6" opacity=".89"/>
+            <use href="#laces" stroke="var(--welt)" stroke-width="3.5"/>
+            <use href="#laces" transform="translate(0 -1)" stroke="white" stroke-width="1.3" opacity=".4"/>
+          </g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <header id="p1">
+    <div class="topbar wrap row between">
+      <div class="brand-nav row">
+        <button class="mobile square" aria-label="Menu" aria-controls="p2" aria-expanded="false" data-dept="Men"><svg class="icon" aria-hidden="true"><use href="#hamburger"/></svg></button>
+        <a class="logo" href="#page">Shooz</a>
+        <nav class="departments row" aria-label="Departments">
+          <button class="department row" aria-current="true" aria-controls="p2" aria-expanded="false" data-dept="Men">Men <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></button>
+          <button class="department row" aria-controls="p2" aria-expanded="false" data-dept="Women">Women <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></button>
+          <button class="department row" aria-controls="p2" aria-expanded="false" data-dept="Kids">Kids <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg></button>
+        </nav>
+      </div>
+      <form class="search row" role="search">
+        <label class="search-box row">
+          <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+          <input id="query" type="search" inputmode="search" aria-label="Search shoes or brands" placeholder="Search shoes or brands" list="suggestions" autocomplete="off">
+          <datalist id="suggestions"></datalist>
+        </label>
+        <button class="mobile square" id="close-search" type="button" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </form>
+      <div class="row actions">
+        <button class="mobile square" id="open-search" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg></button>
+        <button id="favorites" class="square" aria-label="Saved shoes" title="Saved shoes" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+        <button id="login" class="account row" aria-label="Log in"><svg class="icon" aria-hidden="true"><use href="#person"/></svg><span>Log in</span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="p2" popover aria-label="Men's shoes">
+    <div class="mobile mobile-nav row">
+      <button class="department" data-dept="Men" aria-current="true">Men</button>
+      <button class="department" data-dept="Women">Women</button>
+      <button class="department" data-dept="Kids">Kids</button>
+      <button class="square" popovertarget="p2" popovertargetaction="hide" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="groups">
+      <section>
+        <h2>Formal</h2>
+        <button aria-current="page">Oxford</button>
+        <button>Derby</button>
+        <button>Brogues</button>
+        <button>Monk Strap</button>
+        <button>Loafers</button>
+      </section>
+      <section>
+        <h2>Casual</h2>
+        <button>Sneakers</button>
+        <button>Boat Shoes</button>
+        <button>Moccasins</button>
+        <button>Slip-Ons</button>
+        <button>Sandals</button>
+      </section>
+      <section>
+        <h2>Sports</h2>
+        <button>Running</button>
+        <button>Basketball</button>
+        <button>Tennis</button>
+        <button>Gym</button>
+        <button>Soccer</button>
+      </section>
+      <section>
+        <h2>Outdoor</h2>
+        <button>Hiking</button>
+        <button>Trail Running</button>
+        <button>Trekking</button>
+        <button>Climbing</button>
+      </section>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="catalog-head">
+      <div class="row heading">
+        <h1>Men’s Oxford Shoes</h1>
+        <span id="count" aria-live="polite" aria-atomic="true">264 shoes</span>
+      </div>
+      <div class="tools row">
+        <button class="action open-filters" aria-controls="p4" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#filters"/></svg>
+          <span>Filters</span>
+        </button>
+        <label class="sort">
+          <span>Sort by</span><strong id="order">Popular</strong>
+          <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          <select id="sort" aria-label="Sort by">
+            <option value="popular">Popular</option>
+            <option value="low">Price ↑</option>
+            <option value="high">Price ↓</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="catalog">
+      <aside id="p4" aria-label="Filters">
+        <div class="row between filter-head">
+          <h2 class="row"><svg class="icon" aria-hidden="true"><use href="#filters"/></svg>Filters</h2>
+          <button class="link" id="clear" hidden>Clear all</button>
+          <button class="square mobile" id="close-filters" aria-label="Close filters"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <div id="options"></div>
+      </aside>
+
+      <section class="results" aria-label="Oxford shoes">
+        <div id="chips"></div>
+        <div id="products"></div>
+        <noscript>
+          <p>Enable JavaScript to filter, sort or save these shoes.</p>
+          <ul>
+            <li>Ashford &amp; Sons · Plain Toe Oxford · $110.00 · 4 stars from 503 ratings</li>
+            <li>Westbury · Cap Toe Oxford · $145.00</li>
+            <li>Milton &amp; Co. · Wingtip Oxford · $129.00</li>
+            <li>Porter &amp; Reed · Suede Oxford · $98.00</li>
+            <li>North &amp; Finch · Wholecut Oxford · $189.00</li>
+            <li>Cavendish · Medallion Oxford · $165.00</li>
+            <li>Hart &amp; Bell · Saddle Oxford · $125.00</li>
+            <li>Ashford &amp; Sons · Balmoral Oxford · $160.00</li>
+            <li>Dalton · Brogue Oxford · $135.00</li>
+          </ul>
+        </noscript>
+        <div class="notice" hidden>
+          <h2></h2>
+          <p></p>
+          <button class="action primary">Browse shoes</button>
+        </div>
+        <div class="pager" hidden>
+          <span class="muted" id="progress"></span>
+          <button class="action" id="more">Show more shoes</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="drawer" aria-label="Filters">
+    <button class="action primary" id="show">Show 264 shoes</button>
+  </dialog>
+  <dialog id="panel" aria-labelledby="dialog-title">
+    <div class="dialog-top row between">
+      <h2 id="dialog-title"></h2>
+      <button class="square" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="dialog-content"></div>
+  </dialog>
+  <div id="feedback" role="status"></div>
+  <script>
+    const styles = [
+      ['Ashford & Sons', 'Plain Toe', 110, 4, 503, ['Black', 'Brown', 'Cognac', 'Burgundy']],
+      ['Westbury', 'Cap Toe', 145, 5, 328, ['Cognac', 'Black', 'Brown', 'Tan']],
+      ['Milton & Co.', 'Wingtip', 129, 4, 216, ['Brown', 'Black', 'Cognac', 'Burgundy']],
+      ['Porter & Reed', 'Suede', 98, 4, 176, ['Sand', 'Brown', 'Navy']],
+      ['North & Finch', 'Wholecut', 189, 5, 158, ['Black', 'Brown', 'Navy', 'Burgundy']],
+      ['Cavendish', 'Medallion', 165, 4, 136, ['Burgundy', 'Cognac', 'Black', 'Brown']],
+      ['Hart & Bell', 'Saddle', 125, 5, 122, ['Tan', 'Black', 'Navy']],
+      ['Ashford & Sons', 'Balmoral', 160, 4, 107, ['Navy', 'Black', 'Brown']],
+      ['Dalton', 'Brogue', 135, 5, 94, ['Tan', 'Cognac', 'Black', 'Brown']]
+    ]
+    const brands = [...new Set(styles.map(row => row[0]))]
+    const sizes = ['6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '13', '14', '15']
+    const ranges = ['Under $100', '$100 to $149', '$150 to $199', '$200 and up']
+    const shoes = []
+
+    // Each brand offers the same nine cuts in a selection of colors.
+    for (let round = 0; round < brands.length * 4; round++) {
+      styles.forEach(([maker, style, price, stars, reviews, colors], cut) => {
+        const color = colors[round % 4]
+        if (!color) return
+        const brand = brands[(brands.indexOf(maker) + Math.floor(round / 4)) % brands.length]
+        const id = shoes.length
+        const cost = round ? price + (id * 17 % 75) - 25 : price
+        const material = cut === 3 ? 'Suede' : cut === 4 || id % 3 === 0 ? 'Full-grain leather' : 'Calfskin'
+        const fit = ['Regular', 'Wide', 'Regular', 'Narrow'][id % 4]
+        const comfort = ['Cushioned insole', 'Arch support', 'Lightweight'][id % 3]
+        const onlyFormal = ![2, 3, 6, 8].includes(cut)
+        const shoe = {
+          id, cut, style, brand, color, price: cost, name: style + ' Oxford',
+          stars: round ? 3 + (id * 13 % 7) % 3 : stars,
+          reviews: round ? 12 + id * 47 % 278 : reviews,
+          facets: {
+            Size: sizes.filter((size, i) => (i + id) % 5 !== 0 || (i >= 6 && i <= 8 && id === 0)),
+            Color: [color], Material: [material], Style: [style], Fit: [fit], Brand: [brand],
+            'Price range': [ranges[cost < 100 ? 0 : cost < 150 ? 1 : cost < 200 ? 2 : 3]],
+            Occasion: onlyFormal ? ['Business', 'Formal', 'Wedding'] : ['Business', 'Casual'],
+            Comfort: [comfort],
+            'Sole type': [id % 4 === 3 ? 'Rubber' : 'Leather'],
+            Construction: [id % 2 ? 'Blake stitched' : 'Goodyear welted'],
+            'Heel type': [onlyFormal ? 'Stacked' : 'Block']
+          }
+        }
+        shoes.push(shoe)
+      })
+    }
+    const filters = Object.keys(shoes[0].facets).map(name => {
+      const values = name === 'Size' ? sizes : name === 'Price range' ? ranges :
+        [...new Set(shoes.flatMap(shoe => shoe.facets[name]))]
+      return { name, values }
+    })
+
+    const money = shoe => '$' + shoe.price.toFixed(2)
+    const plural = n => `${n} ${n === 1 ? 'shoe' : 'shoes'}`
+    const icon = (id, extra = '') => `<svg class="icon ${extra}" aria-hidden="true"><use href="#${id}"/></svg>`
+    const title = shoe => `${shoe.brand} ${shoe.name} in ${shoe.color.toLowerCase()}`
+    function picture(shoe) {
+      return `<div class="photo">
+        <svg class="shoe cut-${shoe.cut}" data-color="${shoe.color}" role="img" aria-label="${title(shoe)}" viewBox="0 0 520 346"><use href="#oxford" width="520" height="346"/></svg>
+      </div>`
+    }
+    function rating(shoe) {
+      const stars = Array.from({length: 5}, (_, i) =>
+        `<svg class="${i < shoe.stars ? '' : 'off'}" aria-hidden="true"><use href="#star"/></svg>`).join('')
+      return `<span class="stars" aria-hidden="true">${stars}</span><span>${shoe.reviews} ratings</span>`
+    }
+    function card(shoe, saved, compare) {
+      const differences = ['Fit', 'Material', 'Sole type', 'Construction']
+      const specs = compare ? differences.map(field => `<dt>${field}</dt><dd>${shoe.facets[field][0]}</dd>`).join('') : ''
+      return `<article class="product" ${shoe.id === 0 ? 'id="p3"' : ''}>
+        ${picture(shoe)}
+        <div class="caption">
+          <span class="maker">${shoe.brand}</span>
+          <h2><button class="view" data-view="${shoe.id}" aria-label="View ${title(shoe)}">${shoe.name}</button></h2>
+          <span class="price">${money(shoe)}</span>
+          <button class="row rating" data-ratings="${shoe.id}" aria-label="${shoe.stars} out of 5 stars, ${shoe.reviews} ratings">${rating(shoe)}</button>
+        </div>
+        ${compare ? `<dl class="compare">${specs}</dl>` : ''}
+        <button class="square save" data-save="${shoe.id}" aria-label="Save ${title(shoe)}" aria-pressed="${saved.has(shoe.id)}">${icon('heart')}</button>
+      </article>`
+    }
+    function filterGroup({name, values}, index) {
+      const options = values.map(value => {
+        const swatch = name === 'Color' ? `<span class="swatch" data-color="${value}"></span>` : ''
+        return `<label class="option"><input type="checkbox" name="${name}" value="${value}" aria-label="${name} ${value}">${swatch}${value}</label>`
+      }).join('')
+      return `<details>
+        <summary class="row between">${name}<span class="chosen"></span>${icon('down','arrow')}</summary>
+        <div class="options ${index === 0 ? 'sizes' : ''}">${index === 0 ? '<span style="grid-column:1/-1" class="muted">US men’s sizes</span>' : ''}${options}</div>
+      </details>`
+    }
+
+    function matchSearch(text, shoe) {
+      const haystack = `${shoe.brand} ${shoe.color} ${shoe.name} ${shoe.facets.Material[0]}`.toLowerCase()
+      const words = text.toLowerCase().replaceAll('oxfords', 'oxford').replaceAll('shoes', '').replaceAll('men’s', '').replaceAll("men's", '').trim().split(/\s+/)
+      return words.every(word => haystack.includes(word))
+    }
+    function getResults(selected, query, sort, savedOnly, saved) {
+      const matches = shoes.filter(shoe =>
+        (!savedOnly || saved.has(shoe.id)) &&
+        matchSearch(query, shoe) &&
+        Object.entries(selected).every(([name, values]) => values.some(value => shoe.facets[name].includes(value)))
+      )
+      if (sort === 'low') matches.sort((a, b) => a.price - b.price)
+      if (sort === 'high') matches.sort((a, b) => b.price - a.price)
+      if (sort === 'rating') matches.sort((a, b) => b.stars - a.stars || b.reviews - a.reviews)
+      return matches
+    }
+
+    const $ = selector => document.querySelector(selector)
+    const menu = $('#p2')
+    const drawer = $('#drawer')
+    const sidebar = $('#p4')
+    const query = $('#query')
+    const sort = $('#sort')
+    const panel = $('#panel')
+    const content = $('.dialog-content')
+    const products = $('#products')
+    const favorites = $('#favorites')
+    const saved = new Set()
+    let savedOnly = false
+    let department = 'Men'
+    let visible = 9
+    let feedbackTimer
+    let profile = ''
+
+    try {
+      const current = JSON.parse(localStorage.getItem('shooz-saved') || '[]')
+      current.forEach(id => { if (shoes[id]) saved.add(id) })
+    } catch { /* Local storage can be off for local files. */ }
+
+    $('#options').innerHTML = filters.map(filterGroup).join('')
+    $('#suggestions').innerHTML = ['Oxford', 'Black Oxford', 'Brown Oxford', ...styles.map(row => row[1] + ' Oxford'), ...brands]
+      .map(value => `<option value="${value}"></option>`).join('')
+
+    function inform(message) {
+      $('#feedback').textContent = message
+      clearTimeout(feedbackTimer)
+      feedbackTimer = setTimeout(() => { $('#feedback').textContent = '' }, 2200)
+    }
+    function syncSaved() {
+      favorites.classList.toggle('has-saved', saved.size > 0)
+      favorites.setAttribute('aria-pressed', savedOnly)
+      favorites.setAttribute('aria-label', `Saved shoes (${saved.size})`)
+    }
+    function activeChip(label, remove) {
+      const chip = document.createElement('button')
+      chip.className = 'chip'
+      chip.setAttribute('aria-label', 'Remove ' + label)
+      chip.textContent = label
+      chip.insertAdjacentHTML('beforeend', icon('close'))
+      chip.onclick = () => { remove(); refresh() }
+      $('#chips').append(chip)
+    }
+    function clearFilters() {
+      sidebar.querySelectorAll('input:checked').forEach(input => { input.checked = false })
+    }
+    function resetPage() {
+      savedOnly = false
+      query.value = ''
+      sort.value = 'popular'
+      clearFilters()
+      refresh()
+    }
+    function showEmpty(heading, description, action, callback) {
+      $('.notice h2').textContent = heading
+      $('.notice p').textContent = description
+      $('.notice button').textContent = action
+      $('.notice button').onclick = () => { callback(); refresh() }
+    }
+    function refresh(append = false) {
+      if (!append) visible = 9
+      const checked = [...sidebar.querySelectorAll('input:checked')]
+      const selected = {}
+      const text = query.value.trim()
+      $('#chips').replaceChildren()
+      if (savedOnly) activeChip('Saved', () => { savedOnly = false })
+      if (text) activeChip('“' + text + '”', () => { query.value = '' })
+      for (const input of checked) {
+        const name = input.name
+        if (!selected[name]) selected[name] = []
+        selected[name].push(input.value)
+        activeChip(name === 'Size' ? 'Size ' + input.value : input.value, () => { input.checked = false })
+      }
+      sidebar.querySelectorAll('details').forEach(group => {
+        const count = group.querySelectorAll(':checked').length
+        group.querySelector('.chosen').textContent = count ? `(${count})` : ''
+      })
+      const matches = getResults(selected, text, sort.value, savedOnly, saved)
+      const count = matches.length
+      syncSaved()
+      $('#clear').hidden = !checked.length
+      $('.open-filters span').textContent = checked.length ? `Filters (${checked.length})` : 'Filters'
+      $('#order').textContent = sort.selectedOptions[0].textContent
+      $('#count').textContent = plural(count)
+      $('#show').textContent = 'Show ' + plural(count)
+      $('#progress').textContent = `Showing ${Math.min(visible, count)} of ${count}`
+      $('.pager').hidden = visible >= count
+      $('.notice').hidden = count > 0
+      if (!count) {
+        if (savedOnly && !saved.size) {
+          showEmpty('No saved shoes', 'Use the heart on a shoe to keep it here for later.', 'Browse shoes', () => { savedOnly = false })
+        } else if (text) {
+          showEmpty('No matching shoes', `No shoes match “${text}”. Try “Oxford” or clear your search.`, 'Clear search', () => { query.value = '' })
+        } else if (checked.length) {
+          showEmpty('No matching shoes', 'Try a different size, style or color to see more pairs.', 'Clear filters', clearFilters)
+        }
+      }
+      if (!append) {
+        products.replaceChildren()
+        if (!drawer.open && window.scrollY > 0) window.scrollTo(0, 0)
+      }
+      products.insertAdjacentHTML('beforeend', matches.slice(append ? visible - 9 : 0, visible).map(shoe => card(shoe, saved, savedOnly)).join(''))
+    }
+    function toggleSave(id) {
+      if (saved.has(id)) saved.delete(id)
+      else saved.add(id)
+      const kept = saved.has(id)
+      const message = kept ? 'Saved to your favorites' : 'Removed from favorites'
+      try {
+        localStorage.setItem('shooz-saved', JSON.stringify([...saved]))
+        inform(message)
+      } catch {
+        inform(kept ? 'Saved for this visit only' : message)
+      }
+      if (savedOnly && !kept) {
+        refresh()
+      } else {
+        const button = products.querySelector(`[data-save="${id}"]`)
+        button.setAttribute('aria-pressed', kept)
+        button.classList.toggle('pulse', kept)
+        syncSaved()
+      }
+    }
+
+    function popup(heading, html) {
+      $('#dialog-title').textContent = heading
+      content.innerHTML = html
+      panel.showModal()
+    }
+    $('.dialog-top button').onclick = () => panel.close()
+    panel.addEventListener('click', event => {
+      if (event.target !== panel) return
+      const box = panel.getBoundingClientRect()
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) panel.close()
+    })
+
+    function showShoe(shoe, ratings) {
+      const fields = ['Color', 'Material', 'Fit', 'Sole type', 'Construction', 'Comfort']
+      const specs = fields.map(field => `<dt>${field}</dt><dd>${shoe.facets[field][0]}</dd>`).join('')
+      const label = saved.has(shoe.id) ? 'Remove from saved shoes' : 'Save shoe'
+      const summary = `<div class="row"><strong>${shoe.stars} out of 5</strong>${rating(shoe)}</div>`
+      if (ratings) {
+        popup('Customer ratings', `<p>${title(shoe)}</p>${summary}
+          <button class="action primary" id="see">View shoe</button>`)
+        $('#see').onclick = () => { panel.close(); showShoe(shoe, false) }
+      } else {
+        popup(shoe.name, `${picture(shoe)}
+          <div class="row between"><h3>${shoe.brand}</h3><span class="price">${money(shoe)}</span></div>
+          ${summary}<dl>${specs}</dl>
+          <div><h3>Available sizes (US)</h3><p>${shoe.facets.Size.join(' · ')}</p></div>
+          <button class="action primary" id="keep">${icon('heart')}${label}</button>`)
+        $('#keep').onclick = () => { panel.close(); toggleSave(shoe.id) }
+      }
+    }
+    products.addEventListener('click', event => {
+      const button = event.target.closest('button')
+      if (!button) return
+      const data = button.dataset
+      if (data.save !== undefined) toggleSave(Number(data.save))
+      else if (data.ratings !== undefined) showShoe(shoes[data.ratings], true)
+      else if (data.view !== undefined) showShoe(shoes[data.view], false)
+    })
+    $('#more').onclick = () => { visible += 9; refresh(true) }
+    favorites.onclick = () => {
+      savedOnly = !savedOnly
+      clearFilters()
+      query.value = ''
+      refresh()
+    }
+    $('#clear').onclick = () => { clearFilters(); refresh() }
+    sidebar.onchange = () => refresh()
+    sort.onchange = () => refresh()
+    $('.logo').onclick = resetPage
+
+    // Move the existing filters into a native modal on small screens.
+    $('.open-filters').onclick = () => {
+      drawer.prepend(sidebar)
+      drawer.showModal()
+    }
+    $('#close-filters').onclick = $('#show').onclick = () => drawer.close()
+    drawer.onclose = () => {
+      $('.catalog').prepend(sidebar)
+      window.scrollTo(0, 0)
+    }
+
+    const bar = $('.topbar')
+    $('#open-search').onclick = () => { bar.classList.add('searching'); query.focus() }
+    function closeSearch() {
+      bar.classList.remove('searching')
+      query.blur()
+    }
+    $('#close-search').onclick = closeSearch
+    query.oninput = () => refresh()
+    query.onkeydown = event => { if (event.key === 'Escape') closeSearch() }
+    $('.search').onsubmit = event => { event.preventDefault(); closeSearch(); refresh() }
+
+    function updateDepartment() {
+      menu.setAttribute('aria-label', department + ' shoes')
+      menu.querySelectorAll('[data-dept]').forEach(button => {
+        if (button.dataset.dept === department) button.setAttribute('aria-current', 'true')
+        else button.removeAttribute('aria-current')
+      })
+      if (department === 'Men') $('.groups button').setAttribute('aria-current', 'page')
+      else $('.groups button').removeAttribute('aria-current')
+    }
+    document.querySelectorAll('#p1 [data-dept]').forEach(button => {
+      button.setAttribute('popovertarget', 'p2')
+      button.onclick = () => {
+        button.setAttribute('popovertargetaction', department === button.dataset.dept ? 'toggle' : 'show')
+        department = button.dataset.dept
+        updateDepartment()
+      }
+    })
+    menu.addEventListener('toggle', () => {
+      document.querySelectorAll('#p1 [data-dept]').forEach(button => {
+        button.setAttribute('aria-expanded', menu.matches(':popover-open') && button.dataset.dept === department)
+      })
+    })
+    menu.querySelectorAll('[data-dept]').forEach(button => {
+      button.onclick = () => { department = button.dataset.dept; updateDepartment() }
+    })
+    menu.querySelectorAll('.groups button').forEach(button => {
+      button.onclick = () => {
+        menu.hidePopover()
+        if (department === 'Men' && button.textContent === 'Oxford') {
+          resetPage()
+        } else {
+          popup(department + ' · ' + button.textContent, `<p>This preview includes only men’s Oxford shoes.</p>
+            <button id="browse" class="action primary">Browse men’s Oxfords</button>`)
+          $('#browse').onclick = () => { panel.close(); resetPage() }
+        }
+      }
+    })
+
+    $('#login').onclick = () => {
+      if (profile) {
+        popup('Your profile', '<p id="welcome"></p><button id="logout" class="action">Log out</button>')
+        $('#welcome').textContent = `Logged in as ${profile} for this visit.`
+        $('#logout').onclick = () => { profile = ''; updateLogin() }
+      } else {
+        popup('Log in', `<p>Use a display name to try a local profile. No password is needed.</p>
+          <form id="profile" class="dialog-content">
+            <label for="name">Display name</label>
+            <input id="name" aria-label="Display name" inputmode="text" autocomplete="off" maxlength="24" pattern=".*\\S.*" required>
+            <button class="action primary">Continue</button>
+          </form>`)
+        $('#profile').onsubmit = event => {
+          event.preventDefault()
+          profile = $('#name').value.trim()
+          updateLogin()
+        }
+      }
+    }
+    function updateLogin() {
+      $('#login span').textContent = profile || 'Log in'
+      $('#login').setAttribute('aria-label', profile ? 'Your profile' : 'Log in')
+      panel.close()
+    }
+    refresh()
+  </script>
+</body>
+</html>

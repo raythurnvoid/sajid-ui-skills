@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue, Nov 2026 - Acme Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+
+    --page: #141617;
+    --card: #202527;
+    --card-top: #252b2d;
+    --card-foot: #1b1f21;
+    --line: rgb(255 255 255 / .09);
+    --baseline: rgb(255 255 255 / .2);
+
+    --text: #f2f5f5;
+    --text-soft: #a9b3b5;
+
+    --bar: #667377;
+    --bar-picked: #d5dcdd;
+    --up: #4fd18b;
+
+    --action: #1a6fe0;
+    --action-hover: #1762c9;
+    --focus: #9cc5ff;
+
+    --pad: 32px;
+    --plot: 128px;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--page);
+    color: var(--text);
+    font: 500 14px/20px Manrope, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 640px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(var(--card-top), var(--card) 160px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .05),
+      0 2px 4px rgb(0 0 0 / .25),
+      0 20px 48px -12px rgb(0 0 0 / .5);
+  }
+
+  .body { padding: 28px var(--pad) 26px; }
+
+  /* Title row */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    color: var(--text-soft);
+  }
+
+  h1 { font-size: 16px; line-height: 24px; font-weight: 500; }
+  h1 strong { margin-right: 4px; color: var(--text); font-weight: 700; }
+
+  /* The answer: amount and change */
+  .answer {
+    display: flex;
+    align-items: flex-end;
+    align-items: last baseline;
+    gap: 24px;
+    margin-top: 12px;
+  }
+
+  .amount {
+    margin-left: -.04em; /* lines up the $ with the text above */
+    font-size: 80px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.045em;
+  }
+
+  .change { color: var(--text-soft); }
+
+  .change strong {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: -3px;
+    color: var(--up);
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+
+  .change svg { width: 24px; height: 24px; }
+
+  /* Weekly chart */
+  .chart {
+    margin-top: 30px;
+    border-bottom: 1px solid var(--baseline);
+  }
+
+  .chart figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 12px;
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  .readout b { margin-left: 2px; color: var(--up); font-weight: 700; }
+  .readout.is-picked b { color: var(--text); }
+
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    margin: 8px -4px 0;
+    padding: 0;
+    list-style: none;
+    touch-action: pan-y;
+  }
+
+  .bars li {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: var(--plot);
+    padding: 0 4px;
+  }
+
+  /* Bars start at zero. 14.6 is the highest week. */
+  .bars li::before {
+    content: "";
+    width: 100%;
+    height: calc(var(--v) / 14.6 * var(--plot));
+    border-radius: 4px 4px 0 0;
+    background: var(--bar);
+  }
+
+  .bars li:last-child::before { background: var(--up); }
+  .bars li.is-picked::before { background: var(--bar-picked); }
+
+  /* Smaller numbers */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 26px;
+  }
+
+  .stats div + div {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+
+  .stats dt { font-size: 13px; color: var(--text-soft); }
+  .stats abbr { text-decoration: none; }
+
+  .stats dd {
+    margin-top: 2px;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+
+  /* Bottom strip */
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px var(--pad);
+    border-top: 1px solid var(--line);
+    background: var(--card-foot);
+    color: var(--text-soft);
+  }
+
+  button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px 0 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--action);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .15s;
+  }
+
+  button svg { width: 18px; height: 18px; transition: transform .15s; }
+  button:hover { background: var(--action-hover); }
+  button:hover svg { transform: translateX(2px); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+  @media (max-width: 560px) {
+    :root { --pad: 20px; --plot: 112px; }
+
+    .body { padding-top: 22px; padding-bottom: 22px; }
+
+    .answer { display: block; }
+    .amount { font-size: 60px; }
+
+    .change {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .change strong { font-size: 22px; line-height: 28px; }
+    .change svg { width: 22px; height: 22px; }
+
+    .chart { margin-top: 26px; }
+    .bars { margin-inline: -3px; }
+    .bars li { padding: 0 3px; }
+    .bars li::before { border-radius: 3px 3px 0 0; }
+
+    .stats { margin-top: 22px; }
+    .stats div + div { padding-left: 16px; }
+    .stats dd { font-size: 20px; }
+
+    .foot { flex-direction: column; align-items: stretch; gap: 12px; }
+    button { height: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button, button svg { transition: none; }
+    button:hover svg { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="body">
+    <header class="head">
+      <h1><strong>Revenue</strong> <time datetime="2026-11">Nov 2026</time></h1>
+      <p>Acme Analytics</p>
+    </header>
+
+    <div class="answer">
+      <p class="amount">$48,250</p>
+      <p class="change">
+        <strong>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+          <span><span class="sr">Up </span>12.4%</span>
+        </strong>
+        <span>vs last month</span>
+      </p>
+    </div>
+
+    <figure class="chart">
+      <figcaption>
+        <span>Weekly revenue, 12 weeks</span>
+        <span class="readout" aria-hidden="true"><span>Latest</span> <b>$14.6k</b></span>
+      </figcaption>
+      <ol class="bars" role="list">
+        <li style="--v:7.1"><span class="sr">Week 1: $7.1k</span></li>
+        <li style="--v:7.9"><span class="sr">Week 2: $7.9k</span></li>
+        <li style="--v:7.5"><span class="sr">Week 3: $7.5k</span></li>
+        <li style="--v:9.0"><span class="sr">Week 4: $9.0k</span></li>
+        <li style="--v:9.4"><span class="sr">Week 5: $9.4k</span></li>
+        <li style="--v:8.6"><span class="sr">Week 6: $8.6k</span></li>
+        <li style="--v:10.3"><span class="sr">Week 7: $10.3k</span></li>
+        <li style="--v:11.2"><span class="sr">Week 8: $11.2k</span></li>
+        <li style="--v:10.8"><span class="sr">Week 9: $10.8k</span></li>
+        <li style="--v:12.3"><span class="sr">Week 10: $12.3k</span></li>
+        <li style="--v:13.4"><span class="sr">Week 11: $13.4k</span></li>
+        <li style="--v:14.6"><span class="sr">Week 12, latest: $14.6k</span></li>
+      </ol>
+    </figure>
+
+    <dl class="stats">
+      <div>
+        <dt><abbr title="Monthly recurring revenue">MRR</abbr></dt>
+        <dd>$4,100</dd>
+      </div>
+      <div>
+        <dt>Churn</dt>
+        <dd>1.2%</dd>
+      </div>
+      <div>
+        <dt><abbr title="Customer lifetime value">LTV</abbr></dt>
+        <dd>$980</dd>
+      </div>
+    </dl>
+  </div>
+
+  <footer class="foot">
+    <p>Updated 2 hours ago</p>
+    <button type="button">
+      View report
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </footer>
+</main>
+
+<script>
+  // Point at a bar, or slide a finger over the chart, to read one week.
+  const bars = document.querySelector(".bars");
+  const weeks = [...bars.children];
+  const latest = weeks.length - 1;
+  const readout = document.querySelector(".readout");
+  const [label, value] = readout.children;
+
+  function showWeek(index) {
+    const isLatest = index === latest;
+    weeks.forEach((week, i) => week.classList.toggle("is-picked", i === index && !isLatest));
+    readout.classList.toggle("is-picked", !isLatest);
+    label.textContent = isLatest ? "Latest" : `Week ${index + 1}`;
+    value.textContent = `$${Number(weeks[index].style.getPropertyValue("--v")).toFixed(1)}k`;
+  }
+
+  function pickWeek(event) {
+    const box = bars.getBoundingClientRect();
+    const index = Math.floor(((event.clientX - box.left) / box.width) * weeks.length);
+    showWeek(Math.min(latest, Math.max(0, index)));
+  }
+
+  bars.addEventListener("pointerdown", pickWeek);
+  bars.addEventListener("pointermove", pickWeek);
+
+  // The mouse resets on leave. A touch stays until the next tap outside.
+  bars.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") showWeek(latest);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!bars.contains(event.target)) showWeek(latest);
+  });
+</script>
+
+</body>
+</html>

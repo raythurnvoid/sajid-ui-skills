@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen — Phone, Watch and Buds</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(0 0% 0%);
+      --bg: hsl(220 8% 5%);
+      --bg-light: hsl(220 8% 10%);
+      --text: hsl(0 0% 95%);
+      --text-muted: hsl(220 5% 70%);
+      --line: hsl(220 5% 15%);
+      --accent: hsl(211 100% 65%);
+      --accent-hover: hsl(211 100% 75%);
+      --font: Manrope, "Segoe UI", Arial, sans-serif;
+      --heading: 600 clamp(2.5rem, 5.25vw, 4.75rem)/1.08 var(--font);
+      --subheading: 600 clamp(1.875rem, 2.5vw, 2.25rem)/1.2 var(--font);
+      --lead: 400 clamp(1.125rem, 1.6vw, 1.5rem)/1.4 var(--font);
+      --body: 400 1.125rem/1.5 var(--font);
+      --control: 600 1rem/1.25 var(--font);
+      --xs: .5rem;
+      --sm: .75rem;
+      --md: 1rem;
+      --lg: 1.25rem;
+      --xl: 1.5rem;
+      --xxl: 1.75rem;
+      --section: 2.5rem;
+      --gutter: var(--section);
+      --button-pad: var(--md) var(--xxl);
+      --button-small: var(--sm) var(--lg);
+      --button-radius: 1.875rem;
+      --card-radius: 1.5rem;
+      --transition: all .3s ease-in-out;
+      --shadow: inset 0 1px 2px hsl(0 0% 100% / .18), 0 1px 2px hsl(0 0% 0% / .18), 0 2px 4px hsl(0 0% 0% / .08);
+    }
+
+    * { box-sizing: border-box; padding: 0; margin: 0; }
+    body { font: var(--body); background: var(--bg-dark); color: var(--text); }
+    h1 { font: var(--heading); letter-spacing: -.062em; }
+    h2 { font: var(--subheading); letter-spacing: -.05em; }
+    p { color: var(--text-muted); margin-top: var(--xs); }
+    svg { display: block; }
+    button {
+      cursor: pointer;
+      font: var(--control);
+      color: inherit;
+      background: none;
+      border: none;
+      transition: var(--transition);
+    }
+    button:focus-visible { outline: 2px solid var(--text); outline-offset: .25rem; }
+    .button {
+      padding: var(--button-small);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: var(--button-radius);
+    }
+    .primary { color: var(--bg-dark); background: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--sm); margin-top: var(--xl); }
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    #page { width: 90%; max-width: 80rem; margin-inline: auto; padding-bottom: var(--lg); }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 4.5rem;
+      padding-inline: var(--gutter);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: var(--xs); font: var(--lead); font-weight: 700; letter-spacing: -.055em; }
+    #count:not(:empty) {
+      position: absolute;
+      right: 0;
+      top: 0;
+      min-width: 1.25rem;
+      border-radius: var(--button-radius);
+      color: var(--bg-dark);
+      background: var(--accent);
+      font-size: .75rem;
+      line-height: 1.25rem;
+    }
+
+    .product { display: flex; align-items: center; flex-wrap: wrap; }
+    .art { width: 100%; min-width: 0; height: auto; margin-inline: auto; }
+    .hero {
+      padding: var(--md) var(--gutter) var(--xxl);
+      gap: var(--section);
+    }
+    .hero .copy { flex: 1 1 24rem; }
+    .hero .art { flex: 1.65 1 24rem; max-width: 36rem; }
+    .hero p { font: var(--lead); margin-top: var(--md); letter-spacing: -.025em; }
+    .hero p span { display: block; }
+    .hero .actions { margin-top: 2rem; gap: var(--md); }
+    .hero .button { padding: var(--button-pad); font-size: 1.125rem; }
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(31rem, 100%), 1fr));
+      gap: var(--xl);
+    }
+    .pair .product { background: var(--bg); border-radius: var(--card-radius); }
+    .pair .copy { flex: 1 1 18rem; padding: var(--section) 0 var(--section) var(--section); }
+    .pair .art { flex: 1 1 12rem; max-width: 16.5rem; }
+
+    dialog {
+      margin: auto;
+      background: var(--bg-light);
+      color: var(--text);
+      border: none;
+      border-radius: var(--card-radius);
+      padding: var(--xxl);
+      width: min(90%, 30rem);
+      max-height: 90dvh;
+      box-shadow: var(--shadow);
+    }
+    dialog::backdrop { background: hsl(0 0% 0% / .75); backdrop-filter: blur(.5rem); }
+    dialog h2 { padding-right: var(--section); }
+    dialog .close { position: absolute; right: var(--md); top: var(--md); }
+    dialog .button { margin-top: var(--xl); }
+    #detail-picture { width: 100%; height: min(19rem, 40dvh); margin-block: var(--lg); }
+    #items { list-style: none; margin-block: var(--lg); }
+    #items:empty { display: none; }
+    #items li { display: flex; gap: var(--sm); justify-content: space-between; padding-block: var(--md); border-bottom: 1px solid var(--line); }
+    #items button { color: var(--accent); text-decoration: underline; text-underline-offset: .25rem; }
+
+    @media (hover: hover) {
+      .button:hover { background: var(--accent); color: var(--bg-dark); }
+      .primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .icon:hover { background: var(--bg-light); color: var(--accent); }
+      #items button:hover { color: var(--accent-hover); }
+    }
+    @media (max-width: 62rem) {
+      :root { --gutter: 0; }
+      .hero { padding-block: var(--section) var(--xxl); gap: var(--xl); }
+    }
+    @media (max-width: 34rem) {
+      header { min-height: 4rem; }
+      .hero .actions { margin-top: var(--xl); }
+      .pair .copy { padding: var(--xxl) var(--xl) 0; }
+      .pair .product { gap: var(--md); padding-bottom: var(--md); }
+      .pair .art { max-width: 14rem; }
+      dialog { padding: var(--xl); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page">
+    <header>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="-16 -16 32 32" aria-hidden="true">
+          <g id="mark" fill="currentColor">
+            <path id="ray" d="M-1.6-15.5h3.2L.9-4h-1.8Z"/>
+            <use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/>
+            <use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(120)"/>
+            <use href="#ray" transform="rotate(150)"/><use href="#ray" transform="rotate(180)"/>
+            <use href="#ray" transform="rotate(210)"/><use href="#ray" transform="rotate(240)"/>
+            <use href="#ray" transform="rotate(270)"/><use href="#ray" transform="rotate(300)"/>
+            <use href="#ray" transform="rotate(330)"/>
+          </g>
+        </svg>
+        Lumen
+      </div>
+      <button class="icon" id="open-bag" aria-label="View shopping bag" aria-haspopup="dialog">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.6 7.5h14.8l1 12.2a1.5 1.5 0 0 1-1.5 1.6H5.1a1.5 1.5 0 0 1-1.5-1.6Z"/>
+          <path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/>
+        </svg>
+        <span id="count"></span>
+      </button>
+    </header>
+
+    <main>
+      <section id="p1" class="hero product" aria-labelledby="phone-name"
+        data-detail="Leave on Saturday morning with a full charge. Two days of battery take you through Sunday.">
+        <div class="copy">
+          <h1 id="phone-name">Lumen Phone</h1>
+          <p>Light in your pocket. <span>Now with two days of battery.</span></p>
+          <div class="actions">
+            <button class="button primary" aria-haspopup="dialog">Learn more</button>
+            <button class="button" aria-haspopup="dialog">Buy</button>
+          </div>
+        </div>
+        <svg class="art" viewBox="0 0 600 520" role="img" aria-label="Front and back of the ice blue Lumen Phone with two camera lenses and a blue wave on the screen">
+          <defs>
+            <linearGradient id="titanium" x2="0" y2="1">
+              <stop stop-color="#f8fdff"/><stop offset=".045" stop-color="#97afc8"/>
+              <stop offset=".11" stop-color="#384453"/><stop offset=".26" stop-color="#b5c5d8"/>
+              <stop offset=".68" stop-color="#516279"/><stop offset=".9" stop-color="#263243"/>
+              <stop offset=".965" stop-color="#ccd9ea"/><stop offset="1" stop-color="#576778"/>
+            </linearGradient>
+            <linearGradient id="ice" x1="0" y1="0" x2=".95" y2=".75">
+              <stop stop-color="#f2f8ff"/><stop offset=".32" stop-color="#d2e3f7"/>
+              <stop offset=".72" stop-color="#99b1cc"/><stop offset="1" stop-color="#637891"/>
+            </linearGradient>
+            <linearGradient id="lens-rim" x1=".2" y1="0" x2=".85" y2="1">
+              <stop stop-color="#fcffff"/><stop offset=".29" stop-color="#586476"/>
+              <stop offset=".57" stop-color="#132031"/><stop offset=".85" stop-color="#d4e5f8"/>
+              <stop offset="1" stop-color="#657287"/>
+            </linearGradient>
+            <radialGradient id="optic" cx=".35" cy=".27" r=".75">
+              <stop stop-color="#415a85"/><stop offset=".36" stop-color="#121c31"/>
+              <stop offset=".7" stop-color="#02040b"/><stop offset="1" stop-color="#182338"/>
+            </radialGradient>
+            <g id="lens">
+              <circle r="31" cy="2" fill="#435062"/>
+              <circle r="31" fill="url(#lens-rim)" stroke="#d8e6f4"/>
+              <circle r="27.8" fill="#04060a"/>
+              <circle r="24.6" fill="url(#optic)" stroke="#242c3b"/>
+              <circle r="16" stroke="#313c51" fill="#060911"/>
+              <circle r="11" fill="url(#optic)"/>
+              <ellipse cx="-5" cy="-6" rx="4" ry="2" fill="#c6dcff" opacity=".54" transform="rotate(-25)"/>
+              <circle cx="6" cy="6" r="2" fill="#638be6"/>
+            </g>
+            <linearGradient id="screen" x1=".05" y1="0" x2=".82" y2=".9">
+              <stop stop-color="#010714"/><stop offset=".39" stop-color="#052360"/>
+              <stop offset=".71" stop-color="#020f32"/><stop offset="1" stop-color="#000410"/>
+            </linearGradient>
+            <radialGradient id="swell" cx="1" cy="1" r="1.18">
+              <stop offset=".32" stop-color="#010620"/><stop offset=".55" stop-color="#0939bc"/>
+              <stop offset=".72" stop-color="#197bff"/><stop offset=".8" stop-color="#addfff"/>
+              <stop offset=".84" stop-color="#428bff"/><stop offset="1" stop-color="#05228c"/>
+            </radialGradient>
+            <linearGradient id="crest" x1=".13" y1="1" x2=".82" y2="0">
+              <stop stop-color="#001445"/><stop offset=".26" stop-color="#083ac4"/>
+              <stop offset=".52" stop-color="#288dff"/><stop offset=".72" stop-color="#c1eeff"/>
+              <stop offset=".91" stop-color="#2b89ff"/><stop offset="1" stop-color="#00248a"/>
+            </linearGradient>
+            <radialGradient id="fold" cx=".98" cy=".89" r="1.03">
+              <stop offset=".35" stop-color="#000619"/><stop offset=".62" stop-color="#002175"/>
+              <stop offset=".78" stop-color="#0854ff"/><stop offset=".88" stop-color="#69c7ff"/>
+              <stop offset=".9" stop-color="#d4f1ff"/><stop offset="1" stop-color="#1369ff"/>
+            </radialGradient>
+            <clipPath id="glass"><rect x="-102" y="-212" width="204" height="424" rx="29"/></clipPath>
+            <filter id="shade" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="-8" dy="10" stdDeviation="10" flood-opacity=".5"/>
+            </filter>
+          </defs>
+          <g id="phone-art">
+            <g transform="translate(207 231) rotate(18) skewY(-4) scale(.91 .94)">
+              <rect x="-118" y="-220" width="226" height="440" rx="38" fill="url(#titanium)"/>
+              <rect x="-111" y="-220" width="222" height="440" rx="38" fill="url(#ice)" stroke="#e2efff" stroke-width="1.4"/>
+              <rect x="-108" y="-217" width="216" height="434" rx="35" fill="none" stroke="#586e8b" opacity=".45"/>
+              <path d="M-118-159h7m-7 316h7" stroke="#465b76" stroke-width="3"/>
+              <rect x="-121" y="-74" width="5" height="55" rx="2.5" fill="url(#titanium)"/>
+              <rect x="-94" y="-202" width="77" height="146" rx="38.5" fill="#7a90ac" opacity=".72"/>
+              <rect x="-96" y="-205" width="77" height="145" rx="38.5" fill="url(#ice)" stroke="#fff" stroke-width="1.2"/>
+              <use href="#lens" x="-58" y="-167"/><use href="#lens" x="-58" y="-99"/>
+              <circle cx="3" cy="-166" r="10" fill="#f3f5f3" stroke="#9facbe" stroke-width="2"/>
+              <circle cx="3" cy="-166" r="6" fill="#fffdf3"/>
+              <circle cx="3" cy="-139" r="2.4" fill="#46566e"/>
+              <use href="#mark" transform="translate(0 4) scale(1.3)" color="#607c9a" opacity=".76"/>
+            </g>
+            <g transform="translate(387 277) rotate(17) skewY(-4) scale(.96 1)">
+              <rect x="-119" y="-220" width="229" height="440" rx="38" fill="url(#titanium)" filter="url(#shade)"/>
+              <path d="M-119-159h9m-9 320h9" stroke="#121e30" stroke-width="3"/>
+              <rect x="-122" y="-118" width="5" height="32" rx="2.5" fill="url(#titanium)"/>
+              <rect x="-122" y="-79" width="5" height="32" rx="2.5" fill="url(#titanium)"/>
+              <rect x="109" y="-100" width="4" height="54" rx="2" fill="url(#titanium)"/>
+              <rect x="-111" y="-220" width="222" height="440" rx="38" fill="#020309" stroke="url(#lens-rim)" stroke-width="2.2"/>
+              <g clip-path="url(#glass)">
+                <rect x="-102" y="-212" width="204" height="424" fill="url(#screen)"/>
+                <path d="M-112-181C5-183 27-66 16 22S-67 162-114 167Z" fill="url(#swell)"/>
+                <path d="M121-169C21-138 38-42-34-4S-116 72-114 128L123 139Z" fill="url(#crest)"/>
+                <path d="M118-153C53-100 91-25-10 23S-102 136-117 144L-124 225H123Z" fill="url(#fold)"/>
+                <path d="M120 32C42 5 31 117-30 139S-103 126-119 118V235H121Z" fill="url(#screen)"/>
+                <path d="M-123 182Q-26 200 26 111T128 80V228H-123Z" fill="url(#swell)"/>
+                <circle cy="-197" r="5.6" fill="#010308" stroke="#172134"/>
+                <circle cx="1" cy="-198" r="1.8" fill="#293d60"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </section>
+
+      <section id="p2" class="pair" aria-label="More from Lumen">
+        <article class="product" aria-labelledby="watch-name"
+          data-detail="Read the time at a glance. Follow the blue second hand to time a stretch or a short break.">
+          <div class="copy">
+            <h2 id="watch-name">Lumen Watch</h2>
+            <p>Time to move.</p>
+            <div class="actions">
+              <button class="button primary" aria-haspopup="dialog">Learn more</button>
+              <button class="button" aria-haspopup="dialog">Buy</button>
+            </div>
+          </div>
+          <svg class="art" viewBox="0 0 280 280" role="img" aria-label="A graphite Lumen Watch with a woven band and a blue second hand">
+            <defs>
+              <linearGradient id="band">
+                <stop stop-color="#131a25"/><stop offset=".08" stop-color="#455267"/>
+                <stop offset=".37" stop-color="#2d384b"/><stop offset=".91" stop-color="#171f2e"/>
+                <stop offset="1" stop-color="#313c50"/>
+              </linearGradient>
+              <pattern id="weave" width="4" height="3" patternUnits="userSpaceOnUse">
+                <path d="M0 0l2 2 2-2" stroke="#a4b9d1" stroke-opacity=".27" fill="none"/>
+              </pattern>
+              <linearGradient id="bezel" x2=".84" y2="1">
+                <stop stop-color="#ecf1f8"/><stop offset=".16" stop-color="#6b7380"/>
+                <stop offset=".37" stop-color="#262b31"/><stop offset=".62" stop-color="#b1bbc6"/>
+                <stop offset=".83" stop-color="#333a45"/><stop offset="1" stop-color="#8e98a7"/>
+              </linearGradient>
+              <linearGradient id="dial" x2=".6" y2=".8">
+                <stop stop-color="#343c4b"/><stop offset=".52" stop-color="#090e17"/>
+                <stop offset="1" stop-color="#010409"/>
+              </linearGradient>
+              <g id="ticks" stroke-linecap="round">
+                <path d="M0-63v8" stroke="#e1edff" stroke-width="3"/>
+                <path d="M0-63v3" stroke="#8395ad" stroke-width="1.4" transform="rotate(6)"/>
+                <path d="M0-63v3" stroke="#8395ad" stroke-width="1.4" transform="rotate(12)"/>
+                <path d="M0-63v3" stroke="#8395ad" stroke-width="1.4" transform="rotate(18)"/>
+                <path d="M0-63v3" stroke="#8395ad" stroke-width="1.4" transform="rotate(24)"/>
+              </g>
+            </defs>
+            <g id="watch-art" transform="translate(131 140) rotate(17)">
+              <rect x="-55" y="-130" width="110" height="260" rx="34" fill="url(#band)"/>
+              <rect x="-55" y="-130" width="110" height="260" rx="34" fill="url(#weave)"/>
+              <rect x="70" y="-43" width="16" height="30" rx="6" fill="url(#titanium)" stroke="#505967"/>
+              <path d="M78-40v24m3-24v24m3-23v22" stroke="#151b24" stroke-width="1.2"/>
+              <rect x="71" y="7" width="7" height="39" rx="3" fill="url(#bezel)"/>
+              <rect x="-76" y="-87" width="152" height="174" rx="42" fill="url(#bezel)" stroke="url(#titanium)" stroke-width="2"/>
+              <rect x="-72" y="-84" width="143" height="168" rx="39" fill="#040508" stroke="#151b22" stroke-width="2"/>
+              <rect x="-67" y="-78" width="133" height="156" rx="34" fill="url(#dial)"/>
+              <circle r="50" stroke="#25477a" fill="none"/>
+              <circle r="46" stroke="#1676f8" stroke-width="3" fill="none" stroke-dasharray="181 110" transform="rotate(-90)"/>
+              <use href="#ticks"/><use href="#ticks" transform="rotate(30)"/><use href="#ticks" transform="rotate(60)"/>
+              <use href="#ticks" transform="rotate(90)"/><use href="#ticks" transform="rotate(120)"/><use href="#ticks" transform="rotate(150)"/>
+              <use href="#ticks" transform="rotate(180)"/><use href="#ticks" transform="rotate(210)"/><use href="#ticks" transform="rotate(240)"/>
+              <use href="#ticks" transform="rotate(270)"/><use href="#ticks" transform="rotate(300)"/><use href="#ticks" transform="rotate(330)"/>
+              <g stroke-linecap="round" stroke="#f6f9ff">
+                <path id="hours" d="M0 6V-30" stroke-width="7" transform="rotate(305)"/>
+                <path id="minutes" d="M0 6V-49" stroke-width="4" transform="rotate(60)"/>
+                <path id="seconds" d="M0 12V-58" stroke="#51acff" stroke-width="2" transform="rotate(180)"/>
+              </g>
+              <circle r="4" fill="#52b0ff"/><circle r="1.6" fill="#060a13"/>
+            </g>
+          </svg>
+        </article>
+
+        <article class="product" aria-labelledby="buds-name"
+          data-detail="For a quieter listen, turn each bud gently until the soft tip fits snugly in your ear.">
+          <div class="copy">
+            <h2 id="buds-name">Lumen Buds</h2>
+            <p>Hear less noise.</p>
+            <div class="actions">
+              <button class="button primary" aria-haspopup="dialog">Learn more</button>
+              <button class="button" aria-haspopup="dialog">Buy</button>
+            </div>
+          </div>
+          <svg class="art" viewBox="0 0 280 280" role="img" aria-label="Two pearl white Lumen Buds with soft ear tips">
+            <defs>
+              <linearGradient id="stem">
+                <stop stop-color="#78818f"/><stop offset=".22" stop-color="#d3d9e2"/>
+                <stop offset=".54" stop-color="#fff"/><stop offset=".84" stop-color="#e4e6eb"/>
+                <stop offset="1" stop-color="#afb6c0"/>
+              </linearGradient>
+              <radialGradient id="pearl" cx=".65" cy=".23" r=".82">
+                <stop stop-color="#fff"/><stop offset=".38" stop-color="#f7f9fc"/>
+                <stop offset=".68" stop-color="#cbd1da"/><stop offset=".9" stop-color="#838b99"/>
+                <stop offset="1" stop-color="#d8dfe9"/>
+              </radialGradient>
+              <linearGradient id="tip" x1=".1" y1="0" x2=".28" y2="1">
+                <stop stop-color="#f8fafc"/><stop offset=".35" stop-color="#d8dfe6"/>
+                <stop offset=".78" stop-color="#8d939b"/><stop offset="1" stop-color="#646c7b"/>
+              </linearGradient>
+              <pattern id="mesh" patternUnits="userSpaceOnUse" width="3" height="3">
+                <rect width="3" height="3" fill="#1d222b"/><circle cx="1.5" cy="1.5" r=".9" fill="#030506"/>
+              </pattern>
+              <g id="bud">
+                <rect x="3" y="0" width="28" height="116" rx="14" fill="url(#stem)"/>
+                <path d="M4 106q12 6 26 0" fill="none" stroke="#747e8f" stroke-width="2"/>
+                <rect x="12" y="99" width="10" height="3" rx="1.5" fill="#333c4d"/>
+                <path d="M-23-21C-42-27-63-18-64 4S-46 39-22 26L-8 15Z" fill="url(#tip)"/>
+                <ellipse cx="-54" cy="6" rx="11" ry="20" fill="#c9ced6" transform="rotate(12 -54 6)"/>
+                <ellipse cx="-54" cy="6" rx="7" ry="14" fill="url(#mesh)" transform="rotate(12 -54 6)"/>
+                <path d="M-35-16C-31-30-10-44 12-38C47-29 46 12 30 28C22 38 11 47 4 54C3 44 2 39-11 34C-31 27-41 9-35-16Z" fill="url(#pearl)"/>
+                <path d="M-17-30Q7-44 26-23" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/>
+                <rect x="13" y="-20" width="12" height="32" rx="6" fill="url(#mesh)" stroke="#c7cbcf" transform="rotate(-20 19 -4)"/>
+                <circle cx="-17" cy="7" r="4" fill="#282d36"/>
+              </g>
+            </defs>
+            <g id="buds-art">
+              <use href="#bud" transform="translate(72 92) rotate(26) scale(-.96 .96)"/>
+              <use href="#bud" transform="translate(184 123) rotate(-23)"/>
+            </g>
+          </svg>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="details" aria-labelledby="detail-title">
+      <form method="dialog"><button class="icon close" aria-label="Close product details">✕</button></form>
+      <h2 id="detail-title"></h2>
+      <svg id="detail-picture" aria-hidden="true"><use></use></svg>
+      <p id="description"></p>
+      <button class="button primary" id="detail-buy">Buy</button>
+    </dialog>
+    <dialog id="bag" aria-labelledby="bag-title">
+      <form method="dialog"><button class="icon close" aria-label="Close shopping bag">✕</button></form>
+      <h2 id="bag-title">Your bag</h2>
+      <ul id="items"></ul>
+      <p id="bag-note" aria-live="polite"></p>
+      <form method="dialog"><button class="button primary">Continue shopping</button></form>
+    </dialog>
+  </div>
+  <script>
+    const details = document.getElementById("details");
+    const picture = document.getElementById("detail-picture");
+    const bag = document.getElementById("bag");
+    const openBag = document.getElementById("open-bag");
+    const items = document.getElementById("items");
+    const quantities = new Map();
+
+    function showBag() {
+      items.replaceChildren();
+      let total = 0;
+      for (const [name, quantity] of quantities) {
+        total += quantity;
+        const row = document.createElement("li");
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", "Remove " + name);
+        remove.onclick = () => {
+          quantities.delete(name);
+          showBag();
+          bag.querySelector(".close").focus();
+        };
+        row.append(name + " × " + quantity, remove);
+        items.append(row);
+      }
+      document.getElementById("count").textContent = total || "";
+      openBag.setAttribute("aria-label", "View shopping bag, " + total + (total === 1 ? " item" : " items"));
+      document.getElementById("bag-title").textContent = total ? "Your bag" : "Your bag is empty";
+      document.getElementById("bag-note").textContent = total
+        ? "Checkout is unavailable in this preview."
+        : "Choose Buy on a product to add it to your bag.";
+      if (!bag.open) bag.showModal();
+    }
+
+    openBag.onclick = showBag;
+    for (const product of document.querySelectorAll(".product")) {
+      const name = product.querySelector("h1, h2").textContent;
+      const art = product.querySelector(".art");
+      const [learn, buy] = product.querySelectorAll(".actions button");
+      learn.setAttribute("aria-label", "Learn more about " + name);
+      buy.setAttribute("aria-label", "Buy " + name);
+      buy.onclick = () => {
+        quantities.set(name, (quantities.get(name) || 0) + 1);
+        showBag();
+      };
+      learn.onclick = () => {
+        document.getElementById("detail-title").textContent = name;
+        document.getElementById("description").textContent = product.dataset.detail;
+        picture.setAttribute("viewBox", art.getAttribute("viewBox"));
+        picture.querySelector("use").setAttribute("href", "#" + art.querySelector(":scope > g").id);
+        document.getElementById("detail-buy").onclick = () => {
+          details.close();
+          buy.click();
+        };
+        details.showModal();
+      };
+    }
+
+    function setWatch() {
+      const now = new Date();
+      const minutes = now.getMinutes() + now.getSeconds() / 60;
+      document.getElementById("hours").setAttribute("transform", "rotate(" + (now.getHours() * 30 + minutes / 2) + ")");
+      document.getElementById("minutes").setAttribute("transform", "rotate(" + minutes * 6 + ")");
+      document.getElementById("seconds").setAttribute("transform", "rotate(" + now.getSeconds() * 6 + ")");
+    }
+    setWatch();
+    setInterval(setWatch, 1000);
+  </script>
+</body>
+</html>

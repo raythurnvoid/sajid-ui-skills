@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinds of web animation</title>
+<meta name="description" content="The basic kinds of web animation, mixes of them, and a comparison of timing curves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lexend:wght@400;600&display=swap">
+<style>
+/* ---------- Variables ---------- */
+:root {
+  --font: "Lexend", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --h1: 600 clamp(1.875rem, 1.4rem + 2vw, 2.5rem)/1.15 var(--font);
+  --h2: 600 1.25rem/1.4 var(--font);
+  --h3: 600 1rem/1.4 var(--font);
+  --p: 400 1rem/1.5 var(--font);
+  --p2: 400 0.875rem/1.4 var(--font);
+  --code: 400 0.75rem/1.4 var(--font-code);
+
+  --smooth: cubic-bezier(0.6, 0, 0.2, 1);
+  --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
+  --transition: all 0.3s ease-in-out;
+
+  --radius: 0.75rem;
+}
+
+/* Yellow is the thing that moves. Blue shows the start and the path. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-dark: oklch(0.155 0.012 265);
+  --bg: oklch(0.21 0.014 265);
+  --bg-light: oklch(0.28 0.016 265);
+  --bg-hover: oklch(0.34 0.018 265);
+  --line: oklch(0.36 0.02 265);
+  --text: oklch(0.96 0.005 265);
+  --text-muted: oklch(0.76 0.015 265);
+  --accent: oklch(0.84 0.165 82);
+  --middle: oklch(0.78 0.13 180);
+  --second: oklch(0.71 0.145 252);
+  --glow: oklch(0.84 0.165 82 / 0.6);
+  --shape-edge: inset 0 1.5px 1px oklch(1 0 0 / 0.45);
+  --shadow: inset 0 1px 1px oklch(1 0 0 / 0.1), 0 1px 2px oklch(0 0 0 / 0.3), 0 4px 8px oklch(0 0 0 / 0.2);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-dark: oklch(0.925 0.006 265);
+  --bg: oklch(0.97 0.004 265);
+  --bg-light: oklch(1 0 0);
+  --bg-hover: oklch(0.95 0.006 265);
+  --line: oklch(0.82 0.01 265);
+  --text: oklch(0.2 0.015 265);
+  --text-muted: oklch(0.44 0.02 265);
+  --accent: oklch(0.79 0.17 74);
+  --middle: oklch(0.7 0.13 182);
+  --second: oklch(0.55 0.2 260);
+  --glow: oklch(0.79 0.17 74 / 0.75);
+  /* a dark edge, because yellow alone is weak on a light card */
+  --shape-edge: inset 0 0 0 1.5px oklch(0 0 0 / 0.25);
+  --shadow: inset 0 1px 2px oklch(1 0 0), 0 1px 2px oklch(0 0 0 / 0.14), 0 4px 8px oklch(0 0 0 / 0.07);
+}
+
+/* ---------- Global ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { font: var(--p); color: var(--text-muted); background: var(--bg-dark); }
+h1 { font: var(--h1); color: var(--text); letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font: var(--h2); color: var(--text); }
+h3 { font: var(--h3); color: var(--text); }
+code { font: var(--code); color: var(--text-muted); }
+button { font: inherit; color: inherit; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--second); outline-offset: 2px; }
+
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+
+/* ---------- Header ---------- */
+.page-header { position: sticky; top: 0; z-index: 10; background: var(--bg-dark); border-bottom: 1px solid var(--line); }
+.header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding-block: 0.625rem; }
+.header-links { display: flex; margin-left: -0.5rem; }
+.header-links a {
+  padding: 0.625rem 0.5rem; border-radius: 0.5rem;
+  font: var(--p2); color: var(--text-muted); text-decoration: none; transition: var(--transition);
+}
+.header-tools { display: flex; gap: 0.5rem; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 2.5rem; padding-inline: 0.75rem; border: 0; border-radius: 0.5rem;
+  font: var(--p2); font-weight: 600; color: var(--text);
+  background: var(--bg-light); box-shadow: var(--shadow); cursor: pointer;
+}
+.button svg { width: 1rem; height: 1rem; }
+.button-icon { width: 2.5rem; padding: 0; }
+.theme-icon { transition: rotate 0.5s var(--overshoot); }
+[data-theme="light"] .theme-icon { rotate: 180deg; }
+
+.icon-play, [data-motion="pause"] .icon-pause { display: none; }
+[data-motion="pause"] .icon-play { display: block; }
+
+@media (hover: hover) {
+  .header-links a:hover { color: var(--text); background: var(--bg-light); }
+  .button:hover { background: var(--bg-hover); }
+}
+
+/* ---------- Intro ---------- */
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; padding-block: 1.75rem 1.5rem; }
+.intro-text { display: grid; gap: 0.25rem; max-width: 48rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: var(--p2); }
+.legend li { display: flex; align-items: center; gap: 0.5rem; }
+.legend span { width: 1rem; height: 1rem; border-radius: 25%; }
+.legend-shape { background: var(--accent); box-shadow: var(--shape-edge); }
+.legend-start { border: 1.5px dashed var(--second); }
+
+/* ---------- Sections and cards ---------- */
+section + section { margin-top: 4rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.75rem; }
+.section-head p { flex: 1 1 20rem; max-width: 60rem; }
+
+/* two columns on a phone. The wide card fills the slot that is left */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.card-wide, .mixes .card:first-child { grid-column: span 2; }
+
+.card {
+  display: flex; flex-direction: column; border-radius: var(--radius); box-shadow: var(--shadow);
+  background: linear-gradient(0deg, var(--bg) 40%, color-mix(in oklch, var(--bg), var(--bg-light) 45%));
+}
+.card-text { padding: 0.75rem; }
+.card-title { display: flex; flex-direction: column; }
+.card-text p { font: var(--p2); margin-top: 0.25rem; }
+.plus { color: var(--text-muted); font-weight: 400; }
+
+/* ---------- The stage of a card ---------- */
+.stage {
+  /* the shape and its way fit the width of the stage */
+  container-type: inline-size;
+  --size: clamp(3rem, 22cqi, 4rem);
+  --way: min(12rem, 50cqi - var(--size) / 2 - 0.75rem);
+  height: 7.5rem; display: grid; place-items: center;
+}
+.stage > * { grid-area: 1 / 1; }
+.stage-big { --size: clamp(3.75rem, 27cqi, 5rem); }
+
+.shape, .mover { background-color: var(--accent); border-radius: 25%; box-shadow: var(--shape-edge); }
+
+/* 2s there, 2s back. The delay is negative: all run at once, and like a wave */
+.shape {
+  position: relative; width: var(--size); height: var(--size);
+  animation: 2s var(--smooth) infinite alternate;
+  animation-delay: calc(-1.2s - var(--i, 0) * 0.12s);
+}
+/* a mark in one corner, so a turn is easy to see */
+.shape::after {
+  content: ""; position: absolute; top: 16%; left: 16%; width: 16%; height: 16%;
+  border-radius: 50%; background: oklch(0.25 0.04 80 / 0.7);
+}
+
+.start { width: var(--size); height: var(--size); border-radius: 25%; border: 1.5px dashed var(--second); }
+.start-left { translate: calc(var(--way) * -1) 0; }
+.path { width: calc(var(--way) * 2); border-top: 1.5px dashed var(--second); opacity: 0.5; }
+.pivot { z-index: 1; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--second); box-shadow: 0 0 0 2px var(--bg); }
+
+/* ---------- Basic kinds: one keyframe rule for each ---------- */
+.move { animation-name: move; }
+.spin { animation: spin 4s linear infinite; animation-delay: -1.3s; }
+.shrink { animation-name: shrink; }
+.skew { animation-name: skew; }
+.morph {
+  width: calc(var(--size) * 1.4); height: calc(var(--size) * 1.4);
+  border-radius: 0; box-shadow: none; animation-name: morph;
+}
+.morph::after { display: none; }
+.fade { animation-name: fade; }
+.blur { animation-name: blur; }
+.glow { animation-name: glow; }
+.recolor { animation-name: recolor; animation-timing-function: linear; }
+.clip { animation-name: clip; }
+.tilt { animation-name: tilt; }
+
+@keyframes move { from, 10% { translate: calc(var(--way) * -1) 0; } 90%, to { translate: var(--way) 0; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes shrink { from, 10% { scale: 1; } 90%, to { scale: var(--small, 0.45); } }
+@keyframes skew { from, 10% { transform: skewX(0deg); } 90%, to { transform: skewX(-28deg); } }
+@keyframes fade { from, 10% { opacity: 1; } 90%, to { opacity: var(--faint, 0.08); } }
+@keyframes blur { from, 10% { filter: blur(0); } 90%, to { filter: blur(0.6rem); } }
+@keyframes glow {
+  from, 10% { box-shadow: var(--shape-edge), 0 0 0 0 transparent, 0 0 0 0 transparent; }
+  90%, to { box-shadow: var(--shape-edge), 0 0 0.75rem 0.125rem var(--glow), 0 0 2rem 0.375rem var(--glow); }
+}
+/* the step in the middle keeps the color strong. Yellow to blue alone goes through gray */
+@keyframes recolor {
+  from, 10% { background-color: var(--accent); }
+  50% { background-color: var(--middle); }
+  90%, to { background-color: var(--second); }
+}
+@keyframes clip { from, 10% { clip-path: inset(0 0 0 0); } 90%, to { clip-path: inset(0 var(--cut, 78%) 0 0); } }
+@keyframes tilt {
+  from, 10% { transform: perspective(10rem) rotateX(0deg) rotateY(0deg); }
+  90%, to { transform: perspective(10rem) rotateX(var(--back, 15deg)) rotateY(var(--side, 55deg)); }
+}
+/* square to star. Both have 40 points, only their places change */
+@keyframes morph {
+  from, 10% { clip-path: polygon(50% 14.3%, 55.7% 14.3%, 61.6% 14.3%, 68.2% 14.3%, 74.9% 15.7%, 80.5% 19.5%, 84.3% 25.1%, 85.7% 31.8%, 85.7% 38.4%, 85.7% 44.3%, 85.7% 50%, 85.7% 55.7%, 85.7% 61.6%, 85.7% 68.2%, 84.3% 74.9%, 80.5% 80.5%, 74.9% 84.3%, 68.2% 85.7%, 61.6% 85.7%, 55.7% 85.7%, 50% 85.7%, 44.3% 85.7%, 38.4% 85.7%, 31.8% 85.7%, 25.1% 84.3%, 19.5% 80.5%, 15.7% 74.9%, 14.3% 68.2%, 14.3% 61.6%, 14.3% 55.7%, 14.3% 50%, 14.3% 44.3%, 14.3% 38.4%, 14.3% 31.8%, 15.7% 25.1%, 19.5% 19.5%, 25.1% 15.7%, 31.8% 14.3%, 38.4% 14.3%, 44.3% 14.3%); }
+  90%, to { clip-path: polygon(50% 0%, 53.7% 7.4%, 57.3% 14.9%, 61% 22.3%, 64.7% 29.8%, 72.9% 31%, 81.1% 32.2%, 89.3% 33.4%, 97.6% 34.5%, 91.6% 40.3%, 85.7% 46.1%, 79.7% 51.9%, 73.8% 57.7%, 75.2% 65.9%, 76.6% 74.1%, 78% 82.3%, 79.4% 90.5%, 72% 86.6%, 64.7% 82.7%, 57.3% 78.9%, 50% 75%, 42.7% 78.9%, 35.3% 82.7%, 28% 86.6%, 20.6% 90.5%, 22% 82.3%, 23.4% 74.1%, 24.8% 65.9%, 26.2% 57.7%, 20.3% 51.9%, 14.3% 46.1%, 8.4% 40.3%, 2.4% 34.5%, 10.7% 33.4%, 18.9% 32.2%, 27.1% 31%, 35.3% 29.8%, 39% 22.3%, 42.7% 14.9%, 46.3% 7.4%); }
+}
+
+/* ---------- Mixes: the same keyframes, two or three in one list ---------- */
+.move-turn { animation-name: move, turn; }
+.move-shrink { animation-name: move, shrink; }
+.turn-shrink { animation-name: turn, shrink; }
+.move-skew { animation: lean 4s infinite; animation-delay: -1s; }
+.shrink-fade { animation-name: shrink, fade; }
+.blur-fade { animation-name: blur, fade; }
+.blur-fade-recolor { --faint: 0.5; animation-name: blur, fade, recolor; animation-timing-function: var(--smooth), var(--smooth), linear; }
+.clip-recolor { --cut: 55%; animation-name: clip, recolor; animation-timing-function: var(--smooth), linear; }
+.tilt-shrink { --back: 60deg; --side: 0deg; --small: 0.6; animation-name: tilt, shrink; }
+
+@keyframes turn { from, 10% { rotate: 0deg; } 90%, to { rotate: 360deg; } }
+/* leans forward in both directions, so the way back has its own steps */
+@keyframes lean {
+  0%, 8% { translate: calc(var(--way) * -1) 0; transform: skewX(0deg); animation-timing-function: ease-in; }
+  27% { translate: 0 0; transform: skewX(-24deg); animation-timing-function: ease-out; }
+  46%, 54% { translate: var(--way) 0; transform: skewX(0deg); animation-timing-function: ease-in; }
+  73% { translate: 0 0; transform: skewX(24deg); animation-timing-function: ease-out; }
+  92%, 100% { translate: calc(var(--way) * -1) 0; transform: skewX(0deg); }
+}
+
+/* ---------- Timing curves ---------- */
+.panel { border-radius: var(--radius); padding: 1rem; background: var(--bg); box-shadow: var(--shadow); }
+
+.curve {
+  display: grid; align-items: center; gap: 0.25rem 1rem; padding-block: 0.5rem;
+  grid-template: "graph text" auto "graph track" auto / 2.5rem minmax(0, 1fr);
+}
+.graph { grid-area: graph; position: relative; aspect-ratio: 1; border: solid var(--line); border-width: 0 0 1px 1px; }
+.graph svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--second); stroke-width: 2; }
+.graph path { vector-effect: non-scaling-stroke; }
+.curve-text { grid-area: text; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+.curve-text p { font: var(--p2); }
+
+/* 88% of the track is the way. The rest is free for the curve that goes too far */
+.track {
+  grid-area: track; position: relative; container-type: inline-size; height: 2.25rem;
+  --run: calc(88cqi - 1.75rem);
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.track::before, .track::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0.875rem; width: 1.5px;
+  background: var(--second); opacity: 0.6;
+}
+.track::after { left: calc(88% - 0.875rem); }
+.track i {
+  position: absolute; top: 50%; left: calc(0.875rem + var(--p) * (88% - 1.75rem));
+  width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--second); translate: -50% -50%;
+}
+
+.track-names { padding-block: 0; }
+.track-names .track { height: 1.25rem; background: none; }
+.track-names .track::before, .track-names .track::after { display: none; }
+.track-names span { position: absolute; left: 0.875rem; font: var(--p2); translate: -50% 0; }
+.track-names span + span { left: calc(88% - 0.875rem); }
+
+/* one clock for all six: wait, move, wait at the end, start again */
+.mover {
+  position: absolute; top: 50%; left: 0; width: 1.75rem; height: 1.75rem; margin-top: -0.875rem;
+  animation: race 4s var(--curve) infinite, hide-reset 4s linear infinite; animation-delay: -1.2s;
+}
+.time, .progress { position: absolute; inset: 0; }
+.time { animation: time 4s linear infinite; animation-delay: -1.2s; }
+.progress { animation: progress 4s var(--curve) infinite, hide-reset 4s linear infinite; animation-delay: -1.2s; }
+.progress::after {
+  content: ""; position: absolute; left: -0.3125rem; bottom: -0.3125rem; width: 0.625rem; height: 0.625rem;
+  border-radius: 50%; background: var(--accent); box-shadow: var(--shape-edge), 0 0 0 2px var(--bg);
+}
+@keyframes race { 0%, 10% { translate: 0 0; } 70%, 100% { translate: var(--run) 0; } }
+@keyframes hide-reset { 0% { opacity: 0; } 4%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes time { 0%, 10% { translate: 0 0; } 70%, 100% { translate: 100% 0; } }
+@keyframes progress { 0%, 10% { translate: 0 0; } 70%, 100% { translate: 0 -100%; } }
+
+.panel-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font: var(--p2); }
+
+main { padding-bottom: 4rem; }
+
+/* ---------- The theme spreads from the button ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 700px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .mixes .card:first-child { grid-column: auto; }
+  .stage { height: 8rem; }
+  .card-text { padding: 0.75rem 1rem 1rem; }
+  .button:not(.button-icon) { padding-inline: 1rem; }
+  .card-title { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+}
+@media (min-width: 800px) {
+  .panel { padding: 1.5rem; }
+  .curve { min-height: 4.5rem; column-gap: 1.5rem; padding-block: 0; grid-template: "graph text track" auto / 3rem 13rem minmax(0, 1fr); }
+  .curve-text { display: block; }
+  .curve .track { height: 4.5rem; }
+  .track-names { min-height: 0; }
+  .track-names .track { height: 1.5rem; }
+}
+@media (min-width: 1000px) {
+  .basics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Pause ---------- */
+:root[data-motion="pause"] #page :is(.shape, .mover, .time, .progress) { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  /* the script sets data-motion. This line is for a page without JavaScript */
+  :root:not([data-motion]) #page :is(.shape, .mover, .time, .progress) { animation-play-state: paused; }
+  .theme-icon, .header-links a { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="page">
+
+  <header class="page-header">
+    <div class="wrap header-row">
+      <nav class="header-links" aria-label="Sections">
+        <a href="#p1">Basics</a>
+        <a href="#p2">Mixes</a>
+        <a href="#p3">Timing</a>
+      </nav>
+      <div class="header-tools">
+        <button class="button button-icon" id="motion" type="button" aria-label="Pause all animations" title="Pause all animations">
+          <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+          <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.2 2.1A.8.8 0 0 0 4 2.8z"/></svg>
+        </button>
+        <button class="button" id="p4" type="button" title="Switch to light">
+          <svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+          THEME
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div class="intro-text">
+        <h1>Kinds of web animation</h1>
+        <p>Each basic card changes only one thing. Bigger effects are mixes of these.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="legend-shape"></span>The shape that changes</li>
+        <li><span class="legend-start"></span>Its start and its path</li>
+      </ul>
+    </div>
+
+    <section id="p1" aria-labelledby="basics-title">
+      <div class="section-head">
+        <h2 id="basics-title">11 basic kinds</h2>
+      </div>
+      <ul class="grid basics">
+        <li class="card card-wide">
+          <div class="stage" aria-hidden="true"><span class="path"></span><span class="start start-left"></span><span class="shape move"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Translation</h3><code>translate</code></div><p>Moves from one place to another</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape spin"></span><span class="pivot"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Rotation</h3><code>rotate</code></div><p>Spins around a point</p></div>
+        </li>
+        <li class="card">
+          <div class="stage stage-big" aria-hidden="true"><span class="start"></span><span class="shape shrink" style="--i:2"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Scaling</h3><code>scale</code></div><p>Grows or shrinks</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape skew" style="--i:3"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Skewing</h3><code>skew()</code></div><p>Distorts the shape</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape morph" style="--i:4"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Morphing</h3><code>polygon()</code></div><p>Changes shape A to shape B</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape fade" style="--i:5"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Opacity</h3><code>opacity</code></div><p>Fades in or out</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape blur" style="--i:6"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Blur</h3><code>blur()</code></div><p>Adds or removes blur</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="shape glow" style="--i:7"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Glow</h3><code>box-shadow</code></div><p>Adds a glow for some punch</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="shape recolor" style="--i:8"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Color</h3><code>background-color</code></div><p>Changes colors over time</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape clip" style="--i:9"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Clip / Mask</h3><code>clip-path</code></div><p>Reveals or hides parts</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape tilt" style="--i:10"></span></div>
+          <div class="card-text"><div class="card-title"><h3>Perspective</h3><code>perspective()</code></div><p>Gives depth, like 3D</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="p2" aria-labelledby="mixes-title">
+      <div class="section-head">
+        <h2 id="mixes-title">9 mixes</h2>
+        <p>Two or three basic kinds at the same time, on one shape.</p>
+      </div>
+      <ul class="grid mixes">
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="path"></span><span class="start start-left"></span><span class="shape move-turn"></span></div>
+          <div class="card-text"><h3>Translation <span class="plus">+</span> Rotation</h3><p>Rolls along a line, like a wheel</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="path"></span><span class="start start-left"></span><span class="shape move-shrink" style="--i:1"></span></div>
+          <div class="card-text"><h3>Translation <span class="plus">+</span> Scaling</h3><p>Flies into the cart and gets small</p></div>
+        </li>
+        <li class="card">
+          <div class="stage stage-big" aria-hidden="true"><span class="start"></span><span class="shape turn-shrink" style="--i:2"></span><span class="pivot"></span></div>
+          <div class="card-text"><h3>Rotation <span class="plus">+</span> Scaling</h3><p>An icon turns away when it closes</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="path"></span><span class="start start-left"></span><span class="shape move-skew"></span></div>
+          <div class="card-text"><h3>Translation <span class="plus">+</span> Skewing</h3><p>Leans into the move and feels fast</p></div>
+        </li>
+        <li class="card">
+          <div class="stage stage-big" aria-hidden="true"><span class="start"></span><span class="shape shrink-fade" style="--i:4"></span></div>
+          <div class="card-text"><h3>Scaling <span class="plus">+</span> Opacity</h3><p>A popup opens and closes</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape blur-fade" style="--i:5"></span></div>
+          <div class="card-text"><h3>Blur <span class="plus">+</span> Opacity</h3><p>Text comes in softly, out of a blur</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape blur-fade-recolor" style="--i:6"></span></div>
+          <div class="card-text"><h3>Blur <span class="plus">+</span> Opacity <span class="plus">+</span> Color</h3><p>One scene melts into the next one</p></div>
+        </li>
+        <li class="card">
+          <div class="stage" aria-hidden="true"><span class="start"></span><span class="shape clip-recolor" style="--i:7"></span></div>
+          <div class="card-text"><h3>Mask <span class="plus">+</span> Color</h3><p>A bar gets shorter and changes color</p></div>
+        </li>
+        <li class="card">
+          <div class="stage stage-big" aria-hidden="true"><span class="start"></span><span class="shape tilt-shrink" style="--i:8"></span></div>
+          <div class="card-text"><h3>Perspective <span class="plus">+</span> Scaling</h3><p>A panel lies down and moves away</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="p3" aria-labelledby="curves-title">
+      <div class="section-head">
+        <h2 id="curves-title">Timing curves</h2>
+        <p>Same distance, same time. Only the speed in between is different. There is one blue dot for each tenth of the time: dots close together mean slow, dots far apart mean fast.</p>
+      </div>
+      <div class="panel">
+        <div class="curve track-names" aria-hidden="true"><div class="track"><span>Start</span><span>End</span></div></div>
+        <ul>
+          <li class="curve" style="--curve:linear">
+            <div class="graph" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M0 100 100 0"/></svg><div class="time"><div class="progress"></div></div></div>
+            <div class="curve-text"><h3>Linear</h3><p>Same speed all the way</p></div>
+            <div class="track" aria-hidden="true"><i style="--p:.1"></i><i style="--p:.2"></i><i style="--p:.3"></i><i style="--p:.4"></i><i style="--p:.5"></i><i style="--p:.6"></i><i style="--p:.7"></i><i style="--p:.8"></i><i style="--p:.9"></i><span class="mover"></span></div>
+          </li>
+          <li class="curve" style="--curve:ease">
+            <div class="graph" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M0 100C25 90 25 0 100 0"/></svg><div class="time"><div class="progress"></div></div></div>
+            <div class="curve-text"><h3>Ease</h3><p>Fast start, long soft end</p></div>
+            <div class="track" aria-hidden="true"><i style="--p:.095"></i><i style="--p:.295"></i><i style="--p:.513"></i><i style="--p:.683"></i><i style="--p:.802"></i><i style="--p:.885"></i><i style="--p:.941"></i><i style="--p:.976"></i><i style="--p:.994"></i><span class="mover"></span></div>
+          </li>
+          <li class="curve" style="--curve:ease-in">
+            <div class="graph" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M0 100C42 100 100 0 100 0"/></svg><div class="time"><div class="progress"></div></div></div>
+            <div class="curve-text"><h3>Ease-in</h3><p>Starts slowly, ends fast</p></div>
+            <div class="track" aria-hidden="true"><i style="--p:.017"></i><i style="--p:.062"></i><i style="--p:.13"></i><i style="--p:.215"></i><i style="--p:.315"></i><i style="--p:.429"></i><i style="--p:.555"></i><i style="--p:.692"></i><i style="--p:.839"></i><span class="mover"></span></div>
+          </li>
+          <li class="curve" style="--curve:ease-out">
+            <div class="graph" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M0 100C0 100 58 0 100 0"/></svg><div class="time"><div class="progress"></div></div></div>
+            <div class="curve-text"><h3>Ease-out</h3><p>Starts fast, ends slowly</p></div>
+            <div class="track" aria-hidden="true"><i style="--p:.161"></i><i style="--p:.308"></i><i style="--p:.445"></i><i style="--p:.571"></i><i style="--p:.685"></i><i style="--p:.785"></i><i style="--p:.87"></i><i style="--p:.938"></i><i style="--p:.983"></i><span class="mover"></span></div>
+          </li>
+          <li class="curve" style="--curve:ease-in-out">
+            <div class="graph" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M0 100C42 100 58 0 100 0"/></svg><div class="time"><div class="progress"></div></div></div>
+            <div class="curve-text"><h3>Ease-in-out</h3><p>Slow at both ends</p></div>
+            <div class="track" aria-hidden="true"><i style="--p:.02"></i><i style="--p:.082"></i><i style="--p:.187"></i><i style="--p:.332"></i><i style="--p:.5"></i><i style="--p:.668"></i><i style="--p:.813"></i><i style="--p:.918"></i><i style="--p:.98"></i><span class="mover"></span></div>
+          </li>
+          <li class="curve" style="--curve:cubic-bezier(0.3, 0.8, 0.2, 1.3)">
+            <div class="graph" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M0 100C30 20 20-30 100 0"/></svg><div class="time"><div class="progress"></div></div></div>
+            <div class="curve-text"><h3>Overshoot</h3><p>Too far, then back</p></div>
+            <div class="track" aria-hidden="true"><i style="--p:.297"></i><i style="--p:.635"></i><i style="--p:.891"></i><i style="--p:1.018"></i><i style="--p:1.072"></i><i style="--p:1.088"></i><i style="--p:1.082"></i><i style="--p:1.063"></i><i style="--p:1.035"></i><span class="mover"></span></div>
+          </li>
+        </ul>
+        <p class="panel-note">Overshoot is <code>cubic-bezier(0.3, 0.8, 0.2, 1.3)</code>. The other five are ready names in CSS.</p>
+      </div>
+    </section>
+  </main>
+
+</div>
+<script>
+  const root = document.documentElement;
+  const themeButton = document.getElementById("p4");
+  const motionButton = document.getElementById("motion");
+  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.title = theme === "dark" ? "Switch to light" : "Switch to dark";
+  }
+
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    if (lessMotion.matches || !document.startViewTransition) return setTheme(next);
+
+    // the new theme grows as a circle out of the button
+    const box = themeButton.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => setTheme(next)).ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 500, easing: "cubic-bezier(0.6, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    }).catch(() => {}); // a fast second click skips the first circle
+  });
+
+  function setMotion(state) {
+    root.dataset.motion = state;
+    const label = state === "run" ? "Pause all animations" : "Play all animations";
+    motionButton.setAttribute("aria-label", label);
+    motionButton.title = label;
+  }
+
+  setMotion(lessMotion.matches ? "pause" : "run");
+  motionButton.addEventListener("click", () => setMotion(root.dataset.motion === "run" ? "pause" : "run"));
+</script>
+</body>
+</html>

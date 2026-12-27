@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment, workspace, invoice and boarding pass</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: dark;
+      --page: hsl(220 16% 6%);
+      --panel: hsl(220 12% 11%);
+      --lit: hsl(220 12% 14%);
+      --well: hsl(220 14% 8%);
+      --raised: hsl(220 10% 22%);
+      --hover: hsl(220 10% 27%);
+      --line: hsl(220 9% 23%);
+      --text: hsl(220 15% 95%);
+      --muted: hsl(220 9% 70%);
+      --success: hsl(154 57% 68%);
+      --warning: hsl(35 90% 75%);
+      --amber-bg: hsl(32 48% 16%);
+      --sky: hsl(204 89% 75%);
+      --shadow: inset 0 1px 1px hsl(0 0% 100% / .14), 0 2px 4px hsl(0 0% 0% / .24), 0 12px 24px hsl(0 0% 0% / .16);
+      --lift: inset 0 1px 1px hsl(0 0% 100% / .19), 0 1px 2px hsl(0 0% 0% / .25), 0 2px 4px hsl(0 0% 0% / .12);
+      --inset: inset 0 2px 3px hsl(0 0% 0% / .4), inset 0 -1px 1px hsl(0 0% 100% / .1);
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --body: 500 1rem/1.4 var(--sans);
+      --small: 500 .875rem/1.4 var(--sans);
+      --title: 600 1.125rem/1.4 var(--sans);
+      --display: 700 2.75rem/1.12 var(--sans);
+      --code: 400 .875rem/1.65 ui-monospace, Consolas, monospace;
+      --xs: .25rem;
+      --sm: .5rem;
+      --md: .75rem;
+      --base: 1rem;
+      --lg: 1.25rem;
+      --xl: 1.5rem;
+      --pad: 2rem;
+      --radius: 1.25rem;
+      --pill: 99rem;
+      --motion: .3s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      font: var(--body);
+      color: var(--muted);
+    }
+    #page {
+      width: min(64rem, 100% - 2 * var(--base));
+      margin-block: var(--pad);
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: calc(2 * var(--xl)) var(--xl);
+    }
+    .card, dialog {
+      min-width: 0;
+      padding: var(--pad);
+      border: none;
+      border-radius: var(--radius);
+      background: linear-gradient(var(--lit), var(--panel) 90%);
+      box-shadow: var(--shadow);
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--xl);
+      overflow-wrap: anywhere;
+    }
+    .row, .inline, button {
+      display: flex;
+      align-items: center;
+      gap: var(--sm);
+    }
+    .row { justify-content: space-between; flex-wrap: wrap; }
+    .icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .small { font: var(--small); }
+    h2, dd { font: var(--title); color: var(--text); letter-spacing: -.025em; }
+    .amount, .route {
+      font: var(--display);
+      color: var(--text);
+      letter-spacing: -.045em;
+    }
+    button {
+      cursor: pointer;
+      justify-content: center;
+      border: none;
+      padding: var(--sm) var(--base);
+      min-height: 2.5rem;
+      font: var(--small);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--raised);
+      border-radius: var(--pill);
+      box-shadow: var(--lift);
+      transition: background-color var(--motion), color var(--motion);
+    }
+    button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+    button:active { box-shadow: var(--inset); }
+
+    /* Home loan */
+    #p1 {
+      --lit: hsl(165 14% 14%);
+      --panel: hsl(165 12% 10%);
+      --muted: hsl(165 8% 71%);
+      --mint: hsl(156 42% 81%);
+      --ink: hsl(165 38% 18%);
+      color: var(--muted);
+    }
+    .bank { gap: var(--md); }
+    .bank-mark {
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: var(--sm);
+      border-radius: var(--md);
+      background: var(--mint);
+      color: var(--ink);
+      stroke-width: 1.65;
+    }
+    .payment { position: relative; }
+    .payment .amount { margin-top: var(--xs); }
+    .house {
+      width: 37%;
+      max-height: 7rem;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      color: var(--mint);
+      opacity: .43;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .loan-footer {
+      padding-top: var(--lg);
+      border-top: 1px solid hsl(165 10% 24%);
+    }
+    .loan-footer time { color: var(--text); }
+    .positive { color: var(--success); }
+
+    /* Project tools */
+    #p2 {
+      --tag: hsl(201 81% 75%);
+      --attribute: hsl(28 78% 77%);
+      --string: hsl(157 44% 72%);
+      --gutter: hsl(220 9% 51%);
+      padding: var(--base);
+      gap: var(--base);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      background: var(--well);
+      border-radius: var(--pill);
+      box-shadow: var(--inset);
+      padding: var(--xs);
+    }
+    .tabs::before {
+      content: "";
+      position: absolute;
+      inset: var(--xs) 50% var(--xs) var(--xs);
+      border-radius: inherit;
+      background: var(--raised);
+      box-shadow: var(--lift);
+      transition: transform var(--motion);
+    }
+    .tabs:has(#terminal-tab[aria-selected="true"])::before { transform: translateX(100%); }
+    .tabs button { position: relative; background: transparent; box-shadow: none; color: var(--muted); }
+    .tabs button[aria-selected="true"] { color: var(--text); }
+    .editor {
+      padding: var(--base) var(--lg);
+      border-radius: var(--md);
+      background: var(--well);
+      color: var(--text);
+      box-shadow: var(--inset);
+      flex: 1;
+    }
+    pre {
+      font: var(--code);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      min-height: 7lh;
+      counter-reset: line;
+    }
+    code { font: inherit; }
+    .line::before {
+      display: inline-block;
+      counter-increment: line;
+      content: counter(line);
+      color: var(--gutter);
+      width: 1ch;
+      margin-right: var(--xl);
+      text-align: right;
+      user-select: none;
+    }
+    .tag { color: var(--tag); }
+    .attribute { color: var(--attribute); }
+    .string { color: var(--string); }
+    dialog {
+      margin: auto;
+      padding: var(--base);
+      width: min(34rem, 100% - 2 * var(--base));
+    }
+    dialog::backdrop { background: hsl(220 16% 2% / .76); }
+    dialog header { margin: 0 0 var(--base) var(--sm); }
+    iframe { display: block; width: 100%; height: 16rem; border: 0; border-radius: var(--md); }
+
+    /* Invoice */
+    #p3 {
+      --lit: hsl(28 6% 14%);
+      --panel: hsl(28 5% 11%);
+      --muted: hsl(28 7% 72%);
+      color: var(--muted);
+      justify-content: flex-start;
+      gap: 0;
+    }
+    .invoice-meta { padding-bottom: var(--xl); border-bottom: 1px dashed hsl(28 6% 30%); }
+    .invoice-meta h2 { font: var(--body); letter-spacing: normal; color: inherit; }
+    .invoice-meta svg { height: var(--xl); width: var(--xl); stroke-width: 1.6; }
+    .invoice-balance {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: var(--base);
+      padding-top: var(--xl);
+    }
+    .due {
+      border-radius: var(--pill);
+      padding: var(--sm) var(--base);
+      background: var(--amber-bg);
+      color: var(--warning);
+    }
+
+    /* Boarding pass */
+    #p4 {
+      --lit: hsl(213 36% 18%);
+      --panel: hsl(216 35% 12%);
+      --muted: hsl(211 25% 73%);
+      --track: hsl(210 31% 49%);
+      color: var(--muted);
+    }
+    .airline { gap: var(--md); }
+    .airline svg { width: 2rem; height: 1.5rem; fill: var(--sky); }
+    .airline h2 { white-space: nowrap; }
+    .route { display: flex; align-items: center; gap: var(--lg); }
+    .flight-path { display: flex; align-items: center; gap: var(--md); flex: 1; }
+    .flight-path svg { width: 2rem; height: 2rem; fill: var(--sky); }
+    .flight-path::before, .flight-path::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed var(--track);
+    }
+    .departure { margin-top: var(--xs); }
+    .details {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--base);
+      border-top: 1px solid hsl(212 25% 27%);
+      padding-top: var(--lg);
+    }
+    .details div { display: flex; flex-direction: column-reverse; gap: var(--xs); }
+    .details .positive::before {
+      content: "";
+      width: var(--sm);
+      height: var(--sm);
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    @media (hover: hover) {
+      button:hover { background-color: var(--hover); }
+      .tabs button:hover { color: var(--text); }
+    }
+    @media (max-width: 62rem) {
+      :root { --pad: 1.5rem; }
+      #page { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: var(--pad) var(--base); }
+      .details { gap: var(--sm); }
+    }
+    @media (max-width: 50rem) {
+      #page { max-width: 34rem; grid-template-columns: minmax(0, 1fr); gap: var(--xl); }
+    }
+    @media (max-width: 28rem) {
+      :root {
+        --pad: 1.25rem;
+        --display: 700 2.25rem/1.15 var(--sans);
+        --code: 400 .8125rem/1.7 ui-monospace, Consolas, monospace;
+      }
+      #p2 { padding: var(--md); gap: var(--md); }
+      button { padding: var(--xs) var(--sm); gap: var(--xs); }
+      .editor { padding: var(--base) var(--md); }
+      .line::before { margin-right: var(--md); }
+      .airline { gap: var(--sm); }
+      .airline h2, .invoice-meta h2 { font: var(--small); }
+      .airline h2 { font-weight: 700; }
+      .airline svg { width: 1.5rem; }
+      .route { gap: var(--md); }
+      .flight-path { gap: var(--sm); }
+      dd { font-size: 1rem; }
+      .details .positive { gap: var(--xs); }
+      .house { width: 32%; }
+    }
+    @media (max-width: 22rem) {
+      .details div { width: 45%; }
+      .house { display: none; }
+      .tabs button svg { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button, .tabs::before { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page" aria-label="App examples">
+    <article id="p1" class="card" aria-label="Home loan">
+      <header class="bank inline">
+        <svg class="icon bank-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M2 9 14 3l12 6v2H2zM4 22h20M2 25h24M6 14v5m5-5v5m6-5v5m5-5v5"/>
+        </svg>
+        <div>
+          <h2>Bank of Rhodes</h2>
+          <p class="small">Account •••• 4521</p>
+        </div>
+      </header>
+      <div class="payment">
+        <p class="small">Monthly home loan payment</p>
+        <p class="amount">$2,000</p>
+        <svg class="house" viewBox="0 0 146 99" aria-hidden="true">
+          <path opacity=".3" fill="currentColor" d="M35 48 69 14h35l27 34H97L69 20 40 48zM98 51h25v35H98z"/>
+          <path d="M8 87h130M33 87V52m62 35V52m27 0v35M25 51l39-39h37l30 39H95L64 20 33 51zm70 0h8L64 12m41 4V8h9v19"/>
+          <path d="M45 87V61h15v26m-3-13h-1m14-13h15v14H70zM77.5 61v14M70 68h15m20-7h9v14h-9zM54 43h19m-14-5a5 5 0 0 1 10 0M37 92h29"/>
+          <path d="M18 87V66m-7 6c0-7 4-17 7-17s7 10 7 17a7 7 0 0 1-14 0Zm119 15V75m-5-1c0-6 3-13 5-13s5 7 5 13a5 5 0 1 1-10 0Z"/>
+        </svg>
+      </div>
+      <footer class="row small loan-footer">
+        <span class="inline">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>
+          </svg>
+          <span>Due <time datetime="07-28">Jul 28</time></span>
+        </span>
+        <span class="inline positive">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/>
+          </svg>
+          Autopay on
+        </span>
+      </footer>
+    </article>
+
+    <section id="p2" class="card" aria-label="Orbit project">
+      <header class="row">
+        <div class="tabs" role="tablist" aria-label="Project view">
+          <button type="button" id="code-tab" role="tab" aria-selected="true" aria-controls="code">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            Code
+          </button>
+          <button type="button" id="terminal-tab" role="tab" aria-selected="false" aria-controls="terminal" tabindex="-1">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+            Terminal
+          </button>
+        </div>
+        <button type="button" id="preview" aria-haspopup="dialog" aria-controls="preview-window">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          Preview
+        </button>
+      </header>
+      <div class="editor">
+        <pre id="code" role="tabpanel" aria-labelledby="code-tab" tabindex="0"><code id="source"><span class="line"><span class="tag">&lt;main</span> <span class="attribute">class</span>=<span class="string">"status"</span><span class="tag">&gt;</span></span>
+<span class="line">  <span class="tag">&lt;span</span> <span class="attribute">class</span>=<span class="string">"light"</span><span class="tag">&gt;&lt;/span&gt;</span></span>
+<span class="line">  <span class="tag">&lt;div&gt;</span></span>
+<span class="line">    <span class="tag">&lt;h1&gt;</span>Orbit<span class="tag">&lt;/h1&gt;</span></span>
+<span class="line">    <span class="tag">&lt;p&gt;</span>All systems online<span class="tag">&lt;/p&gt;</span></span>
+<span class="line">  <span class="tag">&lt;/div&gt;</span></span>
+<span class="line"><span class="tag">&lt;/main&gt;</span></span></code></pre>
+        <pre id="terminal" role="tabpanel" aria-labelledby="terminal-tab" tabindex="0" hidden><span class="string">~/orbit $</span> ls
+index.html  style.css
+
+<span class="string">~/orbit $</span> head -n 2 index.html
+&lt;main class="status"&gt;
+  &lt;span class="light"&gt;&lt;/span&gt;
+<span class="string">~/orbit $</span> ▍</pre>
+      </div>
+      <dialog id="preview-window" aria-labelledby="preview-title">
+        <header class="row">
+          <h2 id="preview-title">Orbit preview</h2>
+          <form method="dialog"><button autofocus>Close</button></form>
+        </header>
+        <iframe title="Orbit status page" sandbox></iframe>
+      </dialog>
+    </section>
+
+    <article id="p3" class="card" aria-labelledby="invoice-id">
+      <header class="row invoice-meta small">
+        <h2 class="inline" id="invoice-id">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v19l-3.5-2-3.5 2-3.5-2L5 22zM9 7h6m-6 4h6m-6 4h3"/>
+          </svg>
+          Invoice #4471
+        </h2>
+        <p>Marlowe &amp; Sons</p>
+      </header>
+      <div class="invoice-balance">
+        <p class="amount">$2,140.00</p>
+        <p class="due inline small">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2.5"/>
+          </svg>
+          Due in 3 days
+        </p>
+      </div>
+    </article>
+
+    <article id="p4" class="card" aria-label="Boarding pass">
+      <header class="row small">
+        <div class="airline inline">
+          <h2 class="inline">
+            <svg viewBox="0 0 40 30" aria-hidden="true">
+              <path d="M0 22C13 20 21 3 40 1c-6 3-10 8-15 13C16 23 10 24 0 22Z"/>
+              <path d="M6 26c11 0 19-9 25-12-4 7-8 13-16 14-4 .5-7-.5-9-2Z" opacity=".65"/>
+            </svg>
+            Pacific Air
+          </h2>
+          <span>FX6796</span>
+        </div>
+        <p>Morgan Arthur</p>
+      </header>
+      <div>
+        <div class="route" role="img" aria-label="SIN to MXP">
+          SIN
+          <span class="flight-path">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M2 9.5h2.5L9 14l5.5-.3L10 2h3l8.4 11.4 5.3.2c2.2.1 4.3 1 4.3 2.4s-2.1 2.3-4.3 2.4l-5.3.2L13 30h-3l4.5-11.7L9 18l-4.5 4.5H2L4.2 16Z"/>
+            </svg>
+          </span>
+          MXP
+        </div>
+        <p class="small departure">Terminal 2, Gate 14B</p>
+      </div>
+      <dl class="details small">
+        <div><dt>Seat</dt><dd>22A</dd></div>
+        <div><dt>Booking code</dt><dd>XJ4K9L</dd></div>
+        <div><dt>Boarding</dt><dd><time datetime="18:45">18:45</time></dd></div>
+        <div><dt>Status</dt><dd class="positive inline">On time</dd></div>
+      </dl>
+    </article>
+  </main>
+  <script>
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function selectTab(selected) {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'Home') next = tabs[0];
+        else if (event.key === 'End') next = tabs[1];
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') next = tabs.find(item => item !== tab);
+        else return;
+        event.preventDefault();
+        selectTab(next);
+        next.focus();
+      });
+    }
+
+    const preview = document.getElementById('preview-window');
+    const projectStyles = `
+      body { margin: 0; display: grid; place-items: center; min-height: 100vh; background: hsl(220 14% 8%); color: hsl(220 15% 95%); font: 1rem/1.4 system-ui; }
+      .status { display: flex; align-items: center; gap: 1.5rem; }
+      .light { width: 1rem; height: 1rem; border-radius: 50%; background: hsl(154 57% 68%); box-shadow: 0 0 0 .5rem hsl(154 57% 68% / .12); }
+      h1, p { margin: 0; }
+      p { color: hsl(220 9% 70%); }
+    `;
+    document.getElementById('preview').addEventListener('click', () => {
+      const source = document.getElementById('source').textContent;
+      preview.querySelector('iframe').srcdoc = '<!doctype html><title>Orbit</title><style>' + projectStyles + '</style>' + source;
+      preview.showModal();
+    });
+  </script>
+</body>
+</html>

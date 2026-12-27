@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sajid’s videos, design tools, flights and music</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&amp;display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg-dark: hsl(0 0% 0%);
+    --bg: hsl(222 10% 5%);
+    --bg-light: hsl(222 8% 11%);
+    --raised: hsl(222 7% 16%);
+    --border: hsl(222 6% 30%);
+    --line: hsl(222 6% 17%);
+    --text: hsl(222 12% 95%);
+    --muted: hsl(222 7% 70%);
+    --gold: hsl(44 100% 61%);
+    --blue: hsl(215 100% 68%);
+    --active: hsl(217 78% 45%);
+    --low: hsl(44 80% 7%);
+    --paper: hsl(42 58% 94%);
+    --white: hsl(0 0% 100%);
+    --ink: hsl(225 22% 9%);
+    --night: hsl(225 33% 13%);
+    --sky: hsl(212 100% 82%);
+    --ice: hsl(213 100% 92%);
+    --cobalt: hsl(222 88% 55%);
+    --deep: hsl(226 84% 35%);
+    --sun: hsl(45 100% 58%);
+    --orange: hsl(29 97% 53%);
+    --red: hsl(9 90% 58%);
+    --pink: hsl(8 100% 78%);
+    --shadow: inset 0 1px 2px hsl(0 0% 100% / .18), 0 2px 4px hsl(0 0% 0% / .3), 0 6px 12px hsl(0 0% 0% / .25);
+    --ff: "DM Sans", Arial, sans-serif;
+    --heading: 700 1.5rem/1.3 var(--ff);
+    --title: 700 1.125rem/1.4 var(--ff);
+    --label: 700 1rem/1.4 var(--ff);
+    --body: 400 1rem/1.4 var(--ff);
+    --small: 400 .875rem/1.4 var(--ff);
+    --xs: .25rem;
+    --sm: .5rem;
+    --md: .75rem;
+    --base: 1rem;
+    --gap: 1.25rem;
+    --lg: 1.5rem;
+    --xl: 2rem;
+    --block: 2.5rem;
+    --section: 3.75rem;
+    --round: .5rem;
+    --radius: .875rem;
+    --transition: all .3s ease-in-out;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box }
+  body { background: var(--bg-dark); color: var(--text); font: var(--body) }
+  :where(h1,h2) { font: var(--heading); letter-spacing: -.035em }
+  :where(button, input, kbd) { border: 0; background: none; font: inherit; color: inherit }
+  button, a { cursor: pointer; color: inherit; text-decoration: none; text-align: left; transition: var(--transition) }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: var(--xs) }
+  [hidden] { display: none !important }
+  ul, ol { list-style: none }
+  svg { display: block }
+  .symbols { position: absolute; width: 0; height: 0; overflow: hidden }
+  .icon { width: var(--gap); height: var(--gap); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+  section { width: min(90%, 80rem); margin-inline: auto; padding-block: var(--section) }
+  .list { max-width: 54rem }
+  .row, .heading, .pill, h1, h2 { display: flex; align-items: center; gap: var(--sm) }
+  .heading { justify-content: space-between; gap: var(--base); margin-bottom: var(--lg) }
+  .heading > .row { gap: var(--base) }
+  .meta, kbd, small, time { font: var(--small); color: var(--muted) }
+  .meta { margin-top: var(--xs) }
+  .pill, .icon-button, .search { background: var(--bg-light); border-radius: var(--block) }
+  .pill, .search { padding: var(--sm) var(--base); min-height: 2.75rem; font: var(--small); font-weight: 500 }
+  .icon-button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center }
+  .avatar { width: 4rem; height: 4rem; border-radius: 50% }
+  #p1 .heading { margin-bottom: var(--xl) }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--block) var(--gap) }
+  .shelf > li, .caption { min-width: 0 }
+  .media { display: block; width: 100%; border-radius: var(--radius) }
+  .art { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: var(--radius); background: var(--bg-light); transition: var(--transition); overflow: hidden }
+  .shelf .caption { display: block; margin-top: var(--md) }
+  .name { font: var(--title); letter-spacing: -.025em; overflow-wrap: anywhere }
+  .caption small { display: block; margin-top: var(--xs); white-space: nowrap; font-variant-numeric: tabular-nums }
+  .search { width: min(22rem, 50%); gap: var(--md); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line) }
+  .search:focus-within { box-shadow: inset 0 0 0 2px var(--blue) }
+  .search input { width: 0; flex: 1; color: var(--text); outline: none; font: var(--body) }
+  .results > li + li, .songs > li + li { border-top: 1px solid var(--line) }
+  .results .media { display: flex; align-items: center; gap: var(--gap); padding: var(--md); border-radius: var(--round) }
+  .results .art { width: 9rem; border-radius: var(--round) }
+  .results .caption { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--base) }
+  .results small { margin: 0 }
+  .empty { padding: var(--xl) 0; overflow-wrap: anywhere }
+  .empty p { margin: var(--sm) 0 var(--base); color: var(--muted) }
+  .empty button { background: var(--gold); color: var(--bg-dark); font-weight: 700 }
+  dialog { margin: auto; width: min(90%, 44rem); background: var(--bg-light); color: var(--text); border: none; border-radius: var(--lg); padding: var(--base); box-shadow: var(--shadow) }
+  dialog::backdrop { background: hsl(0 0% 0% / .8) }
+  dialog .row { justify-content: space-between; gap: var(--base); padding: var(--base) var(--sm) 0 }
+  dialog .icon-button { background: var(--raised); min-width: 2.75rem }
+  dialog .art { border-radius: var(--round) }
+  dialog .square { max-height: 65vh; aspect-ratio: 1; width: auto; max-width: 100%; margin: auto }
+
+  /* Canvas */
+  .canvas {
+    height: 30rem; position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: var(--gap) var(--gap);
+  }
+  .canvas-note { position: absolute; bottom: var(--base); left: var(--gap); right: var(--gap); font: var(--small); color: var(--muted); overflow-wrap: anywhere }
+  .selection { position: absolute; width: 10rem; left: 28%; top: 50%; transform: translate(-50%,-50%) rotate(-12deg) }
+  .shape { width: 100%; aspect-ratio: 1; fill: var(--gold) }
+  .selection.blue .shape { fill: var(--blue) }
+  .selection.shadow .shape { filter: drop-shadow(.5rem .5rem var(--cobalt)) }
+  .handles { position: absolute; inset: 0; pointer-events: none }
+  .comment { position: absolute; right: -1.5rem; top: -1.5rem; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; background: var(--cobalt); border-radius: 50% 50% 50% var(--xs); transform: rotate(12deg); box-shadow: var(--shadow) }
+  .menu {
+    position: absolute; z-index: 1; width: min(19rem, 100% - var(--base)); left: 51%; top: 50%; transform: translateY(-50%);
+    background: var(--bg-light); border-radius: var(--md); padding: var(--sm); color: var(--text);
+    box-shadow: var(--shadow), 0 1.25rem 3rem hsl(0 0% 0% / .55), 0 0 0 1px var(--line);
+  }
+  .pointer { position: absolute; top: -1.25rem; left: -1.25rem; width: 1.75rem; transform: rotate(-8deg); pointer-events: none }
+  .menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--sm); padding: var(--sm) var(--base); min-height: 2.75rem; border-radius: var(--xs); font: var(--small); font-weight: 500 }
+  .menu button:focus-visible { background: var(--active); outline: none }
+  .menu button:focus-visible kbd { color: inherit }
+  .menu .icon { width: var(--base); height: var(--base) }
+  .menu hr { border: none; border-top: 1px solid var(--border); margin: var(--sm) calc(-1 * var(--sm)) }
+  .menu input { background: var(--bg); width: 100%; padding: var(--sm) var(--base); border-radius: var(--round) }
+  .menu .back { justify-content: flex-start; font-weight: 700 }
+  .placed { position: absolute; transform: translate(-50%,-50%); width: 5rem; aspect-ratio: 1; background: var(--gold); display: grid; place-items: center; color: var(--ink); font: var(--label); overflow: hidden }
+  svg.placed { background: transparent }
+
+  /* Fares */
+  .flight-icon { width: var(--lg); color: var(--blue) }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums }
+  th, td { padding: var(--base); text-align: right }
+  th { padding-block: var(--md); font: var(--small); color: var(--muted); background: var(--bg-light) }
+  th:first-child { border-radius: var(--round) 0 0 var(--round) }
+  th:last-child { border-radius: 0 var(--round) var(--round) 0 }
+  :is(th,td):first-child { text-align: left }
+  th button { display: inline-flex; gap: var(--xs); align-items: center }
+  th .icon { width: var(--base); height: var(--base) }
+  th[aria-sort] button { color: var(--text) }
+  th[aria-sort="descending"] svg { transform: rotate(180deg) }
+  tr + tr td { border-top: 1px solid var(--line) }
+  tbody tr, .songs li { transition: var(--transition) }
+  .carrier { gap: var(--md); font-weight: 500 }
+  .carrier svg { width: var(--xl); height: var(--xl); border-radius: 50% }
+  .schedule { white-space: nowrap }
+  .schedule .icon { margin-inline: var(--sm); display: inline-block; vertical-align: middle; color: var(--muted); width: var(--base) }
+  .schedule sup { color: var(--blue); font-weight: 700 }
+  .duration { font: var(--small); color: var(--muted); font-variant-numeric: tabular-nums }
+  .price { font: var(--title); font-variant-numeric: tabular-nums }
+  .best { background: var(--low) }
+  .best .price, .best small { color: var(--gold) }
+  .best small { display: inline-block; margin-right: var(--md) }
+  .phone-only { display: none }
+
+  /* Music */
+  .music { width: var(--lg); fill: var(--gold) }
+  #p5 { max-width: 66rem }
+  .albums { grid-template-columns: repeat(4, minmax(0,1fr)) }
+  .albums .art { aspect-ratio: 1; border-radius: var(--round) }
+  .albums .name, .songs .name { font: var(--label); letter-spacing: -.015em }
+  .songs li { display: grid; grid-template-columns: var(--lg) 3rem minmax(0,1fr) auto; align-items: center; gap: var(--base); padding: var(--md) var(--base) }
+  .songs .art { aspect-ratio: 1; border-radius: var(--xs) }
+  .songs time, .number { text-align: right; font: var(--small); color: var(--muted); font-variant-numeric: tabular-nums }
+  @media (hover: hover) {
+    .shelf .media:hover .art { transform: translateY(-.25rem) }
+    .shelf .media:hover .name, th button:hover { color: var(--gold) }
+    .results .media:hover, tbody tr:hover, .songs li:hover { background: var(--bg-light) }
+    .pill:hover, .icon-button:hover { background: var(--raised) }
+    .empty button:hover { background: var(--paper) }
+    .menu button:hover { background: var(--active) }
+    .menu button:hover kbd { color: inherit }
+  }
+  @media (max-width: 50rem) {
+    :root { --section: 2.5rem; --gap: 1rem; --block: 2rem }
+    .albums { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .name { font: var(--label) }
+    .selection { left: 23%; width: 7rem }
+    .menu { left: auto; right: var(--base) }
+    th, td { padding-inline: var(--sm) }
+    .best small { display: block; margin: 0 }
+  }
+  @media (max-width: 40rem) {
+    .avatar { width: 3rem; height: 3rem }
+    .heading > .row { gap: var(--md) }
+    #p1 .heading { margin-bottom: var(--lg) }
+    #p1 .pill { padding: 0; width: 2.75rem; justify-content: center }
+    #p1 .pill span { display: none }
+    #p2 .heading { align-items: stretch; flex-direction: column; margin-bottom: var(--base) }
+    .search { width: 100% }
+    .results .art { width: 32%; max-width: 8rem }
+    .results .media { gap: var(--md); padding: var(--base) 0 }
+    .results .caption { display: block }
+    .results small { margin-top: var(--xs) }
+    .menu { right: auto; left: 50%; transform: translate(-50%,-50%) }
+    .pointer { display: none }
+    .selection { left: 50%; width: 9rem }
+    .canvas:has(.menu:not([hidden])) .selection { opacity: .3 }
+    thead tr, tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: center }
+    th, td { padding: var(--md); text-align: left }
+    th:first-child, .duration { display: none }
+    th:nth-child(2) { border-radius: var(--round) 0 0 var(--round) }
+    tr + tr td { border: 0 }
+    tbody tr + tr { border-top: 1px solid var(--line) }
+    td:first-child { grid-area: 2 / 1; padding-top: 0 }
+    .carrier { font: var(--small); gap: var(--sm); color: var(--muted) }
+    .carrier svg { width: var(--gap); height: var(--gap) }
+    .schedule { grid-area: 1 / 1; padding-bottom: var(--xs); font: var(--small); font-weight: 700 }
+    .schedule .icon { margin-inline: var(--xs) }
+    .price { grid-area: 1 / 2 / 3; text-align: right }
+    .phone-only { display: inline }
+    .songs li { grid-template-columns: var(--base) 2.5rem minmax(0,1fr) auto; gap: var(--md); padding: var(--md) 0 }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --transition: none }
+    .shelf .media:hover .art { transform: none }
+  }
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M8 20V4L4 8m12-4v16l4-4"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M0 10h3v5H0zm5-5h3v14H5zm5-4h3v22h-3zm5 6h3v11h-3zm5 2h3v6h-3z"/></symbol>
+  <symbol id="star" viewBox="0 0 100 100"><path d="m50 0 8 20 17-13-3 22 21-4-13 17 20 8-20 8 13 17-21-4 3 22-17-13-8 20-8-20-17 13 3-22-21 4 13-17L0 50l20-8L7 25l21 4-3-22 17 13Z"/></symbol>
+  <symbol id="cursor" viewBox="0 0 100 110">
+    <path d="m10 10 82 48-38 7-15 36Z" fill="var(--ink)" stroke="var(--paper)" stroke-linejoin="round" stroke-width="8"/>
+  </symbol>
+  <symbol id="avatar" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="var(--sun)"/>
+    <g stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M11 105Q15 79 40 77L60 75Q86 78 90 105" fill="var(--cobalt)"/>
+      <path d="M39 59v18Q49 93 62 77l-2-17Z" fill="var(--pink)"/>
+      <path d="M31 38q-8-6-10 4t10 14q2 15 21 18 21-3 21-28l-1-18-32-7Z" fill="var(--paper)"/>
+      <path d="M28 37q-8-5-7-15t12-9Q34 3 47 7q8-10 18 1 16-2 12 11 8 7-3 15l-6-11q-5 9-24 6l-7-3q3 10-5 17ZM31 50q8 17 14 10 7-7 19-1 6 2 9-10-1 24-20 26-19-1-22-25Z" fill="var(--ink)"/>
+      <g fill="var(--ice)"><circle cx="45" cy="42" r="9"/><circle cx="68" cy="41" r="9"/></g>
+      <path d="M54 41h5m-23-1-8-2m19 4v2m21-3v2" fill="none"/>
+      <path d="M51 62q5 4 10-1" fill="none" stroke="var(--paper)" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 60 60"><path d="M30 0Q33 27 60 30 33 33 30 60 27 33 0 30 27 27 30 0Z"/></symbol>
+  <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="var(--ink)"/></pattern>
+  <pattern id="graph" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="var(--sky)" fill="none" stroke-width="1.5"/></pattern>
+  <pattern id="checks" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0h20v20H0zm20 20h20v20H20z" fill="var(--ink)"/></pattern>
+  <path id="plane" d="M0 0 208-98 438 0 230 98Z"/>
+  <g id="plate">
+    <use href="#plane" transform="translate(0 10)" fill="var(--ink)"/>
+    <use href="#plane" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <symbol id="build" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="var(--sun)"/>
+    <path d="M0 0H280L0 280Zm640 360H370l270-270Z" fill="url(#dots)" opacity=".32"/>
+    <g transform="rotate(-5 310 180)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round">
+      <rect x="123" y="58" width="413" height="266" rx="20" fill="var(--ink)"/>
+      <rect x="111" y="45" width="413" height="266" rx="20" fill="var(--paper)"/>
+      <path d="M111 90h413" fill="none"/>
+      <g fill="var(--ink)" stroke="none"><circle cx="136" cy="68" r="7"/><circle cx="158" cy="68" r="7"/><circle cx="180" cy="68" r="7"/></g>
+      <rect x="131" y="109" width="373" height="182" rx="10" fill="var(--cobalt)" stroke="none"/>
+      <text x="153" y="198" font-size="80" letter-spacing="-5" font-weight="800" font-family="Arial,sans-serif" fill="var(--white)" stroke="none">Hello<tspan fill="var(--sun)">.</tspan></text>
+      <path d="M158 218h166m-166 15h126" stroke="var(--sky)" stroke-width="6" stroke-linecap="round"/>
+      <rect x="154" y="249" width="78" height="21" rx="10" fill="var(--sun)" stroke="none"/>
+      <use href="#star" x="367" y="134" width="123" height="123" fill="var(--sun)" stroke="none"/>
+      <path d="M414 187v7m25-7v7m-28 11q15 19 31 0" fill="none" stroke-linecap="round" stroke-width="5"/>
+    </g>
+    <use href="#spark" x="48" y="43" width="60" height="60" fill="var(--ink)"/>
+    <use href="#spark" x="542" y="75" width="40" height="40" fill="var(--paper)"/>
+    <use href="#cursor" x="441" y="213" width="125" height="137"/>
+  </symbol>
+  <symbol id="tier" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="var(--night)"/>
+    <rect width="640" height="360" fill="url(#graph)" opacity=".2"/>
+    <g stroke="var(--sky)" stroke-width="2.5" stroke-dasharray="7 7" opacity=".8"><path d="M97 52v245M535 52v245M305 8v320M327 45v310"/></g>
+    <g transform="translate(97 236)"><use href="#plate" fill="var(--deep)"/></g>
+    <g transform="translate(97 177)"><use href="#plate" fill="var(--sun)"/></g>
+    <g transform="translate(97 116)">
+      <use href="#plate" fill="var(--paper)"/>
+      <g transform="matrix(.92 .392 -.83 .391 208 -98)">
+        <g fill="var(--ink)"><circle cx="23" cy="19" r="6"/><path d="M39 15h36v8H39zm94 0h27v8h-27zm35 0h27v8h-27zm35 0h27v8h-27z"/></g>
+        <rect x="17" y="37" width="216" height="134" rx="6" fill="var(--cobalt)"/>
+        <circle cx="179" cy="80" r="27" fill="var(--sun)"/>
+        <path d="m17 153 65-66 63 59 34-32 54 46v11H17Z" fill="var(--ice)"/>
+        <path d="m17 165 65-35 52 41H17Z" fill="var(--sky)"/>
+        <path d="M17 186h105v14H17zm0 22h71v8H17z" fill="var(--ink)"/>
+        <rect x="164" y="187" width="69" height="30" rx="15" fill="var(--cobalt)"/>
+      </g>
+    </g>
+    <use href="#spark" x="84" y="20" width="61" height="61" fill="var(--sun)"/>
+    <use href="#spark" x="514" y="271" width="53" height="53" fill="var(--white)"/>
+    <use href="#spark" x="564" y="257" width="24" height="24" fill="var(--sky)"/>
+  </symbol>
+  <g id="swatch">
+    <rect x="-47" y="-234" width="94" height="280" rx="15" fill="var(--ink)" stroke="var(--ink)" stroke-width="6" transform="translate(7 5)"/>
+    <rect x="-47" y="-234" width="94" height="280" rx="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="6"/>
+    <path d="M-39-211q0-15 13-15h52q13 0 13 15v55h-78Zm0 61h78v67h-78zm0 73h78v56h-78z" fill="currentColor"/>
+    <path d="M-39-211q0-15 13-15h52q13 0 13 15v55h-78Z" fill="var(--white)" opacity=".43"/>
+    <path d="M-39-77h78v56h-78Z" fill="var(--ink)" opacity=".26"/>
+    <circle r="13" fill="var(--ink)"/><circle r="5" fill="var(--paper)"/>
+  </g>
+  <symbol id="colors" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="var(--sky)"/>
+    <circle cx="320" cy="276" r="330" fill="url(#dots)" opacity=".24"/>
+    <g transform="translate(311 272)">
+      <use href="#swatch" transform="rotate(74)" color="var(--deep)"/>
+      <use href="#swatch" transform="rotate(37)" color="var(--cobalt)"/>
+      <use href="#swatch" color="var(--red)"/>
+      <use href="#swatch" transform="rotate(-37)" color="var(--orange)"/>
+      <use href="#swatch" transform="rotate(-74)" color="var(--sun)"/>
+    </g>
+    <use href="#spark" x="87" y="55" width="49" height="49" fill="var(--white)"/>
+    <use href="#spark" x="495" y="73" width="70" height="70" fill="var(--ink)"/>
+    <use href="#spark" x="545" y="44" width="26" height="26" fill="var(--ink)"/>
+  </symbol>
+  <symbol id="type" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="var(--cobalt)"/>
+    <g fill="none" stroke="var(--ice)" stroke-width="2" opacity=".78">
+      <path d="M0 80h640M0 281h640M120 0v360M484 0v360"/>
+      <path d="M0 146h640M0 310h640" stroke-dasharray="8 8"/>
+      <path d="M120 80h364v201H120z"/>
+    </g>
+    <text x="116" y="281" font-family="Georgia,serif" font-size="301" letter-spacing="-14" font-weight="bold" fill="var(--paper)">Aa</text>
+    <g fill="var(--paper)" stroke="var(--deep)" stroke-width="2">
+      <path d="M112 72h16v16h-16zm0 201h16v16h-16zm364 0h16v16h-16zm0-201h16v16h-16Z"/>
+    </g>
+    <g transform="translate(489 94) rotate(12)">
+      <use href="#star" x="-76" y="-70" width="155" height="155" fill="var(--ink)"/>
+      <use href="#star" x="-78" y="-78" width="155" height="155" fill="var(--sun)"/>
+      <text y="12" font-size="39" text-anchor="middle" font-weight="900" font-family="Arial,sans-serif" letter-spacing="-2" fill="var(--ink)">80%</text>
+    </g>
+  </symbol>
+  <symbol id="boring" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="var(--paper)"/>
+    <rect width="640" height="360" fill="url(#dots)" opacity=".25"/>
+    <g stroke="var(--ink)" stroke-width="8" stroke-linecap="round">
+      <g transform="translate(140 206) rotate(-12)">
+        <circle cx="6" cy="7" r="77" fill="var(--ink)"/>
+        <circle r="77" fill="var(--muted)"/>
+        <path d="M-23-22v14m46-14v14m-44 36h41" fill="none"/>
+      </g>
+      <path d="M225 105q57-68 126-8m-39 6 42-4-6-42" fill="none" stroke-linejoin="round"/>
+      <g transform="translate(452 183) rotate(12)">
+        <circle cx="8" cy="10" r="113" fill="var(--cobalt)"/>
+        <circle r="113" fill="var(--sun)"/>
+        <path d="M-30-45v28m58-28v28" stroke-width="18"/>
+        <path d="M-65 9q68 114 130 0m-140 6 20-11m131 12L55 4" fill="none" stroke-width="10"/>
+      </g>
+    </g>
+    <use href="#spark" x="61" y="38" width="52" height="52" fill="var(--cobalt)"/>
+    <use href="#spark" x="552" y="27" width="53" height="53" fill="var(--cobalt)"/>
+    <use href="#spark" x="278" y="228" width="43" height="43" fill="var(--ink)"/>
+  </symbol>
+  <symbol id="responsive" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="var(--night)"/>
+    <rect width="640" height="360" fill="url(#graph)" opacity=".21"/>
+    <g stroke="var(--ink)" stroke-width="7" stroke-linejoin="round">
+      <path d="M219 258h68l14 46h-97Z" fill="var(--sky)"/>
+      <rect x="57" y="47" width="387" height="231" rx="19" fill="var(--paper)"/>
+      <rect x="74" y="64" width="353" height="176" rx="6" fill="var(--cobalt)"/>
+      <path d="M179 305h145" stroke="var(--paper)" stroke-linecap="round" stroke-width="13"/>
+      <rect x="375" y="96" width="168" height="213" rx="15" fill="var(--paper)"/>
+      <rect x="389" y="110" width="140" height="183" rx="6" fill="var(--cobalt)"/>
+      <rect x="499" y="166" width="92" height="152" rx="12" fill="var(--paper)"/>
+      <rect x="511" y="180" width="68" height="124" rx="4" fill="var(--cobalt)"/>
+    </g>
+    <g fill="var(--sun)">
+      <circle cx="155" cy="131" r="41"/><circle cx="459" cy="172" r="34"/><circle cx="545" cy="222" r="20"/>
+      <rect x="225" y="170" width="64" height="20" rx="10"/>
+    </g>
+    <g fill="var(--paper)">
+      <path d="M225 110h121v16H225zm0 28h89v10h-89zM413 228h75v12h-75zm0 22h56v8h-56zM524 257h43v7h-43zm0 13h31v5h-31z"/>
+    </g>
+    <circle cx="249" cy="259" r="6" fill="var(--ink)"/>
+    <use href="#spark" x="512" y="21" width="57" height="57" fill="var(--sun)"/>
+    <use href="#spark" x="568" y="67" width="24" height="24" fill="var(--sky)"/>
+  </symbol>
+  <linearGradient id="midnight" x2="0" y2="1">
+    <stop stop-color="var(--ink)"/><stop offset=".6" stop-color="var(--deep)"/><stop offset="1" stop-color="var(--sky)"/>
+  </linearGradient>
+  <linearGradient id="dusk" x2="0" y2="1">
+    <stop stop-color="var(--red)"/><stop offset="1" stop-color="var(--sun)"/>
+  </linearGradient>
+  <symbol id="merge" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="var(--paper)"/>
+    <g fill="none" stroke-width="13">
+      <g stroke="var(--cobalt)">
+        <path d="M62-15V85C62 220 216 190 216 310V420"/>
+        <path d="M82-15V85C82 220 236 190 236 310V420"/>
+        <path d="M102-15V85C102 220 256 190 256 310V420"/>
+        <path d="M122-15V85C122 220 276 190 276 310V420"/>
+        <path d="M142-15V85C142 220 296 190 296 310V420"/>
+        <path d="M162-15V85C162 220 316 190 316 310V420"/>
+        <path d="M182-15V85C182 220 336 190 336 310V420"/>
+      </g>
+      <g stroke="var(--red)" style="mix-blend-mode:multiply">
+        <path d="M216-15V85C216 220 62 190 62 310V420"/>
+        <path d="M236-15V85C236 220 82 190 82 310V420"/>
+        <path d="M256-15V85C256 220 102 190 102 310V420"/>
+        <path d="M276-15V85C276 220 122 190 122 310V420"/>
+        <path d="M296-15V85C296 220 142 190 142 310V420"/>
+        <path d="M316-15V85C316 220 162 190 162 310V420"/>
+        <path d="M336-15V85C336 220 182 190 182 310V420"/>
+      </g>
+    </g>
+    <path d="M20 33h20m-10-10v20m330 324h20m-10-10v20M20 367h20m-10-10v20M360 33h20m-10-10v20" stroke="var(--ink)" stroke-width="3"/>
+  </symbol>
+  <symbol id="machine" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="var(--cobalt)"/>
+    <rect width="400" height="400" fill="url(#graph)" opacity=".35"/>
+    <ellipse cx="198" cy="331" rx="120" ry="15" fill="var(--deep)"/>
+    <g transform="rotate(-9 200 200)" stroke="var(--ink)" stroke-linejoin="round" stroke-width="7">
+      <path d="M109 80h160l35 34v158l-39 17H105Z" fill="var(--sky)"/>
+      <rect x="94" y="79" width="172" height="193" rx="13" fill="var(--paper)"/>
+      <rect x="113" y="98" width="134" height="115" rx="19" fill="var(--ink)"/>
+      <path d="M144 128h15v22h-15zm58 0h15v22h-15zm-60 39h13v12h50v-12h13v13h-12v11h-52v-11h-12Z" stroke="none" fill="var(--sun)"/>
+      <path d="M182 242h58m-122 0h12m150-62 11 5m-11 9 11 5m-11 9 11 5"/>
+      <path d="m105 272-45 38 181 2 25-40Z" fill="var(--paper)"/>
+      <path d="m60 310 181 2 25-40v15l-24 39-182-3Z" fill="var(--sky)"/>
+      <path d="M108 285h133m-147 12h136" stroke-dasharray="11 4" stroke-width="6"/>
+    </g>
+    <g fill="var(--white)"><use href="#spark" x="30" y="75" width="49" height="49"/><use href="#spark" x="288" y="27" width="67" height="67"/><use href="#spark" x="312" y="240" width="42" height="42"/></g>
+  </symbol>
+  <symbol id="dark" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="url(#midnight)"/>
+    <g fill="var(--ice)">
+      <path d="M248 67a114 114 0 1 0 65 159A103 103 0 0 1 248 67Z"/>
+      <use href="#spark" x="236" y="106" width="60" height="60"/>
+      <use href="#spark" x="288" y="87" width="19" height="19"/>
+      <use href="#spark" x="50" y="50" width="29" height="29"/>
+      <use href="#spark" x="332" y="200" width="20" height="20"/>
+      <circle cx="181" cy="30" r="2"/><circle cx="37" cy="208" r="3"/><circle cx="320" cy="46" r="2"/><circle cx="351" cy="129" r="3"/>
+    </g>
+    <g transform="rotate(-26 200 180)" fill="none" stroke="var(--ice)" stroke-width="1.5">
+      <ellipse cx="200" cy="180" rx="204" ry="42"/><ellipse cx="200" cy="180" rx="193" ry="37"/>
+      <circle cx="332" cy="212" r="7" fill="var(--gold)"/>
+    </g>
+    <path d="m0 282 55 18 27-9 85 43 107-57 18 6 46-23 62 26v114H0Z" fill="var(--deep)"/>
+    <path d="m0 297 106 21 51 27 79-20 27-13 32 8 105-44v124H0Z" fill="var(--night)"/>
+    <path d="m0 331 65-10 56 18 66 5 41 13 98-18 74-31v92H0Z" fill="var(--bg-dark)"/>
+  </symbol>
+  <symbol id="friday" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="url(#dusk)"/>
+    <circle cx="201" cy="205" r="150" fill="var(--sun)"/>
+    <g stroke="var(--paper)" stroke-width="3">
+      <path d="M26 166 171 21m103 312L389 218M-15 306l124-124m18 211 81-81"/>
+    </g>
+    <g transform="rotate(42 200 200)">
+      <path d="M185 193 111 481h178L215 193Z" fill="var(--paper)"/>
+      <path d="M200 225 176 482h48Z" fill="var(--orange)"/>
+      <path d="M200 25q-54 74-29 200h58Q254 99 200 25Z" fill="var(--ink)"/>
+      <path d="m168 150-41 64v27l47-33zm64 0 41 64v27l-47-33z" fill="var(--ink)"/>
+      <path d="M200 45q-9 22-10 52l14-4Z" fill="var(--paper)"/>
+      <circle cx="200" cy="131" r="17" fill="var(--sun)"/><circle cx="200" cy="131" r="11" fill="var(--red)"/>
+      <path d="M170 201h60" stroke="var(--sun)" stroke-width="5"/>
+    </g>
+    <use href="#spark" x="61" y="91" width="39" height="39" fill="var(--ink)"/>
+    <use href="#spark" x="300" y="239" width="52" height="52" fill="var(--ink)"/>
+  </symbol>
+  <symbol id="southwest" viewBox="0 0 32 32">
+    <rect width="32" height="32" fill="var(--deep)"/>
+    <path d="M16 26C-3 13 9 3 16 11c7-8 19 2 0 15" fill="var(--red)"/>
+    <path d="M9 20q11-3 16-10 5 6-9 16Z" fill="var(--sun)"/><path d="M13 24q9-4 12-10-1 6-9 12Z" fill="var(--cobalt)"/>
+  </symbol>
+  <symbol id="delta" viewBox="0 0 32 32">
+    <rect width="32" height="32" fill="var(--ice)"/><path d="M16 5 5 24l11-5 11 5Z" fill="var(--red)"/><path d="M16 5v14l11 5Z" fill="var(--night)"/>
+  </symbol>
+  <symbol id="jetblue" viewBox="0 0 32 32">
+    <rect width="32" height="32" fill="var(--deep)"/>
+    <path d="M7 7h8v8H7zm10 10h8v8h-8z" fill="var(--blue)"/><path d="M7 17h8v8H7zm10-10h8v8h-8z" fill="var(--ice)"/>
+  </symbol>
+  <symbol id="spirit" viewBox="0 0 32 32">
+    <rect width="32" height="32" fill="var(--sun)"/>
+    <text x="10" y="23" font-size="24" font-weight="900" font-style="italic" font-family="Arial,sans-serif" fill="var(--ink)">s</text>
+  </symbol>
+</defs>
+</svg>
+<main id="page">
+  <section id="p1" aria-labelledby="channel-name">
+    <header class="heading">
+      <div class="row">
+        <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true"><use href="#avatar"/></svg>
+        <div>
+          <h1 id="channel-name">Sajid</h1>
+          <p class="meta">6 videos</p>
+        </div>
+      </div>
+      <a class="pill" href="#p2" aria-label="Search channel"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#search"/></svg><span>Search channel</span></a>
+    </header>
+    <ul class="shelf" aria-label="Channel videos">
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#build"/></svg>
+        <span class="caption"><span class="name">The Easiest Way to Build Websites</span><small>1.4M views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#tier"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Design Top Tier Websites</span><small>1.3M views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#colors"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Pick UI Colors</span><small>414K views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#type"/></svg>
+        <span class="caption"><span class="name">The 80% of UI Design - Typography</span><small>359K views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#boring"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Fix Boring UIs</span><small>251K views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#responsive"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Build Responsive Websites</span><small>230K views</small></span>
+      </button></li>
+    </ul>
+  </section>
+
+  <section id="p2" class="list" aria-labelledby="search-title">
+    <header class="heading">
+      <div>
+        <h2 id="search-title">Search results</h2>
+        <p class="meta" aria-live="polite" id="count">6 videos from Sajid</p>
+      </div>
+      <label class="row search">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#search"/></svg>
+        <input type="search" inputmode="search" id="query" placeholder="Search channel" value="easy way" aria-label="Search Sajid’s videos" autocomplete="off">
+      </label>
+    </header>
+    <ul class="results">
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#build"/></svg>
+        <span class="caption"><span class="name">The Easiest Way to Build Websites</span><small>1.4M views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#tier"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Design Top Tier Websites</span><small>1.3M views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#colors"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Pick UI Colors</span><small>414K views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#type"/></svg>
+        <span class="caption"><span class="name">The 80% of UI Design - Typography</span><small>359K views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#boring"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Fix Boring UIs</span><small>251K views</small></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art" viewBox="0 0 640 360" aria-hidden="true"><use href="#responsive"/></svg>
+        <span class="caption"><span class="name">The Easy Way to Build Responsive Websites</span><small>230K views</small></span>
+      </button></li>
+    </ul>
+    <div class="empty" hidden>
+      <h3>No matching videos</h3>
+      <p></p>
+      <button class="pill" id="clear">Clear search</button>
+    </div>
+  </section>
+
+  <section id="p3" class="list" aria-label="Design app menu">
+    <div class="canvas" tabindex="0" aria-label="Design canvas. Right-click, tap or press Shift + F10 for commands.">
+      <div class="selection" aria-hidden="true">
+        <svg class="shape" viewBox="0 0 100 100"><use href="#star"/></svg>
+        <svg class="handles" viewBox="0 0 160 160" fill="var(--white)" stroke="var(--blue)" stroke-width="2" width="100%" overflow="visible">
+          <path d="M0 0h160v160H0z" fill="none"/>
+          <path d="M-5-5H5V5H-5zm160 0h10V5h-10zM-5 155H5v10H-5zm160 0h10v10h-10z"/>
+        </svg>
+        <span class="comment"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zm5 5h6m-6 3h4"/></svg></span>
+      </div>
+      <p class="canvas-note" hidden aria-live="polite">Right-click or tap the canvas to open the menu.</p>
+      <div class="menu" role="group" aria-label="Canvas commands">
+        <svg class="pointer" viewBox="0 0 100 110" aria-hidden="true"><use href="#cursor"/></svg>
+        <div id="commands">
+          <button data-command="paste">Paste here</button>
+          <hr>
+          <button data-command="ui">Show/hide UI <kbd>Ctrl+\</kbd></button>
+          <button data-command="comments">Show/hide comments <kbd>Shift+C</kbd></button>
+          <button data-command="chat" aria-controls="chat">Cursor chat <kbd>/</kbd></button>
+          <hr>
+          <button data-command="actions" aria-controls="actions">Actions <kbd>Ctrl+K</kbd></button>
+          <hr>
+          <button data-command="plugins" aria-controls="plugins">Plugins <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+          <button data-command="widgets" aria-controls="widgets">Widgets <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+        </div>
+        <div id="more" hidden>
+          <button class="back" data-command="back" aria-label="Back to canvas commands"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span></span></button>
+          <hr>
+          <div id="actions" hidden><button data-command="rotate">Rotate 45°</button><button data-command="reset">Reset canvas</button></div>
+          <div id="plugins" hidden><button data-command="color">Switch color</button><button data-command="shadow">Toggle shadow</button></div>
+          <div id="widgets" hidden><button data-command="note">Sticky note</button><button data-command="clock">Time stamp</button></div>
+          <form id="chat" hidden><input aria-label="Cursor message" maxlength="60" placeholder="Say something…" inputmode="text" required><button>Show message</button></form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="p4" class="list" aria-labelledby="flights-heading">
+    <header class="heading">
+      <h2 id="flights-heading">
+        <svg class="flight-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m2 14 2-1 4 1 4-4L3 5l2-2 12 2 3-3q3-2 3 1l-1 2-4 4 2 11-2 2-5-9-4 4 1 4-2 2-2-6Z"/></svg>
+        Flights
+      </h2>
+      <p class="meta">8 flights</p>
+    </header>
+    <table aria-label="Flight times and fares">
+      <thead><tr>
+        <th scope="col">Airline</th>
+        <th scope="col" aria-sort="ascending"><button data-sort="depart">Departure <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></button></th>
+        <th scope="col" class="duration">Duration</th>
+        <th scope="col"><button data-sort="price">Price <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#sort"/></svg></button></th>
+      </tr></thead>
+      <tbody>
+        <tr data-depart="0" data-price="189">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#southwest"/></svg>Southwest<span class="phone-only">· 2 hr 10 min</span></span></td>
+          <td class="schedule">6:00 AM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 8:10 AM</td>
+          <td class="duration">2 hr 10 min</td>
+          <td class="price">$189</td>
+        </tr>
+        <tr data-depart="1" data-price="214">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#delta"/></svg>Delta<span class="phone-only">· 2 hr 10 min</span></span></td>
+          <td class="schedule">9:15 AM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 11:25 AM</td>
+          <td class="duration">2 hr 10 min</td>
+          <td class="price">$214</td>
+        </tr>
+        <tr data-depart="2" data-price="248">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#jetblue"/></svg>JetBlue<span class="phone-only">· 2 hr 15 min</span></span></td>
+          <td class="schedule">11:00 AM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 1:15 PM</td>
+          <td class="duration">2 hr 15 min</td>
+          <td class="price">$248</td>
+        </tr>
+        <tr data-depart="3" data-price="197">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#southwest"/></svg>Southwest<span class="phone-only">· 2 hr 10 min</span></span></td>
+          <td class="schedule">1:30 PM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 3:40 PM</td>
+          <td class="duration">2 hr 10 min</td>
+          <td class="price">$197</td>
+        </tr>
+        <tr data-depart="4" data-price="179" class="best">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#spirit"/></svg>Spirit<span class="phone-only">· 2 hr 10 min</span></span></td>
+          <td class="schedule">2:30 PM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 4:40 PM</td>
+          <td class="duration">2 hr 10 min</td>
+          <td class="price"><small>Best price</small>$179</td>
+        </tr>
+        <tr data-depart="5" data-price="262">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#delta"/></svg>Delta<span class="phone-only">· 2 hr 15 min</span></span></td>
+          <td class="schedule">5:45 PM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 8:00 PM</td>
+          <td class="duration">2 hr 15 min</td>
+          <td class="price">$262</td>
+        </tr>
+        <tr data-depart="6" data-price="225">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#jetblue"/></svg>JetBlue<span class="phone-only">· 2 hr 10 min</span></span></td>
+          <td class="schedule">7:20 PM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 9:30 PM</td>
+          <td class="duration">2 hr 10 min</td>
+          <td class="price">$225</td>
+        </tr>
+        <tr data-depart="7" data-price="199">
+          <td><span class="row carrier"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#southwest"/></svg>Southwest<span class="phone-only">· 2 hr 15 min</span></span></td>
+          <td class="schedule">9:50 PM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg> 12:05 AM<sup title="Next day">+1</sup></td>
+          <td class="duration">2 hr 15 min</td>
+          <td class="price">$199</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="p5" aria-labelledby="albums-heading">
+    <header class="heading"><h2 id="albums-heading"><svg aria-hidden="true" class="music" viewBox="0 0 24 24"><use href="#wave"/></svg>Albums</h2></header>
+    <ul class="shelf albums">
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#merge"/></svg>
+        <span class="caption"><span class="name">Merge Conflicts</span></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#machine"/></svg>
+        <span class="caption"><span class="name">Works on My Machine</span></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#dark"/></svg>
+        <span class="caption"><span class="name">Dark Mode Forever</span></span>
+      </button></li>
+      <li><button class="media" aria-haspopup="dialog">
+        <svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#friday"/></svg>
+        <span class="caption"><span class="name">Deploy on Friday</span></span>
+      </button></li>
+    </ul>
+  </section>
+
+  <section id="p6" class="list" aria-labelledby="songs-heading">
+    <header class="heading"><h2 id="songs-heading"><svg aria-hidden="true" class="music" viewBox="0 0 24 24"><use href="#wave"/></svg>Songs</h2></header>
+    <ol class="songs">
+      <li><span class="number" aria-hidden="true">1</span><svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#merge"/></svg><span class="name">Semicolon Blues</span><time datetime="PT3M12S">3:12</time></li>
+      <li><span class="number" aria-hidden="true">2</span><svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#machine"/></svg><span class="name">404 Love Not Found</span><time datetime="PT2M58S">2:58</time></li>
+      <li><span class="number" aria-hidden="true">3</span><svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#dark"/></svg><span class="name">git push --force</span><time datetime="PT3M41S">3:41</time></li>
+      <li><span class="number" aria-hidden="true">4</span><svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#friday"/></svg><span class="name">Center That Div</span><time datetime="PT2M36S">2:36</time></li>
+      <li><span class="number" aria-hidden="true">5</span><svg class="art square" viewBox="0 0 400 400" aria-hidden="true"><use href="#merge"/></svg><span class="name">undefined is not a function</span><time datetime="PT4M04S">4:04</time></li>
+    </ol>
+  </section>
+  <dialog aria-labelledby="art-name">
+    <div id="detail"></div>
+    <div class="row">
+      <div><h2 class="name" id="art-name"></h2><p class="meta"></p></div>
+      <form method="dialog"><button class="icon-button" aria-label="Close preview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
+    </div>
+  </dialog>
+</main>
+<script>
+  const query = document.getElementById('query');
+  const results = document.querySelectorAll('.results li');
+  const empty = document.querySelector('.empty');
+  function filterVideos() {
+    const words = query.value.trim().toLowerCase().split(/\s+/);
+    let count = 0;
+    for (const result of results) {
+      const title = result.querySelector('.name').textContent.toLowerCase();
+      // All six lessons belong to the "easy way" search.
+      result.hidden = !words.every(word => (title + ' easy way').includes(word));
+      if (!result.hidden) count++;
+    }
+    document.getElementById('count').textContent = count + (count === 1 ? ' video' : ' videos') + ' from Sajid';
+    empty.hidden = count > 0;
+    if (!count) empty.querySelector('p').textContent = 'No videos match “' + query.value.trim() + '”. Try “design” or “websites”.';
+  }
+  query.addEventListener('input', filterVideos);
+  document.getElementById('clear').onclick = () => {
+    query.value = '';
+    filterVideos();
+    query.focus();
+  };
+  document.querySelector('#p1 a').onclick = () => {
+    query.focus({preventScroll: true});
+    query.select();
+  };
+
+  const preview = document.querySelector('dialog');
+  for (const item of document.querySelectorAll('.media')) {
+    item.onclick = () => {
+      document.getElementById('detail').replaceChildren(item.querySelector('.art').cloneNode(true));
+      document.getElementById('art-name').textContent = item.querySelector('.name').textContent;
+      preview.querySelector('.meta').textContent = item.querySelector('small')?.textContent || 'Album cover';
+      preview.showModal();
+    };
+  }
+
+  const fares = document.querySelector('tbody');
+  const sorters = document.querySelectorAll('[data-sort]');
+  for (const button of sorters) {
+    button.onclick = () => {
+      const column = button.dataset.sort;
+      const ascending = button.parentElement.getAttribute('aria-sort') !== 'ascending';
+      for (const other of sorters) {
+        other.parentElement.removeAttribute('aria-sort');
+        other.querySelector('use').setAttribute('href', '#sort');
+      }
+      button.parentElement.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+      button.querySelector('use').setAttribute('href', '#up');
+      const rows = Array.from(fares.rows);
+      rows.sort((a, b) => (a.dataset[column] - b.dataset[column]) * (ascending ? 1 : -1));
+      fares.append(...rows);
+    };
+  }
+
+  const canvas = document.querySelector('.canvas');
+  const selection = canvas.querySelector('.selection');
+  const menu = canvas.querySelector('.menu');
+  const note = canvas.querySelector('.canvas-note');
+  const commands = document.getElementById('commands');
+  const more = document.getElementById('more');
+  const chat = document.getElementById('chat');
+  const hint = note.textContent;
+  let turn = 0;
+  let point;
+  function fitMenu() {
+    if (!point) return;
+    menu.style.transform = 'none';
+    menu.style.left = Math.max(8, Math.min(point.x, canvas.clientWidth - menu.offsetWidth - 8)) + 'px';
+    menu.style.top = Math.max(8, Math.min(point.y, canvas.clientHeight - menu.offsetHeight - 8)) + 'px';
+  }
+  function showCommands() {
+    commands.hidden = false;
+    more.hidden = true;
+    menu.hidden = false;
+    note.hidden = true;
+    fitMenu();
+  }
+  function openAt(event) {
+    event.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    point = {x: event.clientX - rect.left, y: event.clientY - rect.top};
+    showCommands();
+    canvas.focus({preventScroll:true});
+  }
+  function closeMenu(message = hint) {
+    menu.hidden = true;
+    note.hidden = false;
+    note.textContent = message;
+    canvas.focus({preventScroll:true});
+  }
+  function place(command) {
+    let item;
+    if (command === 'paste') {
+      item = selection.querySelector('.shape').cloneNode(true);
+      item.style.fill = getComputedStyle(selection.querySelector('.shape')).fill;
+      item.style.rotate = turn + 'deg';
+    } else {
+      item = document.createElement('span');
+      item.textContent = command === 'note' ? 'Note' : new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      if (command === 'note') item.contentEditable = 'true';
+    }
+    item.setAttribute('class', 'placed');
+    item.style.left = 100 * (point?.x ?? canvas.clientWidth * .7) / canvas.clientWidth + '%';
+    item.style.top = 100 * (point?.y ?? canvas.clientHeight * .45) / canvas.clientHeight + '%';
+    canvas.insertBefore(item, note);
+  }
+  function run(command) {
+    if (command === 'back') {
+      showCommands();
+      commands.querySelector('button').focus();
+      return;
+    }
+    if (['chat','actions','plugins','widgets'].includes(command)) {
+      menu.hidden = false;
+      commands.hidden = true;
+      more.hidden = false;
+      note.hidden = true;
+      more.querySelector('.back span').textContent = command === 'chat' ? 'Cursor chat' : command[0].toUpperCase() + command.slice(1);
+      for (const panel of more.querySelectorAll('[id]')) panel.hidden = panel.id !== command;
+      fitMenu();
+      document.getElementById(command).querySelector('input,button').focus({preventScroll:true});
+      return;
+    }
+    if (command === 'ui') selection.querySelector('.handles').toggleAttribute('hidden');
+    if (command === 'comments') selection.querySelector('.comment').toggleAttribute('hidden');
+    if (command === 'color') selection.classList.toggle('blue');
+    if (command === 'shadow') selection.classList.toggle('shadow');
+    if (command === 'rotate') selection.style.rotate = (turn += 45) + 'deg';
+    if (command === 'reset') {
+      turn = 0;
+      selection.style.rotate = '';
+      selection.className = 'selection';
+      selection.querySelectorAll('[hidden]').forEach(item => item.removeAttribute('hidden'));
+      canvas.querySelectorAll('.placed').forEach(item => item.remove());
+    }
+    if (['paste','note','clock'].includes(command)) place(command);
+    closeMenu();
+  }
+  canvas.addEventListener('contextmenu', openAt);
+  canvas.addEventListener('click', event => {
+    const button = event.target.closest('[data-command]');
+    if (button) run(button.dataset.command);
+    else if (!menu.contains(event.target) && !event.target.isContentEditable) openAt(event);
+  });
+  chat.onsubmit = event => {
+    event.preventDefault();
+    closeMenu(chat.querySelector('input').value);
+    chat.reset();
+  };
+  canvas.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (!more.hidden && !menu.hidden) run('back');
+      else closeMenu();
+      return;
+    }
+    if (event.target.isContentEditable || event.target.matches('input')) return;
+    if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10') ||
+        (event.target === canvas && event.key === 'Enter')) {
+      event.preventDefault();
+      showCommands();
+      commands.querySelector('button').focus();
+      return;
+    }
+    const key = event.key.toLowerCase();
+    const action = event.ctrlKey && key === '\\' ? 'ui' : event.shiftKey && key === 'c' ? 'comments' :
+      event.ctrlKey && key === 'k' ? 'actions' : key === '/' ? 'chat' : '';
+    if (action) {
+      event.preventDefault();
+      run(action);
+    }
+  });
+  window.addEventListener('resize', fitMenu);
+</script>
+</body>
+</html>

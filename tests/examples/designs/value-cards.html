@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual hierarchy · UI design guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: oklch(0.15 0.006 255);
+      --bg: oklch(0.215 0.008 255);
+      --bg-light: oklch(0.25 0.01 255);
+      --rule: 1px solid oklch(0.31 0.01 255);
+      --text: oklch(0.96 0.004 255);
+      --muted: oklch(0.74 0.012 255);
+      --blue: oklch(0.83 0.09 245);
+      --yellow: oklch(0.83 0.145 85);
+      --bank: oklch(0.24 0.045 257);
+      --bank-light: oklch(0.36 0.105 257);
+      --bank-ink: oklch(0.69 0.15 257 / 55%);
+      --bank-label: oklch(0.8 0.035 257);
+      --warning: oklch(0.24 0.034 85);
+      --warning-label: oklch(0.79 0.035 85);
+      --shadow: inset 0 1px 1px oklch(1 0 0 / 12%),
+        0 2px 4px oklch(0 0 0 / 16%), 0 4px 12px oklch(0 0 0 / 10%);
+
+      --face: "DM Sans", "Segoe UI", sans-serif;
+      --body: 400 1rem/1.6 var(--face);
+      --small: 400 0.875rem/1.5 var(--face);
+      --fine: 400 0.75rem/2 var(--face);
+      --label: 600 1rem/1.4 var(--face);
+      --title: 700 1.25rem/1.3 var(--face);
+      --heading: 700 2rem/1.1 var(--face);
+      --display: 700 clamp(2rem, 4vw, 3rem)/1.1 var(--face);
+      --s1: 0.25rem;
+      --s2: 0.5rem;
+      --s3: 0.75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: var(--body); color: var(--text); background: var(--bg-dark); }
+    svg { display: block; }
+    #page { width: min(67.5rem, 100% - 2 * var(--s8)); margin-inline: auto; }
+    .masthead, .masthead h1 { display: flex; align-items: center; gap: var(--s3); }
+    .masthead { justify-content: space-between; padding-block: var(--s6); }
+    .masthead h1 { font: var(--title); letter-spacing: -0.035em; }
+    .masthead p, .note p, .card p, dd { font: var(--small); color: var(--muted); }
+    .blue { color: var(--blue); }
+    .yellow { color: var(--yellow); }
+    .lesson {
+      display: grid;
+      grid-template-columns: 18rem minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(var(--s8), 5vw, 4rem);
+      padding-block: var(--s6);
+      border-top: var(--rule);
+      counter-increment: lesson;
+    }
+    main { counter-reset: lesson; }
+    .note { display: grid; grid-template-columns: var(--s8) 1fr; row-gap: var(--s1); }
+    .note::before, figcaption {
+      font: var(--fine);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue);
+    }
+    .note::before { content: counter(lesson, decimal-leading-zero); }
+    .note h2, dt { font: var(--label); }
+    .note p { grid-column: 2; text-wrap: pretty; }
+    .card { padding: var(--s6); border-radius: var(--s4); background: var(--bg); }
+    .card h3 { font: var(--title); letter-spacing: -0.025em; margin-bottom: var(--s1); }
+
+    .account {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 90% 0%, var(--bank-light), transparent 70%), var(--bank);
+      box-shadow: var(--shadow);
+    }
+    .engraving { position: absolute; z-index: -1; height: 100%; top: 0; right: 0; color: var(--bank-ink); }
+    .account p { color: var(--bank-label); }
+    .account .balance {
+      margin-top: var(--s1);
+      font: var(--display);
+      letter-spacing: -0.045em;
+      color: var(--text);
+    }
+    .card-details {
+      margin-top: var(--s5);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s2) var(--s6);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-number { letter-spacing: 0.08em; }
+
+    .features { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .features > div { display: grid; justify-content: center; gap: var(--s1); }
+    .features > div + div { border-left: var(--rule); }
+    .features svg {
+      width: var(--s6);
+      height: var(--s6);
+      margin-bottom: var(--s2);
+      color: var(--blue);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contrast { background: linear-gradient(var(--bg-light), var(--bg)); box-shadow: var(--shadow); }
+    .alert {
+      display: flex;
+      align-items: center;
+      gap: var(--s4);
+      color: var(--yellow);
+      background: var(--warning);
+    }
+    .alert svg { flex: none; width: var(--s8); height: var(--s8); }
+    .alert p { color: var(--warning-label); }
+    .chapter { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+    .chapter h3 { font: var(--display); letter-spacing: -0.045em; }
+    .chapter svg { width: min(25%, 10rem); flex: none; }
+    .examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+    figcaption { margin-bottom: var(--s2); }
+    .examples h3, .story h3 { font: var(--heading); letter-spacing: -0.035em; }
+    .examples figure:last-child p { font: var(--fine); }
+    #p6, #p7 { align-items: start; }
+    .story { display: grid; gap: var(--s4); }
+    .story p { color: var(--muted); text-wrap: pretty; }
+    #p7 { padding-bottom: var(--s8); }
+
+    @media (max-width: 56rem) {
+      #page { max-width: 42rem; }
+      .lesson { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+      .note { grid-template-columns: var(--s6) 1fr; }
+    }
+    @media (max-width: 36rem) {
+      #page { width: calc(100% - 2 * var(--s4)); }
+      .masthead { padding-block: var(--s5); }
+      .masthead p, .chapter svg { display: none; }
+      .card { padding: var(--s5); }
+      .card-details { column-gap: var(--s3); }
+      .engraving {
+        right: -3rem;
+        mask-image: linear-gradient(to right, transparent 48%, currentColor 74%);
+      }
+      .features { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+      .features > div + div { border: 0; }
+      .alert { gap: var(--s3); align-items: start; }
+      .alert svg { width: var(--s6); height: var(--s6); }
+      .examples { grid-template-columns: repeat(auto-fit, minmax(min(9.75rem, 100%), 1fr)); }
+      .examples figure:first-child { grid-row: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page">
+    <header class="masthead">
+      <h1>
+        <svg aria-hidden="true" width="28" height="24" viewBox="0 0 28 24" fill="currentColor">
+          <rect y="1" width="28" height="6" rx="1.5" class="yellow"/>
+          <rect y="10" width="20" height="5" rx="1.5" class="blue"/>
+          <rect y="18" width="12" height="4" rx="1.5" class="blue" opacity=".55"/>
+        </svg>
+        Visual hierarchy
+      </h1>
+      <p>UI design guide</p>
+    </header>
+
+    <section class="lesson" id="p1">
+      <div class="note">
+        <h2>Lead with the value</h2>
+        <p>Show how much money is available. Keep the card details smaller.</p>
+      </div>
+      <article class="card account" aria-label="Bank account">
+        <svg class="engraving" viewBox="0 0 344 160" aria-hidden="true" fill="none" stroke="currentColor">
+          <defs>
+            <ellipse id="loop" rx="156" ry="44"/>
+            <g id="fan">
+              <use href="#loop"/>
+              <use href="#loop" transform="rotate(4.5)"/>
+              <use href="#loop" transform="rotate(9)"/>
+              <use href="#loop" transform="rotate(13.5)"/>
+              <use href="#loop" transform="rotate(18)"/>
+            </g>
+            <g id="quarter">
+              <use href="#fan"/>
+              <use href="#fan" transform="rotate(22.5)"/>
+              <use href="#fan" transform="rotate(45)"/>
+              <use href="#fan" transform="rotate(67.5)"/>
+            </g>
+          </defs>
+          <g transform="translate(238 80)">
+            <use href="#quarter"/>
+            <use href="#quarter" transform="rotate(90)"/>
+            <path class="blue" stroke-width="2.6" stroke-linecap="round"
+              d="M-11-5 Q-8 0-11 5 M-5-9 Q0 0-5 9 M1-13 Q9 0 1 13 M7-17 Q18 0 7 17"/>
+          </g>
+        </svg>
+        <p>Available balance</p>
+        <p class="balance">$16,749.36</p>
+        <p class="card-details">
+          <span class="card-number">**** **** **** 1760</span>
+          <span>Expires 04/26</span>
+        </p>
+      </article>
+    </section>
+
+    <section class="lesson" id="p2">
+      <div class="note">
+        <h2>Make labels easy to scan</h2>
+        <p>A passenger looking for Wi-Fi needs to find its name before reading the answer.</p>
+      </div>
+      <dl class="features" aria-label="Bus amenities">
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 5v15m20 0v-7a3 3 0 0 0-3-3h-7v6M2 16h20"/>
+              <circle cx="7" cy="10" r="2.5"/>
+            </svg>
+            Seat
+          </dt>
+          <dd>Sleeper</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 8a15 15 0 0 1 20 0M5.5 11.6a10 10 0 0 1 13 0M9 15.2a5 5 0 0 1 6 0"/>
+              <circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/>
+            </svg>
+            Wi-Fi
+          </dt>
+          <dd>No</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3.5 10 7.7 9 6.5 5M17.5 19l-1.2-4 4.2-1M3.5 14l4.2 1-1.2 4M17.5 5l-1.2 4 4.2 1"/>
+            </svg>
+            AC
+          </dt>
+          <dd>Yes</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="13" rx="2.5"/>
+              <path d="M8 21h8m-4-4v4"/>
+            </svg>
+            TV
+          </dt>
+          <dd>Yes</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v6m0 3v9m12 0V3c-3 1-4 5-4 10h4"/>
+            </svg>
+            Food
+          </dt>
+          <dd>No</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="lesson" id="p3">
+      <div class="note">
+        <h2>Quiet the extra detail</h2>
+        <p>Use a softer gray for the second line so the first one stands out.</p>
+      </div>
+      <article class="card contrast">
+        <h3>Important element</h3>
+        <p>Secondary info. Not very useful to the users.</p>
+      </article>
+    </section>
+
+    <section class="lesson" id="p4">
+      <div class="note">
+        <h2>Put the action first</h2>
+        <p>In an urgent bank message, tell people what to do before you explain why.</p>
+      </div>
+      <aside class="card alert" aria-label="Bank security message">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M16 2 28 7v7c0 8-7 13-12 16C11 27 4 22 4 14V7Z"/>
+          <path d="M16 10v6m0 5v-.4" stroke-width="2.8"/>
+        </svg>
+        <div>
+          <h3>Call the number on your card now</h3>
+          <p>We saw suspicious activity on your card ending in 1760.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lesson" id="p5">
+      <div class="note">
+        <h2>Balance two colors</h2>
+        <p>Give blue and yellow the same lightness so both words are easy to see.</p>
+      </div>
+      <div class="chapter">
+        <h3>These <span class="yellow">colors</span> should<br>work <span class="blue">together</span></h3>
+        <svg aria-hidden="true" viewBox="0 0 160 96" fill="currentColor">
+          <defs>
+            <clipPath id="overlap"><circle cx="48" cy="48" r="47"/></clipPath>
+            <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+              <rect class="yellow" width="4" height="8"/>
+            </pattern>
+          </defs>
+          <circle class="yellow" cx="48" cy="48" r="47"/>
+          <circle class="blue" cx="112" cy="48" r="47"/>
+          <circle cx="112" cy="48" r="47" fill="url(#stripes)" clip-path="url(#overlap)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="lesson" id="p6">
+      <div class="note">
+        <h2>Adjust the line height</h2>
+        <p>Line height is the distance from one line to the next. Here it ranges from 1.1 to 2 times the type size.</p>
+      </div>
+      <div class="examples">
+        <figure>
+          <figcaption>32 px &nbsp;·&nbsp; 1.1</figcaption>
+          <h3>Bigger<br>font size<br>needs<br>smaller<br>line height.</h3>
+        </figure>
+        <figure>
+          <figcaption>16 px &nbsp;·&nbsp; 1.6</figcaption>
+          <p>As you reach the<br>end of a line, your<br>eyes move back<br>to the left to find<br>where to start.</p>
+        </figure>
+        <figure>
+          <figcaption>12 px &nbsp;·&nbsp; 2.0</figcaption>
+          <p>Small letters need a<br>bit more room. Leave<br>enough space to tell<br>where one line ends<br>and the next begins.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="lesson" id="p7">
+      <div class="note">
+        <h2>Separate the ideas</h2>
+        <p>Leave more space between paragraphs than between lines in a paragraph.</p>
+      </div>
+      <article class="story">
+        <h3>How we work</h3>
+        <p>We start by watching someone book a bus ticket. We ask them to pick a trip they would take and talk us through each choice. On an overnight trip, one person looks for a bed. Another needs Wi-Fi to finish a report before morning.</p>
+        <p>We put both details beside the departure time and print a copy of the page. Then we give it to a new reader. We ask which bus they would take for a night trip and listen for the first detail they mention as they decide.</p>
+        <p>If someone has to read every line to find Wi-Fi, we change the labels and try again. We repeat the test on a phone, where less fits on the screen. Before we finish, we check that the reader can still find the price and the arrival time.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

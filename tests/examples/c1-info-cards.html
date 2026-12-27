@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Up next</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      --bg-dark: hsl(225 12% 7%);
+      --bg: hsl(225 8% 12%);
+      --bg-light: hsl(225 8% 15%);
+      --edge: hsl(225 7% 20%);
+      --highlight: hsl(225 7% 28%);
+      --text: hsl(225 12% 96%);
+      --muted: hsl(225 8% 70%);
+      --accent: hsl(27 98% 75%);
+      --light: hsl(34 100% 89%);
+      --mid: hsl(22 75% 57%);
+      --deep: hsl(18 49% 27%);
+      --shadow: 0 2px 4px hsl(0 0% 0% / 18%), 0 12px 28px hsl(0 0% 0% / 12%);
+      --line: 1px solid var(--edge);
+      --font: "DM Sans", "Segoe UI", system-ui, sans-serif;
+      --page-title: 600 2rem/1.25 var(--font);
+      --title: 700 1.5rem/1.25 var(--font);
+      --time: 600 1.125rem/1.4 var(--font);
+      --body: 400 1rem/1.4 var(--font);
+      --note: 400 0.875rem/1.45 var(--font);
+      --label: 600 0.75rem/1.4 var(--font);
+      --xs: 0.25rem;
+      --sm: 0.5rem;
+      --md: 0.75rem;
+      --lg: 1rem;
+      --xl: 1.25rem;
+      --pad: 1.5rem;
+      --section: 2rem;
+      --page-width: 72rem;
+      --card-width: 19.5rem;
+      --art-width: 6rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      padding: var(--section) var(--lg);
+      background: var(--bg-dark);
+      color: var(--text);
+      font: var(--body);
+      overflow-wrap: anywhere;
+    }
+    main { width: min(100%, var(--page-width)); min-width: 0; margin-inline: auto; }
+    h1 { font: var(--page-title); letter-spacing: -0.04em; margin-bottom: var(--section); }
+    h2 { font: var(--title); letter-spacing: -0.035em; margin-block: var(--sm) var(--xs); }
+    svg { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    time { white-space: nowrap; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-width)), 1fr));
+      gap: var(--section) var(--pad);
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      padding: var(--pad);
+      border: var(--line);
+      border-top-color: var(--highlight);
+      border-radius: var(--xl);
+      background: linear-gradient(var(--bg-light), var(--bg) 42%);
+      box-shadow: var(--shadow);
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(30%, var(--art-width));
+      align-items: center;
+      gap: var(--md);
+      margin-bottom: var(--section);
+    }
+    header p, footer { color: var(--muted); }
+    .category { font: var(--label); letter-spacing: 0.12em; text-transform: uppercase; }
+    .art { width: 100%; aspect-ratio: 1; color: var(--accent); stroke: currentColor; stroke-width: 1.8; }
+    .delivery {
+      --accent: hsl(156 63% 73%);
+      --light: hsl(152 80% 89%);
+      --mid: hsl(161 43% 46%);
+      --deep: hsl(166 40% 24%);
+    }
+    .delivery h2 { color: var(--accent); }
+    .details { margin-top: auto; display: grid; gap: var(--lg); }
+    .row { display: flex; align-items: center; gap: var(--md); }
+    .row svg {
+      width: var(--xl);
+      height: var(--xl);
+      flex: none;
+      stroke: var(--muted);
+      stroke-width: 1.7;
+    }
+    .when {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sm) var(--xl);
+      font: var(--time);
+      letter-spacing: -0.02em;
+    }
+    .when .row + .row { border-inline-start: var(--line); padding-inline-start: var(--xl); }
+    .expected { font: var(--body); letter-spacing: normal; }
+    footer {
+      margin-top: var(--pad);
+      border-top: var(--line);
+      padding-top: var(--xl);
+      font: var(--note);
+    }
+    footer.row svg { width: var(--lg); height: var(--lg); }
+    @media (max-width: 42rem) {
+      :root { --pad: var(--xl); }
+      .cards { row-gap: var(--pad); }
+      h1, header { margin-bottom: var(--pad); }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3"/>
+        <path d="M7.5 3v4m9-4v4M3 10h18m-13 4h2m4 0h2m-8 3.5h2"/>
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 6.5V12l3.5 2"/>
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/>
+        <circle cx="12" cy="10" r="2.75"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <h1>Up next</h1>
+    <div class="cards">
+      <article aria-labelledby="appointment">
+        <header>
+          <div>
+            <p class="category">Appointment</p>
+            <h2 id="appointment">Dr. Moreau</h2>
+            <p>Cardiology</p>
+          </div>
+          <svg class="art" viewBox="0 0 96 96" aria-hidden="true">
+            <defs>
+              <linearGradient id="heart" x2="0.35" y2="1">
+                <stop stop-color="var(--mid)" stop-opacity=".85"/>
+                <stop offset="1" stop-color="var(--deep)"/>
+              </linearGradient>
+            </defs>
+            <path d="M48 82C39 76 11 56 11 35a20 20 0 0 1 37-11 20 20 0 0 1 37 11C85 56 57 76 48 82Z" fill="url(#heart)"/>
+            <path d="M18 34a13 13 0 0 1 13-12" stroke="var(--light)" stroke-width="2.5"/>
+            <path d="M4 48h25l6-9 8 22 9-33 8 24 5-9 4 5h23" stroke="var(--deep)" stroke-width="6"/>
+            <path d="M4 48h25l6-9 8 22 9-33 8 24 5-9 4 5h23" stroke="var(--light)" stroke-width="2.8"/>
+            <path d="M76 68v10m-5-5h10M10 10v6m-3-3h6"/>
+          </svg>
+        </header>
+        <div class="details">
+          <p class="when">
+            <span class="row"><svg aria-hidden="true"><use href="#calendar"/></svg><time datetime="07-25">July 25</time></span>
+            <span class="row"><svg aria-hidden="true"><use href="#clock"/></svg><time datetime="15:30">3:30 PM</time></span>
+          </p>
+          <p class="row"><svg aria-hidden="true"><use href="#pin"/></svg>City Clinic, Room 304</p>
+        </div>
+        <footer class="row">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm8 0v6h5M9 13h6m-6 4h4"/>
+          </svg>
+          Bring previous ECG reports
+        </footer>
+      </article>
+
+      <article class="delivery" aria-labelledby="package">
+        <header>
+          <div>
+            <p class="category">Order #3972467</p>
+            <h2 id="package">Out for delivery</h2>
+            <p>Trail running shoes</p>
+          </div>
+          <svg class="art" viewBox="0 0 96 96" aria-hidden="true">
+            <path d="M20 29 53 12 86 29 53 46Z" fill="var(--mid)"/>
+            <path d="M20 29v37l33 18V46Z" fill="var(--deep)"/>
+            <path d="M53 46v38l33-18V29Z" fill="var(--mid)" fill-opacity=".52"/>
+            <path d="m33 22 33 17v14l4-5 5 1V35L42 18Z" fill="var(--light)" stroke="var(--light)" stroke-width="1"/>
+            <path d="M27 56l10 5m-10 0 6 3" stroke="var(--light)" stroke-width="2.5"/>
+            <path d="M3 37h10M8 46h5M2 55h11" stroke-width="2.5"/>
+          </svg>
+        </header>
+        <div class="details">
+          <p class="when">
+            <span class="row">
+              <svg aria-hidden="true"><use href="#clock"/></svg>
+              <span><span class="expected">Expected by</span> <time datetime="20:00">8:00 PM</time></span>
+            </span>
+          </p>
+          <p class="row">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="5.25" cy="16.5" r="3.75"/>
+              <circle cx="18.75" cy="16.5" r="3.75"/>
+              <path d="m5.25 16.5 4-8h6.5l-4.5 8h-6l4-8-1-3m-2 0h4m8.5 11-4.5-13h3.5"/>
+            </svg>
+            Johnny is delivering by bike
+          </p>
+        </div>
+        <footer class="row">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.5 21V8L12 3l9.5 5v13H2.5ZM7 21V10h10v11M7 14h10M7 17.5h10"/>
+          </svg>
+          Shipped from Ohio warehouse
+        </footer>
+      </article>
+
+      <article aria-labelledby="class">
+        <header>
+          <div>
+            <p class="category">Class</p>
+            <h2 id="class">Yoga Flow</h2>
+            <p>With Priya</p>
+          </div>
+          <svg class="art" viewBox="0 0 96 96" aria-hidden="true">
+            <path d="M48 72Q7 76 5 43q27-2 43 29ZM48 72q41 4 43-29-27-2-43 29Z" fill="var(--deep)"/>
+            <path d="M48 72Q14 61 19 26q33 9 29 46ZM48 72q34-11 29-46-33 9-29 46Z" fill="var(--mid)" fill-opacity=".6"/>
+            <path d="M48 72Q21 44 48 15q27 29 0 57Z" fill="var(--mid)" stroke="var(--light)"/>
+            <path d="M48 62q-9-15 0-31" stroke="var(--light)" stroke-width="2.5"/>
+            <path d="M17 79h18m26 0h18m-43 5h24M25 10v8m-4-4h8m42 0v5m-2.5-2.5h5"/>
+          </svg>
+        </header>
+        <div class="details">
+          <p class="when">
+            <span class="row"><svg aria-hidden="true"><use href="#calendar"/></svg><time datetime="07-29">July 29</time></span>
+            <span class="row"><svg aria-hidden="true"><use href="#clock"/></svg><time datetime="07:00">7:00 AM</time></span>
+          </p>
+          <p class="row"><svg aria-hidden="true"><use href="#pin"/></svg>Studio B, spot 12</p>
+        </div>
+        <footer class="row">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10a8.5 8.5 0 1 1 1.5 7.5M4 5v5h5m3-2v5l3 2"/>
+          </svg>
+          <span>Cancel before <time datetime="21:00">9:00 PM</time> on <time datetime="07-27">July 27</time></span>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

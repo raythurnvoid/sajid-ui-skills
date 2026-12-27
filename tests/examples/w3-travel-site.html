@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf8">
+  <title>Travo — Discover places and meet travellers</title>
+  <meta name="description" content="Find places to visit, plan a trip with friends and join travel communities with Travo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23F66E3D' d='M1 15 39 2 26 39l-9-13L32 9 13 22Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --ink: hsl(212 38% 14%);
+      --muted: hsl(211 13% 35%);
+      --line: hsl(33 21% 85%);
+      --paper: hsl(42 100% 98.6%);
+      --sand: hsl(36 65% 95%);
+      --white: hsl(0 0% 100%);
+      --orange: #F66E3D;
+      --hover: hsl(16 91% 67%);
+      --headline: hsl(16 91% 55%);
+      --rust: hsl(16 91% 35%);
+      --peach: hsl(24 100% 90%);
+      --soft: hsl(26 100% 94%);
+      --shadow-s: inset 0 1px 2px hsl(0 0% 100% / .32), 0 1px 2px hsl(17 60% 19% / .11), 0 4px 8px hsl(17 60% 19% / .07);
+      --shadow-m: inset 0 1px 2px hsl(0 0% 100% / .4), 0 2px 4px hsl(17 60% 19% / .1), 0 12px 28px hsl(17 60% 19% / .09);
+      --shadow-phone: 0 .4em .8em hsl(210 27% 12% / .2), 1.6em 3em 5em hsl(20 40% 24% / .25);
+      --heading: "Outfit", "Trebuchet MS", Arial, sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+      --hero: 700 clamp(2.25rem, 5.08vw, 4.625rem)/1.055 var(--heading);
+      --title: 700 clamp(2.25rem, 3.5vw, 3.25rem)/1.1 var(--heading);
+      --subtitle: 600 1.5rem/1.25 var(--heading);
+      --lead: 400 1.25rem/1.6 var(--body);
+      --copy: 400 1rem/1.6 var(--body);
+      --small: 500 .875rem/1.55 var(--body);
+      --xs: .25rem;
+      --s: .5rem;
+      --sm: .75rem;
+      --m: 1rem;
+      --ml: 1.25rem;
+      --l: 1.5rem;
+      --xl: 2rem;
+      --xxl: 2.5rem;
+      --gap: 3.75rem;
+      --section: 6.25rem;
+      --round: 100rem;
+      --radius: 1.5rem;
+      --transition: all .3s ease-in-out;
+      --bounce: cubic-bezier(.3,.8,.2,1.3);
+      --stroke: .0625rem;
+      --sky: hsl(194 73% 80%);
+      --lake: hsl(184 58% 52%);
+      --blue: hsl(200 66% 38%);
+      --ocean: hsl(208 61% 27%);
+      --pine: hsl(182 51% 20%);
+      --leaf: hsl(164 39% 37%);
+      --meadow: hsl(82 48% 58%);
+      --sun: hsl(42 100% 70%);
+      --cream: hsl(43 94% 93%);
+      --terracotta: hsl(12 67% 49%);
+    }
+    body { font: var(--copy); color: var(--ink); background: var(--paper); overflow-wrap: anywhere }
+    h1 { font: var(--hero); letter-spacing: -.05em }
+    h2 { font: var(--title); letter-spacing: -.043em; text-wrap: balance }
+    h3 { font: var(--subtitle); letter-spacing: -.025em }
+    p, li { color: var(--muted) }
+    a { color: inherit; text-decoration: none; text-underline-offset: var(--xs) }
+    button, input { font: inherit; color: inherit }
+    button { border: none; background: none; cursor: pointer }
+    a, button { -webkit-tap-highlight-color: transparent; transition: var(--transition) }
+    :focus-visible { outline: .1875rem solid var(--rust); outline-offset: var(--xs) }
+    svg { display: block; width: 100% }
+    .defs { position: absolute; width: 0; height: 0; overflow: hidden }
+    .icon { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex: none }
+    .wrap { width: min(88%, 78rem); margin-inline: auto }
+    .section { padding-block: var(--section) }
+    .tint { background: var(--sand) }
+    .label { font: 700 .8125rem/1.6 var(--body); text-transform: uppercase; letter-spacing: .14em; color: var(--rust); margin-bottom: var(--m) }
+    .btn, .text-link, .circle { display: inline-flex; align-items: center; justify-content: center; gap: var(--sm); font-weight: 700 }
+    .btn { padding: var(--m) var(--xl); background: var(--orange); color: var(--ink); border-radius: var(--round); box-shadow: var(--shadow-s) }
+    .btn.outline, .circle { background: transparent; box-shadow: inset 0 0 0 var(--stroke) currentColor }
+    .circle { width: 2.75rem; aspect-ratio: 1; border-radius: 50% }
+    .text-link { gap: var(--s); text-decoration: underline; text-underline-offset: var(--xs); color: var(--rust) }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--m); min-height: 6.25rem; position: relative; z-index: 3 }
+    .wordmark { display: inline-flex; align-items: center; gap: var(--s); font: 800 2.125rem/1 var(--heading); letter-spacing: -.055em }
+    .wordmark svg { width: 1.2em; height: 1.2em; color: var(--orange) }
+    .nav { display: flex; flex-wrap: wrap; gap: var(--xxl); font-weight: 500 }
+    .nav a { position: relative; padding-block: var(--s) }
+    .nav a::after { content: ""; height: .125rem; background: var(--orange); position: absolute; inset: auto 0 var(--xs); transform: scaleX(0); transform-origin: left; transition: var(--transition) }
+    .topbar .btn { padding: var(--sm) var(--l); gap: var(--s) }
+    .menu { display: none }
+    .hero { display: flex; align-items: center; flex-wrap: wrap; padding-block: var(--sm) var(--gap) }
+    .pitch { width: 49%; position: relative; z-index: 1; padding-bottom: var(--ml) }
+    .pitch h1 > span { display: block }
+    .pitch em { position: relative; display: inline-block; font-style: normal; color: var(--headline) }
+    .pitch em svg { position: absolute; right: -.04em; bottom: -.225em; width: 44%; height: .24em; color: var(--orange); overflow: visible }
+    .pitch p, .story p:not(.label) { font: var(--lead); margin: var(--xl) 0; max-width: 29rem }
+    .pitch .btn { font-size: 1.125rem }
+    .stage, .destination-art { position: relative; container-type: inline-size; isolation: isolate; aspect-ratio: 1; width: 51% }
+    .backdrop, .route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
+    .print {
+      position: absolute; width: 36%; padding: 1.25cqw; background: var(--white); color: var(--ink);
+      border-radius: .6cqw; box-shadow: var(--shadow-m); transform: rotate(var(--angle)); transform-origin: center;
+    }
+    .print svg { aspect-ratio: 1.07; border-radius: .3cqw }
+    .print span { display: block; font: 600 4.4cqw/1.22 "Caveat", cursive; text-align: left; padding-left: 1.25cqw }
+    .print.city { --angle: -13deg; left: 1%; top: 16% }
+    .print.mountain { --angle: 13deg; right: -2%; bottom: 17% }
+    .print.mountain span { text-align: right; padding-right: 1.25cqw }
+    .phone {
+      font-size: 1cqw; position: absolute; top: 50%; left: 51%; width: 47em; height: 92em;
+      transform: translate(-50%, -50%) rotate(6deg);
+      padding: 1.55em; border-radius: 7.3em; background: hsl(215 19% 8%);
+      box-shadow: inset 0 0 0 .22em hsl(216 18% 14%), inset 0 0 0 .49em hsl(210 10% 47%), inset 0 0 0 .68em hsl(210 12% 9%), var(--shadow-phone);
+    }
+    .phone::before, .phone::after { content: ""; position: absolute; width: .56em; height: 7em; border-radius: .5em; background: hsl(211 12% 28%); z-index: -1 }
+    .phone::before { top: 23em; left: -.36em; box-shadow: 0 9em hsl(210 12% 28%) }
+    .phone::after { top: 30em; right: -.36em; height: 10em }
+    .screen { display: flex; flex-direction: column; height: 100%; background: var(--white); border-radius: 5.75em; overflow: hidden; position: relative }
+    .screen::after { content: ""; width: 15em; height: .68em; border-radius: var(--round); background: var(--ink); position: absolute; bottom: 1.25em; left: 50%; transform: translateX(-50%) }
+    .status { padding: 1.8em 3.9em 1em; display: flex; justify-content: space-between; align-items: center }
+    .status b { font: 700 2.05em/1 var(--body); width: 4.3em }
+    .status::before { content: ""; position: absolute; left: 50%; transform: translateX(-50%); top: 1.3em; width: 12.5em; height: 3.5em; border-radius: var(--round); background: hsl(220 13% 6%) }
+    .status svg { width: 8.8em; height: 2.6em }
+    .phone-head { display: flex; align-items: center; justify-content: space-between; padding: 2.2em 3em 1.3em }
+    .phone-head strong { font: 700 4.5em/1.15 var(--heading); letter-spacing: -.04em }
+    .avatar { width: 5.4em; height: 5.4em; overflow: hidden; border-radius: 50%; background: var(--peach) }
+    .tabs { display: flex; justify-content: space-between; padding: 0 3em 2em; gap: .75em }
+    .tabs button { font: 600 2.2em/1.5 var(--body); color: var(--muted); position: relative; padding: .35em 0 }
+    .tabs button::before { content: ""; position: absolute; inset: -.5em -.25em }
+    .tabs button[aria-pressed=true] { color: var(--ink); font-weight: 700 }
+    .tabs button[aria-pressed=true]::after { position: absolute; content: ""; bottom: 0; inset-inline: 8%; height: .19em; background: var(--orange); border-radius: var(--round) }
+    .view { flex: 1; position: relative; min-height: 0; margin-inline: 2.3em; border-radius: 3.4em; overflow: hidden; background: var(--sky); color: var(--white) }
+    .landscape, .view::after { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none }
+    .view::after { content: ""; background: linear-gradient(transparent 52%, hsl(211 68% 12% / .14) 64%, hsl(211 70% 11% / .89)) }
+    .love { position: absolute; top: 1.8em; right: 1.8em; width: 6em; height: 6em; background: var(--white); box-shadow: var(--shadow-s); display: grid; place-items: center; color: var(--ink); border-radius: 50% }
+    .love .icon { width: 3.3em; height: 3.3em }
+    .love[aria-pressed=true] .icon { color: var(--rust); fill: var(--orange); animation: like .7s var(--bounce) }
+    @keyframes like { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.2) } }
+    .placeinfo { position: absolute; inset: auto 2.6em 3em; z-index: 1; text-align: left; color: inherit }
+    .placeinfo b { display: block; font: 600 4.6em/1.2 var(--heading); letter-spacing: -.03em }
+    .placeinfo > span { display: flex; align-items: center; gap: .25em; margin-top: .18em; font: 500 2.25em/1.4 var(--body) }
+    .meetup { display: flex; align-items: center; gap: 1.6em; text-align: left; margin: 2.8em 2.7em 5.2em }
+    .faces { display: flex; padding-left: .2em }
+    .faces .avatar { border: .34em solid var(--white) }
+    .faces .avatar + .avatar { margin-left: -1.65em }
+    .meetup b, .meetup small { display: block; font: 700 2.3em/1.4 var(--body) }
+    .meetup small { font-size: 1.95em; color: var(--muted); font-weight: 500 }
+    .meetup > .icon { width: 2.6em; height: 2.6em; margin-left: auto }
+    .phone :focus-visible { outline-color: var(--ink); outline-offset: .15em }
+    .phone .placeinfo:focus-visible { outline-color: var(--white) }
+    .split { display: flex; gap: var(--gap); justify-content: space-between; align-items: center; flex-wrap: wrap }
+    .split > * { flex: 1 1 24rem; min-width: 0 }
+    .feature-title { max-width: 31rem }
+    .map { width: min(100%, 22rem); margin-top: var(--xl) }
+    .feature { display: flex; align-items: flex-start; gap: var(--l); padding-block: var(--xl) }
+    .feature + .feature { border-top: var(--stroke) solid var(--line) }
+    .feature > svg { width: 3.25rem; flex: none }
+    .feature p { margin-top: var(--s); max-width: 43ch }
+    .stories { display: grid; gap: var(--section) }
+    .reverse { flex-direction: row-reverse }
+    .story { max-width: 30rem }
+    .story p:not(.label) { margin: var(--ml) 0 var(--l) }
+    .community-art { border-radius: var(--radius); overflow: hidden; aspect-ratio: 1.22 }
+    .community-art svg { height: 100% }
+    .destination-art { aspect-ratio: 1.15; overflow: hidden; border-radius: var(--radius); background: var(--peach) }
+    .destination-art .phone { top: 62%; transform: translate(-50%, -50%) rotate(-7deg); font-size: 1.1cqw }
+    .detail-view { height: 45em; position: relative; overflow: hidden }
+    .detail-view .status { position: relative }
+    .detail { padding: 2.5em 3em; display: grid; gap: .75em }
+    .detail h3 { font: 700 4.5em/1.1 var(--heading) }
+    .detail p { font: 500 2.5em/1.45 var(--body) }
+    .detail .where { display: flex; gap: .35em; align-items: center; font-size: 2.2em; color: var(--rust) }
+    .picker { display: flex; gap: var(--m); align-items: center }
+    .picker span { min-width: 6rem; font-weight: 600; text-align: center }
+    .plans { display: grid; gap: var(--l); grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); margin-top: var(--xxl) }
+    .plan { display: flex; flex-direction: column; padding: var(--xl); border-radius: var(--radius); gap: var(--ml); background: var(--paper) }
+    .plan.popular { background: var(--white); outline: .125rem solid var(--orange); box-shadow: var(--shadow-m) }
+    .plan h3 { display: flex; align-items: center; justify-content: space-between; gap: var(--s); flex-wrap: wrap }
+    .badge { padding: var(--xs) var(--sm); background: var(--soft); border-radius: var(--round); color: var(--rust); font: 700 .8125rem/1.6 var(--body); letter-spacing: normal }
+    .price { display: flex; align-items: baseline; gap: var(--s) }
+    .price strong { font: var(--title); letter-spacing: -.05em; color: var(--ink) }
+    .plan ul { list-style: none; display: grid; gap: var(--sm); padding-bottom: var(--sm); border-top: var(--stroke) solid var(--line); padding-top: var(--ml) }
+    .plan li { display: flex; align-items: baseline; gap: var(--sm) }
+    .plan li::before { content: ""; width: .48rem; height: .83rem; flex: none; border: solid var(--rust); border-width: 0 .13rem .13rem 0; transform: translateY(.02rem) rotate(44deg) }
+    .plan .btn { margin-top: auto; padding: var(--sm) var(--l) }
+    .download { position: relative; text-align: center; overflow: hidden }
+    .download h2 { font-size: clamp(2.5rem, 4.5vw, 4rem) }
+    .download p { margin-block: var(--m) var(--l); font: var(--lead) }
+    .download svg.flight { width: 27%; position: absolute; inset: 12% 0 auto auto; z-index: -1 }
+    .download svg.start { left: 0; right: auto; top: 38% }
+    footer { border-top: var(--stroke) solid var(--line); padding-block: var(--gap) }
+    .foot { display: flex; flex-wrap: wrap; gap: var(--xxl) var(--gap); justify-content: space-between; align-items: flex-start }
+    .foot h3, .news label { font: 700 1rem/1.6 var(--body); display: block; margin-bottom: var(--m); letter-spacing: 0 }
+    .foot nav { display: grid; gap: var(--s); justify-items: start; color: var(--muted) }
+    .foot nav h3 { margin-bottom: var(--s); color: var(--ink) }
+    #about { flex: 1 1 15rem; max-width: 19rem }
+    #about p { margin-block: var(--m) }
+    .social { display: flex; gap: var(--ml); align-items: center }
+    .social svg { width: 1.375rem; height: 1.375rem }
+    .news { flex: 1 1 18rem; min-width: 0; max-width: 23rem }
+    .email-row { display: flex; align-items: center; background: var(--white); border: var(--stroke) solid var(--line); padding: var(--xs); border-radius: var(--round) }
+    .email-row:focus-within { outline: .125rem solid var(--ink) }
+    .email-row input { flex: 1; width: 0; min-width: 0; padding: var(--s) var(--m); border: none; background: transparent; outline: none }
+    .email-row button { padding: 0; width: 2.75rem; aspect-ratio: 1; flex: none }
+    .news p:not(:empty) { font: var(--small); color: var(--rust); margin-bottom: var(--s) }
+    .news p:not(:empty)::before { content: "!"; display: inline-block; font-weight: 700; border: var(--stroke) solid; border-radius: 50%; width: 1.4em; line-height: 1.25; text-align: center; margin-right: var(--xs) }
+    dialog { margin: auto; border: none; border-radius: var(--radius); padding: var(--xl); box-shadow: var(--shadow-m); max-width: min(28rem, 91%); width: 100%; color: var(--ink); background: var(--paper) }
+    dialog::backdrop { background: hsl(212 38% 14% / .52) }
+    dialog form { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--l) }
+    dialog h2 { font: 600 2rem/1.12 var(--heading) }
+    dialog p { margin-top: var(--m) }
+    dialog .btn { display: flex; width: 100%; margin-top: var(--m); padding: var(--sm) var(--l) }
+    [hidden] { display: none !important }
+    .visually-hidden { position: absolute; clip-path: inset(50%); width: var(--stroke); height: var(--stroke); overflow: hidden; white-space: nowrap }
+    @media (hover: hover) {
+      .nav a:hover::after { transform: scaleX(1) }
+      .btn:hover, .circle:hover { background: var(--hover); box-shadow: var(--shadow-m); transform: translateY(-.25rem) }
+      .print:hover { transform: translateY(-.5rem) rotate(var(--angle)); box-shadow: var(--shadow-phone) }
+      .text-link:hover, footer nav :is(a,button):hover, .social a:hover, .tabs button:hover, .meetup:hover, .love:hover { color: var(--rust); text-decoration: underline }
+    }
+    button:active, .btn:active { scale: .97 }
+    @media (min-width: 43rem) and (max-width: 64.75rem) {
+      .plan:last-child { grid-column: 1 / -1 }
+    }
+    @media (max-width: 64rem) {
+      :root { --section: 3.75rem; --gap: 2.5rem; --lead: 400 1.125rem/1.55 var(--body) }
+      .nav { gap: var(--ml) }
+      .pitch { padding-bottom: 0 }
+      .pitch p { margin-block: var(--l) }
+      .feature-title, .story { max-width: none }
+      .topbar { min-height: 5.25rem }
+      .hero { padding-block: var(--xl) var(--gap) }
+      .plans { gap: var(--ml) }
+      .plan { padding: var(--l) }
+    }
+    @media (max-width: 57rem) {
+      :root { --hero: 700 clamp(2rem, 10.1vw, 4.25rem)/1.07 var(--heading) }
+      .hero { gap: var(--xl); max-width: 38rem }
+      .pitch, .stage { width: 100% }
+      .split { gap: var(--xl); max-width: 38rem }
+      .split > * { width: 100%; flex: auto }
+      .map { display: none }
+      .feature:first-child { padding-top: 0 }
+      .feature:last-child { padding-bottom: 0 }
+      .download svg.flight { display: none }
+      .topbar { flex-wrap: wrap }
+      .nav { order: 4; width: 100%; justify-content: space-between }
+      .topbar .btn { margin-left: auto }
+      .js .menu { order: 3; display: grid; place-items: center; width: 2.75rem; height: 2.75rem }
+      .menu .icon { width: 1.6rem; height: 1.6rem }
+      .js .menu[aria-expanded=false] + nav { display: none }
+      .js .nav { position: absolute; top: 95%; left: 0; display: grid; background: var(--white); border-radius: var(--radius); padding: var(--l); gap: var(--s); box-shadow: var(--shadow-m); justify-content: stretch }
+      .nav a { min-height: 2.75rem }
+    }
+    @media (max-width: 32rem) {
+      :root { --lead: var(--copy); --gap: 2.5rem }
+      .wrap { width: calc(100% - var(--xxl)) }
+      .wordmark { font-size: 1.75rem; gap: var(--xs) }
+      .topbar { min-height: 4.75rem; gap: var(--s) }
+      .topbar .btn { font: var(--small); font-weight: 700; padding: var(--s) var(--m) }
+      .topbar .btn svg { display: none }
+      .hero { padding-top: var(--l); gap: var(--l) }
+      .pitch .btn { font-size: 1rem; padding: var(--sm) var(--l) }
+      .stage { aspect-ratio: 1/1.16 }
+      .stage .phone { font-size: 1.15cqw; left: 50% }
+      .print.city { left: 1%; top: 12% }
+      .print.mountain { right: 1%; bottom: 12% }
+      .print { width: 34% }
+      .print svg { aspect-ratio: .86 }
+      .print span { font-size: 3.9cqw; padding-left: 0 }
+      .feature { gap: var(--m); padding-block: var(--l) }
+      .feature > svg { width: 2.5rem }
+      .foot { gap: var(--xl) var(--ml) }
+      .news, #about { flex-basis: 100%; max-width: none }
+      dialog { padding: var(--l) }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none }
+      .love[aria-pressed=true] .icon { animation: none }
+    }
+  </style>
+</head>
+<body id="top">
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="plane" viewBox="0 0 64 64">
+        <path fill="var(--terracotta)" d="m22 34 3 21 14-14L59 5Z"/>
+        <path fill="var(--orange)" d="M3 23Q0 21 5 20L59 4Q63 3 62 8L44 59Q43 62 40 59L26 42 53 12 20 35Z"/>
+        <path fill="var(--paper)" d="m20 35 33-23-27 30-1 13Z"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+      <symbol id="signal" viewBox="0 0 54 14" fill="currentColor">
+        <path d="M0 13V9h3v4zm4 0V6h3v7zm4 0V4h3v9zm4 0V1h3v12zM18 5q8-7 16 0l-2 2q-6-5-12 0zm3 3q5-4 10 0l-2 2q-3-2-6 0zm3 3q2-2 4 0l-2 2z"/>
+        <rect x="37" y="2.5" width="15" height="9.5" rx="2.3" stroke="currentColor" fill="none"/><rect x="38.5" y="4" width="12" height="6.5" rx="1"/><path d="M53 5h1v4h-1z"/>
+      </symbol>
+      <symbol id="traveller" viewBox="0 0 50 50">
+        <circle cx="25" cy="25" r="25" fill="var(--sun)"/>
+        <path fill="var(--ink)" d="M6 48C3 37 10 34 10 23 10-1 39-2 40 23q0 11 5 21Z"/>
+        <path fill="var(--orange)" d="M3 55Q4 36 25 36t22 19"/>
+        <path fill="hsl(21 69% 65%)" d="M15 20q11-1 14-8 2 5 7 8v3q-1 8-7 10v5q-5 5-9 0v-6q-6-3-5-12"/>
+        <path stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" d="M21 23v.5m9-.5v.5"/>
+        <path stroke="var(--white)" stroke-width="1.5" d="M23 28q3 3 6-1" fill="none"/>
+      </symbol>
+      <symbol id="friend" viewBox="0 0 50 50">
+        <circle cx="25" cy="25" r="25" fill="var(--sky)"/>
+        <path fill="var(--ocean)" d="M2 53q3-18 25-18 18 2 21 18"/>
+        <path fill="hsl(23 53% 45%)" d="M13 21q0-12 12-12 12-1 11 13l1 5q-3 6-8 6v5q-6 5-11-1v-5q-6-4-5-11"/>
+        <path fill="var(--ink)" d="M14 25q-5 0-5-6-6-4 0-9 0-6 7-6 4-6 10-1 7-3 10 4 7 0 4 8l-5 5-5-6q-5 4-15 4zm0 1q14 6 22-1v4q-3 9-12 7-7-1-10-10"/>
+        <path stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" d="M21 22v.5m10-.5v.5"/>
+        <path stroke="var(--white)" stroke-width="1.5" d="M23 29q4 2 7-1" fill="none"/>
+      </symbol>
+      <symbol id="buddy" viewBox="0 0 50 50">
+        <circle cx="25" cy="25" r="25" fill="var(--peach)"/>
+        <path fill="var(--terracotta)" d="M10 44 8 21Q10 5 24 6q14-3 17 14l-2 24Z"/>
+        <path fill="var(--leaf)" d="M2 55Q6 35 25 36t23 19"/>
+        <path fill="hsl(22 83% 78%)" d="M14 22q4-1 7-8 4 7 15 7-1 10-7 12v5q-5 5-10-1v-5q-5-3-5-10"/>
+        <path stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" d="M19 23v.5m10-.5v.5"/>
+        <path stroke="var(--terracotta)" stroke-width="1.5" d="M21 28q3 3 6 0" fill="none"/>
+      </symbol>
+      <linearGradient id="sky-warm" x2="0" y2="1">
+        <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--cream)"/>
+      </linearGradient>
+      <linearGradient id="sea" x2=".28" y2="1">
+        <stop stop-color="var(--blue)"/><stop offset=".43" stop-color="var(--lake)"/><stop offset="1" stop-color="var(--ocean)"/>
+      </linearGradient>
+      <linearGradient id="dawn" x2="0" y2="1">
+        <stop stop-color="hsl(344 67% 84%)"/><stop offset=".7" stop-color="var(--peach)"/><stop offset="1" stop-color="var(--sun)"/>
+      </linearGradient>
+      <g id="birds" fill="none" stroke="var(--ocean)" stroke-linecap="round" stroke-width="2.6">
+        <path d="M1 22q9-2 14 5 1-10 12-13M32 6q6-2 10 3 2-7 9-9M48 30q6-5 11 0 2-6 7-7"/>
+      </g>
+      <g id="cloud" fill="var(--white)" opacity=".83">
+        <path d="M0 22q10-8 22-7Q32 0 46 8q18-17 37 4 17-3 27 7l28 3Z"/>
+        <path d="M54 26h54l-14 3H47z"/>
+      </g>
+      <g id="villa">
+        <path fill="currentColor" d="M0 5 51 3v58H0Z"/><path fill="var(--ocean)" opacity=".23" d="m36 8 15-5v58H36Z"/>
+        <path d="M-3 6 8-2h31l16 8-19 4Z" fill="var(--terracotta)"/>
+        <path d="M5 15h6v10H5zm11 0h5v10h-5zm11 0h5v10h-5zM5 32h6v9H5zm11 0h5v9h-5zm11 0h5v9h-5zm14 0h5v9h-5zm0-18h5v9h-5z" fill="var(--ocean)"/>
+        <path d="M3 27h31M2 43h32" fill="none" stroke="var(--cream)" stroke-width="2"/>
+      </g>
+      <g id="cypress" fill="var(--pine)"><path d="M1 0Q-16 51 0 56 13 51 1 0Z"/><path stroke="var(--pine)" stroke-width="3" d="M0 50v14"/></g>
+      <g id="sail">
+        <path d="M-2 0v46h-26zM2 9l21 37H2Z" fill="var(--cream)"/>
+        <path d="M-31 49q25 4 60-1l-9 8h-37Z" fill="var(--ocean)"/>
+        <path d="M-30 59h60m-50 4h27m-14 5h19" stroke="var(--white)" stroke-width="2" opacity=".8"/>
+      </g>
+      <symbol id="coast" viewBox="0 0 360 460">
+        <rect width="360" height="242" fill="url(#sky-warm)"/>
+        <circle cx="238" cy="107" r="44" fill="var(--cream)"/>
+        <use href="#cloud" transform="translate(-29 46) scale(1.1)"/>
+        <use href="#cloud" transform="translate(213 90) scale(1.3)"/>
+        <use href="#birds" transform="translate(112 75) scale(.8)"/>
+        <path d="M360 132 333 142 300 141 251 158 235 156 203 174 163 174 108 213H360Z" fill="hsl(193 39% 66%)"/>
+        <path d="M360 159 323 166 293 187 262 190 220 213h140Z" fill="hsl(196 41% 52%)"/>
+        <path d="M0 68 48 94 63 120 121 131 166 180 201 189 216 210 272 227H0Z" fill="var(--blue)"/>
+        <path d="M0 91 38 116 49 150 66 137 118 155 139 190 181 208 193 226H0Z" fill="var(--leaf)"/>
+        <path d="M0 209h360v251H0Z" fill="url(#sea)"/>
+        <path d="M0 199Q75 164 112 193l49 9 23 24 61 12-78 3-66-12-101 18Z" fill="var(--ocean)"/>
+        <path d="M0 204q67-36 115 10l12 28 41 16 32 40-48 18-68-15-84 69Z" fill="var(--pine)"/>
+        <path d="M144 259 165 274 158 292 201 302 130 315 75 292Z" fill="hsl(32 54% 60%)"/>
+        <use href="#cypress" transform="translate(24 79) scale(1.45)"/>
+        <use href="#cypress" transform="translate(8 62) scale(1.72)"/>
+        <use href="#cypress" transform="translate(113 136) scale(.94)"/>
+        <use href="#villa" transform="translate(80 152) scale(.64)" color="var(--sun)"/>
+        <use href="#villa" transform="translate(97 182) scale(.82)" color="var(--cream)"/>
+        <use href="#villa" transform="translate(141 206) scale(.58)" color="var(--orange)"/>
+        <use href="#villa" transform="translate(6 135) scale(1.1)" color="var(--cream)"/>
+        <use href="#villa" transform="translate(50 171) scale(.9)" color="var(--orange)"/>
+        <path fill="var(--cream)" d="M61 176v-52h24v52Z"/>
+        <path fill="var(--sun)" d="M61 124q1-12 12-21 11 10 12 21Z"/>
+        <path fill="var(--ocean)" d="M67 143v-8q5-10 11 0v8Z"/>
+        <path d="M59 123h28M59 147h28m-15-44V91m-5 6h10" stroke="var(--terracotta)" stroke-width="3"/>
+        <use href="#villa" transform="translate(-17 183) scale(1.3)" color="var(--sun)"/>
+        <use href="#villa" transform="translate(28 205) scale(1.25)" color="hsl(18 90% 78%)"/>
+        <use href="#villa" transform="translate(87 223) scale(.97)" color="var(--cream)"/>
+        <use href="#villa" transform="translate(127 242) scale(.65)" color="var(--sun)"/>
+        <use href="#cypress" transform="translate(85 197) scale(1.36)"/>
+        <use href="#cypress" transform="translate(148 218) scale(.86)"/>
+        <path d="M3 333q12-69 38-79 12-19 46 4l29 22 22-3 16 12-27 4 7 11 39 5q-36 23-68 23L0 408Z" fill="var(--leaf)"/>
+        <path d="M107 330q19 1 40-10l35-10 35 1-22-9 32 8-75 18-42 22M181 246h31m13-3h30m35-17h53m-81 19h12m14 15h37m-122 5h30m64 21h41m-167 52h26m99-3h40m-90 25h23m-113 6h59m-10 20h70" stroke="var(--cream)" stroke-width="2.3" opacity=".7" fill="none" stroke-linecap="round"/>
+        <use href="#sail" transform="translate(263 261) scale(1.14)"/>
+        <use href="#sail" transform="translate(330 215) scale(.44)"/>
+        <use href="#sail" transform="translate(176 348) scale(.56)"/>
+        <path fill="var(--pine)" d="M0 285q55 2 73 42 21-4 40 37 20-10 46 29 28-7 64 67H0Z"/>
+        <g fill="var(--orange)"><circle cx="11" cy="285" r="19"/><circle cx="43" cy="301" r="11"/><circle cx="24" cy="320" r="17"/><circle cx="75" cy="327" r="8"/><circle cx="96" cy="345" r="10"/></g>
+        <path d="M6 310q41 16 48 46Q5 355 6 310M64 337q43 29 22 59-30-10-22-59M348 432q-62-4-55-41 53 5 55 41M360 362q-48 10-28 43 23-15 28-43" fill="var(--leaf)"/>
+      </symbol>
+      <g id="fir" fill="currentColor">
+        <path d="m0 0-13 39 7-3-15 27 12-4-18 29 24-5v17h6V83l23 5L8 59l12 4L6 36l7 3Z"/>
+      </g>
+      <symbol id="mountain" viewBox="0 0 360 460">
+        <rect width="360" height="300" fill="url(#sky-warm)"/>
+        <circle cx="117" cy="115" r="51" fill="var(--sun)"/>
+        <use href="#cloud" transform="translate(175 82) scale(1.4)"/>
+        <use href="#cloud" transform="translate(-42 111)"/>
+        <use href="#birds" transform="translate(121 78) scale(.66)"/>
+        <path d="M0 218 46 143 79 168 107 159 143 182 211 135 257 141 290 123 311 148 360 111V302H0Z" fill="hsl(192 32% 61%)"/>
+        <path d="m0 193 43-28 29 30 45-66 16 21 29-43 21 29 17-6 25-42 32 67 11-11 38 46 18-23 36 52v93H0Z" fill="var(--ocean)"/>
+        <path d="m7 190 37-25 28 30-28-14-14 16 6-14zm63 9 47-70 16 21 29-43 21 29 17-6 25-42 32 67 11-11 38 46-37-22-10 5-27-36-5 24-10-36-11 24-10-3-16 33-1-21-19-18-22 48-5-18-12 3-4-15-30 32Z" fill="var(--cream)"/>
+        <path d="m97 163 20-34-1 35 10 7-10 18 2-15-21 14 7-15zm62-21 3-35 16 27-9-4 6 19-9 22-5-22-14 16zm40 7 26-61-6 45-9 27-6 29-7-11-19 27zm32-36 26 42 16 29-20-19-2 6z" fill="hsl(199 39% 77%)"/>
+        <path d="M0 174q82 13 138 54 46 12 122 42H0Z" fill="var(--leaf)"/>
+        <path d="M360 167q-48 19-97 52l-92 35-41 14h230Z" fill="var(--pine)"/>
+        <path d="M0 245q109-27 202 11l158-29v82H0Z" fill="var(--meadow)"/>
+        <path d="M0 268h360v192H0Z" fill="url(#sea)"/>
+        <path d="M0 269h358l-22 9-70 4-36 12-50 20-38-27-34 7-44-13Z" fill="var(--pine)" opacity=".34"/>
+        <path d="M0 214q36 7 87 49l50 18-62 7-75 31Z" fill="var(--pine)"/>
+        <g color="var(--pine)">
+          <use href="#fir" transform="translate(48 160) scale(1.3)"/><use href="#fir" transform="translate(20 129) scale(1.65)"/>
+          <use href="#fir" transform="translate(79 211) scale(.74)"/><use href="#fir" transform="translate(98 236) scale(.46)"/>
+          <use href="#fir" transform="translate(336 132) scale(1.54)"/><use href="#fir" transform="translate(302 160) scale(1.15)"/>
+          <use href="#fir" transform="translate(270 203) scale(.65)"/><use href="#fir" transform="translate(243 216) scale(.54)"/>
+        </g>
+        <path fill="var(--leaf)" d="M360 241q-81 14-137 16l-20 11 84 7 73 17Z"/>
+        <path d="M135 279h64m-81 10h34m21 6h44m47-12h59m-91 21h74m-133 4h14m-84-5h40" stroke="var(--cream)" stroke-width="2" opacity=".6"/>
+        <path fill="var(--meadow)" d="M0 258q54 25 88 47 79 30 168 12 44-26 104-30v173H0Z"/>
+        <path d="M86 305q124 28 120 61-4 25-133 94h55q97-64 98-92 1-36-140-63" fill="var(--cream)"/>
+        <path d="M69 255h8v20h-8zM53 274h64v35H53z" fill="var(--cream)"/>
+        <path d="m42 281 29-30h31l24 30H92l-22-20-21 20Z" fill="var(--terracotta)"/>
+        <path d="M92 281h25v28H92zm-29 10h12v18H63zm14-11h7v8h-7z" fill="var(--pine)"/>
+        <g color="var(--pine)"><use href="#fir" transform="translate(8 202) scale(1.9)"/><use href="#fir" transform="translate(334 214) scale(1.62)"/><use href="#fir" transform="translate(293 260) scale(1.15)"/></g>
+        <path d="M0 325q130 33 170 135H0ZM360 350q-67 4-110 110h110Z" fill="var(--leaf)"/>
+      </symbol>
+      <g id="roof">
+        <path d="M-51-7H50v31H-51Z" fill="var(--terracotta)"/>
+        <path d="M-37 1v18m18-18v18M0 1v18M19 1v18M37 1v18" stroke="var(--ink)" stroke-width="9"/>
+        <path d="M-85-12q24 5 81-34h7q54 38 82 34L56 2H-56Z" fill="var(--ink)"/>
+        <path d="M-83-11q80 5 83-6 14 11 83 6M-59 20H59M-32 19V9m64 10V9" stroke="var(--sun)" stroke-width="3" fill="none"/>
+      </g>
+      <g id="flower">
+        <path d="M0 0q-20-3-12-15 9-7 14 8Q1-24 13-21q9 7-5 18 20-9 20 4-2 11-18 6 16 12 6 18-12 5-14-13-9 16-18 8-5-11 16-20" fill="currentColor"/>
+        <circle cx="4" cy="3" r="4" fill="var(--terracotta)"/>
+      </g>
+      <symbol id="city" viewBox="0 0 360 460">
+        <rect width="360" height="460" fill="url(#dawn)"/>
+        <circle cx="125" cy="144" r="59" fill="var(--orange)"/>
+        <use href="#cloud" transform="translate(67 161) scale(1.35)"/>
+        <use href="#birds" transform="translate(49 111) scale(.75)"/>
+        <path d="M0 225q44-50 104-5 25-23 67-30l94 24 95-35v281H0Z" fill="hsl(354 35% 64%)"/>
+        <path d="M0 254q67-52 120-22 64-34 142 26l98-16v218H0Z" fill="hsl(345 24% 43%)"/>
+        <g transform="translate(223 0)">
+          <path d="M0 53v96" stroke="var(--ink)" stroke-width="4"/><path d="M-3 77h6m-8 9H5m-11 9H6m-14 9H8m-19 9h22" stroke="var(--ink)" stroke-width="5"/>
+          <use href="#roof" transform="translate(0 154) scale(.74)"/><use href="#roof" transform="translate(0 188) scale(.83)"/>
+          <use href="#roof" transform="translate(0 227) scale(.93)"/><use href="#roof" transform="translate(0 270)"/>
+          <use href="#roof" transform="translate(0 318) scale(1.1)"/>
+        </g>
+        <path d="M0 291q24-18 50-7 16-50 58-19 33 7 21 28 60-18 52 43 66-8 67 7 27-38 51-32 12-43 61-37v186H0Z" fill="var(--pine)"/>
+        <path d="M0 365h360v95H0Z" fill="var(--ocean)"/>
+        <path d="M-12 374Q97 290 222 371M-12 350Q96 263 222 347" fill="none" stroke="var(--orange)" stroke-width="9"/>
+        <path d="M9 335v24m30-41v25m29-37v24m30-31v25m30-22v25m30-18v24m30-10v25" stroke="var(--terracotta)" stroke-width="7"/>
+        <path d="M0 5Q15 92 43 53t48-18l62-24" fill="none" stroke="var(--ink)" stroke-width="12"/>
+        <path d="M0 222q75 49 94 14t82-30M0 223l74-45M360 27q-37 119-90 109m90 154q-40 7-89 84" fill="none" stroke="var(--ink)" stroke-width="7"/>
+        <g color="hsl(348 95% 79%)">
+          <use href="#flower" transform="translate(5 81)"/><use href="#flower" transform="translate(41 55)"/><use href="#flower" transform="translate(71 38)"/>
+          <use href="#flower" transform="translate(124 20)"/><use href="#flower" transform="translate(67 183) scale(.7)"/><use href="#flower" transform="translate(52 232)"/>
+          <use href="#flower" transform="translate(114 211) scale(.8)"/><use href="#flower" transform="translate(153 204) scale(.46)"/>
+          <use href="#flower" transform="translate(316 111)"/><use href="#flower" transform="translate(350 86)"/><use href="#flower" transform="translate(336 301) scale(1.26)"/>
+          <use href="#flower" transform="translate(299 344)"/><use href="#flower" transform="translate(265 359) scale(.66)"/>
+        </g>
+        <g color="hsl(350 100% 92%)">
+          <use href="#flower" transform="translate(0 31) scale(1.22)"/><use href="#flower" transform="translate(83 8) scale(1.18)"/>
+          <use href="#flower" transform="translate(28 176)"/><use href="#flower" transform="translate(20 222) scale(1.27)"/>
+          <use href="#flower" transform="translate(95 245) scale(.72)"/><use href="#flower" transform="translate(130 202) scale(.43)"/>
+          <use href="#flower" transform="translate(344 146)"/><use href="#flower" transform="translate(281 137) scale(.45)"/>
+          <use href="#flower" transform="translate(345 356) scale(1.36)"/><use href="#flower" transform="translate(285 324) scale(.83)"/>
+        </g>
+      </symbol>
+      <g id="contour" fill="none" stroke="var(--orange)" stroke-width="1.25" opacity=".23">
+        <path d="M5 5Q-11 138 72 146C174 156 165 61 227 91S197 225 305 198 433 102 548 140"/>
+      </g>
+      <g id="lines">
+        <use href="#contour"/><use href="#contour" y="12"/><use href="#contour" y="24"/><use href="#contour" y="36"/><use href="#contour" y="48"/>
+        <use href="#contour" y="60"/><use href="#contour" y="72"/><use href="#contour" y="84"/><use href="#contour" y="96"/><use href="#contour" y="108"/>
+      </g>
+      <clipPath id="disc"><circle cx="300" cy="301" r="246"/></clipPath>
+      <g id="marker">
+        <ellipse cx="0" cy="1" rx="18" ry="5" fill="var(--terracotta)" opacity=".18"/>
+        <path d="M0 0C-8-7-31-31-31-50a31 31 0 1 1 62 0C31-31 8-7 0 0Z" fill="var(--orange)"/>
+        <circle cy="-50" r="13" fill="var(--paper)"/>
+      </g>
+      <g id="flight">
+        <path d="M0 170C60 86 180 131 166 171 146 228 33 115 189 78L229 69" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="6 10" stroke-linecap="round" fill="none"/>
+        <use href="#plane" width="88" height="88" x="226" y="22" transform="rotate(-7 274 64)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="topbar wrap">
+    <a class="wordmark" href="#top" aria-label="Travo home"><svg aria-hidden="true"><use href="#plane"/></svg>Travo</a>
+    <button class="menu" aria-label="Menu" aria-controls="sections" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="sections" class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#community">Community</a>
+      <a href="#plans">Plans</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="btn outline" data-download>Get the app <svg class="icon" aria-hidden="true"><use href="#download"/></svg></button>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="pitch">
+        <h1 id="headline"><span>Discover beautiful</span> <span>places &amp; meet</span> <em>amazing people<svg viewBox="0 0 210 18" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 14C47 2 146-5 205 8Q211 11 207 12C135 6 69 11 5 18Q-1 18 2 14Z" fill="currentColor" opacity=".8"/>
+        </svg></em></h1>
+        <p>Plan your new adventures with expert advice, get travel tips, join communities and much more.</p>
+        <button class="btn" data-download>Get the app <svg class="icon" aria-hidden="true"><use href="#download"/></svg></button>
+      </div>
+      <div class="stage" role="group" aria-label="Try Travo. Choose a place and open a group event.">
+        <svg class="backdrop" viewBox="0 0 600 600" aria-hidden="true">
+          <g clip-path="url(#disc)">
+            <circle cx="300" cy="301" r="246" fill="var(--peach)"/>
+            <use href="#lines" transform="translate(0 26) rotate(-23 300 300)"/>
+            <use href="#lines" transform="translate(588 529) rotate(157)"/>
+          </g>
+          <use href="#flight" transform="translate(315 16) scale(.91)"/>
+          <path d="M109 469C57 445 23 509 74 525S190 457 218 543 121 568 155 528 241 519 293 545" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="6 10" fill="none"/>
+          <use href="#marker" transform="translate(108 469) rotate(-12)"/>
+        </svg>
+        <button class="print city" data-scene="city" aria-label="Preview Kyoto">
+          <svg viewBox="0 0 360 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#city"/></svg>
+          <span>Kyoto</span>
+        </button>
+        <button class="print mountain" data-scene="mountain" aria-label="Preview the Dolomites">
+          <svg viewBox="0 0 360 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mountain"/></svg>
+          <span>Dolomites</span>
+        </button>
+        <div class="phone" id="preview">
+          <div class="screen">
+            <div class="status" aria-hidden="true"><b>9:41</b><svg><use href="#signal"/></svg></div>
+            <div class="phone-head">
+              <strong>Discover</strong>
+              <svg class="avatar" aria-hidden="true"><use href="#traveller"/></svg>
+            </div>
+            <div class="tabs" role="group" aria-label="Types of destination">
+              <button data-scene="coast" aria-pressed="true">Coast</button>
+              <button data-scene="mountain" aria-pressed="false">Mountains</button>
+              <button data-scene="city" aria-pressed="false">City</button>
+            </div>
+            <div class="view">
+              <svg class="landscape" viewBox="0 0 360 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#coast"/></svg>
+              <button class="love" aria-pressed="false" aria-label="Save Positano for this visit">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8.5a5.5 5.5 0 0 1 10-3.1 5.5 5.5 0 0 1 10 3.1C22 14 14 19 12 21Z"/></svg>
+              </button>
+              <a class="placeinfo" href="#destination" aria-live="polite">
+                <b data-place>Positano</b>
+                <span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-region>Amalfi Coast, Italy</span></span>
+              </a>
+            </div>
+            <button class="meetup" data-event>
+              <span class="faces" aria-hidden="true">
+                <svg class="avatar"><use href="#friend"/></svg>
+                <svg class="avatar"><use href="#buddy"/></svg>
+                <svg class="avatar"><use href="#traveller"/></svg>
+              </span>
+              <span><b id="event-name">Sunset boat ride</b><small>View group event</small></span>
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="features" aria-labelledby="features-title">
+      <div class="split wrap">
+        <div class="feature-title">
+          <p class="label">Features</p>
+          <h2 id="features-title">Share your memories with your travel buddies</h2>
+          <svg viewBox="0 0 342 175" class="map" aria-hidden="true">
+            <g transform="translate(19 22) rotate(-5 140 70)">
+              <path d="m0 21 86-17 72 24L252 7l19 116-105 24-79-25-87 13Z" fill="var(--white)" stroke="var(--line)" stroke-width="2"/>
+              <path d="m86 4 72 24 8 119-79-25Z" fill="var(--soft)"/>
+              <path d="M3 24 79 9 78 52 3 82Zm4 82 71-45v54L8 126Zm94-71 30 66 23-5 4 37-62-19Z" fill="var(--sky)"/>
+              <path d="m166 35 76-19 4 35-73 70Zm69 44 14-14 8 48-84 23Z" fill="var(--meadow)" opacity=".7"/>
+              <path d="M34 57Q59 127 129 61C155 36 201 37 194 83" fill="none" stroke="var(--ink)" stroke-dasharray="5 6" stroke-width="2.5"/>
+              <circle cx="34" cy="57" r="7" fill="var(--orange)"/>
+              <use href="#marker" transform="translate(193 89) scale(.67)"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <article class="feature">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="20" cy="26" r="18" fill="var(--peach)"/><g stroke="var(--ink)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="21" r="16"/><path d="m36 33 11 11M24 30s-7-7-7-12a7 7 0 1 1 14 0q0 5-7 12Z"/><circle cx="24" cy="18" r="1.5" stroke="var(--orange)"/></g></svg>
+            <div><h3>Search travel location</h3><p>Find the best places around the world. See hotels, local sights and things to do nearby.</p></div>
+          </article>
+          <article class="feature">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="3" y="15" width="36" height="32" fill="var(--peach)" rx="6"/><g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="9" width="36" height="32" rx="5"/><path d="M9 18h36M18 5v8M36 5v8"/><path stroke="var(--orange)" d="m20 29 5 5 10-10"/></g></svg>
+            <div><h3>Create team event</h3><p>Invite your travel buddies to a group event. Pick a date, agree on a meeting point and plan the trip together.</p></div>
+          </article>
+          <article class="feature">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M1 43q12-32 31-19 11 10 6 23Z" fill="var(--peach)"/><g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"><circle cx="20" cy="18" r="8"/><path d="M5 41q2-12 15-12t15 12m-2-29a7 7 0 1 1 0 13M37 29q9 2 10 12"/><path d="M41 3v5m-2.5-2.5h5" stroke="var(--orange)"/></g></svg>
+            <div><h3>Find your community</h3><p>Meet travel lovers around the world who share your interests. Swap photos and memories after the trip.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section stories">
+      <section id="community" class="split reverse wrap" aria-labelledby="community-title">
+        <div class="story">
+          <p class="label">Community</p>
+          <h2 id="community-title">Join the biggest community of travellers</h2>
+          <p>Want company for a walk in the Dolomites? Find a group heading your way, join their hike and share your favourite views.</p>
+          <button class="text-link" data-event="mountain">See a group hike <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="community-art">
+          <svg viewBox="0 0 600 492" role="img" aria-label="Three friends with backpacks looking out over a lake in the mountains">
+            <use href="#mountain" width="600" height="767" y="-75"/>
+            <path d="M0 437q82-53 169-10l189 31q170-62 242-51v85H0Z" fill="var(--pine)"/>
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(111 224) rotate(-9 92 218)">
+                <path d="M53 100Q36 62 61 39 85 3 114 42c17 25 3 48 32 68L38 146Z" fill="var(--ink)"/>
+                <path d="M27 259q-5-111 1-129 10-28 55-32 58-7 74 75l7 110Z" fill="var(--cream)"/>
+                <path d="M22 182q-8 65 15 100m102-126q19 29 24 61" fill="none" stroke="hsl(21 69% 65%)" stroke-width="26"/>
+                <path d="M23 284Q25 238 76 238t82 62" fill="var(--ocean)"/>
+                <path d="M46 158q-12-47 10-52m53 0q28 4 22 48" fill="none" stroke="var(--leaf)" stroke-width="11"/>
+                <rect x="30" y="130" width="101" height="125" rx="33" fill="var(--leaf)"/>
+                <path d="M36 156q42 27 89 0M48 204h62v31H48Z" fill="none" stroke="var(--pine)" stroke-width="6"/>
+                <path d="M72 164h17v18H72Z" fill="var(--sun)"/>
+                <path d="M18 65q3-11 38-15Q57 3 93 9q28 4 31 39 94 18-21 25Z" fill="var(--sun)"/>
+                <path d="M54 49q38-9 68-1" stroke="var(--terracotta)" stroke-width="9"/>
+                <path d="M65 70q-9 42 21 58 22-33 10-58" fill="var(--ink)"/>
+              </g>
+              <g transform="translate(348 228) rotate(9 91 211)">
+                <path d="M123 119Q164 87 172 12" stroke="hsl(23 53% 45%)" stroke-width="26" fill="none"/>
+                <path d="M165 12q-2-26 10-19l23-30" stroke="hsl(23 53% 45%)" stroke-width="12" fill="none"/>
+                <path d="M63 43h53v70H64Z" fill="hsl(23 53% 45%)"/>
+                <path d="M56 66Q32 61 39 45q-14-19 8-24 0-23 23-19 16-14 29 1 28-5 29 19 24 13 3 27 0 22-23 16-29 17-52 1" fill="var(--ink)"/>
+                <path d="M5 289 15 128Q9 106 64 87l46 5 38-24 31 38-47 50 31 124Z" fill="var(--sun)"/>
+                <path d="M34 146q-9-35 14-48m56-2q25 9 23 45" stroke="var(--ocean)" stroke-width="12" fill="none"/>
+                <rect x="23" y="126" width="116" height="139" rx="33" fill="var(--ocean)"/>
+                <rect x="36" y="177" width="92" height="62" rx="15" fill="var(--blue)"/>
+                <path d="M47 196h70m-40-45 8-8 8 8-8 9Z" stroke="var(--cream)" stroke-width="4" fill="none"/>
+              </g>
+              <g transform="translate(208 176)">
+                <path d="M69 114Q35 118-10 146l-57-17M131 115q32 1 85 23l70-19" fill="none" stroke="hsl(22 83% 75%)" stroke-width="24"/>
+                <path d="M76 58h49v64H76Z" fill="hsl(22 83% 75%)"/>
+                <path d="M43 329 35 154 4 170l-14-47q36-29 91-28L123 93q54 5 89 25l-12 47-31-9 16 173Z" fill="var(--orange)"/>
+                <path d="M55 150Q50 98 72 97m62 1q17 19 13 53" fill="none" stroke="var(--terracotta)" stroke-width="13"/>
+                <rect x="41" y="139" width="127" height="167" rx="39" fill="var(--terracotta)"/>
+                <rect x="54" y="213" width="101" height="74" rx="21" fill="var(--orange)"/>
+                <path d="M53 170q53 21 102 0m-86 62h72" fill="none" stroke="var(--ink)" stroke-width="5"/>
+                <path d="M94 181h22v20H94Z" fill="var(--cream)"/>
+                <path d="M66 51q-2 42 12 49 23 13 18 61 39-10 21-62 16-3 19-44" fill="var(--ink)"/>
+                <path d="M56 53Q50 7 95 5q43-5 44 43l25 9q-43 13-108-4Z" fill="var(--leaf)"/>
+                <path d="M94 6q19 6 18 36m-54 1q41 9 80 0" fill="none" stroke="var(--pine)" stroke-width="4"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="split wrap" id="destination" aria-labelledby="destination-title">
+        <div class="story">
+          <p class="label">Destinations</p>
+          <h2 id="destination-title">Find the ideal destination</h2>
+          <p>See what to visit, where to stay and which group events are nearby. Try a coastal town, a mountain trail or a city break.</p>
+          <div class="picker">
+            <button class="circle" aria-label="Previous destination" data-step="-1"><svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+            <span data-place aria-live="polite">Positano</span>
+            <button class="circle" aria-label="Next destination" data-step="1"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="destination-art">
+          <svg class="backdrop" viewBox="0 0 550 478" aria-hidden="true">
+            <use href="#lines" transform="translate(-65 50) rotate(-28 200 200)"/>
+            <use href="#lines" transform="translate(89 420) rotate(-30 300 100)"/>
+            <use href="#flight" transform="translate(320 56) scale(.64)"/>
+            <use href="#marker" transform="translate(76 340) rotate(-12)"/>
+          </svg>
+          <div class="phone">
+            <div class="screen">
+              <div class="detail-view">
+                <svg class="landscape" viewBox="0 0 360 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#coast"/></svg>
+                <div class="status" aria-hidden="true"><b>9:41</b><svg><use href="#signal"/></svg></div>
+              </div>
+              <div class="detail">
+                <h3 data-place>Positano</h3>
+                <p class="where"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-region>Amalfi Coast, Italy</span></p>
+                <p id="tip">Walk down to Spiaggia Grande. Head west along the coast to Fornillo Beach.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section tint" id="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <p class="label">Plans</p>
+        <h2 id="plans-title">How do you like to travel?</h2>
+        <div class="plans">
+          <article class="plan">
+            <h3>Basic</h3>
+            <p class="price"><strong>$7</strong> per month</p>
+            <ul><li>Browse places to visit</li><li>Plan your trips</li></ul>
+            <button class="btn outline" data-download="Basic">Get Basic</button>
+          </article>
+          <article class="plan popular">
+            <h3>Standard <span class="badge">Most popular</span></h3>
+            <p class="price"><strong>$12</strong> per month</p>
+            <ul><li>Everything in Basic</li><li>Join travel communities</li><li>Host group events</li></ul>
+            <button class="btn" data-download="Standard">Get Standard</button>
+          </article>
+          <article class="plan">
+            <h3>Premium</h3>
+            <p class="price"><strong>$19</strong> per month</p>
+            <ul><li>Everything in Standard</li><li>Travel discounts</li><li>Contact hotels directly</li><li>24/7 support</li></ul>
+            <button class="btn outline" data-download="Premium">Get Premium</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="download section" id="download-app" aria-labelledby="download-title">
+      <svg class="flight start" viewBox="0 0 400 198" aria-hidden="true">
+        <path d="M-30 130C127 190 190 88 110 75S93 240 247 103" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 11"/>
+        <use href="#marker" transform="translate(247 103) rotate(14)"/>
+      </svg>
+      <svg class="flight" viewBox="0 0 400 198" aria-hidden="true"><use href="#flight" transform="translate(32 0)"/></svg>
+      <div class="wrap">
+        <h2 id="download-title">Download Travo now!</h2>
+        <p>Pick a place and find people to go with.</p>
+        <button class="btn" data-download>Get the app <svg class="icon" aria-hidden="true"><use href="#download"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <section id="about" aria-label="About Travo">
+        <a class="wordmark" href="#top" aria-label="Travo home"><svg aria-hidden="true"><use href="#plane"/></svg>Travo</a>
+        <p>Travo helps travellers find places to visit, plan trips together and meet along the way.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/" aria-label="Instagram home" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">I</text></svg></a>
+          <a href="https://x.com/" aria-label="X home" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">X</text></svg></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook home" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">F</text></svg></a>
+        </div>
+      </section>
+      <nav aria-label="Resources">
+        <h3>Resources</h3>
+        <button data-info="flights">Flights</button>
+        <a href="#plans">Offers</a>
+        <button data-info="hotels">Hotels</button>
+        <a href="#features">How it works</a>
+      </nav>
+      <nav aria-label="Company">
+        <h3>Company</h3>
+        <a href="#about">About</a>
+        <button data-info="careers">Careers</button>
+        <button data-info="terms">Terms of service</button>
+      </nav>
+      <form class="news">
+        <label for="email">Get travel news by email</label>
+        <p id="message" role="status"></p>
+        <div class="email-row">
+          <input type="email" inputmode="email" id="email" required autocomplete="email" placeholder="Your email address" aria-describedby="message">
+          <button class="btn" aria-label="Subscribe"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="popup-title">
+    <form method="dialog">
+      <span class="wordmark"><svg aria-hidden="true"><use href="#plane"/></svg>Travo</span>
+      <button class="circle" aria-label="Close" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </form>
+    <h2 id="popup-title"></h2>
+    <p id="popup-copy"></p>
+    <div id="stores" hidden>
+      <a class="btn" href="https://apps.apple.com/us/search?term=Travo" rel="noopener noreferrer" target="_blank">Search the App Store <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn outline" href="https://play.google.com/store/search?q=Travo&amp;c=apps" rel="noopener noreferrer" target="_blank">Search Google Play <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <button id="popup-download" class="btn" data-download hidden>Get the app <svg class="icon" aria-hidden="true"><use href="#download"/></svg></button>
+  </dialog>
+  <script>
+    document.documentElement.classList.add("js");
+
+    const menu = document.querySelector(".menu");
+    function closeMenu() {
+      menu.setAttribute("aria-expanded", "false");
+    }
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target)) closeMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        menu.focus();
+      }
+    });
+
+    const places = {
+      coast: {
+        name: "Positano", region: "Amalfi Coast, Italy",
+        tip: "Walk down to Spiaggia Grande. Head west along the coast to Fornillo Beach.",
+        event: "Sunset boat ride",
+        outing: "Meet at the main pier in Positano. Take a boat along the coast and share your sunset photos with the group."
+      },
+      mountain: {
+        name: "Dolomites", region: "Northern Italy",
+        tip: "Follow the path around Lago di Braies. Look back across the lake for a view of the peaks.",
+        event: "Lakeside hike",
+        outing: "Meet your hiking group at the boathouse on Lago di Braies. Walk around the lake and stop for a picnic together."
+      },
+      city: {
+        name: "Kyoto", region: "Kansai, Japan",
+        tip: "Explore the lanes of Higashiyama. Stop for tea on the way to Yasaka Pagoda.",
+        event: "Kyoto photo walk",
+        outing: "Meet near Yasaka Pagoda for a morning photo walk. Follow the lanes of Higashiyama and compare photos over tea."
+      }
+    };
+    const scenes = Object.keys(places);
+    const saved = new Set();
+    const heart = document.querySelector(".love");
+    let current = "coast";
+
+    function showPlace(key) {
+      current = key;
+      const place = places[key];
+      document.querySelectorAll(".tabs button").forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.scene === key);
+      });
+      document.querySelectorAll(".landscape use").forEach(image => image.setAttribute("href", "#" + key));
+      document.querySelectorAll("[data-place]").forEach(name => name.textContent = place.name);
+      document.querySelectorAll("[data-region]").forEach(region => region.textContent = place.region);
+      document.getElementById("tip").textContent = place.tip;
+      document.getElementById("event-name").textContent = place.event;
+      heart.setAttribute("aria-pressed", saved.has(key));
+      heart.setAttribute("aria-label", "Save " + place.name + " for this visit");
+    }
+    document.querySelectorAll("[data-scene]").forEach(button => {
+      button.addEventListener("click", () => showPlace(button.dataset.scene));
+    });
+    document.querySelectorAll("[data-step]").forEach(button => {
+      button.addEventListener("click", () => {
+        const index = scenes.indexOf(current) + Number(button.dataset.step);
+        showPlace(scenes[(index + scenes.length) % scenes.length]);
+      });
+    });
+    heart.addEventListener("click", () => {
+      if (saved.has(current)) saved.delete(current);
+      else saved.add(current);
+      heart.setAttribute("aria-pressed", saved.has(current));
+    });
+
+    const dialog = document.querySelector("dialog");
+    function showPopup(title, copy, action) {
+      document.getElementById("popup-title").textContent = title;
+      document.getElementById("popup-copy").textContent = copy;
+      document.getElementById("stores").hidden = action !== "stores";
+      document.getElementById("popup-download").hidden = action !== "download";
+      if (!dialog.open) dialog.showModal();
+      else dialog.querySelector("a").focus();
+    }
+    document.querySelectorAll("[data-download]").forEach(button => {
+      button.addEventListener("click", () => {
+        const plan = button.dataset.download;
+        showPopup(plan ? "Travo " + plan : "Get the Travo app",
+          "These links search for Travo. This preview has no direct download link. Check the listing before you install.", "stores");
+      });
+    });
+    document.querySelectorAll("[data-event]").forEach(button => {
+      button.addEventListener("click", () => {
+        const place = places[button.dataset.event || current];
+        showPopup(place.event, "Sample event in " + place.name + ". " + place.outing, "download");
+      });
+    });
+    const info = {
+      flights: ["Planning flights together", "Check which airport everyone will use. Agree on a meeting time before you book flights, then add the meeting point to your group event."],
+      hotels: ["Finding a hotel", "Open a place in Travo to see nearby hotels. With Premium, you can contact the hotel directly about rooms for your group."],
+      careers: ["Careers", "This preview has no job listings or application link."],
+      terms: ["Terms of service", "The Travo terms of service are unavailable in this preview."]
+    };
+    document.querySelectorAll("[data-info]").forEach(button => {
+      button.addEventListener("click", () => showPopup(...info[button.dataset.info]));
+    });
+
+    const email = document.getElementById("email");
+    const message = document.getElementById("message");
+    function validateEmail() {
+      const valid = email.validity.valid;
+      email.setAttribute("aria-invalid", !valid);
+      message.textContent = valid ? "" : "Enter an email address like name@example.com.";
+    }
+    email.addEventListener("blur", validateEmail);
+    email.addEventListener("invalid", validateEmail);
+    email.addEventListener("input", () => {
+      if (email.getAttribute("aria-invalid") !== "true" || email.validity.valid) {
+        email.removeAttribute("aria-invalid");
+        message.textContent = "";
+      }
+    });
+    email.form.addEventListener("submit", event => {
+      event.preventDefault();
+      message.textContent = "We couldn’t sign you up. This preview has no email service. Your address hasn’t been sent.";
+    });
+  </script>
+</body>
+</html>

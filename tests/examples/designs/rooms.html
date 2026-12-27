@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Room cards</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12 12 3l10 9v9H2z' fill='%23F8BC62'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
+<style>
+:root {
+  /* Layers: page, card, raised part. Lighter means closer. */
+  --bg-dark: hsl(0 0% 0%);
+  --bg: hsl(30 8% 9%);
+  --bg-light: hsl(30 8% 15%);
+  --border-muted: hsl(30 8% 18%);
+  --text: hsl(36 20% 95%);
+  --text-muted: hsl(30 8% 70%);
+
+  /* One accent: the main action and what is switched on */
+  --primary: hsl(36 92% 68%);
+  --primary-hover: hsl(36 92% 78%);
+
+  /* Light line at the top edge, so dark photos and cards do not melt into the black page */
+  --edge: inset 0 1px 0 hsl(0 0% 100% / 0.16), inset 0 0 0 1px hsl(0 0% 100% / 0.06);
+
+  --ff: "Figtree", system-ui, sans-serif;
+  --big: 600 1.5rem/1.2 var(--ff);
+  --h1: 600 1.125rem/1.4 var(--ff);
+  --h2: 600 1rem/1.4 var(--ff);
+  --p: 400 1rem/1.4 var(--ff);
+  --p2: 400 0.875rem/1.4 var(--ff);
+  --p2-strong: 600 0.875rem/1.4 var(--ff);
+  --tag: 600 0.75rem/1.4 var(--ff);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 4rem;
+
+  --radius: 1rem;
+  --gutter: 2rem;
+  --transition: all 0.3s ease-in-out;
+}
+
+/* Reset and global styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--bg-dark); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: var(--p); color: var(--text-muted); background: var(--bg-dark); }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
+ul { list-style: none; }
+svg { display: block; }
+strong { font-weight: 600; color: var(--text); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Page */
+#page { width: min(80rem, 100% - 2 * var(--gutter)); margin: 0 auto; padding: var(--space-6) 0 var(--space-7); }
+.page-title { font: var(--big); color: var(--text); margin-bottom: var(--space-6); }
+.block { border-top: 1px solid var(--border-muted); padding: var(--space-4) 0 var(--space-7); }
+.block-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.block-head h2 { font: var(--p2-strong); color: var(--text); }
+.block-head p { font: var(--p2); }
+
+/* A row that scrolls sideways when it has no room. It goes to the edge of the screen. */
+.scroller {
+  overflow-x: auto; overscroll-behavior-x: contain;
+  margin: calc(var(--space-2) * -1) calc(var(--gutter) * -1) 0;
+  padding: var(--space-2) var(--gutter) var(--space-4);
+  scrollbar-width: thin; scrollbar-color: hsl(30 8% 35%) transparent;
+}
+
+/* Small parts that all cards share */
+.price { font: var(--p2); white-space: nowrap; }
+.price strong { font: var(--h2); }
+.rating { font: var(--p2-strong); color: var(--text); white-space: nowrap; }
+.rating svg {
+  display: inline-block; width: 0.875rem; height: 0.875rem; margin-right: var(--space-1);
+  vertical-align: -0.125em; fill: currentColor;
+}
+.facts { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+
+/* The link covers the card. The save button lies above it. */
+.listing a::after, .room-card a::after { content: ""; position: absolute; inset: 0; }
+.listing:has(a:focus-visible), .room-card:has(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 4px; }
+.listing a:focus-visible, .room-card a:focus-visible { outline: none; }
+
+/* 1. Side list */
+.side-list { max-width: 20rem; }
+.side-list h3 { font: var(--h1); color: var(--text); margin-bottom: var(--space-4); }
+.side-row {
+  display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-3);
+  margin: 0 calc(var(--space-2) * -1); padding: var(--space-2);
+  border-radius: var(--radius); transition: var(--transition);
+}
+.side-thumb { width: 3.5rem; height: 3.5rem; border-radius: 0.5rem; }
+.side-row span, .side-row strong { display: block; }
+.side-row span { font: var(--p2); }
+.side-row strong { font: var(--h2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.side-price { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 2. Mail card. Its styles are in the HTML. These are only extras, a mail app may drop them. */
+.mail-card { box-shadow: var(--edge); }
+.mail-button { transition: var(--transition); }
+
+/* 3, 5 and 6. Listing card */
+.listing { position: relative; min-width: 0; border-radius: var(--radius); }
+.listing-photo {
+  position: relative; aspect-ratio: 20 / 19; overflow: hidden;
+  border-radius: var(--radius); background: var(--bg-light);
+}
+.listing-photo::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: var(--edge); pointer-events: none;
+}
+.listing-photo > svg { width: 100%; height: 100%; transition: var(--transition); }
+.listing-photo.is-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  background: linear-gradient(0deg, var(--bg), var(--bg-light));
+}
+.listing-photo.is-empty > svg {
+  width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.listing-photo.is-empty p { font: var(--p2); }
+
+/* Dark fill and light edge: easy to see on snow and on a night photo */
+.badge, .save { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.2); }
+.badge {
+  position: absolute; z-index: 1; top: var(--space-4); left: var(--space-3);   /* same middle line as the heart */
+  padding: var(--space-1) var(--space-2); border-radius: 0.5rem;
+  font: var(--tag); white-space: nowrap;
+}
+.save {
+  position: absolute; z-index: 1; top: var(--space-3); right: var(--space-3);
+  display: grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: 50%; transition: var(--transition);
+}
+.save::after { content: ""; position: absolute; inset: -0.375rem; }   /* 44px to touch */
+.save:focus-visible { outline-offset: -4px; }
+.save svg {
+  width: 1.125rem; height: 1.125rem; fill: transparent; stroke: currentColor; stroke-width: 2;
+  stroke-linejoin: round; transition: var(--transition);
+}
+.save[aria-pressed="true"] svg { fill: var(--primary); stroke: var(--primary); animation: save-pop 0.7s ease-in-out; }
+@keyframes save-pop {
+  0%, 100% { scale: 1; }
+  25% { scale: 0.9; }
+  50% { scale: 1.2; }
+}
+
+.listing-title {
+  font: var(--h2); color: var(--text); margin: var(--space-3) 0 var(--space-1);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+
+/* 3. One listing card */
+.one-listing { max-width: 20rem; }
+
+/* 4. One card for every width. It looks at its own box, not at the screen. */
+.widths { display: grid; grid-template-columns: 416px 640px; align-items: start; gap: var(--space-6); width: max-content; }
+.widths figcaption { font: var(--p2); margin-bottom: var(--space-2); }
+.slot { width: var(--slot); container-type: inline-size; }
+.room-card {
+  position: relative; display: grid; overflow: hidden;
+  border-radius: var(--radius); background: var(--bg);
+}
+.room-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: var(--edge); pointer-events: none;
+}
+.room-card > svg { width: 100%; height: 100%; aspect-ratio: 3 / 2; }
+.room-card-body { display: grid; align-content: center; gap: var(--space-2); padding: var(--space-4); }
+.room-card h3 { font: var(--h2); color: var(--text); overflow-wrap: anywhere; }
+@container (min-width: 416px) {
+  .room-card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .room-card > svg { aspect-ratio: 5 / 4; }
+}
+@container (min-width: 560px) {
+  .room-card-body { padding: var(--space-5); }
+  .room-card h3 { font: var(--h1); }
+}
+
+/* 5. Start page grid: the gap between rows is double the gap between columns */
+.listing-grid {
+  display: grid; gap: var(--space-6) var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+}
+
+/* 6. Browse row: all seven fit on a wide screen */
+.browse { display: flex; gap: var(--space-4); scroll-snap-type: x proximity; scroll-padding: var(--gutter); }
+.browse .listing { flex: 1 0 10.5rem; scroll-snap-align: start; }
+
+/* Short message after a click on save */
+.toast {
+  position: fixed; z-index: 10; left: 50%; bottom: var(--space-5); translate: -50% 1rem;
+  width: max-content; max-width: calc(100% - 2 * var(--gutter)); padding: var(--space-3) var(--space-5);
+  border-radius: var(--space-3); background: var(--bg-light); color: var(--text); font: var(--p2);
+  box-shadow: var(--edge), 0 4px 16px hsl(0 0% 0% / 0.6);
+  opacity: 0; pointer-events: none; transition: var(--transition);
+}
+.toast.is-shown { opacity: 1; translate: -50% 0; }
+
+@media (hover: hover) {
+  .side-row:hover { background: var(--bg); }
+  .mail-button:hover { background-color: hsl(36 92% 78%) !important; }
+  .listing:hover .listing-photo:not(.is-empty) > svg { scale: 1.04; }
+  .listing:hover .listing-title a, .room-card:hover h3 a { text-decoration: underline; }
+  .save:hover { background: var(--bg-light); }
+}
+
+@media (max-width: 1360px) {
+  .browse .listing { flex: 0 0 13rem; }        /* the next card is always cut, so people see that it scrolls */
+}
+@media (max-width: 1151px) {
+  .widths { grid-template-columns: max-content; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 1rem; }
+  .side-list, .one-listing { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Drawings and icons. Each one is here one time, the cards use it with <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5038"/><stop offset="1" stop-color="#a06d47"/></linearGradient>
+    <linearGradient id="g-garden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5dbe6"/><stop offset="1" stop-color="#eaf5e4"/></linearGradient>
+    <linearGradient id="g-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7fd"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="g-desert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec9d73"/><stop offset="0.7" stop-color="#fbe2b8"/></linearGradient>
+    <linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131f38"/><stop offset="0.8" stop-color="#466792"/></linearGradient>
+    <linearGradient id="g-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6464"/><stop offset="1" stop-color="#5f918b"/></linearGradient>
+    <linearGradient id="g-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbce4"/><stop offset="0.7" stop-color="#dcf0f6"/></linearGradient>
+    <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4470"/><stop offset="0.75" stop-color="#e59c7c"/></linearGradient>
+    <linearGradient id="g-rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8797"/><stop offset="0.8" stop-color="#c0cdd2"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a78b2"/><stop offset="0.8" stop-color="#a9d8ea"/></linearGradient>
+  </defs>
+
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"/></symbol>
+  <symbol id="icon-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.8v9.7h13V9.8M10 19.5V14h4v5.5"/></symbol>
+
+  <!-- Wooden room, window to the garden -->
+  <symbol id="scene-asheville" viewBox="0 0 400 380">
+    <rect width="400" height="300" fill="url(#g-wood)"/>
+    <path d="M40 0V300M80 0V300M120 0V300M160 0V300M200 0V300M240 0V300M280 0V300M320 0V300M360 0V300" stroke="#5c3a27" stroke-width="2" opacity="0.45"/>
+    <rect y="300" width="400" height="80" fill="#4b2f20"/>
+    <ellipse cx="200" cy="342" rx="176" ry="24" fill="#7f5038"/>
+    <rect x="118" y="62" width="164" height="118" rx="5" fill="#f0e2ca"/>
+    <rect x="127" y="71" width="146" height="100" fill="url(#g-garden)"/>
+    <path d="M127 171V136Q150 112 176 130Q204 104 232 126Q254 114 273 128V171Z" fill="#6c9c62"/>
+    <path d="M127 171V152Q160 138 196 150Q236 138 273 154V171Z" fill="#437449"/>
+    <path d="M200 71V171M127 118H273" stroke="#f0e2ca" stroke-width="6"/>
+    <rect x="110" y="178" width="180" height="8" rx="3" fill="#dcc7a4"/>
+    <circle cx="48" cy="220" r="64" fill="#ffd98a" opacity="0.2"/>
+    <rect x="26" y="262" width="44" height="58" rx="4" fill="#6a432b"/>
+    <path d="M26 288H70" stroke="#4b2f20" stroke-width="3"/>
+    <rect x="45" y="234" width="6" height="28" fill="#e0c497"/>
+    <path d="M31 236L40 204H56L65 236Z" fill="#ffdf9c"/>
+    <rect x="86" y="198" width="228" height="112" rx="12" fill="#593723"/>
+    <rect x="112" y="216" width="82" height="44" rx="14" fill="#fbf4e7"/>
+    <rect x="206" y="216" width="82" height="44" rx="14" fill="#fbf4e7"/>
+    <rect x="78" y="246" width="244" height="84" rx="16" fill="#efe2cb"/>
+    <path d="M78 276H322V314Q322 330 306 330H94Q78 330 78 314Z" fill="#cb7044"/>
+    <path d="M78 288H322" stroke="#e79a6d" stroke-width="4"/>
+    <path d="M334 286H374L368 322H340Z" fill="#d8b98d"/>
+    <path d="M354 288Q330 262 336 232Q352 252 354 288Q352 244 364 218Q376 254 354 288Q366 264 384 254Q382 278 354 288Z" fill="#5d8c55"/>
+  </symbol>
+
+  <!-- Very bright snow mountain with a cabin -->
+  <symbol id="scene-aspen" viewBox="0 0 400 380">
+    <rect width="400" height="380" fill="url(#g-snow)"/>
+    <path d="M0 226L70 134L122 184L210 64L292 172L332 136L400 206V380H0Z" fill="#dbe8f1"/>
+    <path d="M210 64L292 172L262 178L240 150L228 170L206 124Z" fill="#b4ccdc"/>
+    <path d="M70 134L122 184L98 190L84 170L72 178Z" fill="#c3d7e4"/>
+    <path d="M332 136L400 206L366 202L350 178L338 186Z" fill="#c3d7e4"/>
+    <path d="M0 268Q110 226 220 262T400 246V380H0Z" fill="#ffffff"/>
+    <path d="M34 296L50 238L66 296ZM74 306L94 234L114 306ZM352 296L366 244L380 296Z" fill="#8fadb8"/>
+    <path d="M44 260L50 238L56 260ZM86 262L94 234L102 262ZM361 262L366 244L371 262Z" fill="#f7fbfd"/>
+    <rect x="206" y="258" width="112" height="62" fill="#bb8a62"/>
+    <path d="M206 274H318M206 290H318M206 306H318" stroke="#9c6f4b" stroke-width="2"/>
+    <path d="M206 260L262 216L318 260Z" fill="#a4764f"/>
+    <path d="M190 268L262 208L334 268L324 274L262 224L200 274Z" fill="#ffffff" stroke="#c9dae5" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="220" y="274" width="26" height="24" fill="#ffd27d"/>
+    <path d="M233 274V298M220 286H246" stroke="#7a5337" stroke-width="2"/>
+    <rect x="272" y="274" width="24" height="46" fill="#7a5337"/>
+    <path d="M0 318Q150 296 400 326V380H0Z" fill="#edf4f8"/>
+  </symbol>
+
+  <!-- Red rocks, arch and a small house -->
+  <symbol id="scene-moab" viewBox="0 0 400 380">
+    <rect width="400" height="380" fill="url(#g-desert)"/>
+    <circle cx="292" cy="140" r="28" fill="#fff4d8"/>
+    <path d="M0 214H44L56 168H150L166 214H232L244 184H336L350 214H400V380H0Z" fill="#d58058"/>
+    <path d="M54 304V212Q54 128 126 128Q198 128 198 212V304H162V216Q162 168 127 168Q92 168 92 216V304Z" fill="#b05535"/>
+    <path d="M54 304V212Q54 128 126 128Q88 142 78 200L74 304Z" fill="#c76a45"/>
+    <path d="M0 288Q200 264 400 292V380H0Z" fill="#93442d"/>
+    <rect x="236" y="234" width="116" height="70" fill="#f3dcbb"/>
+    <rect x="226" y="226" width="136" height="11" rx="2" fill="#713424"/>
+    <rect x="284" y="260" width="22" height="44" fill="#713424"/>
+    <rect x="250" y="254" width="22" height="20" fill="#ffc865"/>
+    <rect x="318" y="254" width="22" height="20" fill="#ffc865"/>
+    <path d="M0 330Q180 304 400 338V380H0Z" fill="#7a3624"/>
+    <path d="M206 312Q206 290 220 296Q230 280 238 298Q250 296 248 312ZM22 330Q22 308 36 314Q46 300 54 316Q66 314 64 330Z" fill="#6f7c47"/>
+  </symbol>
+
+  <!-- Mountain cabin at night with a hot tub -->
+  <symbol id="scene-cabin" viewBox="0 0 400 380">
+    <rect width="400" height="380" fill="url(#g-night)"/>
+    <path d="M56 92h3v3h-3zM120 66h3v3h-3zM178 40h3v3h-3zM232 74h3v3h-3zM290 96h3v3h-3zM336 118h3v3h-3zM30 146h3v3h-3zM150 104h3v3h-3z" fill="#ffffff"/>
+    <path d="M0 232L84 134L150 196L258 100L400 240V380H0Z" fill="#27395a"/>
+    <path d="M258 100L306 148L284 152L262 132L244 146L232 124Z" fill="#6d86ab"/>
+    <path d="M8 306L38 190L68 306ZM300 300L330 176L360 300ZM350 304L376 206L402 304Z" fill="#16302f"/>
+    <path d="M0 300Q200 282 400 302V380H0Z" fill="#21382f"/>
+    <rect x="80" y="200" width="196" height="108" fill="#84522f"/>
+    <path d="M80 218H276M80 236H276M80 254H276M80 272H276M80 290H276" stroke="#643b21" stroke-width="2"/>
+    <path d="M94 204L178 134L262 204Z" fill="#94603a"/>
+    <path d="M58 210L178 110L298 210L286 220L178 130L70 220Z" fill="#3c2418"/>
+    <path d="M178 152L212 182V198H144V182Z" fill="#ffd27d"/>
+    <path d="M178 152V198" stroke="#643b21" stroke-width="4"/>
+    <rect x="96" y="232" width="46" height="38" fill="#ffd27d"/>
+    <rect x="216" y="232" width="46" height="38" fill="#ffd27d"/>
+    <path d="M119 232V270M96 251H142M239 232V270M216 251H262" stroke="#643b21" stroke-width="3"/>
+    <rect x="160" y="236" width="36" height="72" rx="2" fill="#4c2d1b"/>
+    <circle cx="188" cy="274" r="3" fill="#ffd27d"/>
+    <path d="M280 322V350Q280 366 332 366Q384 366 384 350V322Z" fill="#7a4d2f"/>
+    <path d="M300 330V362M320 334V366M344 334V366M364 330V362" stroke="#5a3620" stroke-width="2"/>
+    <ellipse cx="332" cy="322" rx="52" ry="14" fill="#a66d44"/>
+    <ellipse cx="332" cy="322" rx="44" ry="10" fill="#8fdce4"/>
+    <path d="M314 306q-8 -10 0 -20t0 -20M334 302q-8 -10 0 -20t0 -20M354 306q-8 -10 0 -20t0 -20" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  </symbol>
+
+  <!-- Green room with an arched window -->
+  <symbol id="scene-bend" viewBox="0 0 400 380">
+    <rect width="400" height="296" fill="url(#g-teal)"/>
+    <rect y="296" width="400" height="84" fill="#b98d64"/>
+    <path d="M0 324H400M0 352H400" stroke="#a1764f" stroke-width="2"/>
+    <path d="M52 230V130Q52 78 104 78Q156 78 156 130V230Z" fill="#f4ead6"/>
+    <path d="M62 222V132Q62 88 104 88Q146 88 146 132V222Z" fill="#cfe9ef"/>
+    <path d="M62 222V186Q84 162 108 180Q128 168 146 178V222Z" fill="#7db086"/>
+    <path d="M104 88V222M62 156H146" stroke="#f4ead6" stroke-width="5"/>
+    <rect x="208" y="104" width="92" height="68" rx="3" fill="#f4ead6"/>
+    <rect x="216" y="112" width="76" height="52" fill="#e9b872"/>
+    <circle cx="270" cy="130" r="9" fill="#fff4d8"/>
+    <path d="M216 164V148L240 130L262 150L276 142L292 156V164Z" fill="#a8583a"/>
+    <ellipse cx="238" cy="336" rx="150" ry="16" fill="#8f6643"/>
+    <rect x="342" y="198" width="18" height="130" rx="6" fill="#7a5134"/>
+    <rect x="150" y="288" width="200" height="16" rx="4" fill="#7a5134"/>
+    <path d="M160 304h10v24h-10z" fill="#7a5134"/>
+    <rect x="152" y="246" width="192" height="46" rx="14" fill="#faf5ea"/>
+    <rect x="286" y="222" width="56" height="30" rx="13" fill="#ffffff"/>
+    <path d="M166 242H262Q270 242 270 250V298H152V256Q152 242 166 242Z" fill="#e2a655"/>
+    <path d="M246 242V298" stroke="#f3c98a" stroke-width="6"/>
+    <path d="M56 292H104L98 334H62Z" fill="#e8d6b6"/>
+    <path d="M80 294Q46 272 44 240Q70 250 80 294Q70 244 86 214Q102 250 80 294Q94 260 118 250Q116 280 80 294Z" fill="#2f5b45"/>
+  </symbol>
+
+  <!-- Low modern house, golden hills -->
+  <symbol id="scene-palo-alto" viewBox="0 0 400 380">
+    <rect width="400" height="380" fill="url(#g-day)"/>
+    <path d="M0 216Q110 158 230 200T400 180V310H0Z" fill="#dcc585"/>
+    <path d="M22 298Q8 190 34 150Q60 190 46 298Z" fill="#3f7350"/>
+    <rect x="330" y="180" width="12" height="118" fill="#7a5337"/>
+    <circle cx="336" cy="150" r="44" fill="#5a9560"/>
+    <circle cx="312" cy="174" r="28" fill="#4a8353"/>
+    <path d="M66 212L318 194V300H66Z" fill="#f7f2e7"/>
+    <path d="M66 212L138 207V300H66Z" fill="#bd7a45"/>
+    <path d="M84 211V300M102 209V300M120 208V300" stroke="#9c6135" stroke-width="2"/>
+    <path d="M148 216H252V300H148Z" fill="#ffdf9c"/>
+    <path d="M148 216H252M182 216V300M218 216V300M148 246H252" stroke="#3f3a35" stroke-width="4"/>
+    <rect x="264" y="216" width="38" height="84" fill="#e2703a"/>
+    <circle cx="294" cy="260" r="3" fill="#fff4d8"/>
+    <path d="M40 202L346 178V192L40 218Z" fill="#3f3a35"/>
+    <path d="M0 298H400V380H0Z" fill="#78a862"/>
+    <path d="M262 300H304L330 380H214Z" fill="#e6dcc7"/>
+  </symbol>
+
+  <!-- Green house with a porch at dusk -->
+  <symbol id="scene-austin" viewBox="0 0 400 380">
+    <rect width="400" height="380" fill="url(#g-dusk)"/>
+    <path d="M0 250Q90 214 200 240T400 226V310H0Z" fill="#7c5a68"/>
+    <rect x="84" y="186" width="232" height="118" fill="#55998f"/>
+    <path d="M84 188L200 104L316 188Z" fill="#62a99e"/>
+    <path d="M58 194L200 88L342 194L332 204L200 108L68 204Z" fill="#2c3742"/>
+    <circle cx="200" cy="156" r="16" fill="#ffdf9c"/>
+    <path d="M200 140V172M184 156H216" stroke="#f1e9da" stroke-width="3"/>
+    <rect x="106" y="236" width="42" height="40" fill="#ffd27d"/>
+    <rect x="252" y="236" width="42" height="40" fill="#ffd27d"/>
+    <path d="M127 236V276M106 256H148M273 236V276M252 256H294" stroke="#f1e9da" stroke-width="3"/>
+    <rect x="180" y="232" width="40" height="72" fill="#c9533a"/>
+    <circle cx="212" cy="270" r="3" fill="#ffdf9c"/>
+    <rect x="68" y="206" width="264" height="13" rx="2" fill="#f1e9da"/>
+    <path d="M76 219h9v85h-9zM158 219h9v85h-9zM233 219h9v85h-9zM315 219h9v85h-9z" fill="#f1e9da"/>
+    <rect x="68" y="302" width="264" height="12" fill="#d3c6b0"/>
+    <path d="M0 312H400V380H0Z" fill="#3b5a45"/>
+    <path d="M176 314H224L240 380H160Z" fill="#c9b596"/>
+    <path d="M364 346Q346 330 336 304Q356 316 364 340Q362 312 370 290Q382 316 370 342Q380 322 398 312Q390 336 372 348ZM38 352Q20 336 10 310Q30 322 38 346Q36 318 44 296Q56 322 44 348Q54 328 72 318Q64 342 46 354Z" fill="#83b293"/>
+  </symbol>
+
+  <!-- Tall yellow house between firs in the rain -->
+  <symbol id="scene-portland" viewBox="0 0 400 380">
+    <rect width="400" height="380" fill="url(#g-rain)"/>
+    <path d="M0 316L40 150L80 316ZM300 316L346 138L392 316Z" fill="#54766a"/>
+    <path d="M54 316L90 196L126 316ZM270 316L302 206L334 316Z" fill="#33584b"/>
+    <path d="M0 306Q200 290 400 306V380H0Z" fill="#4a6d52"/>
+    <rect x="134" y="164" width="132" height="148" fill="#ecc55c"/>
+    <path d="M134 168L200 96L266 168Z" fill="#f3d47b"/>
+    <path d="M112 172L200 80L288 172L276 180L200 102L124 180Z" fill="#4c404c"/>
+    <circle cx="200" cy="144" r="12" fill="#fff4d8"/>
+    <path d="M150 186h36v40h-36zM214 186h36v40h-36zM150 246h36v40h-36z" fill="#fff4d8"/>
+    <path d="M168 186V226M150 206H186M232 186V226M214 206H250M168 246V286M150 266H186" stroke="#4c404c" stroke-width="3"/>
+    <rect x="212" y="246" width="38" height="66" fill="#3f7f86"/>
+    <circle cx="242" cy="282" r="3" fill="#fff4d8"/>
+    <path d="M204 312h54v8h-54zM198 320h66v8h-66z" fill="#d6d2c8"/>
+    <path d="M198 328H264L286 380H176Z" fill="#a9aca6"/>
+    <path d="M40 60l-6 20M96 110l-6 20M150 46l-6 20M250 60l-6 20M310 100l-6 20M372 70l-6 20M20 200l-6 20M112 230l-6 20M296 176l-6 20M384 220l-6 20M60 330l-6 20M330 340l-6 20" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  </symbol>
+
+  <!-- Clay house under a blue sky -->
+  <symbol id="scene-santa-fe" viewBox="0 0 400 380">
+    <rect width="400" height="380" fill="url(#g-blue)"/>
+    <path d="M0 238L70 196L140 226L250 178L340 222L400 200V320H0Z" fill="#7d8fae"/>
+    <path d="M172 306V148Q172 132 188 132H320Q336 132 336 148V306Z" fill="#dd9762"/>
+    <path d="M320 132Q336 132 336 148V306H310V132Z" fill="#c07b4a"/>
+    <path d="M48 306V204Q48 188 64 188H190V306Z" fill="#e8a672"/>
+    <path d="M200 160h12v10h-12zM230 160h12v10h-12zM260 160h12v10h-12zM290 160h12v10h-12zM70 212h12v10h-12zM100 212h12v10h-12zM130 212h12v10h-12z" fill="#6d4028"/>
+    <rect x="80" y="240" width="46" height="40" rx="5" fill="#ffdf9c" stroke="#27858e" stroke-width="7"/>
+    <path d="M103 240V280" stroke="#27858e" stroke-width="4"/>
+    <path d="M222 306V242Q222 224 240 224H262Q280 224 280 242V306Z" fill="#27858e"/>
+    <path d="M236 240V306M251 226V306M266 240V306" stroke="#1d6a72" stroke-width="2"/>
+    <path d="M296 226q-9 12 0 22q-9 12 0 22q9 -10 0 -22q9 -10 0 -22z" fill="#b3261e" stroke="#b3261e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M148 306L168 176M168 306L188 176M151 286H171M155 260H175M159 234H179M163 208H183" stroke="#6d4028" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 304H400V380H0Z" fill="#e6bd8d"/>
+    <path d="M222 306H280L312 380H196Z" fill="#f2d9b6"/>
+    <path d="M354 344V276Q354 266 362 266Q370 266 370 276V344Z" fill="#4f8559"/>
+    <path d="M354 316H348Q340 316 340 306V296M370 306H376Q384 306 384 296V288" fill="none" stroke="#4f8559" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main id="page">
+  <h1 class="page-title">Room cards</h1>
+
+  <!-- 1. Short list: rows, no box. Names on the left, prices in one column on the right. -->
+  <section class="block" id="p1">
+    <header class="block-head"><h2>Side list</h2><p>For the side of a page.</p></header>
+    <div class="side-list">
+      <h3>More places to stay</h3>
+      <ul>
+        <li><a class="side-row" href="#room-asheville">
+          <svg class="side-thumb" viewBox="60 50 280 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-asheville" width="400" height="380"/></svg>
+          <span><strong>Room in Asheville</strong> Guest favorite</span>
+          <span class="side-price"><strong>$91</strong> a night</span>
+        </a></li>
+        <li><a class="side-row" href="#room-aspen">
+          <svg class="side-thumb" viewBox="110 54 270 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-aspen" width="400" height="380"/></svg>
+          <span><strong>Home in Aspen</strong> Mountain view</span>
+          <span class="side-price"><strong>$780</strong> a night</span>
+        </a></li>
+        <li><a class="side-row" href="#room-moab">
+          <svg class="side-thumb" viewBox="40 80 290 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-moab" width="400" height="380"/></svg>
+          <span><strong>Room in Moab</strong> Free breakfast</span>
+          <span class="side-price"><strong>$99</strong> a night</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Mail card. Mail apps often drop CSS variables, grid and inline SVG.
+       So this card is a table with fixed values. They are the same colors as in :root. -->
+  <section class="block" id="p2">
+    <header class="block-head"><h2>Mail card</h2><p>No picture, one button.</p></header>
+    <table class="mail-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:400px;border-collapse:separate;border-spacing:0;background-color:#191715;border-radius:16px;font-family:Figtree,Arial,sans-serif;">
+      <tr>
+        <td style="padding:24px 24px 0;">
+          <h3 style="margin:0;font-size:18px;line-height:25px;font-weight:600;color:#F5F3F0;">Room in Asheville, NC</h3>
+          <p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#B9B3AC;"><span role="img" aria-label="4.8 out of 5 stars" style="display:inline-block;margin-right:12px;font-weight:600;color:#F5F3F0;">&#9733; 4.8</span>1 king bed</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:24px 24px 0;">
+          <p style="margin:0;font-size:14px;line-height:29px;color:#B9B3AC;"><span style="font-size:24px;font-weight:600;color:#F5F3F0;">$91</span> a night</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:16px 24px 24px;">
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+            <tr>
+              <td><a class="mail-button" href="#book-asheville" style="display:inline-block;padding:11px 24px;border-radius:12px;background-color:#F8BC62;font-size:16px;line-height:22px;font-weight:600;color:#241A0F;text-decoration:none;white-space:nowrap;">Book now</a></td>
+              <td style="padding-left:16px;font-size:14px;line-height:20px;color:#F5F3F0;">&#10003; Free cancellation</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 3. Room card: only photo, badge, title, price and stars -->
+  <section class="block" id="p3">
+    <header class="block-head"><h2>Room card</h2><p>Only what people need before they click. Host, description, bed and extras stay on the room page.</p></header>
+    <article class="listing one-listing">
+      <div class="listing-photo">
+        <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden room with a big bed and a window to the garden"><use href="#scene-asheville"/></svg>
+        <span class="badge">Guest favorite</span>
+      </div>
+      <h3 class="listing-title"><a href="#room-asheville">Room in Asheville, NC</a></h3>
+      <div class="facts">
+        <p class="price"><strong>$91</strong> a night</p>
+        <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. The same card four times. Only the width of its box changes. -->
+  <section class="block" id="p4">
+    <header class="block-head"><h2>Card for every width</h2><p>The same code four times. From 416 px the photo moves beside the text.</p></header>
+    <div class="scroller">
+      <div class="widths">
+        <figure>
+          <figcaption>300 px</figcaption>
+          <div class="slot" style="--slot: 300px">
+            <article class="room-card">
+              <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden room with a big bed and a window to the garden"><use href="#scene-asheville"/></svg>
+              <div class="room-card-body">
+                <h3><a href="#room-asheville">Room in Asheville, NC</a></h3>
+                <div class="facts">
+                  <p class="price"><strong>$91</strong> a night</p>
+                  <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>415 px</figcaption>
+          <div class="slot" style="--slot: 415px">
+            <article class="room-card">
+              <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden room with a big bed and a window to the garden"><use href="#scene-asheville"/></svg>
+              <div class="room-card-body">
+                <h3><a href="#room-asheville">Room in Asheville, NC</a></h3>
+                <div class="facts">
+                  <p class="price"><strong>$91</strong> a night</p>
+                  <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>416 px</figcaption>
+          <div class="slot" style="--slot: 416px">
+            <article class="room-card">
+              <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden room with a big bed and a window to the garden"><use href="#scene-asheville"/></svg>
+              <div class="room-card-body">
+                <h3><a href="#room-asheville">Room in Asheville, NC</a></h3>
+                <div class="facts">
+                  <p class="price"><strong>$91</strong> a night</p>
+                  <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>640 px</figcaption>
+          <div class="slot" style="--slot: 640px">
+            <article class="room-card">
+              <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden room with a big bed and a window to the garden"><use href="#scene-asheville"/></svg>
+              <div class="room-card-body">
+                <h3><a href="#room-asheville">Room in Asheville, NC</a></h3>
+                <div class="facts">
+                  <p class="price"><strong>$91</strong> a night</p>
+                  <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Listing card with real problems -->
+  <section class="block" id="p5">
+    <header class="block-head"><h2>Listing card</h2><p>For the start page. A normal room, a long title, no photo, no stars yet and a very bright photo.</p></header>
+    <div class="listing-grid">
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden room with a big bed and a window to the garden"><use href="#scene-asheville"/></svg>
+          <span class="badge">Guest favorite</span>
+        </div>
+        <h3 class="listing-title"><a href="#room-asheville">Room in Asheville, NC</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$91</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="asheville" aria-pressed="false" aria-label="Save Room in Asheville, NC"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden cabin at night with a steaming hot tub"><use href="#scene-cabin"/></svg>
+          <span class="badge">Guest favorite</span>
+        </div>
+        <h3 class="listing-title"><a href="#room-cabin" title="Three-bedroom mountain cabin with a private hot tub">Three-bedroom mountain cabin with a private hot tub</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$245</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.9<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="cabin" aria-pressed="false" aria-label="Save Three-bedroom mountain cabin with a private hot tub"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo is-empty">
+          <svg aria-hidden="true"><use href="#icon-house"/></svg>
+          <p>No photo yet</p>
+          <span class="badge">Guest favorite</span>
+        </div>
+        <h3 class="listing-title"><a href="#room-taos">Room in Taos, NM</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$84</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.7<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="taos" aria-pressed="false" aria-label="Save Room in Taos, NM"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <!-- A new room has no stars, so it cannot be a guest favorite yet -->
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Green room with a bed, a plant and an arched window"><use href="#scene-bend"/></svg>
+        </div>
+        <h3 class="listing-title"><a href="#room-bend">Room in Bend, OR</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$76</strong> a night</p>
+          <p class="rating">New<span class="visually-hidden">, no stars yet</span></p>
+        </div>
+        <button type="button" class="save" data-room="bend" aria-pressed="false" aria-label="Save Room in Bend, OR"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Small cabin in front of a white snow mountain"><use href="#scene-aspen"/></svg>
+          <span class="badge">Guest favorite</span>
+        </div>
+        <h3 class="listing-title"><a href="#room-aspen">Home in Aspen, CO</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$780</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.9<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="aspen" aria-pressed="false" aria-label="Save Home in Aspen, CO"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. The same listing card, seven times in one row -->
+  <section class="block" id="p6">
+    <header class="block-head"><h2>Browse row</h2><p>Seven listing cards. On a smaller screen the row scrolls sideways.</p></header>
+    <div class="scroller browse">
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden room with a big bed and a window to the garden"><use href="#scene-asheville"/></svg>
+          <span class="badge">Guest favorite</span>
+        </div>
+        <h3 class="listing-title"><a href="#room-asheville">Room in Asheville</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$91</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="asheville" aria-pressed="false" aria-label="Save Room in Asheville"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Small cabin in front of a white snow mountain"><use href="#scene-aspen"/></svg>
+          <span class="badge">Guest favorite</span>
+        </div>
+        <h3 class="listing-title"><a href="#room-aspen">Home in Aspen</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$780</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.9<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="aspen" aria-pressed="false" aria-label="Save Home in Aspen"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Small house next to a red rock arch"><use href="#scene-moab"/></svg>
+        </div>
+        <h3 class="listing-title"><a href="#room-moab">Room in Moab</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$99</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.7<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="moab" aria-pressed="false" aria-label="Save Room in Moab"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Low modern house with big windows and an orange door"><use href="#scene-palo-alto"/></svg>
+        </div>
+        <h3 class="listing-title"><a href="#room-palo-alto">Home in Palo Alto</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$210</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.6<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="palo-alto" aria-pressed="false" aria-label="Save Home in Palo Alto"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Green house with a porch in the evening"><use href="#scene-austin"/></svg>
+        </div>
+        <h3 class="listing-title"><a href="#room-austin">Home in Austin</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$138</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.8<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="austin" aria-pressed="false" aria-label="Save Home in Austin"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tall yellow house between fir trees in the rain"><use href="#scene-portland"/></svg>
+        </div>
+        <h3 class="listing-title"><a href="#room-portland">Home in Portland</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$112</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.7<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="portland" aria-pressed="false" aria-label="Save Home in Portland"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+
+      <article class="listing">
+        <div class="listing-photo">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Clay house with a blue door and a ladder"><use href="#scene-santa-fe"/></svg>
+          <span class="badge">Guest favorite</span>
+        </div>
+        <h3 class="listing-title"><a href="#room-santa-fe">Home in Santa Fe</a></h3>
+        <div class="facts">
+          <p class="price"><strong>$164</strong> a night</p>
+          <p class="rating"><svg aria-hidden="true"><use href="#icon-star"/></svg>4.9<span class="visually-hidden"> out of 5 stars</span></p>
+        </div>
+        <button type="button" class="save" data-room="santa-fe" aria-pressed="false" aria-label="Save Home in Santa Fe"><svg aria-hidden="true"><use href="#icon-heart"/></svg></button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<p class="toast" role="status"></p>
+
+<script>
+const toast = document.querySelector(".toast");
+let toastTimer;
+
+document.querySelectorAll(".save").forEach((button) => {
+  button.addEventListener("click", () => {
+    const saved = button.getAttribute("aria-pressed") !== "true";
+    // The same room can be on the page two times. Both hearts change.
+    document.querySelectorAll(`.save[data-room="${button.dataset.room}"]`)
+      .forEach((same) => same.setAttribute("aria-pressed", saved));
+
+    const title = button.closest(".listing").querySelector(".listing-title").textContent;
+    toast.textContent = saved ? `Saved: ${title}` : `Removed: ${title}`;
+    toast.classList.add("is-shown");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-shown"), 2500);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+[
+ {
+  "case": "c1",
+  "page": "examples/c1-info-cards.html",
+  "skills": true,
+  "model": "GPT 6.3 Astra",
+  "result": "close",
+  "score": 65,
+  "unit": "percent",
+  "median": [
+   1,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0,
+   0.5,
+   1,
+   1,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "c2",
+  "page": "examples/c2-revenue-card.html",
+  "skills": true,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 80,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   0.5,
+   0.5,
+   1,
+   1,
+   0.5,
+   0.5,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0,
+    1,
+    1,
+    0.5,
+    0.5,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "c2",
+  "page": "examples/c2-revenue-card-no-skills.html",
+  "skills": false,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 90,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   0.5,
+   0.5,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "c3",
+  "page": "examples/c3-pin-lock.html",
+  "skills": true,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 90,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.5,
+   1,
+   1,
+   0.5
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    1,
+    0.5
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    1,
+    0.5
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "c4",
+  "page": "examples/c4-tax-upload.html",
+  "skills": true,
+  "model": "GPT 6.3 Astra",
+  "result": "pass",
+  "score": 4.5,
+  "unit": "average of 1 to 5",
+  "median": [
+   5,
+   4,
+   4,
+   5,
+   5,
+   4
+  ],
+  "graders": [
+   [
+    5,
+    4,
+    4,
+    5,
+    4,
+    4
+   ],
+   [
+    5,
+    4,
+    4,
+    5,
+    5,
+    4
+   ],
+   [
+    5,
+    5,
+    4,
+    5,
+    5,
+    5
+   ]
+  ]
+ },
+ {
+  "case": "d1",
+  "page": "examples/d1-analytics.html",
+  "skills": true,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 88,
+  "unit": "percent",
+  "median": [
+   0.5,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "graders": [
+   [
+    0.5,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0.5,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "d2",
+  "page": "examples/d2-account-settings.html",
+  "skills": true,
+  "model": "GPT 6.3 Astra",
+  "result": "pass",
+  "score": 91,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.5,
+   1,
+   0.5,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    0.5,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    0.5,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    0.5,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "d2",
+  "page": "examples/d2-account-settings-no-skills.html",
+  "skills": false,
+  "model": "GPT 6.3 Astra",
+  "result": "close",
+  "score": 77,
+  "unit": "percent",
+  "median": [
+   0.5,
+   1,
+   1,
+   0.5,
+   1,
+   0,
+   1,
+   0.5,
+   1,
+   1,
+   1
+  ],
+  "graders": [
+   [
+    0.5,
+    1,
+    1,
+    0.5,
+    1,
+    0,
+    1,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   [
+    0.5,
+    1,
+    1,
+    0.5,
+    1,
+    0,
+    1,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   [
+    0.5,
+    1,
+    1,
+    0.5,
+    1,
+    0.5,
+    1,
+    0.5,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "d3",
+  "page": "examples/d3-finance-dashboard.html",
+  "skills": true,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 82,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.5,
+   1,
+   0,
+   1,
+   0.5,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    0,
+    1,
+    0.5,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    0,
+    1,
+    0.5,
+    1
+   ],
+   [
+    0.5,
+    1,
+    0.5,
+    1,
+    0.5,
+    1,
+    1,
+    0,
+    1,
+    0.5,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "d4",
+  "page": "examples/d4-cold-storage.html",
+  "skills": true,
+  "model": "GPT 6.3 Astra",
+  "result": "pass",
+  "score": 4.17,
+  "unit": "average of 1 to 5",
+  "median": [
+   5,
+   4,
+   4,
+   5,
+   3,
+   4
+  ],
+  "graders": [
+   [
+    5,
+    4,
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    5,
+    4,
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    5,
+    4,
+    4,
+    5,
+    4,
+    4
+   ]
+  ]
+ },
+ {
+  "case": "w1",
+  "page": "examples/w1-ratio-landing.html",
+  "skills": true,
+  "model": "GPT 6.3 Astra",
+  "result": "pass",
+  "score": 100,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "w2",
+  "page": "examples/w2-shoe-page.html",
+  "skills": true,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 95,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.5
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5
+   ]
+  ]
+ },
+ {
+  "case": "w2",
+  "page": "examples/w2-shoe-page-no-skills.html",
+  "skills": false,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 95,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.5,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "w3",
+  "page": "examples/w3-travel-site.html",
+  "skills": true,
+  "model": "GPT 6.3 Astra",
+  "result": "pass",
+  "score": 83,
+  "unit": "percent",
+  "median": [
+   1,
+   1,
+   1,
+   0.5,
+   0.5,
+   1,
+   1,
+   0.5,
+   0.5,
+   1,
+   1,
+   1
+  ],
+  "graders": [
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "case": "w4",
+  "page": "examples/w4-piano-tuner.html",
+  "skills": true,
+  "model": "Claude Opus 5.6",
+  "result": "pass",
+  "score": 4.67,
+  "unit": "average of 1 to 5",
+  "median": [
+   5,
+   4,
+   4,
+   5,
+   5,
+   5
+  ],
+  "graders": [
+   [
+    5,
+    4,
+    4,
+    5,
+    5,
+    5
+   ],
+   [
+    5,
+    4,
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    5,
+    5,
+    4,
+    5,
+    5,
+    5
+   ]
+  ]
+ }
+]

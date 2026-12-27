@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Invoice app</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23fac24d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* one hue for the grays, a lighter shade is closer to the user */
+  --bg-dark: hsl(222 32% 5%);
+  --bg: hsl(222 24% 10%);
+  --bg-light: hsl(222 20% 15%);
+  --bg-lighter: hsl(222 18% 21%);
+  --border: hsl(222 16% 25%);
+  --text: hsl(222 20% 95%);
+  --text-muted: hsl(222 14% 71%);
+
+  /* blue: things you can use */
+  --blue: hsl(214 95% 72%);
+  --blue-hover: hsl(214 95% 80%);
+  --blue-bar: hsl(214 62% 52%);
+  --on-blue: hsl(222 50% 10%);
+
+  /* yellow: the answer */
+  --yellow: hsl(42 95% 64%);
+  --yellow-soft: hsl(42 95% 64% / 0.14);
+  --yellow-card: hsl(42 42% 12%);
+  --yellow-title: hsl(42 60% 92%);
+
+  --ff: "DM Sans", system-ui, sans-serif;
+  --type-number: 700 2rem/1.2 var(--ff);
+  --type-h1: 700 1.125rem/1.4 var(--ff);
+  --type-h2: 600 1rem/1.4 var(--ff);
+  --type-p: 400 1rem/1.5 var(--ff);
+  --type-p2: 400 0.875rem/1.5 var(--ff);
+
+  --radius-card: 1rem;
+  --radius: 0.5rem;
+  --shadow-s: inset 0 1px 0 hsl(222 40% 90% / 0.08), 0 1px 2px hsl(222 40% 2% / 0.5);
+  --shadow-m: inset 0 1px 0 hsl(222 40% 90% / 0.12), 0 2px 4px hsl(222 40% 2% / 0.5), 0 8px 16px hsl(222 40% 2% / 0.4);
+  --transition: all 0.2s ease-in-out;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+dialog { margin: auto; }
+[hidden] { display: none !important; }
+body { font: var(--type-p); color: var(--text-muted); background: var(--bg-dark); }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+ul { list-style: none; }
+h2, h3 { color: var(--text); }
+strong { font-weight: 700; color: var(--text); }
+a { color: var(--blue); text-decoration: none; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.icon {
+  flex: none; width: 1.25rem; height: 1.25rem;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.sprite, .hidden-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* page: name of the part on the left, the part itself on the right */
+.page { width: min(70rem, 100% - 2rem); margin: 0 auto; padding: 2rem 0; display: grid; gap: 1.5rem; }
+.part { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; }
+.part-name { padding-top: 1.25rem; }
+.part-name h2 { font: var(--type-h1); }
+.part-name p { font: var(--type-p2); }
+.panel { min-width: 0; padding: 1.25rem; border-radius: var(--radius-card); background: var(--bg); box-shadow: var(--shadow-s); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: var(--radius);
+  font: var(--type-h2); transition: var(--transition);
+}
+.button-main { background: var(--blue); color: var(--on-blue); box-shadow: var(--shadow-s); }
+.button-second { background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-s); }
+.icon-box {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none;
+  border-radius: var(--radius); background: var(--bg-light); color: var(--text-muted); transition: var(--transition);
+}
+
+/* 1. income */
+.income { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; }
+.income-numbers { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.income-label, .income-change { font: var(--type-p2); }
+.income-total { font: var(--type-number); color: var(--text); }
+.income-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.income-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.income-facts dt { display: flex; align-items: center; gap: 0.5rem; font: var(--type-p2); white-space: nowrap; }
+.income-facts dd { font: var(--type-h2); color: var(--text); }
+.average-key { width: 1rem; border-top: 2px dashed var(--text-muted); }
+
+.plot { position: relative; isolation: isolate; height: 13rem; margin: 1.5rem 0 2rem 3rem; }
+.tick { position: absolute; left: 0; right: 0; bottom: calc(var(--at) / 50 * 100%); height: 1px; background: var(--border); opacity: 0.6; }
+.tick:last-child { opacity: 1; }
+.tick-label { position: absolute; right: 100%; bottom: 0; margin-right: 0.75rem; transform: translateY(50%); font: var(--type-p2); }
+.average {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(39347 / 50000 * 100%);
+  border-top: 2px dashed hsl(222 20% 85% / 0.65); pointer-events: none;
+}
+.bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.bars li { position: relative; --height: calc(var(--value) / 50000 * 100%); }
+.bar { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; border-radius: var(--radius); }
+.bar-fill {
+  position: absolute; bottom: 0; left: 50%; width: min(4rem, 70%); height: var(--height); transform: translateX(-50%);
+  border-radius: 0.5rem 0.5rem 0 0; background: var(--blue-bar);
+  box-shadow: inset 0 1px 0 hsl(222 40% 95% / 0.25); transition: var(--transition);
+}
+.bar-month { position: absolute; top: 100%; left: 0; right: 0; margin-top: 0.5rem; text-align: center; font: var(--type-p2); pointer-events: none; }
+.bar.is-active .bar-fill { background: var(--yellow); }
+.bar.is-active ~ .bar-month { color: var(--text); font-weight: 600; }
+.tip {
+  position: absolute; z-index: 3; bottom: calc(var(--height) + 0.5rem); left: 50%; transform: translateX(-50%);
+  padding: 0.25rem 0.75rem; border-radius: var(--radius); background: var(--bg-lighter); box-shadow: var(--shadow-m);
+  font: var(--type-p2); white-space: nowrap; pointer-events: none; opacity: 0;
+}
+.tip strong { margin-left: 0.25rem; font-size: 1rem; }
+.bar.is-active ~ .tip { opacity: 1; }
+
+/* 2 and 3. help search */
+.search {
+  display: flex; align-items: center; gap: 0.5rem; padding-left: 0.75rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-light);
+}
+.search:focus-within { outline: 2px solid var(--blue); outline-offset: -1px; }
+.search-input { flex: 1; min-width: 0; min-height: 2.75rem; border: 0; outline: 0; background: none; color: var(--text); appearance: none; }
+.search-input::placeholder { color: var(--text-muted); opacity: 1; }
+.search-input::-webkit-search-cancel-button { display: none; }
+.search-clear { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius); transition: var(--transition); }
+.search-input:placeholder-shown ~ .search-clear { display: none; }
+.search-status { margin-top: 1rem; font: var(--type-p2); overflow-wrap: anywhere; outline: 0; }
+
+.results { margin: 0.5rem -0.75rem -0.5rem; }
+.result {
+  position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; column-gap: 1rem; align-items: center;
+  grid-template-areas: "icon title path" "icon text text";
+  padding: 0.75rem; border-radius: var(--radius); transition: var(--transition);
+}
+.result .icon-box { grid-area: icon; }
+.result-path { grid-area: path; font: var(--type-p2); }
+.result h3 { grid-area: title; font: var(--type-h1); }
+.result-text { grid-area: text; }
+.result a::after, .related a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* the whole row is the link */
+.result a:focus-visible, .related a:focus-visible { outline: 0; }
+.result a:focus-visible::after, .related a:focus-visible::after { outline: 2px solid var(--blue); }
+mark { padding: 0 0.25rem; border-radius: 0.25rem; background: var(--yellow-soft); color: var(--yellow); }
+
+.did-you-mean {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+  margin: 0.5rem 0 1rem; padding: 0.75rem 0.75rem 0.75rem 1.25rem; border-radius: var(--radius); background: var(--yellow-card);
+}
+.did-you-mean h3 { font: var(--type-h1); color: var(--yellow-title); overflow-wrap: anywhere; }
+.did-you-mean strong { color: var(--yellow); }
+.related-title { font: var(--type-p2); }
+.related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
+.related li { position: relative; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); transition: var(--transition); }
+.related h3 { font: var(--type-h2); }
+.related p { font: var(--type-p2); }
+
+/* 4. invoices */
+.empty { display: flex; align-items: center; gap: 2rem; }
+.empty-picture { flex: none; width: 11rem; height: auto; }
+.sheet-back { fill: var(--bg-light); }
+.sheet { fill: var(--bg-lighter); }
+.sheet-line { stroke: hsl(222 14% 42%); stroke-width: 4; stroke-linecap: round; }
+.sheet-name { fill: var(--text-muted); }
+.sheet-total { fill: var(--yellow); }
+.sheet-badge { fill: var(--blue); stroke: var(--bg); stroke-width: 4; }
+.sheet-plus { stroke: var(--on-blue); stroke-width: 3; stroke-linecap: round; }
+.empty h3 { font: var(--type-h1); }
+.empty p { margin-top: 0.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.list .actions { justify-content: flex-end; }
+.problem { display: flex; gap: 0.5rem; margin-top: 1rem; font: var(--type-p2); color: var(--yellow); overflow-wrap: anywhere; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+th { padding-top: 0; font: var(--type-p2); }
+td:first-child { font: var(--type-h2); color: var(--text); }
+th:last-child, td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+td:last-child { color: var(--text); }
+
+dialog { width: min(26rem, 100% - 2rem); padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--bg); color: var(--text-muted); box-shadow: var(--shadow-m); }
+dialog::backdrop { background: hsl(222 40% 3% / 0.75); }
+dialog h2 { font: var(--type-h1); }
+.fields { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.field label { display: block; margin-bottom: 0.25rem; font: var(--type-p2); }
+.field input { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-light); color: var(--text); }
+.field .problem { display: none; margin-top: 0.5rem; }
+.field input:user-invalid { border-color: var(--yellow); }
+.field input:user-invalid ~ .problem { display: flex; }
+dialog .actions { justify-content: flex-end; margin-top: 1.5rem; }
+
+/* 5. bank check */
+.check { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.check-step { flex: 1 1 12rem; }
+.check-step h3 { font: var(--type-h1); }
+.check-count strong { font: var(--type-number); font-variant-numeric: tabular-nums; }
+.track {
+  position: relative; margin: 1rem 0 0.75rem; padding: 0.25rem; border-radius: 99px; background: var(--bg-dark);
+  box-shadow: inset 0 1px 3px hsl(222 40% 2% / 0.8), inset 0 -1px 0 hsl(222 40% 90% / 0.08);
+}
+progress { display: block; width: 100%; height: 0.75rem; border: 0; border-radius: 99px; background: transparent; appearance: none; overflow: hidden; }
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { border-radius: 99px; background: var(--yellow); }
+progress::-moz-progress-bar { border-radius: 99px; background: var(--yellow); }
+.track-shine { position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0.25rem; width: calc((100% - 0.5rem) * var(--done)); border-radius: 99px; overflow: hidden; pointer-events: none; }
+.track-shine::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 30%; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, hsl(42 100% 92% / 0.7), transparent); animation: shine 2.4s linear infinite;
+}
+@keyframes shine { to { transform: translateX(340%); } }
+.check-left { display: flex; justify-content: space-between; gap: 1rem; font: var(--type-p2); }
+
+@media (hover: hover) {
+  .button-main:hover { background: var(--blue-hover); }
+  .button-second:hover { background: var(--bg-lighter); }
+  .search-clear:hover { color: var(--text); background: var(--bg-lighter); }
+  .result:hover, .related li:hover { background: var(--bg-light); }
+  .result:hover .icon-box { background: var(--bg-lighter); color: var(--text); }
+  .result:hover a, .related li:hover a { text-decoration: underline; }
+  tbody tr:hover { background: var(--bg-light); }
+}
+
+@media (max-width: 56rem) {
+  .income { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (max-width: 48rem) {
+  .page { padding: 1.5rem 0; gap: 2rem; }
+  .part { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .part-name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 0; }
+  .panel { padding: 1rem; }
+  .plot { margin-left: 2.75rem; }
+  .bars li:first-child .tip { left: 0; transform: none; }
+  .bars li:last-child .tip { left: auto; right: 0; transform: none; }
+  .result { grid-template-columns: 2.5rem minmax(0, 1fr); align-items: start; grid-template-areas: "icon path" "icon title" "icon text"; }
+  .did-you-mean { padding: 1rem; }
+  .did-you-mean .button { width: 100%; }
+  .empty { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .empty .button { flex: 1 1 auto; }
+  .check-count { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="icon-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-4"/></symbol>
+  <symbol id="icon-retry" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4"/></symbol>
+  <symbol id="icon-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"/></symbol>
+  <symbol id="icon-transfer" viewBox="0 0 24 24"><path d="M7 10h14l-4-4M17 14H3l4 4"/></symbol>
+  <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 13h6M9 17h4"/></symbol>
+  <symbol id="icon-link" viewBox="0 0 24 24"><path d="M9 15l6-6M11 6l.463-.536a5 5 0 0 1 7.071 7.072L18 13M13 18l-.397.534a5.068 5.068 0 0 1-7.127 0 4.972 4.972 0 0 1 0-7.071L6 11"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5 5 5M12 4v12"/></symbol>
+  <symbol id="icon-bank" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></symbol>
+  <symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16v.01"/></symbol>
+</svg>
+
+<main class="page" id="page">
+  <h1 class="hidden-title">Invoice app</h1>
+
+  <section class="part" id="p1" aria-labelledby="income-name">
+    <div class="part-name">
+      <h2 id="income-name">Income this year</h2>
+      <p>January to May</p>
+    </div>
+    <div class="panel income">
+      <div class="income-numbers">
+        <div>
+          <p class="income-label">Total</p>
+          <p class="income-total">$196,734</p>
+          <p class="income-change"><strong><span aria-hidden="true">▲</span> 4.8% more</strong> in May than in April</p>
+        </div>
+        <dl class="income-facts">
+          <div><dt>Best month</dt><dd>March</dd></div>
+          <div><dt><span class="average-key" aria-hidden="true"></span>Average</dt><dd>$39,347</dd></div>
+        </dl>
+      </div>
+      <div class="plot">
+        <div aria-hidden="true">
+          <span class="tick" style="--at: 50"><span class="tick-label">$50k</span></span>
+          <span class="tick" style="--at: 40"><span class="tick-label">$40k</span></span>
+          <span class="tick" style="--at: 30"><span class="tick-label">$30k</span></span>
+          <span class="tick" style="--at: 20"><span class="tick-label">$20k</span></span>
+          <span class="tick" style="--at: 10"><span class="tick-label">$10k</span></span>
+          <span class="tick" style="--at: 0"><span class="tick-label">$0</span></span>
+        </div>
+        <ul class="bars" aria-label="Income of each month">
+          <li style="--value: 41020">
+            <button type="button" class="bar" aria-label="January, $41,020"><span class="bar-fill"></span></button>
+            <span class="bar-month" aria-hidden="true">Jan</span>
+            <span class="tip" aria-hidden="true">January <strong>$41,020</strong></span>
+          </li>
+          <li style="--value: 37900">
+            <button type="button" class="bar" aria-label="February, $37,900"><span class="bar-fill"></span></button>
+            <span class="bar-month" aria-hidden="true">Feb</span>
+            <span class="tip" aria-hidden="true">February <strong>$37,900</strong></span>
+          </li>
+          <li style="--value: 45284">
+            <button type="button" class="bar" aria-label="March, $45,284"><span class="bar-fill"></span></button>
+            <span class="bar-month" aria-hidden="true">Mar</span>
+            <span class="tip" aria-hidden="true">March <strong>$45,284</strong></span>
+          </li>
+          <li style="--value: 35410">
+            <button type="button" class="bar" aria-label="April, $35,410"><span class="bar-fill"></span></button>
+            <span class="bar-month" aria-hidden="true">Apr</span>
+            <span class="tip" aria-hidden="true">April <strong>$35,410</strong></span>
+          </li>
+          <li style="--value: 37120">
+            <button type="button" class="bar is-active" aria-label="May, $37,120"><span class="bar-fill"></span></button>
+            <span class="bar-month" aria-hidden="true">May</span>
+            <span class="tip" aria-hidden="true">May <strong>$37,120</strong></span>
+          </li>
+        </ul>
+        <div class="average" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="p2" aria-labelledby="found-name">
+    <div class="part-name">
+      <h2 id="found-name">Help search</h2>
+      <p>With results</p>
+    </div>
+    <div class="panel help">
+      <form class="search" role="search" aria-label="Help search">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+        <input class="search-input" type="search" value="rate limit" placeholder="Search the help pages" aria-label="Search the help pages" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="search-clear" aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </form>
+      <p class="search-status" role="status" tabindex="-1">3 results</p>
+      <div class="search-output">
+        <ul class="results">
+          <li class="result">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-gauge"/></svg></span>
+            <p class="result-path">Docs › Reference › Limits</p>
+            <h3><a href="#docs/reference/limits">API Rate Limits</a></h3>
+            <p class="result-text">The <mark>rate limit</mark> is <strong>100 requests a minute</strong> for each key.</p>
+          </li>
+          <li class="result">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-retry"/></svg></span>
+            <p class="result-path">Docs › Guides › Errors</p>
+            <h3><a href="#docs/guides/errors">Handling 429 Errors</a></h3>
+            <p class="result-text">How to <strong>wait and try again</strong> when you reach the <mark>rate limit</mark>, in three languages.</p>
+          </li>
+          <li class="result">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span>
+            <p class="result-path">Docs › Reference › Headers</p>
+            <h3><a href="#docs/reference/headers">Rate Limit Headers</a></h3>
+            <p class="result-text">The <strong>three headers</strong> about the <mark>rate limit</mark> that come with each answer.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="p3" aria-labelledby="typo-name">
+    <div class="part-name">
+      <h2 id="typo-name">Help search</h2>
+      <p>With a typing mistake</p>
+    </div>
+    <div class="panel help">
+      <form class="search" role="search" aria-label="Help search with a typing mistake">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+        <input class="search-input" type="search" value="wirre transfer" placeholder="Search the help pages" aria-label="Search the help pages" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="search-clear" aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </form>
+      <p class="search-status" role="status" tabindex="-1">No results for “wirre transfer”</p>
+      <div class="search-output">
+        <div class="did-you-mean">
+          <h3>Did you mean <strong>wire transfer</strong>?</h3>
+          <button type="button" class="button button-main" data-query="wire transfer"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>Search for wire transfer</button>
+        </div>
+        <p class="related-title">Pages about wire transfer</p>
+        <ul class="related">
+          <li><h3><a href="#docs/guides/payments">Get paid by wire transfer</a></h3><p>Docs › Guides › Payments</p></li>
+          <li><h3><a href="#docs/guides/invoices">Add bank details to an invoice</a></h3><p>Docs › Guides › Invoices</p></li>
+          <li><h3><a href="#docs/guides/bank">Match a payment to an invoice</a></h3><p>Docs › Guides › Bank</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="p4" aria-labelledby="invoices-name">
+    <div class="part-name">
+      <h2 id="invoices-name">Invoices</h2>
+      <p class="invoice-count" role="status">New account</p>
+    </div>
+    <div class="panel">
+      <div class="empty">
+        <svg class="empty-picture" viewBox="0 0 176 136" fill="none" aria-hidden="true">
+          <rect class="sheet-back" x="60" y="12" width="84" height="108" rx="8" transform="rotate(9 102 66)"/>
+          <rect class="sheet" x="32" y="10" width="92" height="116" rx="8"/>
+          <rect class="sheet-name" x="46" y="26" width="32" height="8" rx="4"/>
+          <path class="sheet-line" d="M48 52h60M48 66h60M48 80h36"/>
+          <rect class="sheet-total" x="46" y="100" width="36" height="10" rx="5"/>
+          <circle class="sheet-badge" cx="124" cy="108" r="18"/>
+          <path class="sheet-plus" d="M124 101v14M117 108h14"/>
+        </svg>
+        <div>
+          <h3>No invoices yet</h3>
+          <p>Create your first one here, or import the ones you have from a CSV file.</p>
+          <div class="actions">
+            <button type="button" class="button button-main" data-create><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Create invoice</button>
+            <button type="button" class="button button-second" data-import><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>Import from CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="list" hidden>
+        <table>
+          <thead><tr><th scope="col">Client</th><th scope="col">Due</th><th scope="col">Amount</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="actions">
+          <button type="button" class="button button-second" data-import><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>Import from CSV</button>
+          <button type="button" class="button button-main" data-create><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Create invoice</button>
+        </div>
+      </div>
+      <p class="problem import-problem" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg><span></span></p>
+      <input type="file" class="csv-file" accept=".csv,text/csv" aria-label="CSV file with invoices" hidden>
+    </div>
+
+    <dialog class="new-invoice" aria-labelledby="new-invoice-title">
+      <form method="dialog">
+        <h2 id="new-invoice-title">New invoice</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="client">Client</label>
+            <input id="client" name="client" type="text" required autocomplete="off">
+            <p class="problem"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg>Enter the name of the client</p>
+          </div>
+          <div class="field">
+            <label for="amount">Amount in $</label>
+            <input id="amount" name="amount" type="text" inputmode="decimal" required pattern="(?=.*[1-9])[0-9]+([.,][0-9]{1,2})?" title="A number above 0, like 250 or 99.50" autocomplete="off">
+            <p class="problem"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg>Enter an amount above 0, like 99.50</p>
+          </div>
+          <div class="field">
+            <label for="due">Due date</label>
+            <input id="due" name="due" type="date" required>
+            <p class="problem"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg>Choose a date</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="button button-second" data-cancel>Cancel</button>
+          <button type="submit" class="button button-main">Create invoice</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <section class="part" id="p5" aria-labelledby="bank-name">
+    <div class="part-name">
+      <h2 id="bank-name">Bank check</h2>
+      <p>Running now</p>
+    </div>
+    <div class="panel">
+      <div class="check">
+        <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-bank"/></svg></span>
+        <div class="check-step">
+          <h3>Checking your bank account</h3>
+          <p>Comparing 340 transactions</p>
+        </div>
+        <p class="check-count"><strong>214</strong> of 340 done</p>
+      </div>
+      <div class="track" style="--done: 0.6294">
+        <progress value="214" max="340" aria-label="Transactions compared">214 of 340</progress>
+        <span class="track-shine" aria-hidden="true"></span>
+      </div>
+      <p class="check-left"><span>126 left. This takes a few seconds.</span><span>63%</span></p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* 1. income: one month is always marked, the newest one at the start */
+const barList = document.querySelector(".bars");
+const bars = [...barList.querySelectorAll(".bar")];
+const newestBar = bars.at(-1);
+
+function showMonth(active) {
+  bars.forEach((bar) => bar.classList.toggle("is-active", bar === active));
+}
+bars.forEach((bar) => {
+  bar.addEventListener("pointerenter", () => showMonth(bar));
+  bar.addEventListener("focus", () => showMonth(bar));
+});
+barList.addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "mouse") showMonth(newestBar);   // after a tap the month stays
+});
+barList.addEventListener("focusout", (event) => {
+  if (!barList.contains(event.relatedTarget)) showMonth(newestBar);
+});
+
+/* 2 and 3. help search: both fields use the same code */
+const pages = [
+  { title: "API Rate Limits", path: ["Docs", "Reference", "Limits"], icon: "gauge", text: "The rate limit is 100 requests a minute for each key.", key: "100 requests a minute" },
+  { title: "Handling 429 Errors", path: ["Docs", "Guides", "Errors"], icon: "retry", text: "How to wait and try again when you reach the rate limit, in three languages.", key: "wait and try again" },
+  { title: "Rate Limit Headers", path: ["Docs", "Reference", "Headers"], icon: "list", text: "The three headers about the rate limit that come with each answer.", key: "three headers" },
+  { title: "Get paid by wire transfer", path: ["Docs", "Guides", "Payments"], icon: "transfer", text: "How a customer pays your invoice by wire transfer.", key: "pays your invoice" },
+  { title: "Add bank details to an invoice", path: ["Docs", "Guides", "Invoices"], icon: "file", text: "Where to write the bank details that a wire transfer needs.", key: "bank details" },
+  { title: "Match a payment to an invoice", path: ["Docs", "Guides", "Bank"], icon: "link", text: "How to connect a wire transfer in your bank account with the right invoice.", key: "the right invoice" },
+];
+
+const escapeHtml = (text) => text.replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt(0)};`);
+const iconHtml = (name) => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
+const wordsOf = (text) => text.toLowerCase().match(/[a-z0-9]+/g) || [];
+const pageWords = (page) => wordsOf([page.title, ...page.path, page.text].join(" "));
+const pageLink = (page) => `<h3><a href="#${page.path.join("/").toLowerCase()}">${page.title}</a></h3>`;
+const allWords = [...new Set(pages.flatMap(pageWords))].filter((word) => word.length > 2);
+
+function findPages(query) {
+  const words = wordsOf(query);
+  if (!words.length) return [];
+  return pages.filter((page) => words.every((word) => pageWords(page).some((other) => other.startsWith(word))));
+}
+
+/* how many letters must change to turn one word into the other */
+function distance(a, b) {
+  let row = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    row = next;
+  }
+  return row[b.length];
+}
+
+function suggest(query) {
+  const fixed = wordsOf(query).map((word) => {
+    if (allWords.some((other) => other.startsWith(word))) return word;
+    const nearest = allWords.reduce((best, other) => (distance(word, other) < distance(word, best) ? other : best));
+    return distance(word, nearest) <= 2 ? nearest : word;
+  }).join(" ");
+  return findPages(fixed).length ? fixed : null;
+}
+
+function resultHtml(page, query) {
+  const words = wordsOf(query).join("|");
+  const text = page.text
+    .replace(new RegExp(`\\b(?:${words})(?: (?:${words}))*`, "gi"), "<mark>$&</mark>")
+    .replace(page.key, "<strong>$&</strong>");
+  return `<li class="result">
+    <span class="icon-box">${iconHtml(page.icon)}</span>
+    <p class="result-path">${page.path.join(" › ")}</p>
+    ${pageLink(page)}
+    <p class="result-text">${text}</p>
+  </li>`;
+}
+
+function outputFor(query) {
+  if (!wordsOf(query).length) return { status: "Type a word, for example “wire transfer”.", html: "" };
+
+  const found = findPages(query);
+  if (found.length) {
+    return {
+      status: found.length === 1 ? "1 result" : `${found.length} results`,
+      html: `<ul class="results">${found.map((page) => resultHtml(page, query)).join("")}</ul>`,
+    };
+  }
+
+  const status = `No results for “${query.trim()}”`;
+  const better = suggest(query);
+  if (!better) {
+    return { status: `${status}. Try another word.`, html: `<div class="actions"><button type="button" class="button button-second" data-query="">Clear search</button></div>` };
+  }
+  return {
+    status,
+    html: `<div class="did-you-mean">
+      <h3>Did you mean <strong>${better}</strong>?</h3>
+      <button type="button" class="button button-main" data-query="${better}">${iconHtml("search")}Search for ${better}</button>
+    </div>
+    <p class="related-title">Pages about ${better}</p>
+    <ul class="related">${findPages(better).slice(0, 3).map((page) => `<li>${pageLink(page)}<p>${page.path.join(" › ")}</p></li>`).join("")}</ul>`,
+  };
+}
+
+document.querySelectorAll(".help").forEach((help) => {
+  const input = help.querySelector(".search-input");
+  const status = help.querySelector(".search-status");
+  const output = help.querySelector(".search-output");
+
+  function search() {
+    const result = outputFor(input.value);
+    status.textContent = result.status;
+    output.innerHTML = result.html;
+  }
+  input.addEventListener("input", search);
+  help.querySelector(".search").addEventListener("submit", (event) => event.preventDefault());
+  help.addEventListener("click", (event) => {
+    const button = event.target.closest(".search-clear, [data-query]");
+    if (!button) return;
+    input.value = button.dataset.query || "";
+    search();
+    (input.value ? status : input).focus();   // the clicked button may be gone now
+  });
+});
+
+/* 4. invoices: the server said zero, so the list starts empty */
+const invoices = [];
+const invoicePart = document.querySelector("#p4");
+const empty = invoicePart.querySelector(".empty");
+const list = invoicePart.querySelector(".list");
+const dialog = invoicePart.querySelector(".new-invoice");
+const csvFile = invoicePart.querySelector(".csv-file");
+const importProblem = invoicePart.querySelector(".import-problem");
+
+function toAmount(text) {
+  let number = text.replace(/[^\d.,-]/g, "");
+  number = /,\d{1,2}$/.test(number) ? number.replaceAll(".", "").replace(",", ".") : number.replaceAll(",", "");
+  return number ? Number(number) : NaN;
+}
+function amountText(amount) {
+  return Number.isFinite(amount) ? amount.toLocaleString("en-US", { style: "currency", currency: "USD" }) : "Not set";
+}
+function dueText(due) {
+  const date = new Date(/^\d{4}-\d\d-\d\d$/.test(due) ? `${due}T00:00` : due);
+  return isNaN(date) ? due || "Not set" : date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function addInvoices(added) {
+  invoices.unshift(...added);
+  list.querySelector("tbody").innerHTML = invoices.map((invoice) => `<tr>
+    <td>${escapeHtml(invoice.client || "Not set")}</td>
+    <td>${escapeHtml(dueText(invoice.due))}</td>
+    <td>${amountText(invoice.amount)}</td>
+  </tr>`).join("");
+  invoicePart.querySelector(".invoice-count").textContent = invoices.length === 1 ? "1 invoice" : `${invoices.length} invoices`;
+  empty.hidden = true;
+  list.hidden = false;
+}
+
+function readCsv(text) {
+  const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((line) => line.trim());
+  if (lines.length < 2) return null;
+  const separator = lines[0].includes(";") ? ";" : ",";
+  const cell = new RegExp(`(?:"((?:[^"]|"")*)"|([^${separator}]*))(?:${separator}|$)`, "g");
+  const cellsOf = (line) => [...line.matchAll(cell)].map((match) => (match[1] ?? match[2]).replaceAll('""', '"').trim());
+
+  const names = cellsOf(lines[0]).map((name) => name.toLowerCase());
+  const column = (...words) => words.map((word) => names.findIndex((name) => name.includes(word))).find((index) => index >= 0);
+  const client = column("client", "customer", "name");
+  const amount = column("amount", "total");
+  const due = column("due", "date");
+  if (client === undefined || amount === undefined) return null;
+  return lines.slice(1).map(cellsOf).map((cells) => ({
+    client: cells[client] || "", amount: toAmount(cells[amount] || ""), due: cells[due] || "",
+  }));
+}
+
+invoicePart.addEventListener("click", (event) => {
+  if (event.target.closest("[data-create]")) dialog.showModal();
+  if (event.target.closest("[data-import]")) csvFile.click();
+  if (event.target.closest("[data-cancel]")) dialog.close();
+});
+dialog.querySelector("form").addEventListener("submit", (event) => {
+  const values = Object.fromEntries(new FormData(event.target));
+  addInvoices([{ client: values.client, amount: toAmount(values.amount), due: values.due }]);
+  importProblem.hidden = true;
+  event.target.reset();
+});
+dialog.addEventListener("close", () => {
+  if (empty.hidden) list.querySelector("[data-create]").focus();
+});
+csvFile.addEventListener("change", async () => {
+  const file = csvFile.files[0];
+  if (!file) return;
+  const added = readCsv(await file.text());
+  csvFile.value = "";   // so the same file can be chosen again
+  importProblem.hidden = Boolean(added);
+  if (added) addInvoices(added);
+  else importProblem.querySelector("span").textContent = `Couldn't read ${file.name}. The first line needs the column names client and amount, and each invoice needs its own line.`;
+});
+</script>
+</body>
+</html>

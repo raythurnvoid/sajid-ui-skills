@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You need 4 colors</title>
+<meta name="description" content="Move one slider and get the four colors for a whole page, in a light and a dark version.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23250f23'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23f5dcf2'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23ff9c8b'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%239db9ff'/%3E%3Ccircle cx='21' cy='21' r='3' fill='none' stroke='%23f5dcf2' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* ---------- The four colors. The slider only changes --hue ---------- */
+:root { --hue: 330; }
+
+:root, .light-set {
+  color-scheme: light;
+  --text: oklch(21% 0.05 var(--hue));
+  --bg: oklch(92% 0.04 var(--hue));
+  --accent: oklch(46% 0.17 calc(var(--hue) + 60));
+  --extra: oklch(46% 0.17 calc(var(--hue) - 60));
+}
+
+:root:has(#dark-version:checked), .dark-set {
+  color-scheme: dark;
+  --text: oklch(92% 0.04 var(--hue));
+  --bg: oklch(21% 0.05 var(--hue));
+  --accent: oklch(80% 0.13 calc(var(--hue) + 60));
+  --extra: oklch(80% 0.13 calc(var(--hue) - 60));
+}
+
+/* Shades: only mixes of the four */
+:root, .light-set, .dark-set {
+  --text-muted: color-mix(in oklch, var(--text) 75%, var(--bg));
+  --bg-low: color-mix(in oklch, var(--bg) 88%, var(--text));
+  --accent-hover: color-mix(in oklch, var(--accent) 80%, var(--text));
+}
+
+/* ---------- Type, space, depth, motion ---------- */
+:root {
+  --sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --type-h1: 800 clamp(2.5rem, 13cqi, 7rem)/1 var(--sans);
+  --type-h2: 800 1.5rem/1.3 var(--sans);
+  --type-lead: 400 1.25rem/1.6 var(--sans);
+  --type-body: 400 1rem/1.5 var(--sans);
+  --type-strong: 700 1rem/1.5 var(--sans);
+  --type-number: 800 1.75rem/1 var(--sans);
+  --type-code: 400 0.875rem/1.55 var(--mono);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2rem;   --space-7: 4rem;
+
+  --shade-strong: oklch(15% 0.04 var(--hue) / 0.3);
+  --shade-soft: oklch(15% 0.04 var(--hue) / 0.15);
+  --shadow-s: inset 0 1px 2px #ffffff30, 0 1px 2px var(--shade-strong), 0 2px 4px var(--shade-soft);
+  --shadow-m: inset 0 1px 2px #ffffff50, 0 2px 4px var(--shade-strong), 0 4px 8px var(--shade-soft);
+  --sunken: inset 0 2px 4px var(--shade-strong), inset 0 -1px 2px #ffffff30;
+
+  --radius: 1.5rem;
+  --pill: 99px;
+  --gutter: max(clamp(1rem, 4vw, 5rem), (100% - 80rem) / 2);
+
+  /* Colors are not in here: they must follow the slider at once */
+  --transition: 0.3s cubic-bezier(0.3, 0.8, 0.2, 1.3);
+}
+
+/* ---------- Global ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: var(--type-body); color: var(--text); background: var(--bg); }
+button, input { font: inherit; color: inherit; }
+p { text-wrap: pretty; }
+fieldset { border: 0; min-width: 0; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--bg); }
+
+.icon {
+  width: 1.125rem; height: 1.125rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.is-text { background: var(--text); }
+.is-bg { background: var(--bg); box-shadow: inset 0 0 0 max(1.5px, 0.04em) var(--text); }
+.is-accent { background: var(--accent); }
+.is-extra { background: var(--extra); }
+.accent-text { color: var(--accent); }
+.extra-text { color: var(--extra); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-4) 1.75rem;
+  border: 2px solid var(--accent); border-radius: var(--pill);
+  font: var(--type-strong); white-space: nowrap; cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.button:active { transform: scale(0.97); }
+.button-primary { background: var(--accent); color: var(--bg); box-shadow: var(--shadow-s); }
+.button-secondary { background: transparent; color: var(--accent); }
+.button-small { padding: var(--space-2) var(--space-4); }
+
+/* ---------- Page ---------- */
+#page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding-inline: var(--gutter); }
+
+.top { display: flex; justify-content: flex-end; padding-top: var(--space-5); }
+
+.versions { display: flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--pill); background: var(--bg-low); box-shadow: var(--sunken); }
+.version {
+  position: relative; display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) var(--space-4); border-radius: var(--pill);
+  font: var(--type-strong); cursor: pointer;
+}
+.version input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.version:has(:checked) { background: var(--text); color: var(--bg); box-shadow: var(--shadow-s); }
+.version:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.stage {
+  flex: 1; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  gap: var(--space-7); padding-block: var(--space-4);
+}
+
+/* ---------- Heading: the 4 is as tall as the two lines next to it ---------- */
+.intro { container-type: inline-size; display: grid; gap: var(--space-6); }
+h1 { font: var(--type-h1); letter-spacing: -0.02em; white-space: nowrap; }
+.stack { display: inline-block; line-height: 0.95; }
+.four { font-size: 2.36em; line-height: 0.7; color: var(--accent); }
+.word { position: relative; display: inline-block; }
+.dots {
+  position: absolute; left: 0; bottom: 100%; width: 100%; margin-bottom: 0.14em;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.1em;
+}
+.dots i { aspect-ratio: 1; border-radius: 50%; }
+
+.lead { font: var(--type-lead); max-width: 36rem; }
+.lead b { font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.actions form { display: contents; }
+
+/* ---------- Code: each half has its own four colors ---------- */
+.code {
+  border: 2px solid var(--text); border-radius: var(--radius); overflow: hidden;
+  background: var(--bg); box-shadow: var(--shadow-m);
+}
+.code-top {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border-bottom: 2px solid var(--text);
+}
+.code-top h2 { font: var(--type-strong); }
+.copy { min-width: 8.5rem; }
+.copy .icon-done, .copy.is-done .icon-copy { display: none; }
+.copy.is-done .icon-done { display: block; }
+.copy.is-done { background: var(--accent); color: var(--bg); }
+
+.code pre { overflow-x: auto; }
+.code code { display: block; width: max-content; min-width: 100%; font: var(--type-code); }
+.code code > span { display: block; padding: var(--space-4) var(--space-5); background: var(--bg); color: var(--text); }
+.code em { font-style: normal; color: var(--text-muted); }
+.code b { font-weight: 700; }
+.chip { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.4em; border-radius: 0.2em; vertical-align: -0.05em; }
+
+/* ---------- Slider: always in reach, also on a small screen ---------- */
+.hue-bar {
+  --thumb: 8.5rem; --thumb-height: 4rem; --pad: 0.5rem;
+  position: sticky; bottom: 0; z-index: 1;
+  display: grid; gap: var(--space-3);
+  padding-block: var(--space-4) var(--space-6); background: var(--bg);
+}
+.hue-bar::before {
+  content: ""; position: absolute; inset: auto 0 100%; height: var(--space-4);
+  background: linear-gradient(to top, var(--bg), transparent); pointer-events: none;
+}
+.hue-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.hue-top label { font: var(--type-strong); }
+.hue-top span { color: var(--text-muted); }
+
+.rail { position: relative; padding: var(--pad); border-radius: var(--pill); background: var(--extra); box-shadow: var(--sunken); }
+.rail:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; }
+.ticks {
+  position: absolute; top: 50%; height: 0.75rem; translate: 0 -50%;
+  inset-inline: calc(var(--pad) + var(--thumb) / 2);
+  background: repeating-linear-gradient(to right, var(--bg) 0 2px, transparent 2px calc(100% / 12));
+  opacity: 0.5;
+}
+.rail input {
+  appearance: none; -webkit-appearance: none; position: relative; display: block;
+  width: 100%; height: var(--thumb-height); background: transparent; outline: none; cursor: pointer;
+}
+/* The real thumb has no color. The element .thumb lies on it and shows the value */
+.rail input::-webkit-slider-runnable-track { height: 100%; }
+.rail input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb-height); background: transparent; border: 0; cursor: grab; }
+.rail input::-moz-range-track { background: transparent; }
+.rail input::-moz-range-thumb { width: var(--thumb); height: var(--thumb-height); background: transparent; border: 0; cursor: grab; }
+.rail input:active::-webkit-slider-thumb { cursor: grabbing; }
+.rail input:active::-moz-range-thumb { cursor: grabbing; }
+.thumb {
+  position: absolute; top: var(--pad); width: var(--thumb); height: var(--thumb-height);
+  left: calc(var(--pad) + var(--hue) / 360 * (100% - 2 * var(--pad) - var(--thumb)));
+  display: flex; align-items: center; justify-content: space-between; padding-inline: var(--space-3);
+  border-radius: var(--pill); background: var(--bg); box-shadow: var(--shadow-m);
+  font: var(--type-number); font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.thumb .icon { transition: transform var(--transition); }
+.rail input:active ~ .thumb .icon:first-child { transform: translateX(-0.25rem); }
+.rail input:active ~ .thumb .icon:last-child { transform: translateX(0.25rem); }
+
+/* ---------- How it works ---------- */
+dialog {
+  margin: auto; width: min(46rem, 100% - 2rem); padding: var(--space-6);
+  border: 2px solid var(--text); border-radius: var(--radius);
+  background: var(--bg); color: var(--text); box-shadow: var(--shadow-m);
+}
+dialog::backdrop { background: oklch(15% 0.04 var(--hue, 330) / 0.6); }
+dialog[open] { display: grid; gap: var(--space-5); }
+dialog h2 { font: var(--type-h2); }
+.explain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-6); padding-block: var(--space-2); }
+.explain ul { flex: 1 1 18rem; display: grid; gap: var(--space-4); list-style: none; }
+.explain li { display: flex; gap: var(--space-3); }
+
+.wheel { position: relative; flex: none; width: 13rem; aspect-ratio: 1; display: grid; place-content: center; justify-items: center; gap: var(--space-1); color: var(--text-muted); }
+.wheel strong { font: var(--type-number); color: var(--text); }
+.wheel::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(
+    oklch(72% 0.13 0), oklch(72% 0.13 30), oklch(72% 0.13 60), oklch(72% 0.13 90), oklch(72% 0.13 120),
+    oklch(72% 0.13 150), oklch(72% 0.13 180), oklch(72% 0.13 210), oklch(72% 0.13 240), oklch(72% 0.13 270),
+    oklch(72% 0.13 300), oklch(72% 0.13 330), oklch(72% 0.13 360));
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.25rem), #000 calc(100% - 1.2rem));
+  mask: radial-gradient(closest-side, transparent calc(100% - 1.25rem), #000 calc(100% - 1.2rem));
+}
+.hand { position: absolute; inset: 0; rotate: calc((var(--hue) + var(--shift)) * 1deg); }
+.hand::before, .mark { border-radius: 50%; background: var(--dot); border: 2px solid var(--bg); outline: 2px solid var(--text); }
+.hand::before { content: ""; position: absolute; top: -0.375rem; left: calc(50% - 1rem); width: 2rem; height: 2rem; }
+.mark { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.125rem; }
+.both { --dot: linear-gradient(to right, var(--text) 50%, var(--bg) 50%); --shift: 0; }
+.plus { --dot: var(--accent); --shift: 60; }
+.minus { --dot: var(--extra); --shift: -60; }
+
+.notes { display: grid; gap: var(--space-4); max-width: 38rem; }
+.notes code { font: var(--type-code); overflow-wrap: anywhere; }
+.dialog-end { display: flex; justify-content: flex-end; }
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .button:hover { transform: translateY(-0.125rem); }
+  .button:active { transform: scale(0.97); }
+  .button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: var(--shadow-m); }
+  .button-secondary:hover { background: var(--accent); color: var(--bg); }
+  .version:not(:has(:checked)):hover { background: var(--bg); }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 64rem) {
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: var(--space-6); }
+}
+@media (max-width: 30rem) {
+  :root { --type-lead: 400 1.125rem/1.6 var(--sans); --type-number: 800 1.375rem/1 var(--sans); --type-code: 400 0.8125rem/1.6 var(--mono); }
+  .top { padding-top: var(--space-4); }
+  .stage { padding-block: var(--space-5); }
+  .intro { gap: var(--space-5); }
+  .actions { gap: var(--space-3); }
+  .actions .button { flex: 1 1 auto; padding: 0.875rem var(--space-4); }
+  .actions .icon { display: none; }
+  .code-top { padding-left: var(--space-4); }
+  .code code > span { padding-inline: var(--space-4); }
+  .hue-bar { --thumb: 6.5rem; --thumb-height: 3.25rem; --pad: 0.375rem; gap: var(--space-2); padding-block: var(--space-2) var(--space-4); }
+  dialog { padding: var(--space-5); }
+  .wheel { width: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<main id="page">
+
+  <header class="top">
+    <fieldset class="versions">
+      <legend class="visually-hidden">Version of the page</legend>
+      <label class="version">
+        <input type="radio" name="version" id="light-version" autocomplete="off" checked>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        Light
+      </label>
+      <label class="version">
+        <input type="radio" name="version" id="dark-version" autocomplete="off">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+        Dark
+      </label>
+    </fieldset>
+  </header>
+
+  <div class="stage">
+    <section class="intro">
+      <h1><span class="stack">You<br> need</span> <span class="four">4</span> <span class="word">colors<span class="dots" aria-hidden="true"><i class="is-text"></i><i class="is-bg"></i><i class="is-accent"></i><i class="is-extra"></i></span></span></h1>
+      <p class="lead">Two for <b>text and background</b>. One <b class="accent-text">accent color</b> to highlight important things like the number 4 and the buttons. And <b class="extra-text">one more color</b> to add a bit of personality, like the slider.</p>
+      <div class="actions">
+        <button class="button button-primary" type="button" id="how-open">How it works</button>
+        <form id="pen" action="https://codepen.io/pen/define" method="post" target="_blank">
+          <input type="hidden" name="data">
+          <button class="button button-secondary" title="Opens CodePen in a new tab">
+            See the code online
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="code" id="p2">
+      <div class="code-top">
+        <h2>Your 4 colors in CSS</h2>
+        <button class="button button-secondary button-small copy" type="button" id="copy">
+          <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></svg>
+          <svg class="icon icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 5 5L19 7"/></svg>
+          <span aria-live="polite">Copy CSS</span>
+        </button>
+      </div>
+<pre><code><span class="light-set"><em>/* Light version */</em>
+:root {
+  <b>--text</b>: <i class="chip is-text"></i>oklch(21% 0.05 <span data-shift="0">330</span>);
+  <b>--bg</b>: <i class="chip is-bg"></i>oklch(92% 0.04 <span data-shift="0">330</span>);
+  <b class="accent-text">--accent</b>: <i class="chip is-accent"></i>oklch(46% 0.17 <span data-shift="60">30</span>);
+  <b class="extra-text">--extra</b>: <i class="chip is-extra"></i>oklch(46% 0.17 <span data-shift="-60">270</span>);
+}</span><span class="dark-set"><em>/* Dark version */</em>
+@media (prefers-color-scheme: dark) {
+  :root {
+    <b>--text</b>: <i class="chip is-text"></i>oklch(92% 0.04 <span data-shift="0">330</span>);
+    <b>--bg</b>: <i class="chip is-bg"></i>oklch(21% 0.05 <span data-shift="0">330</span>);
+    <b class="accent-text">--accent</b>: <i class="chip is-accent"></i>oklch(80% 0.13 <span data-shift="60">30</span>);
+    <b class="extra-text">--extra</b>: <i class="chip is-extra"></i>oklch(80% 0.13 <span data-shift="-60">270</span>);
+  }
+}</span></code></pre>
+    </section>
+  </div>
+
+  <section class="hue-bar" id="p1">
+    <div class="hue-top">
+      <label for="hue">Pick a hue for the whole page</label>
+      <span>0 to 360</span>
+    </div>
+    <div class="rail">
+      <div class="ticks"></div>
+      <input type="range" id="hue" min="0" max="360" value="330" autocomplete="off">
+      <div class="thumb" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+        <span data-shift="0">330</span>
+        <svg class="icon" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="how" aria-labelledby="how-title">
+    <h2 id="how-title">One hue makes all four</h2>
+    <div class="explain">
+      <div class="wheel">
+        <strong data-shift="0">330</strong>
+        <span>your hue</span>
+        <div class="hand both"></div>
+        <div class="hand plus"></div>
+        <div class="hand minus"></div>
+      </div>
+      <ul>
+        <li><i class="mark both"></i><p><b>Text and background</b> use your hue, <span data-shift="0">330</span>. One is very dark, the other is very light.</p></li>
+        <li><i class="mark plus"></i><p><b>The accent color</b> is 60 steps further on the wheel, at <span data-shift="60">30</span>.</p></li>
+        <li><i class="mark minus"></i><p><b>The extra color</b> is 60 steps back, at <span data-shift="-60">270</span>.</p></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <p><b>Dark version:</b> text and background swap places. The other two get lighter. All four stay easy to read at every hue, with a contrast of at least 4.5 to 1.</p>
+      <p><b>Need a softer text or a thin line?</b> You do not need a fifth color. Mix two of the four: <code>color-mix(in oklch, var(--text) 75%, var(--bg))</code></p>
+    </div>
+    <div class="dialog-end"><button class="button button-primary button-small" type="button" id="how-close">Close</button></div>
+  </dialog>
+
+</main>
+<script>
+const page = document.querySelector("#page").outerHTML; // for CodePen, before anything changes
+const slider = document.querySelector("#hue");
+const copyButton = document.querySelector("#copy");
+const copyLabel = copyButton.querySelector("span");
+const how = document.querySelector("#how");
+const pen = document.querySelector("#pen");
+let copyTimer;
+
+function showHue() {
+  const hue = Number(slider.value);
+  document.documentElement.style.setProperty("--hue", hue);
+  document.querySelectorAll("[data-shift]").forEach((element) => {
+    const value = hue + Number(element.dataset.shift);
+    element.textContent = value > 360 ? value - 360 : value < 0 ? value + 360 : value;
+  });
+}
+
+function resetCopy() {
+  clearTimeout(copyTimer);
+  copyButton.classList.remove("is-done");
+  copyLabel.textContent = "Copy CSS";
+}
+
+slider.addEventListener("input", () => {
+  showHue();
+  resetCopy(); // the copied code is old now
+});
+
+copyButton.addEventListener("click", async () => {
+  const code = document.querySelector("#p2 code");
+  const css = [...code.children].map((part) => part.textContent.trim()).join("\n\n");
+  resetCopy();
+  try {
+    await navigator.clipboard.writeText(css + "\n");
+    copyButton.classList.add("is-done");
+    copyLabel.textContent = "Copied";
+  } catch {
+    // the browser said no: select the code, so people can copy it themselves
+    getSelection().selectAllChildren(code);
+    copyLabel.textContent = "Selected, copy it now";
+  }
+  copyTimer = setTimeout(resetCopy, 3000);
+});
+
+document.querySelector("#how-open").addEventListener("click", () => how.showModal());
+document.querySelector("#how-close").addEventListener("click", () => how.close());
+how.addEventListener("click", (event) => {
+  if (event.target !== how) return;
+  const box = how.getBoundingClientRect();
+  const inside = event.clientX > box.left && event.clientX < box.right && event.clientY > box.top && event.clientY < box.bottom;
+  if (!inside) how.close(); // a click beside the box
+});
+
+// Sends this page with the current hue to a new pen
+pen.addEventListener("submit", () => {
+  pen.elements.data.value = JSON.stringify({
+    title: "You need 4 colors",
+    html: page.replace('value="330"', `value="${slider.value}"`),
+    css: document.querySelector("style").textContent,
+    js: document.querySelector("script").textContent,
+    css_external: document.querySelector("#fonts").href,
+  });
+});
+
+showHue();
+</script>
+</body>
+</html>

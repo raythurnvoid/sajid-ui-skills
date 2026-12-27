@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send tax documents · Linden &amp; Co.</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-dark: hsl(155 17% 94%);
+      --bg: hsl(155 25% 97%);
+      --bg-light: hsl(0 0% 100%);
+      --text: hsl(166 31% 12%);
+      --muted: hsl(164 10% 35%);
+      --line: hsl(155 14% 87%);
+      --edge: hsl(161 20% 62%);
+      --accent: hsl(165 64% 25%);
+      --hover: hsl(165 64% 19%);
+      --tint: hsl(165 44% 91%);
+      --danger: hsl(9 73% 37%);
+      --track: hsl(161 14% 88%);
+      --shadow-s: inset 0 1px 2px hsl(0 0% 100% / .22), 0 1px 2px hsl(165 35% 12% / .14), 0 2px 4px hsl(165 35% 12% / .06);
+      --shadow-m: inset 0 1px 2px hsl(0 0% 100% / .5), 0 2px 4px hsl(165 35% 12% / .07), 0 8px 24px hsl(165 35% 12% / .06);
+      --inset: inset 0 1px 2px hsl(165 35% 12% / .16), inset 0 -1px 2px hsl(0 0% 100% / .4);
+      --font: "DM Sans", "Segoe UI", sans-serif;
+      --title: 700 1.5rem/1.3 var(--font);
+      --heading: 700 1.125rem/1.4 var(--font);
+      --body: 400 1rem/1.4 var(--font);
+      --button: 600 1rem/1.4 var(--font);
+      --small: 400 .875rem/1.4 var(--font);
+      --xs: .25rem;
+      --s: .5rem;
+      --sm: .75rem;
+      --m: 1rem;
+      --ml: 1.25rem;
+      --l: 1.5rem;
+      --xl: 2rem;
+      --radius: 1.25rem;
+      --pad: var(--xl);
+      --stroke: 1px;
+      --transition: all .3s ease-in-out;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font: var(--body);
+      padding: clamp(var(--l), 6vh, 4rem) var(--m);
+    }
+    main { max-width: 46rem; margin-inline: auto; }
+    h1 { font: var(--title); letter-spacing: -.035em; }
+    h2 { font: var(--heading); letter-spacing: -.02em; }
+    p { color: var(--muted); }
+    button, input { font: inherit; }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s);
+      min-height: 2.75rem;
+      border: none;
+      border-radius: var(--s);
+      background: transparent;
+      color: var(--accent);
+      font: var(--button);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    button:disabled { cursor: default; }
+    button:focus-visible { outline: .1875rem solid var(--accent); outline-offset: var(--xs); }
+    button:enabled:active { transform: translateY(.0625rem); }
+    .icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: var(--m); }
+    .inline { display: inline-flex; align-items: center; gap: var(--s); }
+    .small { color: var(--muted); font: var(--small); }
+    .action { padding: var(--sm) var(--l); background: var(--accent); color: var(--bg-light); box-shadow: var(--shadow-s); }
+    .action:disabled { background: var(--track); color: var(--muted); box-shadow: none; }
+    .masthead { margin-bottom: var(--ml); }
+    .brand { letter-spacing: -.04em; font: bold 1.5rem/1.3 Georgia, serif; }
+    .brand svg { width: 2.25rem; height: 2.25rem; color: var(--accent); }
+    .office { border-left: var(--stroke) solid var(--edge); margin-left: var(--s); padding-left: var(--m); letter-spacing: normal; }
+    .portal { font-weight: 500; }
+    .panel {
+      background: var(--bg-light);
+      padding: var(--pad);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-m);
+    }
+    .intro p, .receipt p { margin-top: var(--s); }
+    .drop {
+      margin-top: var(--l);
+      padding: var(--l) var(--m);
+      background: var(--bg);
+      border: .125rem dashed var(--edge);
+      border-radius: max(var(--sm), calc(var(--radius) - var(--pad)));
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      grid-template-areas: "art" "label" "pick" "rules";
+      gap: var(--sm);
+      transition: var(--transition);
+    }
+    .drop.dragging { border-color: var(--accent); background: var(--tint); }
+    .drop.dragging > * { pointer-events: none; }
+    .art { grid-area: art; width: min(12rem, 100%); height: auto; transition: var(--transition); }
+    .dragging .art { transform: translateY(-.25rem); }
+    .drop h2 { grid-area: label; }
+    #choose { grid-area: pick; }
+    .rules { grid-area: rules; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--xs) var(--s); }
+    .rules span + span::before { content: "·"; margin-right: var(--s); }
+    .compact {
+      grid-template-areas: "art label pick" "art rules pick";
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--xs) var(--m);
+      justify-items: start;
+      padding: var(--sm) var(--m);
+    }
+    .compact .art { width: 6rem; }
+    .compact h2 { font: var(--button); align-self: end; }
+    .compact .rules { justify-content: start; align-self: start; }
+    .compact #choose, .retry {
+      background: var(--bg-light);
+      color: var(--accent);
+      border: var(--stroke) solid var(--edge);
+      padding: var(--s) var(--m);
+    }
+    .warning { color: var(--danger); display: flex; align-items: flex-start; gap: var(--s); font: var(--small); }
+    .notice { margin-top: var(--m); }
+    .files { margin-top: var(--l); }
+    .files h2 { font: var(--button); }
+    .files ul { margin-top: var(--s); list-style: none; }
+    .file {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr) 4.5rem 8.5rem 5.75rem;
+      grid-template-areas: "kind name size state remove" ". issue issue issue issue";
+      align-items: center;
+      column-gap: var(--m);
+      padding-block: var(--s);
+      min-height: 3.75rem;
+      border-top: var(--stroke) solid var(--line);
+    }
+    .kind { grid-area: kind; width: 2rem; height: 2.5rem; color: var(--accent); }
+    .name {
+      grid-area: name;
+      min-width: 0;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    .size { grid-area: size; text-align: right; font-variant-numeric: tabular-nums; }
+    .state { grid-area: state; justify-self: center; min-width: 0; max-width: 100%; }
+    .ready, .retry { font: var(--small); font-weight: 600; color: var(--accent); }
+    .ready .icon, .retry .icon, .remove .icon { width: 1.125rem; height: 1.125rem; }
+    .retry { min-height: 2.5rem; padding: var(--xs) var(--sm); }
+    .upload { color: var(--accent); font-variant-numeric: tabular-nums; }
+    progress {
+      display: block;
+      appearance: none;
+      accent-color: var(--accent);
+      width: 100%;
+      height: .5rem;
+      margin-top: var(--xs);
+      background: var(--track);
+      box-shadow: var(--inset);
+      border: none;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    progress::-webkit-progress-bar { background: transparent; }
+    progress::-webkit-progress-value { background: var(--accent); border-radius: inherit; box-shadow: var(--shadow-s); transition: width .12s linear; }
+    progress::-moz-progress-bar { background: var(--accent); border-radius: inherit; box-shadow: var(--shadow-s); }
+    .remove { grid-area: remove; font: var(--small); font-weight: 500; color: var(--muted); }
+    .problem { grid-area: issue; margin: var(--xs) 0 var(--s); }
+    .actions { margin-top: var(--l); }
+    .files:not([hidden]) + .actions { border-top: var(--stroke) solid var(--line); margin-top: 0; padding-top: var(--ml); }
+    .hint { max-width: 25rem; }
+    #send { min-width: 12rem; }
+    #send.busy { background: var(--accent); color: var(--bg-light); }
+    .busy .icon { display: none; }
+    .busy::before {
+      content: "";
+      width: 1.125rem;
+      height: 1.125rem;
+      border-radius: 50%;
+      border: .125rem solid currentColor;
+      border-left-color: transparent;
+      opacity: 0;
+      animation: spin .75s linear .5s infinite;
+    }
+    @keyframes spin { from { opacity: 1; transform: rotate(0); } to { opacity: 1; transform: rotate(360deg); } }
+    .receipt { display: flex; gap: var(--m); align-items: flex-start; }
+    .seal {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .seal .icon { width: 2rem; height: 2rem; }
+    .seal path { stroke-dasharray: 1; animation: check .6s ease-out; }
+    @keyframes check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .sent .file { grid-template-columns: 2rem minmax(0, 1fr) 4.5rem 7rem; grid-template-areas: "kind name size state"; }
+    .sent .state { justify-self: end; }
+    .demo { margin-top: var(--l); display: flex; align-items: center; justify-content: center; gap: var(--m); }
+    .demo-label { font-weight: 600; }
+    .examples { display: flex; align-items: center; flex-wrap: wrap; gap: var(--xs); }
+    .examples button { font: var(--small); font-weight: 500; color: var(--muted); min-height: 2.25rem; padding: var(--s) var(--sm); }
+    .examples [aria-pressed="true"] { color: var(--text); background: var(--bg-light); box-shadow: var(--shadow-s); font-weight: 700; }
+    .disclaimer { margin: var(--sm) auto 0; width: fit-content; }
+    @media (hover: hover) {
+      .action:enabled:hover { background: var(--hover); box-shadow: var(--shadow-m); }
+      .compact #choose:hover, .retry:hover { background: var(--tint); box-shadow: var(--shadow-s); }
+      .remove:hover { color: var(--danger); text-decoration: underline; text-underline-offset: var(--xs); }
+      .examples button[aria-pressed="false"]:hover { background: var(--bg); color: var(--text); }
+    }
+    @media (max-width: 43rem) {
+      :root { --pad: var(--ml); }
+      .compact .art { display: none; }
+      .compact { grid-template-areas: "label pick" "rules pick"; grid-template-columns: minmax(0, 1fr) auto; }
+      .file { grid-template-columns: 2rem minmax(0, 1fr) 4.5rem 7rem 2.75rem; column-gap: var(--s); }
+      .remove { width: 2.75rem; }
+      .remove span { display: none; }
+      .examples button { padding: var(--s); min-height: 2.75rem; }
+    }
+    @media (max-width: 34rem) {
+      body { padding-block: var(--l); }
+      .brand { font-size: 1.25rem; }
+      .brand svg { width: 2rem; height: 2rem; }
+      .office, .compact h2 { display: none; }
+      .masthead { margin-bottom: var(--m); }
+      .drop { padding-inline: var(--sm); margin-top: var(--ml); }
+      .art { width: 10rem; }
+      .rules { display: grid; grid-template-columns: auto auto; justify-items: center; }
+      .rules span:first-child { grid-column: 1 / -1; }
+      .rules span:nth-child(2)::before { content: none; }
+      .compact { grid-template-areas: "pick" "rules"; grid-template-columns: 100%; justify-items: center; row-gap: var(--s); }
+      .compact .rules { justify-content: center; }
+      #choose, #send { width: 100%; min-width: 0; }
+      .file, .sent .file {
+        grid-template-areas: "kind name name remove" "kind size state remove" ". issue issue issue";
+        grid-template-columns: 1.75rem minmax(0, 1fr) 7rem 2.75rem;
+        row-gap: var(--xs);
+        padding-block: var(--sm);
+      }
+      .sent .file { grid-template-areas: "kind name name" "kind size state"; grid-template-columns: 1.75rem minmax(0, 1fr) auto; }
+      .kind { align-self: start; width: 1.75rem; height: 2.25rem; }
+      .size { text-align: left; }
+      .state { justify-self: start; }
+      .retry { min-height: 2.75rem; padding-inline: var(--s); }
+      .problem { grid-column: 1 / -1; margin-bottom: 0; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .hint { align-items: flex-start; }
+      .receipt { flex-direction: column; }
+      .demo { flex-direction: column; gap: var(--s); }
+      .examples { justify-content: center; }
+      .examples button { padding-inline: var(--sm); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none; }
+      .busy::before { display: none; }
+      .seal path { animation: none; }
+      progress::-webkit-progress-value { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+    <symbol id="warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></symbol>
+    <symbol id="review" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
+  </svg>
+
+  <main>
+    <header class="masthead row">
+      <div class="brand inline">
+        <svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+          <path d="M17 20C9 16 9 8 18 2c5 7 5 13-1 18Z"/>
+          <path d="M15 27C5 27 2 20 2 12c9 1 15 6 13 15Z" opacity=".72"/>
+          <path d="M19 30c-2-10 5-18 15-19 0 11-5 18-15 19Z"/>
+          <path d="M17 33q1-7-5-12m5 11q1-6 10-13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Linden &amp; Co.<span class="office small">Accountants</span>
+      </div>
+      <span class="portal small inline">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9" r="3"/><path d="M5.5 19c2.5-6 10.5-6 13 0"/></svg>
+        Client portal
+      </span>
+    </header>
+
+    <section class="panel" id="panel" aria-label="Tax documents">
+      <div class="intro" id="intro">
+        <h1>Send tax documents</h1>
+        <p>Add receipts, bank statements or last year’s tax letter.</p>
+      </div>
+      <div class="receipt" id="receipt" hidden>
+        <div class="seal" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path pathLength="1" d="m4 12 5 5L20 6"/></svg>
+        </div>
+        <div>
+          <h1 tabindex="-1" id="confirmation">We received your files</h1>
+          <p>We’ll reply within 3 working days.</p>
+          <p class="small" id="receivedAt"></p>
+        </div>
+      </div>
+
+      <input id="picker" hidden type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+      <div class="drop" id="drop">
+        <svg class="art" viewBox="0 0 192 124" aria-hidden="true">
+          <defs>
+            <linearGradient id="cover" x2="0" y2="1">
+              <stop stop-color="hsl(160 40% 61%)"/>
+              <stop offset="1" stop-color="hsl(166 48% 39%)"/>
+            </linearGradient>
+            <linearGradient id="paper" x2="0" y2="1">
+              <stop stop-color="white"/>
+              <stop offset="1" stop-color="hsl(155 25% 90%)"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="97" cy="111" rx="72" ry="5" fill="#184c3c" opacity=".08"/>
+          <g stroke="#6b9b8b" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="m22 48-7-1m14-10-5-5m13-3-2-7M159 32l5-6m1 16 8-2"/>
+            <path d="M24 78v10m-5-5h10M146 12v8m-4-4h8"/>
+          </g>
+          <path d="M37 45q0-7 7-7h29l8 9h60q7 0 7 7v48q0 7-7 7H48q-7 0-7-7Z" fill="#236852" stroke="#1b5b4a"/>
+          <g transform="rotate(-12 86 55)">
+            <rect x="57" y="13" width="62" height="80" rx="4" fill="url(#paper)" stroke="#94b7a9"/>
+            <path d="M67 25h23m-23 8h39m-39 8h29" stroke="#a3c6b8" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(9 115 56)">
+            <path d="M85 17q0-4 4-4h40l15 15v55H85Z" fill="url(#paper)" stroke="#93b3a8"/>
+            <path d="M129 13v11q0 4 4 4h11" fill="#d9eae4" stroke="#93b3a8"/>
+            <path d="M94 26h19" stroke="#428772" stroke-width="4" stroke-linecap="round"/>
+            <path d="M94 37h39m-39 8h25m7 0h7M94 53h18m14 0h7" stroke="#b1cdc4" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path d="M35 64q-1-7 6-7h37q5 0 8 4l4 4h58q7 0 6 7l-6 32q-1 6-8 6H49q-7 0-8-6Z" fill="url(#cover)" stroke="#347e68" stroke-width="1.5"/>
+          <path d="M37 62q0-3 5-3h35q5 0 7 3l5 5h59" stroke="#bce6cf" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="52" y="73" width="22" height="5" rx="2.5" fill="#e1f4dd"/>
+          <circle cx="145" cy="93" r="23" fill="#163a31" opacity=".12"/>
+          <circle cx="145" cy="90" r="22" fill="white" stroke="#b2cfc0" stroke-width="1.5"/>
+          <path d="M145 101V80m-8 8 8-8 8 8" stroke="var(--accent)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 id="dropLabel">Drop your files here</h2>
+        <button class="action" id="choose" aria-describedby="rules">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Choose files
+        </button>
+        <p class="rules small" id="rules"><span>PDF, JPG or PNG</span><span>10 MB per file</span><span>Up to 8 files</span></p>
+      </div>
+      <div class="notice warning" role="alert" id="notice" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#warn"/></svg><span></span>
+      </div>
+      <section class="files" id="files" hidden aria-labelledby="fileHeading">
+        <div class="row">
+          <h2 id="fileHeading">Your files</h2>
+          <span class="small" id="summary" role="status"></span>
+        </div>
+        <ul id="list"></ul>
+      </section>
+      <div class="actions row" id="actions">
+        <p class="hint small inline" role="status">
+          <svg class="icon" aria-hidden="true"><use id="hintIcon" href="#review"/></svg>
+          <span id="hint">You can review your files before sending.</span>
+        </p>
+        <button id="send" class="action" disabled>
+          <span>Send to office</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="demo" role="group" aria-labelledby="demoLabel">
+      <span class="demo-label small" id="demoLabel">Demo</span>
+      <div class="examples" id="examples">
+        <button data-example="empty" aria-pressed="true">Empty</button>
+        <button data-example="uploading" aria-pressed="false">Uploading</button>
+        <button data-example="failed" aria-pressed="false">One failed</button>
+        <button data-example="ready" aria-pressed="false">All ready</button>
+        <button data-example="sent" aria-pressed="false">Sent</button>
+      </div>
+    </div>
+    <p class="disclaimer small">In this demo, files stay on your device.</p>
+  </main>
+
+  <template id="fileRow">
+    <li class="file">
+      <svg class="kind" viewBox="0 0 32 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        <path d="M2 5q0-3 3-3h13l12 12v21q0 3-3 3H5q-3 0-3-3Z" fill="var(--bg)"/>
+        <path d="M18 2v9q0 3 3 3h9" fill="var(--tint)"/>
+        <path d="M9 21h14M9 26h14M9 31h8"/>
+      </svg>
+      <bdi class="name"></bdi>
+      <span class="size small"></span>
+      <div class="state">
+        <span class="ready inline" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Ready</span>
+        </span>
+        <div class="upload small" hidden>
+          Uploading <span></span>
+          <progress max="100" value="0"></progress>
+        </div>
+        <button class="retry" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.5 7"/></svg>
+          <span>Try again</span>
+        </button>
+      </div>
+      <button class="remove">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3m-10 0 1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></svg>
+        <span>Remove</span>
+      </button>
+      <div class="problem warning" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#warn"/></svg><span></span>
+      </div>
+    </li>
+  </template>
+
+  <script>
+    const byId = id => document.getElementById(id);
+    const picker = byId('picker');
+    const drop = byId('drop');
+    const choose = byId('choose');
+    const send = byId('send');
+    const list = byId('list');
+    const examples = byId('examples');
+    const maxFiles = 8;
+    const maxBytes = 10_000_000;
+    const problems = {
+      type: 'This file type isn’t supported. Choose a PDF, JPG or PNG.',
+      size: 'This file is over 10 MB. Choose a smaller file.',
+      connection: 'The connection broke during upload. Check your internet and try again.'
+    };
+    const files = [];
+    let replacing = null;
+    let sending = false;
+    let sent = false;
+    let sendTimer;
+
+    function notice(message) {
+      byId('notice').querySelector('span').textContent = message;
+      byId('notice').hidden = !message;
+    }
+
+    function update() {
+      const total = files.length;
+      const failed = files.filter(item => item.error).length;
+      const ready = files.filter(item => item.percent === 100).length;
+      const allReady = total > 0 && total === ready;
+      const full = total === maxFiles;
+      byId('panel').classList.toggle('sent', sent);
+      byId('intro').hidden = sent;
+      byId('receipt').hidden = !sent;
+      byId('actions').hidden = sent;
+      byId('files').hidden = !total;
+      byId('fileHeading').textContent = sent ? 'Files received' : 'Your files';
+      byId('summary').textContent = sent ? total + (total === 1 ? ' file' : ' files') : ready + ' of ' + total + ' ready';
+      drop.hidden = sent;
+      drop.classList.toggle('compact', total > 0);
+      byId('dropLabel').textContent = full ? 'You’ve added 8 files' : total ? 'Drop more files here' : 'Drop your files here';
+      choose.disabled = full || sending;
+      list.inert = sending;
+      send.disabled = !allReady || sending || sent;
+      send.classList.toggle('busy', sending);
+      send.querySelector('span').textContent = sending ? 'Sending…' : 'Send to office';
+
+      let hint = 'You can review your files before sending.';
+      let icon = 'review';
+      if (failed) {
+        hint = 'Fix or remove the failed ' + (failed === 1 ? 'file' : 'files') + ' before sending.';
+        icon = 'warn';
+      } else if (total && !allReady) {
+        hint = 'Wait for the uploads to finish before sending.';
+        icon = 'clock';
+      } else if (allReady) {
+        hint = sending ? 'Sending your files to the office…' : 'We’ll reply within 3 working days.';
+        icon = 'clock';
+      }
+      byId('hint').textContent = hint;
+      byId('hintIcon').setAttribute('href', '#' + icon);
+
+      const state = sent ? 'sent' : !total ? 'empty' : failed ? 'failed' : allReady ? 'ready' : 'uploading';
+      for (const button of examples.children) {
+        button.setAttribute('aria-pressed', button.dataset.example === state && failed <= 1);
+      }
+    }
+
+    function showProgress(item) {
+      item.row.querySelector('progress').value = item.percent;
+      item.row.querySelector('.upload span').textContent = item.percent + '%';
+    }
+
+    function showRow(item) {
+      const { row, error, file, percent } = item;
+      const retry = row.querySelector('.retry');
+      const action = error === 'connection' ? 'Try again' : 'Replace';
+      row.querySelector('.ready').hidden = percent !== 100;
+      row.querySelector('.ready span').textContent = sent ? 'Received' : 'Ready';
+      row.querySelector('.remove').hidden = sent;
+      row.querySelector('.upload').hidden = !!error || percent === 100;
+      row.querySelector('.problem').hidden = !error;
+      row.querySelector('.problem span').textContent = problems[error] || '';
+      retry.hidden = !error;
+      retry.querySelector('span').textContent = action;
+      retry.setAttribute('aria-label', action + ' — ' + file.name);
+      showProgress(item);
+    }
+
+    function upload(item) {
+      item.error = '';
+      showRow(item);
+      const start = item.percent;
+      const duration = 3500 + item.file.size / 1500;
+      const started = performance.now();
+      item.timer = setInterval(() => {
+        item.percent = Math.min(100, start + Math.floor(100 * (performance.now() - started) / duration));
+        showProgress(item);
+        if (item.percent === 100) {
+          clearInterval(item.timer);
+          showRow(item);
+          update();
+        }
+      }, 120);
+    }
+
+    function pick(item = null) {
+      replacing = item;
+      picker.value = '';
+      picker.multiple = !item;
+      picker.click();
+    }
+
+    function setFile(item, file, percent = 0, error = '') {
+      clearInterval(item.timer);
+      const { row } = item;
+      item.file = file;
+      item.percent = percent;
+      const extension = file.name.split('.').pop().toLowerCase();
+      const types = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+      if (!file.name.includes('.') || !Object.hasOwn(types, extension) || (file.type && file.type !== types[extension])) {
+        error = 'type';
+      } else if (file.size > maxBytes) {
+        error = 'size';
+      }
+      item.error = error;
+      const name = row.querySelector('.name');
+      name.textContent = file.name;
+      name.title = file.name;
+      row.querySelector('.size').textContent = file.size < 1_000_000
+        ? Math.ceil(file.size / 1000) + ' KB' : (file.size / 1_000_000).toFixed(1) + ' MB';
+      row.querySelector('.remove').setAttribute('aria-label', 'Remove ' + file.name);
+      row.querySelector('progress').setAttribute('aria-label', 'Uploading ' + file.name);
+      if (error || percent === 100) showRow(item);
+      else upload(item);
+    }
+
+    function add(file, percent, error) {
+      const row = byId('fileRow').content.firstElementChild.cloneNode(true);
+      const item = { row };
+      files.push(item);
+      list.append(row);
+      row.querySelector('.remove').onclick = () => {
+        clearInterval(item.timer);
+        const index = files.indexOf(item);
+        files.splice(index, 1);
+        row.remove();
+        notice('');
+        update();
+        const next = files[index] || files[index - 1];
+        (next ? next.row.querySelector('.remove') : choose).focus();
+      };
+      row.querySelector('.retry').onclick = () => {
+        if (item.error !== 'connection') return pick(item);
+        notice('');
+        item.percent = 0;
+        upload(item);
+        update();
+        row.querySelector('.remove').focus();
+      };
+      setFile(item, file, percent, error);
+    }
+
+    function addFiles(batch) {
+      if (sending || sent || !batch.length) return;
+      const room = maxFiles - files.length;
+      if (batch.length > room) {
+        notice(room ? 'You can send up to 8 files. Choose up to ' + room + ' at a time now.'
+          : 'You’ve added 8 files. Remove one to make room for another.');
+        return;
+      }
+      notice('');
+      for (const file of batch) add(file);
+      update();
+    }
+
+    choose.onclick = () => pick();
+    picker.onchange = () => {
+      if (!picker.files.length || sending || sent) return;
+      if (replacing) {
+        notice('');
+        setFile(replacing, picker.files[0]);
+        update();
+        replacing.row.querySelector('.remove').focus();
+      } else {
+        addFiles(picker.files);
+      }
+      replacing = null;
+    };
+
+    window.addEventListener('dragover', event => event.preventDefault());
+    window.addEventListener('drop', event => event.preventDefault());
+    drop.ondragover = event => {
+      event.preventDefault();
+      if (!sending && !sent) drop.classList.add('dragging');
+    };
+    drop.ondragleave = event => {
+      if (!drop.contains(event.relatedTarget)) drop.classList.remove('dragging');
+    };
+    drop.ondrop = event => {
+      event.preventDefault();
+      drop.classList.remove('dragging');
+      addFiles(event.dataTransfer.files);
+    };
+
+    window.addEventListener('offline', () => {
+      if (sent) return;
+      if (sending) {
+        clearTimeout(sendTimer);
+        sending = false;
+        notice('The connection broke before we received your files. Reconnect and select Send to office again.');
+      }
+      for (const item of files) {
+        if (item.percent === 100 || item.error) continue;
+        clearInterval(item.timer);
+        item.error = 'connection';
+        showRow(item);
+      }
+      update();
+    });
+
+    function confirmReceipt() {
+      sending = false;
+      sent = true;
+      const date = new Date().toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' });
+      byId('receivedAt').textContent = 'Received by Linden & Co. on ' + date;
+      byId('confirmation').textContent = files.length === 1 ? 'We received your file' : 'We received your files';
+      for (const item of files) showRow(item);
+      update();
+      byId('confirmation').focus();
+    }
+
+    send.onclick = () => {
+      if (send.disabled) return;
+      notice('');
+      sending = true;
+      update();
+      sendTimer = setTimeout(confirmReceipt, 1200);
+    };
+
+    examples.onclick = event => {
+      const state = event.target.dataset.example;
+      if (!state) return;
+      clearTimeout(sendTimer);
+      for (const item of files) clearInterval(item.timer);
+      files.length = 0;
+      list.replaceChildren();
+      sent = sending = false;
+      notice('');
+      if (state !== 'empty') {
+        add({ name: 'Travel receipt.jpg', size: 624000 }, 100);
+        add({ name: 'Bank statement.pdf', size: 4800000 },
+          state === 'uploading' || state === 'failed' ? 42 : 100, state === 'failed' ? 'connection' : '');
+        add({ name: 'Tax letter.pdf', size: 2300000 }, state === 'uploading' ? 12 : 100);
+      }
+      if (state === 'sent') confirmReceipt();
+      else update();
+    };
+  </script>
+</body>
+</html>

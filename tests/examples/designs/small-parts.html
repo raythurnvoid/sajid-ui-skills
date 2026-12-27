@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace gallery</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(222 31% 7%);
+      --bg: hsl(222 28% 13%);
+      --bg-light: hsl(222 28% 19%);
+      --border: hsl(222 22% 30%);
+      --text: hsl(218 35% 95%);
+      --text-muted: hsl(218 24% 73%);
+      --blue: hsl(213 100% 74%);
+      --track: hsl(216 63% 63%);
+      --yellow: hsl(44 100% 65%);
+      --yellow-light: hsl(44 100% 76%);
+      --glow: hsl(44 100% 65% / .36);
+      --shadow-s: inset 0 1px 2px hsl(216 100% 95% / .15),
+                  0 1px 2px hsl(222 80% 2% / .3), 0 2px 4px hsl(222 80% 2% / .14);
+      --shadow-m: inset 0 1px 2px hsl(216 100% 95% / .28),
+                  0 2px 4px hsl(222 80% 2% / .3), 0 4px 8px hsl(222 80% 2% / .14);
+      --font: "DM Sans", "Segoe UI", sans-serif;
+      --title: 700 1.25rem/1.4 var(--font);
+      --heading: 700 1.125rem/1.4 var(--font);
+      --label: 600 1rem/1.4 var(--font);
+      --body: 400 1rem/1.4 var(--font);
+      --small: 500 .875rem/1.4 var(--font);
+      --xs: .5rem;
+      --sm: .75rem;
+      --md: 1rem;
+      --lg: 1.5rem;
+      --xl: 2rem;
+      --space: 2.5rem;
+      --tile: 200px;
+      --transition: all .3s ease-in-out;
+    }
+
+    body { background: var(--bg-dark); color: var(--text); font: var(--body); }
+    h2 { font: var(--title); letter-spacing: -.025em; }
+    svg { display: block; }
+    ul { list-style: none; }
+    #page {
+      width: min(calc(100% - 2 * var(--md)), calc(3 * var(--tile) + 2 * var(--md)));
+      min-height: 100svh;
+      margin-inline: auto;
+      padding-block: var(--space);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      gap: var(--space);
+    }
+
+    #p1 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+      gap: var(--md);
+    }
+    #p1 svg { width: min(100%, 6rem); overflow: visible; }
+    #p1 path { fill: none; stroke: var(--track); stroke-width: 1.75; }
+    #p1 circle { fill: var(--yellow); filter: drop-shadow(0 0 5px var(--glow)); }
+
+    #p2 { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--md); }
+    #p2 blockquote {
+      width: var(--tile);
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      padding: var(--md);
+      border-radius: var(--md);
+      background: var(--bg);
+      box-shadow: var(--shadow-s);
+      font: var(--small);
+    }
+    #p2 svg { fill: var(--blue); margin-bottom: var(--xs); }
+
+    #p3 {
+      --radius: var(--lg);
+      --pad: var(--md);
+      padding: var(--pad);
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+    .trip {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      overflow: hidden;
+      border-radius: calc(var(--radius) - var(--pad));
+      background: var(--bg-light);
+      box-shadow: var(--shadow-s);
+    }
+    .lake {
+      --sky: hsl(222 57% 27%);
+      --dusk: hsl(214 88% 73%);
+      --ridge: hsl(218 59% 47%);
+      --pine: hsl(222 60% 19%);
+      --water: hsl(218 60% 38%);
+      width: 100%;
+      height: 100%;
+    }
+    .summary { padding: var(--lg); }
+    dl { display: grid; gap: var(--xs); margin-top: var(--md); }
+    dl div { display: flex; justify-content: space-between; gap: var(--md); }
+    dt { color: var(--text-muted); }
+    dd { font-variant-numeric: tabular-nums; }
+    .total {
+      margin-top: var(--xs);
+      padding-top: var(--md);
+      border-top: 1px solid var(--border);
+      font: var(--heading);
+    }
+    .total dt { color: var(--text); }
+
+    #p4 { display: grid; gap: var(--lg); }
+    #p4 h2 { margin-bottom: var(--sm); font: var(--heading); }
+    .places {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr));
+      gap: var(--xl) var(--md);
+    }
+    .places li {
+      display: flex;
+      align-items: center;
+      gap: var(--sm);
+      padding: var(--md);
+      border-radius: var(--md);
+      background: var(--bg);
+      font: var(--label);
+    }
+    .places svg, .features svg, .plan-icon svg {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .offices li { justify-content: space-between; }
+    .offices svg { width: min(50%, 7.5rem); stroke-width: 1.5; }
+    .offices circle { fill: var(--yellow); stroke: none; }
+    .rooms svg, .features svg { width: 1.25rem; flex: none; }
+
+    #p5 {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "title action" "features features";
+      align-items: center;
+      gap: var(--lg);
+      padding: var(--lg);
+      border-radius: var(--lg);
+      background: linear-gradient(0deg, var(--bg), var(--bg-light));
+      box-shadow: var(--shadow-m);
+    }
+    #p5 h2 { grid-area: title; display: flex; gap: var(--sm); align-items: center; }
+    .plan-icon {
+      padding: var(--xs);
+      background: hsl(214 85% 65% / .14);
+      box-shadow: var(--shadow-s);
+      border-radius: var(--sm);
+    }
+    .features {
+      grid-area: features;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+      gap: var(--md) var(--lg);
+      padding-top: var(--lg);
+      border-top: 1px solid var(--border);
+    }
+    .features li { display: flex; align-items: center; gap: var(--sm); }
+    button {
+      grid-area: action;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--xs);
+      padding: var(--sm) var(--lg);
+      border: none;
+      border-radius: var(--sm);
+      color: var(--bg-dark);
+      font: var(--label);
+      background: linear-gradient(var(--yellow-light), transparent) var(--yellow);
+      box-shadow: var(--shadow-m);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    button:active { box-shadow: var(--shadow-s); }
+    button[aria-pressed="true"] { background: var(--blue); }
+    button[aria-pressed="true"] svg { display: none; }
+
+    @media (hover: hover) {
+      button:hover { background-color: var(--yellow-light); }
+    }
+    @media (max-width: 36rem) {
+      #page { gap: var(--xl); padding-block: var(--xl); }
+      .trip { grid-template-columns: 1fr; }
+      .lake { height: auto; max-height: 12rem; }
+      .offices li { flex-direction: column-reverse; gap: var(--xs); }
+      .offices svg { width: min(100%, 7.5rem); }
+      .rooms li { flex-direction: column; padding: var(--sm) var(--xs); font: var(--small); text-align: center; }
+      #p5 { grid-template-columns: 1fr; grid-template-areas: "title" "features" "action"; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page" aria-label="Workspace gallery">
+    <section id="p1" aria-label="Please wait">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <path id="round" d="M48 12a36 36 0 1 1 0 72a36 36 0 1 1 0-72Z"/>
+        <circle r="5.5">
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="paced"><mpath href="#round"/></animateMotion>
+        </circle>
+      </svg>
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <path id="square" d="M62.64 80H33.36A17.36 17.36 0 0 1 16 62.64V33.36A17.36 17.36 0 0 1 33.36 16H62.64A17.36 17.36 0 0 1 80 33.36V62.64A17.36 17.36 0 0 1 62.64 80Z"/>
+        <circle r="5.5">
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="paced"><mpath href="#square"/></animateMotion>
+        </circle>
+      </svg>
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <path id="freeform" d="M13.8 39.95C21.85 23.86 29.89 11.28 48 12.79C60.07 13.8 66.31 26.88 76.17 33.92C97.29 49.01 81.2 69.12 67.11 79.18C53.03 89.24 43.98 74.15 26.88 74.15C9.77 74.15 5.75 56.05 13.8 39.95Z"/>
+        <circle r="5.5">
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="paced"><mpath href="#freeform"/></animateMotion>
+        </circle>
+      </svg>
+    </section>
+
+    <section id="p2" aria-label="Gallery">
+      <blockquote>
+        <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+          <path id="quotes" d="M0 12V7Q0 1 7 0V3Q3.5 3.8 3.5 6H7V12ZM10 12V7Q10 1 17 0V3Q13.5 3.8 13.5 6H17V12Z"/>
+        </svg>
+        We open at nine and close at six on every day of the week.
+      </blockquote>
+      <blockquote>
+        <svg width="18" height="12" aria-hidden="true"><use href="#quotes"/></svg>
+        We open at nine.
+      </blockquote>
+      <blockquote>
+        <svg width="18" height="12" aria-hidden="true"><use href="#quotes"/></svg>
+        We open at nine. I love cats. And dogs as well.
+      </blockquote>
+    </section>
+
+    <article id="p3">
+      <div class="trip">
+        <svg class="lake" viewBox="0 0 264 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="evening" x2="0" y2="1">
+              <stop stop-color="var(--sky)"/>
+              <stop offset=".65" stop-color="var(--dusk)"/>
+            </linearGradient>
+            <linearGradient id="reflection" x2="0" y2="1">
+              <stop stop-color="var(--track)"/>
+              <stop offset="1" stop-color="var(--sky)"/>
+            </linearGradient>
+            <path id="fir" d="M0 0 -7 20 -3 19 -12 35 -7 33 -16 51 -2 48 -2 57 2 57 2 48 16 51 7 33 12 35 3 19 7 20Z"/>
+          </defs>
+          <path fill="url(#evening)" d="M0 0H264V216H0Z"/>
+          <g fill="var(--text)">
+            <circle cx="47" cy="37" r="1.2"/><circle cx="87" cy="23" r=".9"/>
+            <circle cx="201" cy="36" r=".9"/><circle cx="236" cy="66" r="1.4"/>
+            <path d="M103 45l1.2 4.8 4.8 1.2-4.8 1.2L103 57l-1.2-4.8L97 51l4.8-1.2Z"/>
+          </g>
+          <circle cx="160" cy="77" r="37" fill="var(--yellow)" opacity=".12"/>
+          <circle cx="160" cy="77" r="29" fill="var(--yellow)"/>
+          <path fill="var(--ridge)" d="M0 76 41 96 73 70 122 108 146 99 176 110 221 82 264 107V154H0Z"/>
+          <path fill="var(--water)" d="M0 92 38 86 122 130 153 126 186 113 217 121 264 90V153H0Z"/>
+          <path fill="var(--sky)" d="M0 114Q39 105 93 134T206 125L264 112V154H0Z"/>
+          <path fill="url(#reflection)" d="M0 148H264V216H0Z"/>
+          <g fill="var(--pine)">
+            <path d="M0 129 62 142 111 149 0 158ZM264 121 220 141 182 148 264 152Z"/>
+            <use href="#fir" transform="translate(11 74) scale(1.25)"/>
+            <use href="#fir" transform="translate(35 95) scale(.93)"/>
+            <use href="#fir" transform="translate(52 117) scale(.55)"/>
+            <use href="#fir" transform="translate(72 126) scale(.37)"/>
+            <use href="#fir" transform="translate(225 114) scale(.52)"/>
+            <use href="#fir" transform="translate(241 98) scale(.84)"/>
+            <use href="#fir" transform="translate(262 82) scale(1.2)"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-width="2">
+            <path stroke="var(--yellow-light)" d="M146 153h26m-32 5h16m6 0h19m-33 6h22m-18 7h8m5 0h9m-19 8h10"/>
+            <path stroke="var(--blue)" opacity=".65" d="M72 159h37m-55 8h24m22 7h28m54-8h14m-19 17h32m-91 4h24m-66-4h18"/>
+          </g>
+          <g fill="var(--bg)">
+            <path d="M0 176Q50 181 94 204L127 216H0ZM264 167Q230 168 209 191L167 216H264Z"/>
+            <use href="#fir" transform="translate(22 122) scale(1.5)"/>
+            <use href="#fir" transform="translate(50 153) scale(.9)"/>
+            <use href="#fir" transform="translate(247 131) scale(1.1)"/>
+          </g>
+        </svg>
+        <div class="summary">
+          <h2>Weekend trip</h2>
+          <dl>
+            <div><dt>2 nights</dt><dd>$180</dd></div>
+            <div><dt>Cleaning</dt><dd>$35</dd></div>
+            <div class="total"><dt>Total</dt><dd>$215</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <section id="p4" aria-label="Locations">
+      <section>
+        <h2>Offices</h2>
+        <ul class="places offices">
+          <li>Berlin
+            <svg viewBox="0 0 132 64" aria-hidden="true">
+              <circle cx="98" cy="20" r="10"/>
+              <path d="M4 57H128M10 57V42H18V37H29V57M22 44V48M36 57L39 29M44 57L41 29M40 17V3M37 18H43M34 22Q40 15 46 22Q46 29 40 29T34 22ZM34 23H46M53 57V36H111V57M51 36V32H113V36ZM62 32V29H102V32M58 40H106M60 40V57M67 40V57M76 40V57M88 40V57M97 40V57M104 40V57M117 57V46H124V57"/>
+            </svg>
+          </li>
+          <li>Porto
+            <svg viewBox="0 0 132 64" aria-hidden="true">
+              <circle cx="39" cy="19" r="10"/>
+              <path d="M5 33H127M7 37H125M16 53Q65 19 116 53M16 53Q65 24 116 53M25 37V47M34 37V42M98 37V42M107 37V47M7 33V24L13 19L19 24V33M19 27H26V33M73 33V23L80 18L87 23V33M87 33V15H98V33M89 15L92.5 6L96 15M92.5 20V23M98 25L105 20L112 25V33M112 29H123V33M8 57H42M50 57H69M80 57H123M33 61H51M68 61H92"/>
+            </svg>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Meeting rooms</h2>
+        <ul class="places rooms">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path id="door" d="M3 21H21M6 21V4Q6 3 7 3H17Q18 3 18 4V21M14 12H15"/></svg>Red room</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#door"/></svg>Blue room</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#door"/></svg>Garden room</li>
+        </ul>
+      </section>
+    </section>
+
+    <article id="p5">
+      <h2>
+        <span class="plan-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.5"/>
+            <path d="M2 20V18C2 13 16 13 16 18V20M16 5A3.5 3.5 0 0 1 16 11.5M18 15Q22 15.5 22 18V20"/>
+          </svg>
+        </span>
+        Team plan
+      </h2>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6Q3 4 5 4H10L12 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18ZM3 10H21"/></svg>Shared files</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 8 12 13 2 8ZM2 12 12 17 22 12M2 16 12 21 22 16"/></svg>Unlimited projects</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 8 0 0 1 9 19.5L3 21 4.5 16A9 8 0 1 1 21 12ZM8 10H16M8 14H13"/></svg>Chat support</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16V13M12 16V8M16 16V11"/></svg>Weekly report</li>
+      </ul>
+      <button type="button" aria-pressed="false" aria-label="Upgrade to the Team plan in this preview">
+        <span>Upgrade</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12H20M13 5L20 12 13 19"/>
+        </svg>
+      </button>
+    </article>
+  </main>
+  <script>
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    function syncMotion() {
+      for (const sign of document.querySelectorAll("#p1 svg")) {
+        if (reducedMotion.matches) sign.pauseAnimations();
+        else sign.unpauseAnimations();
+      }
+    }
+    syncMotion();
+    reducedMotion.addEventListener("change", syncMotion);
+
+    const upgrade = document.querySelector("#p5 button");
+    upgrade.addEventListener("click", () => {
+      const selected = upgrade.getAttribute("aria-pressed") !== "true";
+      upgrade.setAttribute("aria-pressed", String(selected));
+      upgrade.querySelector("span").textContent = selected ? "Selected" : "Upgrade";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form helpers</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(220 19% 6%);
+      --bg: hsl(220 15% 11%);
+      --bg-light: hsl(220 13% 17%);
+      --line: hsl(220 12% 21%);
+      --border: hsl(220 10% 34%);
+      --text: hsl(220 20% 95%);
+      --muted: hsl(220 10% 70%);
+      --accent: hsl(163 68% 71%);
+      --accent-hover: hsl(163 68% 81%);
+      --tint: hsl(163 35% 15%);
+      --raised: inset 0 1px 2px hsl(0 0% 100% / 18%),
+        0 1px 2px hsl(0 0% 0% / 20%), 0 2px 4px hsl(0 0% 0% / 10%);
+      --font: system-ui, sans-serif;
+      --title: 700 1.5rem/1.2 var(--font);
+      --heading: 650 1.125rem/1.4 var(--font);
+      --body: 400 1rem/1.4 var(--font);
+      --small: 500 .875rem/1.4 var(--font);
+      --code: 400 .875rem/1.4 ui-monospace, Consolas, monospace;
+      --xs: .25rem;
+      --sm: .5rem;
+      --gap: .75rem;
+      --md: 1rem;
+      --lg: 1.5rem;
+      --xl: 2rem;
+      --control: 2.75rem;
+      --radius: .5rem;
+      --motion: .3s ease-in-out;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding: var(--xl) var(--lg);
+      background: var(--bg-dark);
+      color: var(--text);
+      font: var(--body);
+      accent-color: var(--accent);
+    }
+    main { width: 100%; max-width: 50rem; min-width: 0; margin-inline: auto; }
+    header, .group, fieldset, .choice, button { display: flex; align-items: center; }
+    header { gap: var(--md); margin-bottom: var(--lg); }
+    h1 { font: var(--title); letter-spacing: -.03em; }
+    header p { margin-top: var(--xs); color: var(--muted); }
+    h2, h3 { font: var(--heading); letter-spacing: -.015em; }
+    code { font: var(--code); color: var(--accent); }
+    svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    header svg {
+      width: 3.5rem;
+      flex: none;
+      padding: var(--gap);
+      color: var(--accent);
+      background: var(--tint);
+      border-radius: var(--md);
+      box-shadow: var(--raised);
+    }
+
+    .examples {
+      padding-inline: var(--xl);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-top-color: var(--border);
+      border-radius: var(--lg);
+      box-shadow: 0 1rem 2rem hsl(0 0% 0% / 22%);
+    }
+    section {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: center;
+      gap: var(--lg);
+      padding-block: var(--xl);
+    }
+    section + section { border-top: 1px solid var(--line); }
+    .topic { display: flex; flex-direction: column; gap: var(--xs); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: var(--xs); }
+    input, button { font: inherit; color: inherit; }
+    button, .choice, .choice input { cursor: pointer; }
+    .field { display: grid; min-width: 0; gap: var(--sm); font: var(--small); }
+    .field input, fieldset input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      min-height: var(--control);
+      font: var(--body);
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--sm) var(--md);
+      caret-color: var(--accent);
+    }
+    input::placeholder { color: var(--muted); opacity: 1; }
+
+    .edit { position: relative; }
+    .edit svg {
+      position: absolute;
+      top: 50%;
+      right: var(--xs);
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    h3 {
+      min-height: var(--control);
+      padding: var(--sm) var(--xl) var(--sm) 0;
+      overflow-wrap: anywhere;
+      border-bottom: 1px dashed var(--border);
+      caret-color: var(--accent);
+      cursor: text;
+    }
+    h3:focus { border-color: var(--accent); }
+    h3:focus + svg { color: var(--accent); }
+
+    .group { gap: var(--lg); flex-wrap: wrap; }
+    fieldset {
+      flex: 1 1 21rem;
+      min-width: 0;
+      gap: var(--md);
+      border: 0;
+      transition: opacity var(--motion);
+    }
+    fieldset[inert] { opacity: .4; }
+    button {
+      min-height: var(--control);
+      gap: var(--sm);
+      padding: var(--sm) var(--md);
+      border: 0;
+      border-radius: var(--radius);
+      color: var(--bg-dark);
+      background: var(--accent);
+      font-weight: 650;
+      box-shadow: var(--raised);
+      transition: background var(--motion);
+    }
+    button svg { flex: none; }
+    button:active { box-shadow: none; }
+    .choice { gap: var(--sm); min-height: var(--control); white-space: nowrap; font: var(--small); }
+    .choice input { width: 1.125rem; height: 1.125rem; }
+    .switch { margin-left: auto; }
+    .switch input {
+      appearance: none;
+      width: var(--control);
+      height: var(--lg);
+      padding: var(--xs);
+      border-radius: var(--lg);
+      background: var(--border);
+      transition: background var(--motion);
+    }
+    .switch input::before {
+      content: "";
+      display: block;
+      width: var(--md);
+      height: var(--md);
+      border-radius: 50%;
+      background: var(--text);
+      box-shadow: var(--raised);
+      transition: transform var(--motion), background var(--motion);
+    }
+    .switch input:checked { background: var(--accent); }
+    .switch input:checked::before { transform: translateX(1.25rem); background: var(--bg-dark); }
+
+    .keyboards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+      gap: var(--gap);
+    }
+    .contact {
+      display: grid;
+      width: fit-content;
+      grid-template-columns: var(--control) 1fr;
+      align-items: center;
+      gap: var(--gap);
+    }
+    .contact a {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      background: var(--bg-light);
+      color: var(--accent);
+      box-shadow: var(--raised);
+      border-radius: var(--radius);
+      transition: color var(--motion);
+    }
+    .contact span { grid-area: 1 / 2; transition: opacity var(--motion); }
+    .hint { display: none; color: var(--muted); font: var(--small); pointer-events: none; }
+    .address { user-select: all; }
+    .question { font: var(--body); }
+
+    @media (hover: hover) {
+      button:hover { background: var(--accent-hover); }
+      .edit:hover svg { color: var(--accent); }
+      .hint { display: block; opacity: 0; }
+      .contact:not(:hover):not(:focus-within) a { color: var(--muted); }
+      .contact:not(:hover):not(:focus-within) .hint { opacity: 1; }
+      .contact:not(:hover):not(:focus-within) .address { opacity: 0; pointer-events: none; }
+    }
+    @media (max-width: 50rem) {
+      section { grid-template-columns: minmax(0, 1fr); gap: var(--md); padding-block: var(--lg); }
+      .topic { flex-flow: row wrap; justify-content: space-between; align-items: baseline; }
+    }
+    @media (max-width: 36rem) {
+      body { padding: var(--lg) var(--md); }
+      header { gap: var(--gap); }
+      header p { font: var(--small); }
+      header svg { width: var(--control); padding: var(--sm); border-radius: var(--gap); }
+      .examples { padding-inline: var(--md); border-radius: var(--md); }
+      .group, fieldset { gap: var(--gap); }
+      .keyboards { grid-template-columns: minmax(0, 1fr); }
+      button svg { display: none; }
+      fieldset input[type="text"] { padding-inline: var(--sm); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --motion: 0s; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page">
+    <header>
+      <svg viewBox="0 0 32 32" aria-hidden="true" stroke-width="2.5">
+        <path d="m9 9-7 7 7 7M23 9l7 7-7 7M19 4l-6 24"/>
+      </svg>
+      <div>
+        <h1>Form helpers</h1>
+        <p>Try five features built into your browser.</p>
+      </div>
+    </header>
+
+    <div class="examples">
+      <section id="p1">
+        <div class="topic">
+          <h2>Edit in place</h2>
+          <code>contenteditable</code>
+        </div>
+        <div class="edit">
+          <h3 contenteditable="plaintext-only" inputmode="text" aria-label="Editable heading">You can edit this heading</h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 15.5 16.5 3a2.1 2.1 0 0 1 3 0L21 4.5a2.1 2.1 0 0 1 0 3L8.5 20 3 21l1-5.5ZM14 5.5l4.5 4.5"/>
+          </svg>
+        </div>
+      </section>
+
+      <section id="p2">
+        <div class="topic">
+          <h2>Disable a group</h2>
+          <code>inert</code>
+        </div>
+        <div class="group">
+          <fieldset id="controls" aria-label="Example controls">
+            <button type="button" onclick="alert('The group is active.')">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8ZM10 20a2.5 2.5 0 0 0 4 0"/>
+              </svg>
+              Alert
+            </button>
+            <label class="choice"><input type="checkbox" checked>Check me</label>
+            <input type="text" inputmode="text" aria-label="Example text" placeholder="Type here">
+          </fieldset>
+          <label class="choice switch">
+            Turn off
+            <input type="checkbox" role="switch" aria-controls="controls"
+              onchange="document.getElementById('controls').inert = this.checked">
+          </label>
+        </div>
+      </section>
+
+      <section id="p3">
+        <div class="topic">
+          <h2>Mobile keyboards</h2>
+          <code>inputmode</code>
+        </div>
+        <div class="keyboards">
+          <label class="field">Name
+            <input type="text" inputmode="text" autocomplete="name" placeholder="Alex Morgan">
+          </label>
+          <label class="field">Email
+            <input type="email" inputmode="email" autocomplete="email" placeholder="alex@site.com">
+          </label>
+          <label class="field">Phone
+            <input type="tel" inputmode="tel" autocomplete="tel" placeholder="555 010 1234">
+          </label>
+        </div>
+      </section>
+
+      <section id="p4">
+        <div class="topic">
+          <h2>Reveal an email</h2>
+          <code>@media (hover)</code>
+        </div>
+        <div class="contact">
+          <a href="mailto:email@site.com" aria-label="Email email@site.com">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+              <path d="m3 6 7.5 6a2.4 2.4 0 0 0 3 0L21 6"/>
+            </svg>
+          </a>
+          <span class="hint" aria-hidden="true">Hover or focus on the icon</span>
+          <span class="address">email@site.com</span>
+        </div>
+      </section>
+
+      <section id="p5">
+        <div class="topic">
+          <h2>Type to suggest</h2>
+          <code>&lt;datalist&gt;</code>
+        </div>
+        <label class="field question">What do you do for fun?
+          <input type="text" inputmode="text" list="hobbies" placeholder="Start typing an activity…" autocomplete="off">
+        </label>
+        <datalist id="hobbies">
+          <option value="Folding laundry"></option>
+          <option value="Watching paint dry"></option>
+          <option value="Organizing the sock drawer"></option>
+          <option value="Untangling headphones"></option>
+          <option value="Learning JavaScript"></option>
+        </datalist>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

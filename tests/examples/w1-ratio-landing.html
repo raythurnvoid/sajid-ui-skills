@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratio — Generate a spacing and type scale for your app</title>
+  <meta name="description" content="Choose a base size and a ratio. Preview your app’s spacing, text and corners, then copy the values into your project.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='blue' d='M1 30V20h7v10zm11 0V12h7v18zm11 0V2h7v28z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    :root {
+      color-scheme: light;
+      --bg-dark: hsl(216 18% 94%);
+      --bg: hsl(216 18% 98%);
+      --bg-light: hsl(216 18% 100%);
+      --text: hsl(216 18% 9%);
+      --muted: hsl(216 12% 35%);
+      --border: hsl(216 15% 84%);
+      --dot: hsl(216 15% 76%);
+      --blue: hsl(224 94% 51%);
+      --blue-ink: hsl(224 94% 44%);
+      --blue-soft: hsl(224 94% 83%);
+      --blue-faint: hsl(224 94% 51% / .1);
+      --line: 1px solid var(--border);
+      --hair: 1px;
+      --shadow-s: inset 0 1px 1px hsl(0 0% 100% / .25), 0 1px 2px hsl(216 30% 10% / .13), 0 2px 4px hsl(216 30% 10% / .05);
+      --shadow-m: inset 0 1px 2px hsl(0 0% 100% / .5), 0 3px 6px hsl(216 30% 10% / .09), 0 16px 36px -8px hsl(216 30% 10% / .14);
+      --transition: all .3s ease-in-out;
+      --grid-dot: .05rem;
+      --display: "Space Grotesk", "Arial", sans-serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
+      --title: 700 clamp(2.75rem, 5.2vw, 4.5rem)/1.04 var(--display);
+      --section: 700 clamp(2.25rem, 3.5vw, 3rem)/1.14 var(--display);
+      --heading: 700 1.5rem/1.2 var(--display);
+      --intro: 400 1.25rem/1.55 var(--sans);
+      --body: 400 1rem/1.6 var(--sans);
+      --small: 500 .875rem/1.45 var(--sans);
+      --code: 500 .875rem/1.6 var(--mono);
+      --label: 600 .75rem/1.6 var(--mono);
+      --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem;
+      --s5: 1.25rem; --s6: 1.5rem; --s8: 2rem; --s10: 2.5rem;
+      --s12: 3rem; --s16: 4rem; --s24: 6rem;
+      --radius: var(--s4);
+      --section-space: clamp(var(--s12), 7vw, var(--s24));
+      --column-gap: clamp(var(--s8), 4.6vw, var(--s16));
+      --width: 74rem;
+      --space-1: 8px; --space-2: 12px; --space-3: 16px;
+      --space-4: 24px; --space-5: 32px; --space-6: 48px;
+      --type-1: 12px; --type-2: 18px; --type-3: 27px; --type-4: 40px;
+    }
+    body { font: var(--body); background: var(--bg); color: var(--text) }
+    h1, h2, h3 { text-wrap: balance }
+    h1 { font: var(--title); letter-spacing: -.065em }
+    h2 { font: var(--section); letter-spacing: -.05em }
+    h3, .brand { font: var(--heading); letter-spacing: -.045em }
+    p { color: var(--muted); text-wrap: pretty }
+    a { color: inherit; text-underline-offset: var(--s1) }
+    button, select, input { font: inherit; cursor: pointer; color: inherit; accent-color: var(--blue) }
+    button, .button, nav a, .formats a, select { transition: var(--transition) }
+    :focus-visible { outline: .1875rem solid var(--blue); outline-offset: var(--s1) }
+    [id] { scroll-margin-block: var(--s8) }
+    svg { display: block }
+    .icon { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .wrap { width: min(90%, var(--width)); margin-inline: auto }
+    .inline, .row, .brand, .button, nav, .formats a { display: flex; align-items: center; gap: var(--s2) }
+    .row { justify-content: space-between; gap: var(--s4); flex-wrap: wrap }
+    .split { display: flex; align-items: center; gap: var(--column-gap); flex-wrap: wrap }
+    .split > * { flex: 1 1 27rem; min-width: 0 }
+    .split > .visual { flex-grow: 1.35 }
+    .block { padding-block: var(--section-space) }
+    .eyebrow { font: var(--label); text-transform: uppercase; letter-spacing: .1em; margin-bottom: var(--s4) }
+    .eyebrow::before { content: ""; display: inline-block; vertical-align: middle; width: var(--s8); height: var(--s3); margin-right: var(--s3);
+      background: repeating-linear-gradient(90deg, var(--blue) 0 .125rem, transparent .125rem .375rem);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 88% 100%, 88% 55%, 62% 55%, 62% 100%, 50% 100%, 50% 55%, 25% 55%, 25% 100%, 0 100%) }
+    .button { display: inline-flex; gap: var(--s2); width: fit-content; justify-content: center; font-weight: 600;
+      padding: var(--s2) var(--s4); min-height: 2.75rem; text-decoration: none; border: var(--line);
+      border-radius: var(--s2); background: var(--bg-light); box-shadow: var(--shadow-s) }
+    .primary { padding: var(--s3) var(--s6); background: var(--blue); color: var(--bg-light); border-color: var(--blue-ink) }
+    .button:active { transform: translateY(var(--hair)); box-shadow: none }
+    .link { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600 }
+    .brand { color: var(--text); text-decoration: none; font-size: 1.75rem; letter-spacing: -.065em }
+    .logo { width: var(--s8); height: var(--s8); fill: var(--blue) }
+    header { border-bottom: var(--line) }
+    header .wrap { padding-block: var(--s5) }
+    nav { gap: var(--s8) }
+    nav a, .formats a { text-decoration: none; font-weight: 500; color: var(--muted) }
+    .hero { padding-block: var(--s16) }
+    .hero .eyebrow { margin-bottom: var(--s6) }
+    .dimension { display: inline-block; position: relative; color: var(--blue); font-variant-numeric: tabular-nums }
+    .dimension::after { content: ""; position: absolute; top: calc(100% + var(--s1)); left: 0; right: 0;
+      height: var(--s3); border-inline: .125rem solid; background: linear-gradient(currentColor, currentColor) center / 100% var(--hair) no-repeat }
+    .description { max-width: 43ch; font: var(--intro); margin-block: var(--s8) }
+    .actions { gap: var(--s6); flex-wrap: wrap }
+    .facts { margin-top: var(--s4); font: var(--small) }
+    .facts span { margin-inline: var(--s2) }
+
+    /* Live scale editor */
+    .editor { background: var(--bg-light); border-radius: var(--radius); box-shadow: var(--shadow-m); border: var(--line) }
+    .controls { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; align-items: start; gap: var(--s8); padding: var(--s5) var(--s6) }
+    .controls label, .preview-footer { font: var(--small); font-weight: 600 }
+    output { font: var(--code); color: var(--blue-ink) }
+    .base { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1) }
+    .track { position: relative; display: flex; align-items: center; height: var(--s10); --progress: 50% }
+    .track::before { content: ""; position: absolute; inset-inline: var(--s3); bottom: 0; height: var(--s2);
+      background: repeating-linear-gradient(to right, var(--dot) 0 var(--hair), transparent var(--hair) 3.125%);
+      border-right: var(--hair) solid var(--dot) }
+    input[type=range] { appearance: none; position: relative; width: 100%; min-width: 0; height: 100%; background: transparent }
+    input[type=range]::-webkit-slider-runnable-track { height: var(--s1); border-radius: var(--s1);
+      background: linear-gradient(to right, var(--blue) var(--progress), var(--border) var(--progress)) }
+    input[type=range]::-webkit-slider-thumb { appearance: none; width: var(--s6); height: var(--s6); background: var(--blue);
+      border: .25rem solid var(--bg-light); border-radius: 50%; box-shadow: var(--shadow-s), 0 0 0 var(--hair) var(--blue-soft); margin-top: -.625rem }
+    input[type=range]::-moz-range-track { height: var(--s1); border-radius: var(--s1); background: var(--border) }
+    input[type=range]::-moz-range-progress { height: var(--s1); background: var(--blue) }
+    input[type=range]::-moz-range-thumb { width: var(--s4); height: var(--s4); background: var(--blue); border: .25rem solid var(--bg-light); border-radius: 50%; box-shadow: var(--shadow-s) }
+    select { background: var(--bg-light); border: var(--line); border-radius: var(--s2); min-height: var(--s10); padding: var(--s2) var(--s3); font: var(--code) }
+    .ratio select { display: block; width: 100%; margin-top: var(--s2); padding-inline: var(--s2) }
+    .canvas { display: grid; place-items: center; position: relative; grid-template-columns: minmax(0, 1fr); container-type: inline-size; min-height: 18.5rem;
+      padding-block: var(--s12); background: radial-gradient(circle, var(--dot) var(--grid-dot), transparent var(--hair)) center / var(--s4) var(--s4), var(--bg-dark);
+      border-block: var(--line) }
+    .marks { position: absolute; inset: var(--s4); display: flex; justify-content: space-between; pointer-events: none }
+    .marks::before, .marks::after { content: ""; width: var(--s3);
+      background: linear-gradient(var(--muted),var(--muted)) top center / var(--hair) var(--s3) no-repeat,
+        linear-gradient(var(--muted),var(--muted)) bottom center / var(--hair) var(--s3) no-repeat,
+        linear-gradient(var(--muted),var(--muted)) center top .34375rem / var(--s3) var(--hair) no-repeat,
+        linear-gradient(var(--muted),var(--muted)) center bottom .34375rem / var(--s3) var(--hair) no-repeat }
+    .sample {
+      --pad: var(--space-4); --gap: var(--space-3); --corner: var(--space-2); --inner: var(--space-1);
+      --art: min(8rem, 30cqi, calc(var(--space-6) * 2 + var(--space-3)));
+      position: relative; display: flex; align-items: center; gap: var(--gap); width: min(23rem, 100% - var(--s12));
+      padding: var(--pad); border-radius: var(--corner); background: var(--bg-light); box-shadow: var(--shadow-m);
+      transition: padding .3s ease-in-out, gap .3s ease-in-out, border-radius .3s ease-in-out }
+    .print { width: var(--art); height: var(--art); flex: none; border-radius: max(var(--s1), calc(var(--corner) - var(--pad))); color: var(--bg-light); background: var(--blue); transition: var(--transition) }
+    .caption { display: grid; gap: var(--inner) }
+    .caption > * { transition: var(--transition) }
+    .caption small { font: 500 var(--type-1)/1.15 var(--mono); letter-spacing: .08em; color: var(--muted) }
+    .caption strong { font: 700 var(--type-4)/1 var(--display); letter-spacing: -.06em }
+    .caption p { font: 500 var(--type-2)/1.2 var(--sans) }
+    .measure, .radius-note { position: absolute; color: var(--blue-ink); font: var(--label); white-space: nowrap; pointer-events: none; transition: var(--transition) }
+    .measure { display: flex; justify-content: center; align-items: flex-start; top: calc(-1 * var(--s5)); left: 0;
+      width: var(--pad); height: calc(100% + var(--s5)); border-inline: var(--hair) dashed var(--blue-soft);
+      background: linear-gradient(var(--blue-faint),var(--blue-faint)) bottom / 100% calc(100% - var(--s5)) no-repeat }
+    .measure::before { content: ""; position: absolute; left: calc(-1 * var(--hair)); right: calc(-1 * var(--hair)); top: -.25rem;
+      height: var(--s2); border-inline: var(--hair) solid; background: linear-gradient(currentColor,currentColor) center / 100% var(--hair) no-repeat }
+    .measure span { transform: translateY(-125%) }
+    .measure.gap { left: calc(var(--pad) + var(--art)); width: var(--gap) }
+    .radius-note { right: var(--s6); bottom: calc(-1 * var(--s8)) }
+    .radius-note::after { content: ""; position: absolute; width: var(--s6); left: calc(100% + var(--s1)); top: 50%;
+      height: var(--hair); background: currentColor; transform-origin: left center; transform: rotate(-48deg) }
+    .sample.unscaled { --pad: 11px; --gap: 31px; --corner: 5px; --inner: 3px; --art: min(30cqi, 107px);
+      --type-1: 13px; --type-2: 15px; --type-3: 23px; --type-4: 31px }
+    .preview-footer { padding: var(--s4) var(--s6) }
+    .segments { display: flex; padding: var(--s1); border-radius: var(--s3); background: var(--bg-dark) }
+    .segments button { border: 0; background: transparent; padding: var(--s2) var(--s4); border-radius: var(--s2); color: var(--muted) }
+    .segments [aria-pressed=true] { background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-s) }
+    .formats { border-block: var(--line); padding-block: var(--s8); gap: var(--s6) }
+    .formats .eyebrow { margin: 0 }
+    .formats .eyebrow::before { display: none }
+    .formats a { font: 600 1.125rem/1.5 var(--display); letter-spacing: -.035em }
+    .formats svg { width: var(--s6); height: var(--s6) }
+
+    /* Generated values */
+    .section-head { margin-bottom: var(--s8); align-items: flex-end }
+    .section-head h2 { margin-bottom: var(--s3) }
+    .tiles { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s6) }
+    .tile { display: grid; gap: var(--s6); padding: var(--s6); border: var(--line); border-radius: var(--radius); background: var(--bg-light) }
+    .tile p { margin-top: var(--s2) }
+    .spacing { grid-row: span 2 }
+    .spaces, .types { display: grid; gap: var(--s3); list-style: none }
+    .spaces li, .types li { display: flex; align-items: center; gap: var(--s4); justify-content: space-between }
+    code, .spaces, .corners, .types span, .summary { font: var(--code) }
+    .spaces li { flex-wrap: wrap }
+    .spaces i { flex: 1; background: var(--bg-dark); border-radius: var(--s1); overflow: hidden }
+    .spaces i::before { content: ""; display: block; height: var(--s4); background: var(--blue); width: var(--bar); transition: var(--transition) }
+    .spaces span { color: var(--muted); min-width: 4ch; text-align: right }
+    .types { font: 600 1rem/1.1 var(--display); letter-spacing: -.035em }
+    .types b { font-size: var(--size); transition: var(--transition) }
+    .types span { color: var(--muted); letter-spacing: normal }
+    .corners { display: flex; justify-content: space-around; gap: var(--s2) }
+    .corners span { padding: var(--s4) var(--s4) 0 0; border-top: .1875rem solid var(--blue); border-right: .1875rem solid var(--blue); border-top-right-radius: var(--size); transition: var(--transition) }
+    .export { border-block: var(--line); background: var(--bg-dark) }
+    .export h2 { max-width: 15ch }
+    .export .description { margin-block: var(--s4) var(--s6) }
+    .summary { color: var(--text); margin-bottom: var(--s3) }
+    .export-box { background: var(--bg-light); border-radius: var(--radius); box-shadow: var(--shadow-s); padding: var(--s5) }
+    .export-box .row { gap: var(--s2) }
+    .export-box .button { font: var(--small); font-weight: 600 }
+    pre { margin-top: var(--s5); background: var(--bg); border-radius: var(--s2); padding: var(--s4); overflow: auto; max-height: 23rem; font: var(--code); tab-size: 2 }
+    #guide, #notice { font: var(--small); margin-top: var(--s4) }
+    #notice:empty { display: none }
+    .guide-list { margin-top: var(--s8); border-top: var(--line) }
+    details { border-bottom: var(--line); padding-block: var(--s5) }
+    summary { cursor: pointer; font-weight: 600 }
+    details p { margin-top: var(--s2); max-width: 64ch; overflow-wrap: anywhere }
+    .cta { padding: var(--section-space) var(--s6); text-align: center; border-radius: var(--radius); background: var(--bg-dark) }
+    .cta p { margin-block: var(--s3) var(--s6) }
+    footer { padding-block: var(--s10) }
+    footer p { max-width: 46ch; font: var(--small) }
+
+    @container (max-width: 29rem) {
+      .caption strong { font-size: var(--type-3) }
+      .caption p { font-size: max(var(--type-1), .875rem) }
+      .sample { width: calc(100% - var(--s8)) }
+    }
+    @media (max-width: 64rem) {
+      .hero { padding-block: var(--s12) }
+      .split { gap: var(--s8) }
+      .hero .description { max-width: 52ch }
+      .formats { justify-content: center }
+      .formats .eyebrow { width: 100%; text-align: center }
+      .tiles { gap: var(--s4) }
+      .tile { padding: var(--s4) }
+    }
+    @media (max-width: 44rem) {
+      :root { --title: 700 clamp(2.5rem,11.8vw,3.5rem)/1.07 var(--display); --intro: 400 1.125rem/1.5 var(--sans) }
+      header .wrap { padding-block: var(--s3); gap: var(--s3) }
+      nav { order: 1; width: 100%; justify-content: space-between; gap: var(--s3); flex-wrap: wrap }
+      nav a { padding-block: var(--s1) }
+      .hero { padding-block: var(--s8) }
+      .hero .eyebrow { margin-bottom: var(--s4) }
+      .description { margin-block: var(--s6) }
+      .actions { gap: var(--s4) }
+      .controls { grid-template-columns: minmax(0, 1fr) 6.25rem; padding: var(--s4); gap: var(--s4) }
+      .canvas { min-height: 17.5rem }
+      .preview-footer { padding: var(--s3); gap: var(--s2) }
+      .segments button { padding-inline: var(--s3) }
+      .formats { gap: var(--s4) var(--s6); padding-block: var(--s6) }
+      .formats a { font-size: 1rem }
+      .tiles { grid-template-columns: minmax(0,1fr) }
+      .spaces li { gap: var(--s3) }
+      .types li:first-child b { font-size: min(var(--type-4), 12vw) }
+      .export-box { padding: var(--s4) }
+      .cta { padding-inline: var(--s4) }
+      footer .brand { order: -2 }
+      footer .link { order: -1 }
+    }
+    @media (hover: hover) {
+      nav a:hover, .formats a:hover, .link:hover, summary:hover { color: var(--blue-ink); text-decoration: underline; text-underline-offset: var(--s1) }
+      .button:hover { box-shadow: var(--shadow-m); transform: translateY(calc(-1 * var(--s1))) }
+      .primary:hover { background: var(--blue-ink) }
+      select:hover { border-color: var(--blue) }
+      .segments button:hover { color: var(--blue-ink) }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important }
+      .button:is(:hover, :active) { transform: none }
+    }
+  </style>
+</head>
+<body id="top">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="mark" viewBox="0 0 32 32"><path d="M1 30V20h7v10zm11 0V12h7v18zm11 0V2h7v28z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap row">
+      <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg>Ratio</a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#docs">Docs</a>
+      </nav>
+      <a href="#export" class="button">Export scale
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero split" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">UI scale generator</p>
+        <h1 id="headline">Type &amp; spacing<br>from <span class="dimension" id="headline-size">16px</span>.</h1>
+        <p class="description">Choose a base size and a ratio. Ratio calculates matching text sizes, padding, gaps and corner radii for your app.</p>
+        <div class="inline actions">
+          <button type="button" class="button primary" id="try"><span>Try a 20px base</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="link" href="#docs">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Read docs
+          </a>
+        </div>
+        <p class="facts">Free to start<span>·</span>Open source<span>·</span>No setup</p>
+      </div>
+
+      <div class="visual editor" id="editor" role="group" aria-label="Try Ratio">
+        <div class="controls">
+          <div class="base">
+            <div class="row"><label for="base">Base size</label><output id="base-value" for="base">16px</output></div>
+            <div class="track"><input type="range" min="12" max="20" step="1" value="16" id="base" aria-valuetext="16 pixels"></div>
+          </div>
+          <div class="ratio">
+            <label for="ratio">Ratio</label>
+            <select id="ratio">
+              <option value="1.25">1.25×</option><option value="1.333">1.333×</option>
+              <option value="1.5" selected>1.5×</option><option value="1.618">1.618×</option>
+            </select>
+          </div>
+        </div>
+        <div class="canvas">
+          <div class="marks" aria-hidden="true"></div>
+          <div class="sample" id="sample">
+            <svg class="print" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <ellipse id="orbit" cx="60" cy="60" rx="50" ry="15"/>
+              </defs>
+              <g fill="none" stroke="currentColor" stroke-width="1.25">
+                <use href="#orbit"/><use href="#orbit" transform="rotate(10 60 60)"/>
+                <use href="#orbit" transform="rotate(20 60 60)"/><use href="#orbit" transform="rotate(30 60 60)"/>
+                <use href="#orbit" transform="rotate(40 60 60)"/><use href="#orbit" transform="rotate(50 60 60)"/>
+                <use href="#orbit" transform="rotate(60 60 60)"/><use href="#orbit" transform="rotate(70 60 60)"/>
+                <use href="#orbit" transform="rotate(80 60 60)"/><use href="#orbit" transform="rotate(90 60 60)"/>
+                <use href="#orbit" transform="rotate(100 60 60)"/><use href="#orbit" transform="rotate(110 60 60)"/>
+                <use href="#orbit" transform="rotate(120 60 60)"/><use href="#orbit" transform="rotate(130 60 60)"/>
+                <use href="#orbit" transform="rotate(140 60 60)"/><use href="#orbit" transform="rotate(150 60 60)"/>
+                <use href="#orbit" transform="rotate(160 60 60)"/><use href="#orbit" transform="rotate(170 60 60)"/>
+              </g>
+            </svg>
+            <div class="caption"><small>SERIES 01</small><strong>Orbit</strong><p>Art print</p></div>
+            <div class="measure"><span id="pad-label">24px</span></div>
+            <div class="measure gap"><span id="gap-label">16px</span></div>
+            <span class="radius-note" id="radius-label">12px radius</span>
+          </div>
+        </div>
+        <div class="preview-footer row">
+          <span>Card preview</span>
+          <div class="segments" role="group" aria-label="Compare the card">
+            <button type="button" id="manual" aria-pressed="false">Off scale</button>
+            <button type="button" id="scaled" aria-pressed="true">With Ratio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="formats wrap row" aria-label="Export formats">
+      <p class="eyebrow">Exports to</p>
+      <a href="#export" data-format="tailwind">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">T</text></svg>Tailwind
+      </a>
+      <a href="#export" data-format="css">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q5 3 5 7v2q0 3-3 3 3 0 3 3v2q0 4 4 4M15 3q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4"/></svg>CSS variables
+      </a>
+      <a href="#export" data-format="swift">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">S</text></svg>SwiftUI
+      </a>
+      <a href="#export" data-format="compose">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">C</text></svg>Compose
+      </a>
+      <a href="#export" data-format="figma">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">F</text></svg>Figma
+      </a>
+    </div>
+
+    <section class="wrap block" id="features" aria-labelledby="features-heading">
+      <div class="section-head row">
+        <div>
+          <p class="eyebrow">Inside your scale</p>
+          <h2 id="features-heading">Change the base once.</h2>
+          <p>Every size below updates together. The names stay the same in your code.</p>
+        </div>
+        <a class="link" href="#base">Adjust base size<svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+      </div>
+      <div class="tiles">
+        <article class="tile spacing">
+          <div>
+            <h3>Spacing and gaps</h3>
+            <p>The preview uses <code>--space-4</code> for padding and <code>--space-3</code> for the gap between the print and its title.</p>
+          </div>
+          <ul class="spaces">
+            <li>--space-1<i style="--bar:12%"></i><span>8px</span></li>
+            <li>--space-2<i style="--bar:18%"></i><span>12px</span></li>
+            <li>--space-3<i style="--bar:24%"></i><span>16px</span></li>
+            <li>--space-4<i style="--bar:36%"></i><span>24px</span></li>
+            <li>--space-5<i style="--bar:48%"></i><span>32px</span></li>
+            <li>--space-6<i style="--bar:73%"></i><span>48px</span></li>
+          </ul>
+        </article>
+        <article class="tile">
+          <h3>Type sizes</h3>
+          <ul class="types">
+            <li><b style="--size:var(--type-4)">Display</b><span>40px</span></li>
+            <li><b style="--size:var(--type-3)">Heading</b><span>27px</span></li>
+            <li><b style="--size:var(--type-2)">Body</b><span>18px</span></li>
+            <li><b style="--size:var(--type-1)">Caption</b><span>12px</span></li>
+          </ul>
+        </article>
+        <article class="tile">
+          <h3>Corner radii</h3>
+          <div class="corners">
+            <span style="--size:var(--space-1)">8px</span>
+            <span style="--size:var(--space-2)">12px</span>
+            <span style="--size:var(--space-3)">16px</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="export block" id="export" aria-labelledby="export-heading">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Export</p>
+          <h2 id="export-heading">Use the scale in your project.</h2>
+          <p class="description">Choose a format and copy the values. You can start with one card and keep the rest of your code as it is.</p>
+          <p class="summary" id="settings">16px base · 1.5× ratio</p>
+          <a class="link" href="#base">Edit scale<svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+        <div class="visual export-box">
+          <div class="row">
+            <select id="format" aria-label="Export format">
+              <option value="css">CSS variables</option>
+              <option value="tailwind">Tailwind</option>
+              <option value="swift">SwiftUI</option>
+              <option value="compose">Compose</option>
+              <option value="figma">Figma</option>
+            </select>
+            <button type="button" class="button" id="copy">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H3V3h12v2"/></svg>Copy
+            </button>
+          </div>
+          <p id="notice" role="status"></p>
+          <pre tabindex="0" aria-label="Exported scale"><code id="code">:root {
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --type-caption: 12px;
+  --type-body: 18px;
+  --type-heading: 27px;
+  --type-display: 40px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}</code></pre>
+          <p id="guide">Paste this block into your stylesheet. Try padding with var(--space-4).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="docs" aria-labelledby="docs-heading">
+      <p class="eyebrow">Docs</p>
+      <h2 id="docs-heading">Start with one card.</h2>
+      <div class="guide-list">
+        <details open>
+          <summary>How do I choose the base and ratio?</summary>
+          <p>Start with a gap you already use, like 16px. Set the base to that size. At 1.5×, the next space is 24px. Choose 1.25× for a smaller step to 20px.</p>
+        </details>
+        <details>
+          <summary>What does the preview compare?</summary>
+          <p>Off scale shows a card with 11px of padding and a 31px gap. With Ratio uses two steps from your scale. The comparison only changes the card. Your export always uses your settings.</p>
+        </details>
+        <details>
+          <summary>How do I apply the values in CSS?</summary>
+          <p>Copy the CSS variables into your app. Then use the names in your existing styles. When you change the base, copy the new variables over the old ones.</p>
+          <pre><code>.card {
+  display: flex;
+  padding: var(--space-4);
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--type-body);
+}</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap cta" id="pricing" aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading">Build your first scale for free.</h2>
+      <p>Pick a base size and copy the values. No configuration needed.</p>
+      <a class="button primary" href="#base">Set my base size<svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+    </section>
+  </main>
+
+  <footer class="wrap row" id="about">
+    <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg>Ratio</a>
+    <p><strong>About Ratio</strong><br>Ratio is an open source tool for people who design and build apps. We started it two months ago.</p>
+    <a class="link" href="#top">Back to top<svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+
+  <script>
+    const byId = id => document.getElementById(id);
+    const base = byId('base');
+    const ratio = byId('ratio');
+    const format = byId('format');
+    const sample = byId('sample');
+    const code = byId('code');
+    const notice = byId('notice');
+    const guides = {
+      css: 'Paste this block into your stylesheet. Try padding with var(--space-4).',
+      tailwind: 'Add this theme to your Tailwind v4 stylesheet. Use p-4 for padding and gap-3 for the gap.',
+      swift: 'Add this Swift file to your app. Try .padding(RatioScale.space4) on a view.',
+      compose: 'Add this Kotlin object to your project. Use Modifier.padding(RatioScale.space4) on a card.',
+      figma: 'Create Number variables in Figma using these names and values. The two columns are separated by a tab.'
+    };
+
+    function makeScale(b, r) {
+      const spaces = [b / 2, b * r / 2, b, b * r, b * 2, b * 2 * r].map(Math.round);
+      const caption = b * .75;
+      const type = [Math.round(caption), Math.round(caption * r), Math.round(caption * r ** 2), Math.floor(caption * r ** 3)];
+      return { spaces, type };
+    }
+
+    function exportCode(spaces, type, target) {
+      const tokens = [
+        ...spaces.map((value, i) => ['space', String(i + 1), value]),
+        ...type.map((value, i) => ['type', ['caption', 'body', 'heading', 'display'][i], value]),
+        ...spaces.slice(0, 3).map((value, i) => ['radius', ['sm', 'md', 'lg'][i], value])
+      ];
+      const lines = tokens.map(([group, key, value]) => {
+        const name = group + key[0].toUpperCase() + key.slice(1);
+        switch (target) {
+          case 'tailwind':
+            const prefix = { space: 'spacing', type: 'text', radius: 'radius' }[group];
+            return '  --' + prefix + '-' + key + ': ' + value + 'px;';
+          case 'swift': return '  static let ' + name + ': CGFloat = ' + value;
+          case 'compose': return '  val ' + name + ' = ' + value + (group === 'type' ? '.sp' : '.dp');
+          case 'figma': return group + '/' + key + '\t' + value;
+          default: return '  --' + group + '-' + key + ': ' + value + 'px;';
+        }
+      });
+      const start = {
+        css: ':root {',
+        tailwind: '@theme {',
+        swift: 'import SwiftUI\n\nenum RatioScale {',
+        compose: 'import androidx.compose.ui.unit.dp\nimport androidx.compose.ui.unit.sp\n\nobject RatioScale {'
+      };
+      return target === 'figma' ? lines.join('\n') : [start[target], ...lines, '}'].join('\n');
+    }
+
+    function updateExport() {
+      const { spaces, type } = makeScale(+base.value, +ratio.value);
+      code.textContent = exportCode(spaces, type, format.value);
+      byId('guide').textContent = guides[format.value];
+      notice.textContent = '';
+      code.parentElement.scrollTop = 0;
+      code.parentElement.scrollLeft = 0;
+    }
+
+    function compare(scaled) {
+      sample.classList.toggle('unscaled', !scaled);
+      byId('manual').setAttribute('aria-pressed', !scaled);
+      byId('scaled').setAttribute('aria-pressed', scaled);
+      const { spaces } = makeScale(+base.value, +ratio.value);
+      byId('pad-label').textContent = (scaled ? spaces[3] : 11) + 'px';
+      byId('gap-label').textContent = (scaled ? spaces[2] : 31) + 'px';
+      byId('radius-label').textContent = (scaled ? spaces[1] : 5) + 'px radius';
+    }
+
+    function updateScale() {
+      const b = +base.value;
+      const r = +ratio.value;
+      const { spaces, type } = makeScale(b, r);
+      byId('base-value').textContent = byId('headline-size').textContent = b + 'px';
+      base.setAttribute('aria-valuetext', b + ' pixels');
+      base.parentElement.style.setProperty('--progress', (b - base.min) / (base.max - base.min) * 100 + '%');
+      byId('settings').textContent = b + 'px base · ' + r + '× ratio';
+      byId('try').firstElementChild.textContent = b === 20 ? 'Try a 16px base' : 'Try a 20px base';
+      const root = document.documentElement.style;
+      spaces.forEach((value, i) => root.setProperty('--space-' + (i + 1), value + 'px'));
+      type.forEach((value, i) => root.setProperty('--type-' + (i + 1), value + 'px'));
+      document.querySelectorAll('.spaces li').forEach((row, i) => {
+        row.querySelector('span').textContent = spaces[i] + 'px';
+        row.querySelector('i').style.setProperty('--bar', spaces[i] / 65 * 100 + '%');
+      });
+      document.querySelectorAll('.types span').forEach((label, i) => label.textContent = type[3 - i] + 'px');
+      document.querySelectorAll('.corners span').forEach((label, i) => label.textContent = spaces[i] + 'px');
+      compare(true);
+      updateExport();
+    }
+
+    base.addEventListener('input', updateScale);
+    ratio.addEventListener('change', updateScale);
+    byId('try').addEventListener('click', () => {
+      base.value = +base.value === 20 ? 16 : 20;
+      updateScale();
+      if (sample.getBoundingClientRect().bottom > innerHeight) byId('editor').scrollIntoView({ block: 'center' });
+    });
+    byId('manual').addEventListener('click', () => compare(false));
+    byId('scaled').addEventListener('click', () => compare(true));
+    format.addEventListener('change', updateExport);
+    document.querySelectorAll('[data-format]').forEach(link => link.addEventListener('click', () => {
+      format.value = link.dataset.format;
+      updateExport();
+    }));
+    byId('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        notice.textContent = 'Copied the ' + format.selectedOptions[0].textContent + ' values.';
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren(code);
+        notice.textContent = 'The browser blocked copying. The values are selected. Use Copy on your device.';
+      }
+    });
+    updateScale();
+  </script>
+</body>
+</html>

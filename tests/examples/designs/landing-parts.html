@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design, CatPal and teamwork</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --hue: 216;
+      --bg-dark: hsl(var(--hue) 15% 4%);
+      --bg: hsl(var(--hue) 15% 7%);
+      --bg-light: hsl(var(--hue) 15% 12%);
+      --line: hsl(var(--hue) 12% 21%);
+      --text: hsl(var(--hue) 12% 95%);
+      --text-muted: hsl(var(--hue) 10% 70%);
+      --blue: hsl(var(--hue) 100% 72%);
+      --blue-hover: hsl(var(--hue) 100% 82%);
+      --cobalt: hsl(var(--hue) 100% 54%);
+      --deep-blue: hsl(var(--hue) 100% 29%);
+      --ink: hsl(var(--hue) 12% 6%);
+      --charcoal: hsl(var(--hue) 7% 18%);
+      --steel: hsl(var(--hue) 5% 43%);
+      --silver: hsl(var(--hue) 6% 71%);
+      --paper: hsl(var(--hue) 6% 92%);
+      --white: hsl(0 0% 100%);
+      --shadow: inset 0 1px 2px hsl(0 0% 100% / .25),
+                0 2px 4px hsl(0 0% 0% / .2), 0 4px 8px hsl(0 0% 0% / .1);
+      --veil: hsl(var(--hue) 15% 2% / .8);
+      --display: "Space Grotesk", "Segoe UI", sans-serif;
+      --body: "DM Sans", "Segoe UI", sans-serif;
+      --hero: 700 clamp(2.25rem, 5.25vw, 4rem)/1.125 var(--display);
+      --heading: 700 clamp(2.25rem, 4vw, 3rem)/1.15 var(--display);
+      --quote: 500 clamp(1.5rem, 3vw, 2.25rem)/1.25 var(--display);
+      --title: 600 1.5rem/1.3 var(--display);
+      --lead: 400 1.125rem/1.667 var(--body);
+      --copy: 400 1rem/1.6 var(--body);
+      --xs: .25rem;
+      --s: .5rem;
+      --m: 1rem;
+      --l: 1.25rem;
+      --xl: 1.5rem;
+      --group: 2rem;
+      --block: 2.5rem;
+      --column: 3.75rem;
+      --section: 6.25rem;
+      --radius: .625rem;
+      --motion: .3s ease-in-out;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: var(--copy); color: var(--text-muted); background: var(--bg-dark); }
+    h1, h2, h3, blockquote, strong { color: var(--text); }
+    h1, .principle { font: var(--hero); letter-spacing: -.055em; }
+    h2 { font: var(--heading); letter-spacing: -.045em; }
+    h3, .wordmark { font: var(--title); letter-spacing: -.035em; }
+    h1, h2, blockquote { text-wrap: balance; }
+    svg { display: block; }
+    button, input { font: inherit; cursor: pointer; }
+    button, a { transition: color var(--motion), background-color var(--motion); }
+    a { color: var(--blue); text-underline-offset: var(--xs); }
+    :focus-visible { outline: 2px solid var(--blue-hover); outline-offset: var(--xs); }
+
+    section { padding-block: var(--section); }
+    section:nth-of-type(even) { background: var(--bg); }
+    .wrap { width: 90%; max-width: 67.5rem; margin-inline: auto; }
+    .pair { display: flex; flex-wrap: wrap; align-items: center; gap: var(--column); }
+    .reverse { flex-direction: row-reverse; }
+    .pair > * { min-width: 0; }
+    .story { flex: 3 1 25rem; }
+    .art { flex: 2 1 18rem; width: 100%; max-width: min(26.25rem, 80vw); margin-inline: auto; }
+    .marks { width: 3.5rem; margin-bottom: var(--xl); fill: var(--blue); }
+    .principle span { display: block; }
+    .byline { margin-top: var(--group); }
+    .byline strong { display: block; font: var(--lead); font-weight: 700; }
+    .wordmark, .topic { display: flex; align-items: center; gap: var(--s); color: var(--blue); }
+    .wordmark { margin-bottom: var(--xl); font-weight: 700; }
+    .review { font: var(--quote); letter-spacing: -.035em; }
+    .topic { margin-bottom: var(--m); font-weight: 700; }
+    .intro { font: var(--lead); text-wrap: pretty; }
+    h1 + .intro { margin-top: var(--l); }
+    .growth > * { flex: 1 1 23rem; }
+
+    button {
+      border: none;
+      border-radius: var(--radius);
+      padding: var(--s) var(--m);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .start {
+      margin-top: var(--group);
+      padding: var(--m) var(--group);
+      background: var(--blue);
+      color: var(--bg-dark);
+    }
+    .start::after, .learn::after {
+      content: "";
+      display: inline-block;
+      width: 1.125em;
+      height: 1.125em;
+      vertical-align: -.2em;
+      margin-left: var(--s);
+      background: currentColor;
+      clip-path: polygon(0 44%, 74% 44%, 45% 15%, 53% 7%, 96% 50%, 53% 93%, 45% 85%, 74% 56%, 0 56%);
+      transition: transform var(--motion);
+    }
+
+    .reasons {
+      margin-top: var(--column);
+      display: grid;
+      gap: var(--block) var(--l);
+      grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));
+    }
+    .reasons article {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: var(--xl);
+      border-top: 1px solid var(--line);
+    }
+    .reasons svg {
+      width: var(--group);
+      height: var(--group);
+      margin-bottom: var(--m);
+      stroke: var(--blue);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    h3 + p { margin: var(--xs) 0 var(--s); }
+    .learn { margin-top: auto; padding-block: var(--s); font-weight: 600; }
+    .detail:not(:target) { display: none; }
+
+    dialog {
+      width: min(90%, 28rem);
+      margin: auto;
+      padding: var(--group);
+      background: var(--bg-light);
+      color: var(--text-muted);
+      border: none;
+      border-radius: var(--m);
+      box-shadow: var(--shadow);
+    }
+    dialog::backdrop { background: var(--veil); }
+    dialog h2 { font: var(--title); margin-bottom: var(--s); letter-spacing: -.035em; }
+    dialog label { display: flex; gap: var(--s); align-items: baseline; padding-block: var(--s); cursor: pointer; }
+    dialog input { accent-color: var(--blue); }
+    dialog input:checked + span { text-decoration: line-through; }
+    dialog form { margin-top: var(--xl); text-align: right; }
+
+    @media (max-width: 52rem) {
+      :root { --section: 3.75rem; --column: 2.5rem; }
+      .growth { gap: var(--l); }
+      .marks { width: var(--block); margin-bottom: var(--m); }
+      .byline { margin-top: var(--xl); }
+      .wordmark { margin-bottom: var(--m); }
+    }
+    @media (hover: hover) {
+      a:hover { color: var(--blue-hover); }
+      button:hover { background-color: var(--line); }
+      .start:hover { background-color: var(--blue-hover); }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .start:hover::after, .learn:hover::after { transform: translateX(var(--xs)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --motion: 0s; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page">
+
+    <section id="p1" aria-label="Dieter Rams on design">
+      <figure class="wrap pair">
+        <div class="story">
+          <svg class="marks" viewBox="0 0 56 40" aria-hidden="true">
+            <path d="M0 40V24C0 10 8 2 23 0v8c-8 2-11 6-11 12h11v20zm32 0V24C32 10 40 2 55 0v8c-8 2-11 6-11 12h11v20z"/>
+          </svg>
+          <blockquote class="principle"><span>Good design is</span> <span>as little design</span> <span>as possible</span></blockquote>
+          <p class="byline"><strong>Dieter Rams</strong>German industrial designer</p>
+        </div>
+
+        <svg class="art" role="img" aria-label="Portrait of Dieter Rams in round glasses and a black turtleneck" viewBox="0 0 440 450">
+          <defs>
+            <clipPath id="bust">
+              <circle cx="220" cy="230" r="212"/>
+              <path d="M100 0h240v110H100z"/>
+            </clipPath>
+            <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+              <circle cx="2" cy="2" r="1" fill="var(--ink)"/>
+            </pattern>
+            <pattern id="rib" width="5" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+              <path d="M0 0v8" stroke="var(--steel)" stroke-width="1.5"/>
+            </pattern>
+          </defs>
+          <circle cx="220" cy="230" r="212" fill="var(--cobalt)"/>
+          <g clip-path="url(#bust)">
+            <path fill="var(--steel)" d="M161 247l10 67-28 39 150 3 36-49-33-30-1-87z"/>
+            <path fill="var(--charcoal)" d="M158 254l11 66 44 14 67-89 16-32-37 33z"/>
+            <path fill="var(--silver)" d="M117 102Q99 119 110 155l8 39q0 26 9 44l22 41q9 19 29 22c32 4 85-24 103-59l13-21c18 3 35-22 34-48l-4-48C317 55 271 32 209 36c-43 3-73 26-92 66Z"/>
+            <path fill="var(--paper)" d="M121 98c23-47 99-63 146-24l-13 34 8 31-21 25 4 24-19 20-7 34-18 17 2 19-17 19-20-4-21-26-16-30-8-27 4-24-11-34q-10-28 7-54Z"/>
+            <path fill="var(--white)" d="M119 126q8-56 84-59l34 19-19 9-21 31-30 9-21-12Z"/>
+            <path fill="var(--steel)" d="M239 100l21-21 25 14 18 68-14 41 2 16q-20 47-55 61l18-38 4-42-9-24 14-35z"/>
+            <path fill="url(#dots)" opacity=".55" d="M213 111l61-28 20 94-7 45-48 54-45 19 22-38 14-41 24-29-24-30z"/>
+            <path fill="var(--silver)" d="M105 150q-22-70 14-95 4-17 23-25 16-17 48-18c43-16 105 3 119 35q35 22 17 116l-25 18-21-43-4-37-22-29q-17-1-46-15c-42-1-86 11-95 63l-1 35Z"/>
+            <path fill="var(--paper)" d="M102 95q-1-27 17-44l15-14-2-8 12 1q14-17 50-19 72-13 106 29-34-18-66-12 25 4 43 23l-35-9 20 20-59-9-45 8-32 19-16 33Z"/>
+            <path fill="var(--white)" d="M113 61q26-48 117-48-54 8-77 24l42-8-42 20-19 2-18 20Z"/>
+            <path fill="var(--steel)" d="M275 66q42 14 54 46l-6 55-25 19-8-1-6-40-7-15 1-27-23-32 29 26Z"/>
+            <g fill="none" stroke="var(--paper)" stroke-linecap="round" stroke-width="2">
+              <path d="M256 33q60 20 67 62M276 50q29 17 40 44M281 64q32 28 31 64M289 85q18 33 12 60M288 103l5 39M111 89q14-31 50-41"/>
+            </g>
+            <path fill="var(--silver)" d="M291 177q4-29 22-27 16 4 11 31l-8 24q-8 21-24 15l-6-12Z"/>
+            <path fill="var(--steel)" d="M298 181q5-27 17-24c8 2 2 25-2 31q2-21-4-20l-5 12 3 12-10 15-3-7Z"/>
+            <path fill="none" stroke="var(--steel)" stroke-width="1.4" d="M130 106q34-9 74-5m-61-8q33-7 53-5m-64 29q25-5 45-1m29 76q21 10 41-3m-123 0q11 11 25 6"/>
+            <path fill="var(--steel)" d="M113 146q14-21 40-6l-1 5q-23-9-39 1m73-3q28-22 61-6l10 9q-30-13-67 3Z"/>
+            <path fill="var(--silver)" d="M115 154q12-12 32-1l6 10-29 8zm78 5q18-20 49-6l8 10-31 9-21-5Z"/>
+            <path fill="var(--white)" d="M117 164q14-13 29-1-13 9-29 1m79 0q16-14 37-1-18 10-37 1Z"/>
+            <g fill="var(--ink)">
+              <circle cx="131" cy="162" r="6"/>
+              <circle cx="211" cy="161" r="6.5"/>
+              <path d="M116 164q13-17 32 0-19-9-32 0m79 1q17-20 43-1-20-9-43 1Z"/>
+            </g>
+            <path fill="var(--white)" d="M131 159h2v2h-2zm80-1h3v3h-3z"/>
+            <path fill="var(--silver)" d="M166 159l-10 24-16 27 3 9 19 8 28-8-6-8-13-22Z"/>
+            <path fill="var(--white)" d="M161 182l-18 31 14 3 14-6-5-26Z"/>
+            <path fill="var(--charcoal)" d="M143 216l15 5 7 5-12-2zm23 7q8-10 19-5l-8 2Z"/>
+            <path fill="none" stroke="var(--steel)" stroke-width="2" stroke-linecap="round" d="M190 215q12 4 20 27l8 10m-75-29-8 14m31-7-3 6m-13 28 5 8m16 0q13-3 19-1"/>
+            <path fill="var(--silver)" d="M143 245l14-6 9 2 7-2 33 1-11 13-27 6-15-3Z"/>
+            <path fill="var(--charcoal)" d="M141 245l17-2 9 2q20-1 39-6-18 11-46 10Z"/>
+            <path fill="var(--white)" d="M156 251l29-1-16 5Z"/>
+            <g fill="none" stroke="var(--ink)" stroke-width="9">
+              <path d="M99 143c15-12 45-13 61 2 8 8 3 35-8 47-8 9-29 10-38 0-9-9-17-31-15-49ZM184 145c15-13 58-19 78-6 9 6 3 32-4 44-12 21-49 23-64 6-8-9-15-34-10-44Z"/>
+              <path d="M160 150q11-6 24-1m78-4 45 9M96 143l10-1"/>
+            </g>
+            <path fill="var(--paper)" d="M102 142h6v2h-6zm152-3h7v2h-7z"/>
+            <path fill="var(--ink)" d="M7 468q11-91 70-111l56-29 13-41 8-9q49 65 144-23l18 13 14 46 72 43q44 24 60 111Z"/>
+            <path fill="var(--charcoal)" d="M130 331l18-44q31 39 101 14l-42 32-47 13zm91 23q70-18 100-53l-11 29-37 20-46 16-64 2zm98-20 21-9 70 42 17 37-68-46z"/>
+            <path fill="url(#rib)" d="M133 328l15-42q57 52 151-19l16 30q-84 75-182 31Z"/>
+            <path fill="none" stroke="var(--steel)" stroke-width="2" opacity=".8" d="M18 418q7-35 63-60l49-23m98-1q60-20 79-47m18 35 71 42"/>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <section id="p2" aria-label="What customers say about CatPal, the cat food app">
+      <figure class="wrap pair reverse">
+        <div class="story">
+          <div class="wordmark">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <g transform="rotate(-12 16 16)">
+                <ellipse cx="4.5" cy="13" rx="3" ry="4.5"/>
+                <ellipse cx="12" cy="7" rx="3.3" ry="5"/>
+                <ellipse cx="20.5" cy="7" rx="3.3" ry="5"/>
+                <ellipse cx="28" cy="13" rx="3" ry="4.5"/>
+                <path d="M6 22q10-16 20 0c5 9-5 7-10 6S1 31 6 22Z"/>
+              </g>
+            </svg>
+            CatPal
+          </div>
+          <blockquote class="review">“CatPal is pawsome! It makes buying catnip and treats super easy. No more needing my human's help. Just a few taps, and it's done!”</blockquote>
+          <p class="byline"><strong>The Cutest Cat</strong></p>
+        </div>
+
+        <svg class="art" role="img" aria-label="A black and white cat with a fish tag waving a paw" viewBox="0 0 440 440">
+          <defs>
+            <clipPath id="kitten">
+              <circle cx="220" cy="228" r="205"/>
+              <path d="M56 0h278v140H56Z"/>
+            </clipPath>
+            <path id="spark" d="M0-22Q2-2 17 0 2 2 0 22-2 2-17 0-2-2 0-22Z"/>
+            <g id="eye">
+              <ellipse rx="23" ry="27" fill="var(--blue)"/>
+              <ellipse cy="-3" rx="19" ry="23" fill="var(--ink)"/>
+              <circle cx="6" cy="-12" r="7" fill="var(--white)"/>
+              <circle cx="-6" cy="6" r="3" fill="var(--white)"/>
+            </g>
+          </defs>
+          <circle cx="220" cy="228" r="205" fill="var(--deep-blue)"/>
+          <g fill="var(--blue)">
+            <use href="#spark" transform="translate(52 137) scale(.8)"/>
+            <use href="#spark" transform="translate(335 100) scale(1.25)"/>
+            <use href="#spark" transform="translate(371 133) scale(.5)"/>
+            <use href="#spark" transform="translate(65 301) scale(.65)"/>
+            <circle cx="62" cy="104" r="3"/>
+            <circle cx="345" cy="146" r="4"/>
+          </g>
+          <g clip-path="url(#kitten)">
+            <path fill="var(--charcoal)" d="M73 451q7-106 52-179l127 1q43 53 73 178Z"/>
+            <path fill="var(--paper)" d="M114 445q-11-95 61-162l37 4q74 68 73 160Z"/>
+            <path fill="var(--white)" d="M131 403q20-36 58-43l-17-1q17-14 40-12l-22-39q-57 60-59 95Z"/>
+            <path fill="var(--cobalt)" d="M105 266q93 36 169-10l4 38q-71 41-166 7Z"/>
+            <circle cx="202" cy="329" r="25" fill="var(--deep-blue)"/>
+            <circle cx="202" cy="325" r="24" fill="var(--blue)"/>
+            <path fill="var(--ink)" d="M186 325q12-15 24-3l8-5v16l-8-5q-12 12-24-3Z"/>
+            <circle cx="194" cy="324" r="1.8" fill="var(--blue)"/>
+            <g transform="rotate(-7 182 181)">
+              <path fill="var(--ink)" d="M73 145Q59 81 75 29q4-14 17-6 44 24 68 59 32-6 61 2 30-42 76-61 11-4 12 11 8 50-8 119l17 46-9-3 10 29-10-4q-18 72-119 74-102 5-126-73l-9 5 10-31-10 4Z"/>
+              <path fill="var(--steel)" d="M83 47q26 17 48 44l-39 28q-12-29-9-72m164 46 46-43q2 36-9 72Z"/>
+              <path fill="var(--silver)" d="M94 73l25 24-12-3 5 10-17 7zm179 30 14-29-2 37Z"/>
+              <path fill="var(--charcoal)" d="M78 157q14-64 92-69l-10 11 34-8-20 18q-52-5-96 48m142-57q45-1 67 34l-39-21 7 11Z"/>
+              <path fill="var(--paper)" d="M62 205l19 8-7-13q67 23 98-30l18-38q9 59 60 71 24 5 59-4l-10 13 14-4q-8 77-113 86-102 6-135-64l-12 3 14-15Z"/>
+              <path fill="var(--white)" d="M90 230q47 7 76-28l24-39 25 43q18 22 63 18-21 41-91 46-57-1-97-40Z"/>
+              <use href="#eye" x="131" y="169"/>
+              <use href="#eye" x="246" y="166"/>
+              <path fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" d="M107 129q9-8 23-8m110-3q14 0 23 8"/>
+              <path fill="var(--ink)" d="M176 204q10-6 25-1l-1 5-11 9q-12-5-13-13Zm-8 24q10 3 21-7 12 9 23 4-2 27-21 28-14 1-23-25Z"/>
+              <path fill="var(--blue)" d="M177 244q15-13 29-2-11 18-29 2Z"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" d="M189 212v7q-17 20-30 4m30-4q17 19 30 2"/>
+              <g fill="var(--steel)">
+                <circle cx="137" cy="222" r="2.5"/><circle cx="148" cy="232" r="2.5"/><circle cx="132" cy="238" r="2.5"/>
+                <circle cx="242" cy="217" r="2.5"/><circle cx="231" cy="228" r="2.5"/><circle cx="247" cy="233" r="2.5"/>
+              </g>
+              <path fill="none" stroke="var(--silver)" stroke-width="3" stroke-linecap="round" d="M120 226 19 211m101 25-92 10m99 0-79 32m206-56 79-19m-76 28 71 5m-76 4 57 20"/>
+            </g>
+            <g transform="rotate(13 340 284)">
+              <path fill="var(--paper)" stroke="var(--bg)" stroke-width="5" d="M274 414q22-59 11-119c-31-30-14-76 11-66-7-33 27-54 42-24 13-38 53-26 48 6 32-13 45 34 22 67q-20 29-22 52l-12 92Z"/>
+              <path fill="var(--white)" d="M300 298q59 33 90-18-8 28-10 46l-13 85h-83Z"/>
+              <g fill="var(--blue)">
+                <ellipse cx="289" cy="255" rx="10" ry="15"/>
+                <ellipse cx="318" cy="224" rx="12" ry="16"/>
+                <ellipse cx="363" cy="215" rx="12" ry="17"/>
+                <ellipse cx="394" cy="239" rx="11" ry="15"/>
+                <path d="M310 279q22-42 57-16c26 21 5 43-12 38q-17-4-26 1-31 6-19-23Z"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <section id="p3" aria-labelledby="team-heading">
+      <div class="wrap">
+        <h1 id="team-heading">Transform your workflow</h1>
+        <p class="intro">Plan, share and finish your work in one place.</p>
+        <button type="button" class="start" aria-haspopup="dialog" aria-controls="project">Get started</button>
+      </div>
+      <dialog id="project" aria-labelledby="project-title">
+        <h2 id="project-title">Plan your first project</h2>
+        <p>Try this team checklist for a new website.</p>
+        <label><input type="checkbox"><span>Choose a launch date</span></label>
+        <label><input type="checkbox"><span>Share the draft with the team</span></label>
+        <label><input type="checkbox"><span>Publish the site</span></label>
+        <form method="dialog"><button>Close</button></form>
+      </dialog>
+    </section>
+
+    <section id="p4" aria-labelledby="growth-heading">
+      <div class="wrap pair growth">
+        <div>
+          <p class="topic">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M1 12h4v6H1zm7-5h4v11H8zm7-5h4v16h-4z"/>
+            </svg>
+            Scale
+          </p>
+          <h2 id="growth-heading">Scaling your business was never so easy.</h2>
+        </div>
+        <div>
+          <p class="intro">Turn a finished project into a checklist. Give each new teammate a copy with their own tasks. Track every team’s progress in one place.</p>
+          <button type="button" class="start" aria-haspopup="dialog" aria-controls="checklist">Get started</button>
+        </div>
+      </div>
+      <dialog id="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Welcome a new teammate</h2>
+        <p>Try this sample checklist for their first day.</p>
+        <label><input type="checkbox"><span>Set up their accounts</span></label>
+        <label><input type="checkbox"><span>Introduce them to the team</span></label>
+        <label><input type="checkbox"><span>Assign their first project</span></label>
+        <form method="dialog"><button>Close</button></form>
+      </dialog>
+    </section>
+
+    <section id="p5" aria-labelledby="reasons-heading">
+      <div class="wrap">
+        <h2 id="reasons-heading">Why choose us?</h2>
+        <div class="reasons">
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 6a9 9 0 1 1 0 12M13 7v5l3 2M1 10h6m-4 4h4"/>
+            </svg>
+            <h3>We are fast</h3>
+            <p>Get an answer within one hour.</p>
+            <a class="learn" href="#reply" aria-label="Learn more about response times">Learn more</a>
+            <p class="detail" id="reply">If we need more time to solve a problem, our first reply tells you what we’re checking and when to expect an update.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12Q12-4 22 12 12 28 2 12Z"/>
+              <circle cx="12" cy="12" r="3.5"/>
+            </svg>
+            <h3>We are honest</h3>
+            <p>You see every hour we work.</p>
+            <a class="learn" href="#hours" aria-label="Learn more about how we track hours">Learn more</a>
+            <p class="detail" id="hours">You can see how long we spent on each task and what we finished in that time.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+              <path d="M8 10h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.5"/>
+            </svg>
+            <h3>We are close</h3>
+            <p>One person for all your questions.</p>
+            <a class="learn" href="#contact" aria-label="Learn more about your contact">Learn more</a>
+            <p class="detail" id="contact">You can ask the same person about the work, the schedule and the bill. They get the answers from our team.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m1 12 4 4L15 6m-5 9 3 3L23 8"/>
+            </svg>
+            <h3>We are careful</h3>
+            <p>Two people check everything.</p>
+            <a class="learn" href="#checks" aria-label="Learn more about our checks">Learn more</a>
+            <p class="detail" id="checks">The person who did the work checks it first. A teammate then checks it against your request before we send it to you.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4a1 1 0 0 1 1-1h8l9 9a1 1 0 0 1 0 1.4L13.4 21a1 1 0 0 1-1.4 0l-9-9Z"/>
+              <circle cx="8" cy="8" r="1.5"/>
+            </svg>
+            <h3>We are fair</h3>
+            <p>One price, no surprises.</p>
+            <a class="learn" href="#price" aria-label="Learn more about pricing">Learn more</a>
+            <p class="detail" id="price">We agree on the price before we start. If you ask for extra work, you see the cost before you decide.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12V4l5 3q4-1.5 8 0l5-3v8c2 12-20 12-18 0Z"/>
+              <path d="M7 12q1-2 2 0m6 0q1-2 2 0m-6 3 1 1 1-1M1 14l4 1m14 0 4-1"/>
+            </svg>
+            <h3>We are fun</h3>
+            <p>Ask our cat.</p>
+            <a class="learn" href="#cat" aria-label="Learn more about our cat">Learn more</a>
+            <p class="detail" id="cat">Our cat likes to join video calls. Wave hello if a pair of ears appears at the bottom of the screen.</p>
+          </article>
+        </div>
+      </div>
+      <dialog id="reason" aria-labelledby="reason-title">
+        <h2 id="reason-title"></h2>
+        <p></p>
+        <form method="dialog"><button>Close</button></form>
+      </dialog>
+    </section>
+  </main>
+
+  <script>
+    for (const button of document.querySelectorAll('.start')) {
+      button.addEventListener('click', () => {
+        document.getElementById(button.getAttribute('aria-controls')).showModal();
+      });
+    }
+
+    const reason = document.getElementById('reason');
+    for (const link of document.querySelectorAll('.learn')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        reason.querySelector('h2').textContent = link.closest('article').querySelector('h3').textContent;
+        reason.querySelector('p').textContent = document.querySelector(link.hash).textContent;
+        reason.showModal();
+      });
+    }
+  </script>
+</body>
+</html>

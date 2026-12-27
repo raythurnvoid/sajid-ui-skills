@@ -1,0 +1,3 @@
+Build a home page for a company that sells three products: "Lumen Phone" ("Light in your pocket. Now with two days of battery."), "Lumen Watch" ("Time to move.") and "Lumen Buds" ("Hear less noise."). Black page. Each product has two buttons: "Learn more" and "Buy". The phone is the most important one, the other two are smaller news. The products are the heroes of this page, so keep everything else very simple. Draw simple product pictures yourself.
+
+Ids: the phone section is #p1, the two others together are #p2. The accent color is blue. Main size: 1600 x 900. It must also work on a phone, 375 px wide.

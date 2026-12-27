@@ -25,6 +25,25 @@ Not sure where to start? Take `ui-design-process`. It gives the order of work an
 | [native-html-features](skills/native-html-features/SKILL.md) | Uses what the browser already has: dialog, details, datalist, picture, dark mode |
 | [web-animation](skills/web-animation/SKILL.md) | Adds motion with a purpose: hover, sliding tabs, card flip, fly to cart, SVG lines, morphing |
 
+## Do they work?
+
+New AI agents got a normal product request and these skills. They never saw Sajid's version. They had one try. Then three other agents compared each result with the frame of the video.
+
+| | Tests | Pass | Close | Miss |
+|---|---|---|---|---|
+| UI designs from the 21 UI videos | 319 | 234 | 69 | 16 |
+| Whole requests (9 from the videos, 3 invented) | 12 | 11 | 1 | 0 |
+
+| | | | |
+|---|---|---|---|
+| [<img src="tests/examples/pictures/requests/bills-main.jpg" width="200" alt="App for monthly bills">](tests/examples/designs/bills-main.html) | [<img src="tests/examples/pictures/requests/topspot.jpg" width="200" alt="Landing page with a chart">](tests/examples/designs/topspot.html) | [<img src="tests/examples/pictures/requests/catalog.jpg" width="200" alt="Shoe catalog with filters">](tests/examples/designs/catalog.html) | [<img src="tests/examples/pictures/requests/ai-settings.jpg" width="200" alt="Settings page">](tests/examples/designs/ai-settings.html) |
+
+These are four of the first tries, not changed. The most common mistake: the agent adds a drawing, a box or a bright button where Sajid has plain text.
+
+- [All results, how the test works, and what it does not show](tests/README.md). For example, it does not prove that the skills are the reason: the three builds without skills were also good.
+- [All 319 designs with pictures, scores and differences](tests/DESIGNS.md)
+- [How to run a test yourself](tests/README.md#run-a-test-yourself)
+
 ## Install
 
 The skills use the open `SKILL.md` format. Clone the repo, then copy the folders you want into the skills folder of your agent.

@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Meet Bubba · Pet videos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Lilita+One&amp;display=swap">
+  <style>
+    :root {
+      --bg-dark: hsl(0 0% 0%);
+      --bg: hsl(0 0% 5%);
+      --bg-light: hsl(0 0% 10%);
+      --raised: hsl(0 0% 15%);
+      --hover: hsl(0 0% 21%);
+      --line: hsl(0 0% 14%);
+      --text: hsl(0 0% 95%);
+      --muted: hsl(0 0% 70%);
+      --accent: hsl(45 100% 62%);
+      --accent-hover: hsl(45 100% 72%);
+      --blue: hsl(222 92% 61%);
+      --focus: hsl(222 96% 78%);
+      --ink: hsl(223 37% 9%);
+      --cream: hsl(43 100% 96%);
+      --sand: hsl(37 75% 82%);
+      --sun: hsl(36 100% 52%);
+      --sky: hsl(204 100% 77%);
+      --blush: hsl(12 95% 73%);
+      --paper: hsl(0 0% 100%);
+      --night: hsl(225 61% 16%);
+      --dusk: hsl(220 62% 34%);
+      --shade: hsl(0 0% 0% / .84);
+      --shadow: inset 0 1px 2px hsl(0 0% 100% / .15), 0 1px 2px hsl(0 0% 0% / .2), 0 2px 4px hsl(0 0% 0% / .1);
+      --ff: "DM Sans", "Segoe UI", Arial, sans-serif;
+      --h1: 700 1.125rem/1.4 var(--ff);
+      --h2: 700 1rem/1.4 var(--ff);
+      --p: 400 1rem/1.4 var(--ff);
+      --p2: 400 .875rem/1.4 var(--ff);
+      --display: 400 clamp(2.25rem, 7.5vw, 5.75rem)/.98 "Lilita One", "Arial Black", Impact, sans-serif;
+      --xs: .25rem;
+      --sm: .5rem;
+      --md: .75rem;
+      --base: 1rem;
+      --pad: 1.25rem;
+      --lg: 1.5rem;
+      --xl: 2rem;
+      --xxl: 2.5rem;
+      --section: 3.75rem;
+      --round: 99rem;
+      --radius: 1rem;
+      --width: 67.5rem;
+      --transition: all .3s ease-in-out;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: var(--p); color: var(--text); background: var(--bg-dark); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--section);
+      width: min(var(--width), 100% - var(--xl));
+      margin: auto;
+      padding: var(--xl) 0 var(--section);
+    }
+    h2 { font: var(--h1); }
+    h3, .title { font: var(--h2); }
+    h2, h3, p { overflow-wrap: anywhere; }
+    ul { list-style: none; }
+    svg { display: block; width: 100%; }
+    .icon { width: var(--pad); height: var(--pad); flex: none; }
+    .meta { font: var(--p2); color: var(--muted); }
+    .description { color: var(--muted); }
+    .section-title { margin-bottom: var(--lg); }
+    .avatar { width: 3rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+    .picture {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-light);
+    }
+    .picture > svg { height: 100%; }
+    button, .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sm);
+      padding: var(--sm) var(--base);
+      min-height: var(--xxl);
+      font: var(--p2);
+      background: var(--bg-light);
+      color: var(--text);
+      border: none;
+      border-radius: var(--round);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .action {
+      width: fit-content;
+      color: var(--ink);
+      background: var(--accent);
+      text-decoration: none;
+      font: var(--h2);
+      padding: var(--md) var(--lg);
+    }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: var(--xs); }
+    .more { width: var(--xxl); padding: 0; background: var(--raised); align-self: start; }
+    .more svg { fill: currentColor; }
+    .more:active, .subscription:active { background: var(--hover); }
+    .more[data-marked] { box-shadow: inset 0 0 0 2px var(--muted); }
+    .banner {
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 4 / 1;
+      min-height: 9.5rem;
+      border-radius: var(--lg);
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--accent);
+    }
+    .banner h1 {
+      font: var(--display);
+      letter-spacing: -.035em;
+      white-space: nowrap;
+      margin-left: 7%;
+      transform: rotate(-4deg);
+    }
+    .banner span { position: relative; }
+    .underline { position: absolute; width: 105%; top: 91%; left: -1%; }
+    .bubba { position: absolute; right: 0; bottom: 0; width: 48%; z-index: -1; }
+    .rays { width: 10%; position: absolute; right: -9%; top: -21%; }
+    .print { position: absolute; width: 24%; bottom: 0; left: 0; z-index: -1; }
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--pad);
+    }
+    .blue {
+      --bg-light: hsl(222 76% 10%);
+      --raised: hsl(222 76% 18%);
+      --hover: hsl(222 76% 26%);
+      --text: hsl(222 76% 90%);
+      --muted: hsl(222 76% 70%);
+    }
+    .text-card {
+      --focus: var(--text);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--xs) var(--base);
+      padding: var(--pad);
+      border-radius: var(--radius);
+      background: var(--bg-light);
+      color: var(--text);
+    }
+    .text-card .more { grid-area: 1 / 2 / span 2; }
+    .text-card .meta span { display: inline-block; }
+    .channels { display: grid; gap: var(--base); }
+    .channel {
+      display: grid;
+      align-items: center;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, .8fr) auto;
+      grid-template-areas: "portrait name count button" "portrait handle count button";
+      column-gap: var(--base);
+    }
+    .channel .avatar { grid-area: portrait; }
+    .channel h3 { grid-area: name; font: var(--h1); align-self: end; }
+    .handle { grid-area: handle; align-self: start; }
+    .count { grid-area: count; font-variant-numeric: tabular-nums; }
+    .subscription { grid-area: button; }
+    .subscription .arrow { width: var(--base); height: var(--base); }
+    .subscription.off { color: var(--ink); background: var(--accent); }
+    .subscription.off .icon { display: none; }
+    .styles li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--md);
+      min-height: 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .styles li:first-child { border-top: 1px solid var(--line); }
+    .styles li:first-child > :first-child { font: var(--h1); }
+    .profile { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xxl); }
+    .profile .picture { flex: 1 1 20rem; min-width: 0; }
+    .bio { display: grid; flex: 1 1 20rem; gap: var(--sm); }
+    .bio p { max-width: 40ch; line-height: 1.6; }
+    .bio .action { margin-top: var(--md); }
+    .media {
+      display: grid;
+      grid-template-columns: 35% minmax(0, 1fr) auto;
+      align-items: center;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .media .picture { position: relative; border-radius: 0; }
+    .duration {
+      position: absolute;
+      right: var(--sm);
+      bottom: var(--sm);
+      border-radius: var(--xs);
+      color: var(--text);
+      background: var(--shade);
+      padding: var(--xs) var(--sm);
+      font: var(--p2);
+      font-variant-numeric: tabular-nums;
+    }
+    .media-copy { padding: var(--lg); }
+    .media .more { margin: var(--pad) var(--pad) 0 0; }
+    .media h2, .preview h3 { margin-bottom: var(--xs); }
+    .rating { display: flex; align-items: center; gap: var(--sm); margin-top: var(--base); }
+    .rating strong { display: inline-flex; gap: var(--xs); align-items: center; font: var(--h2); color: var(--accent); }
+    .videos {
+      display: grid;
+      gap: var(--xl) var(--base);
+      grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));
+    }
+    .preview { min-width: 0; }
+    .caption { display: flex; align-items: start; gap: var(--md); margin-top: var(--md); }
+    .caption > div { min-width: 0; }
+    .caption .avatar { flex: none; width: var(--xxl); }
+    .preview h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    [popover] {
+      position: fixed;
+      inset: auto;
+      max-height: calc(100dvh - var(--xl));
+      overflow-y: auto;
+      margin: 0;
+      width: min(15rem, 100% - var(--xl));
+      border: 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--sm);
+      color: var(--text);
+      background: var(--raised);
+    }
+    [popover] button {
+      background: none;
+      justify-content: start;
+      width: 100%;
+      border-radius: var(--sm);
+    }
+    [popover] [aria-pressed="true"]::after { content: "✓"; margin-left: auto; }
+    [role="status"]:not(:empty) {
+      position: fixed;
+      bottom: var(--base);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 90%;
+      font: var(--p2);
+      background: var(--text);
+      color: var(--bg-dark);
+      padding: var(--md) var(--pad);
+      border-radius: var(--radius);
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      button:hover { background: var(--hover); }
+      .action:hover, .subscription.off:hover { background: var(--accent-hover); }
+      .action:hover svg { transform: translateX(var(--xs)); }
+      .action svg { transition: var(--transition); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none; }
+    }
+    @media (max-width: 45rem) {
+      :root { --section: 2.5rem; }
+      main { padding-top: var(--base); }
+      .banner { border-radius: var(--radius); aspect-ratio: 3.2; }
+      .banner h1 { font-size: clamp(2rem, 11vw, 4rem); margin-left: 6%; }
+      .banner span { display: block; }
+      .rays { width: 20%; right: 4%; top: -100%; }
+      .bubba { width: 59%; right: -3%; }
+      .profile { gap: var(--base); }
+      .channel {
+        column-gap: var(--md);
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "portrait name button" "portrait handle button" "portrait count button";
+      }
+      .media { grid-template-columns: minmax(0, 1fr) auto; }
+      .media .picture { grid-column: 1 / -1; }
+      .media-copy { padding: var(--pad); }
+      .section-title { margin-bottom: var(--pad); }
+    }
+    @media (max-width: 36rem) {
+      .pair { gap: var(--sm); }
+      .text-card { gap: var(--sm) var(--xs); padding: var(--md); border-radius: var(--md); }
+      .text-card h2 { grid-column: 1 / -1; }
+      .text-card .more { grid-area: 2 / 2; align-self: end; }
+      .channel .avatar { width: var(--xxl); }
+      .subscription .bell { display: none; }
+      .channel { column-gap: var(--sm); }
+    }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="dots" viewBox="0 0 24 24">
+        <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
+      </symbol>
+      <symbol id="bell" viewBox="0 0 24 24">
+        <path d="M5 10a7 7 0 0 1 14 0c0 3 0 4 2 7H3c2-3 2-4 2-7Zm5 10q2 3 4 0M12 1v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24">
+        <path d="M9 4a7 7 0 0 1 10 6v3M5.5 7C5 10 6 13 3 17h14m-7 3q2 3 4 0M2 2l20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <pattern id="screen" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <circle cx="2" cy="2" r="1.25" fill="var(--ink)" opacity=".28"/>
+      </pattern>
+      <g id="star">
+        <path d="M0-23Q3-3 18 0Q3 3 0 23Q-3 3-18 0Q-3-3 0-23Z"/>
+      </g>
+      <g id="shades" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-104-24Q-56-34-13-24L-7-21H7L13-24Q56-34 104-24L104-15Q98-14 97-5C91 41 29 44 17 10L10-10Q0-17-10-10L-17 10C-29 44-91 41-97-5Q-98-14-104-15Z" fill="var(--ink)"/>
+        <path d="M-82-9q21-8 43-6M41-15q21-2 42 5" fill="none" stroke="var(--dusk)" stroke-width="7"/>
+        <path d="m-60-17-22 26 6 7 27-34Zm17 0-25 37 6 2 25-39Zm100 0L32 14l8 6 28-36Zm18 2L48 22l6 1 27-37Z" stroke="none" fill="var(--sky)"/>
+        <use href="#star" transform="translate(82 -20) scale(.7)" stroke="none" fill="var(--paper)"/>
+      </g>
+      <g id="bubba-head" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+        <path d="M-100-20Q-113-77-94-103Q-87-113-34-69Q-2-75 34-69Q88-115 97-103Q111-79 101-21C139 35 95 83 0 84C-94 86-141 37-100-20Z" fill="var(--cream)"/>
+        <path d="M21-67Q32-67 36-66Q86-106 95-101Q107-84 99-21Q87-31 63-24C27-10 38-42 21-67" fill="var(--sun)" stroke="none"/>
+        <path d="M-90-45q-7-24 0-40l27 26M65-58l24-27q5 16 0 40" fill="var(--blush)" stroke-width="3"/>
+        <path d="M-11-69q6 19 4 23m-17-19q6 13 5 17M2-68l1 14" stroke-width="6" fill="none"/>
+        <path d="M-86 45q17 23 84 32q67-2 93-31q-42 18-88 12q-51 9-89-13" fill="var(--sand)" stroke="none"/>
+        <path d="M-90 22l-40-8m40 20-40 7m219-19 42-11m-41 22 42 5" fill="none" stroke-width="4"/>
+        <path d="M-9 12Q0 6 9 12Q9 16 0 22Q-9 16-9 12Z" fill="var(--ink)" stroke-width="2"/>
+        <path d="M0 22C-1 35-20 41-26 27M0 22C1 37 21 41 28 24" fill="none" stroke-width="4"/>
+        <path d="M18 35l-5 10-5-12Z" fill="var(--paper)" stroke-width="2.5"/>
+        <path d="M-59 35h9m98 0h9" stroke="var(--blush)" stroke-width="8"/>
+        <use href="#shades" transform="translate(0 -14)"/>
+      </g>
+      <g id="pet">
+        <path d="M-74-21Q-83-70-71-79Q-67-82-33-52Q0-61 33-52Q69-83 72-79Q83-70 74-21C102 30 66 64 0 64S-103 29-74-21Z" fill="currentColor" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-65-37l-1-26 18 17m96 0 18-17-1 26" fill="var(--blush)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M-59 12l-37-5m37 15-35 6M59 12l37-5M59 22l35 6M-11-50l4 14M2-51v10M15-49l-3 12" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-7 9Q0 5 7 9Q0 21-7 9" fill="var(--ink)"/>
+        <path d="M0 13c-1 10-12 13-16 5m16-5c1 10 12 13 16 5" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g id="wide-eyes" fill="var(--ink)">
+        <ellipse cx="-31" cy="-6" rx="14" ry="17"/><ellipse cx="31" cy="-6" rx="14" ry="17"/>
+        <g fill="var(--paper)"><circle cx="-35" cy="-13" r="5"/><circle cx="27" cy="-13" r="5"/></g>
+      </g>
+      <g id="sleepy" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round">
+        <path d="M-44-6q12 11 25 0m38 0q13 11 25 0"/>
+      </g>
+      <g id="polite">
+        <use href="#pet" color="var(--cream)"/>
+        <path d="M-46-9h29q-16 30-29 0m63 0h29q-16 30-29 0" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M-33-8v10m62-10V2" stroke="var(--ink)" stroke-width="7"/>
+        <path d="M-41-22l16 1m50 0 16-1M-49-9h34m30 0h34" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0 62l-29-12q-5 15 0 25L0 66l29 9q5-13 0-25Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/>
+        <circle cy="64" r="7" fill="var(--sky)" stroke="var(--ink)" stroke-width="3"/>
+      </g>
+      <symbol id="polite-avatar" viewBox="0 0 100 100">
+        <path fill="var(--accent)" d="M0 0h100v100H0z"/>
+        <use href="#polite" transform="translate(50 52) scale(.54)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="page">
+    <header id="p1" class="banner">
+      <svg class="print" aria-hidden="true" viewBox="0 0 250 120">
+        <path d="M0 0Q78 111 250 120H0Z" fill="url(#screen)"/>
+      </svg>
+      <h1>Meet <span>Bubba<svg class="underline" aria-hidden="true" viewBox="0 0 275 21">
+          <path d="M4 13Q85-4 222 3Q258 6 273 18Q174 4 46 17Q-5 24 4 13Z" fill="var(--blue)"/>
+        </svg><svg class="rays" aria-hidden="true" viewBox="0 0 48 45">
+          <path d="M6 22 10 4m8 22L33 9m-8 29 18-4" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg></span></h1>
+      <svg class="bubba" role="img" aria-label="Bubba, a cream cat in black sunglasses, waves a paw." viewBox="0 0 500 260">
+        <circle cx="274" cy="205" r="189" fill="var(--cream)"/>
+        <circle cx="274" cy="205" r="189" fill="url(#screen)"/>
+        <g fill="var(--blue)">
+          <use href="#star" transform="translate(97 72) rotate(-8)"/>
+          <use href="#star" transform="translate(419 59) rotate(12) scale(.75)"/>
+        </g>
+        <use href="#star" transform="translate(445 85) scale(.4)" fill="var(--ink)"/>
+        <use href="#star" transform="translate(124 47) scale(.36)" fill="var(--ink)"/>
+        <g stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M340 270Q431 240 429 198C426 149 492 166 468 222Q458 251 425 271" fill="var(--sun)"/>
+          <path d="M430 201q13-9 41 9m-49 14q17-7 37 13" fill="none" stroke-width="10"/>
+          <path d="M154 281Q146 171 269 164Q406 171 401 281" fill="var(--blue)"/>
+          <path d="M281 224l-2 49m-75-73 16 47 56-23 51 24 13-45" fill="var(--sky)"/>
+          <circle cx="293" cy="249" r="5" fill="var(--cream)" stroke-width="3"/>
+          <path d="M175 275Q133 295 88 228Q59 225 55 206Q52 192 68 191Q44 159 62 153Q73 148 83 168Q76 127 96 128Q112 129 111 165Q121 137 136 148Q148 157 128 188Q154 171 159 190Q164 204 143 219L176 227" fill="var(--cream)"/>
+          <path d="M135 274 137 211Q162 219 187 208L203 274" fill="var(--blue)"/>
+          <path d="M143 223q23 7 43-3" stroke="var(--sky)" fill="none"/>
+          <g fill="var(--blush)" stroke="none">
+            <ellipse cx="72" cy="173" rx="6" ry="9" transform="rotate(-28 72 173)"/>
+            <ellipse cx="96" cy="157" rx="7" ry="10"/>
+            <ellipse cx="125" cy="167" rx="6" ry="9" transform="rotate(22 125 167)"/>
+            <path d="M86 200Q81 191 93 183Q106 175 117 190Q128 207 114 206L102 204Q89 210 86 200"/>
+          </g>
+          <path d="m60 126-8-16m-7 27-15-9" fill="none" stroke-width="4"/>
+        </g>
+        <use href="#bubba-head" transform="translate(276 133) rotate(6)"/>
+      </svg>
+    </header>
+
+    <section id="p2" class="pair" aria-label="Video cards">
+      <article class="text-card">
+        <h2 class="title">I did a stupid thing for views</h2>
+        <p class="meta">Mr. Popular<br>60M views, <span>20 hours ago</span></p>
+        <button class="more" type="button" aria-label="More options for I did a stupid thing for views" popovertarget="video-options"><svg class="icon" aria-hidden="true"><use href="#dots"/></svg></button>
+      </article>
+      <article class="text-card blue">
+        <h2 class="title">I did a stupid thing for views</h2>
+        <p class="meta">Mr. Popular<br>60M views, <span>20 hours ago</span></p>
+        <button class="more" type="button" aria-label="More options for I did a stupid thing for views" popovertarget="video-options"><svg class="icon" aria-hidden="true"><use href="#dots"/></svg></button>
+      </article>
+    </section>
+
+    <section id="p3" aria-labelledby="following">
+      <h2 class="section-title" id="following">Your subscriptions</h2>
+      <ul class="channels">
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="var(--sky)"/>
+            <path d="M13 78Q9 40 25 25Q32 8 55 11T86 62L84 83Z" fill="var(--ink)"/>
+            <path d="M13 105Q15 70 50 70T87 105" fill="var(--blue)"/>
+            <path d="M25 42Q22 73 48 78Q76 74 75 40Q54 41 45 26Q42 35 25 42" fill="var(--sand)"/>
+            <g stroke="var(--ink)" stroke-width="4" fill="none"><circle cx="36" cy="50" r="11"/><circle cx="62" cy="50" r="11"/><path d="M47 48h4m-9 17q8 6 14 0"/></g>
+            <circle cx="37" cy="50" r="3"/><circle cx="61" cy="50" r="3"/>
+          </svg>
+          <h3>Lena Codes</h3>
+          <span class="handle meta">@lenacodes</span>
+          <span class="count meta">1.2M subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Lena Codes, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="hsl(80 67% 72%)"/>
+            <path d="M20 50h10V40h10V30h20V20h23v10H72v10h10v10H70v10H60v11H50v9H20Z" fill="var(--ink)"/>
+            <path d="M30 50h10V40h20v10h10v8H50v12H30Z" fill="var(--sun)"/>
+            <path d="M30 50h10v8H30zm13-10h8v8h-8z" fill="var(--cream)"/>
+            <path d="M50 30V12h10v14h9V15h10v10H69v10H56Z" fill="hsl(142 68% 28%)"/>
+          </svg>
+          <h3>Pixel Farm</h3>
+          <span class="handle meta">@pixelfarm</span>
+          <span class="count meta">860K subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Pixel Farm, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="var(--accent)"/>
+            <g transform="rotate(-24 50 50)"><path d="M21 90V57Q11 19 42 17Q69 16 72 43L87 58 68 64Q72 88 58 105Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="4"/>
+            <path d="m67 46 20 12-19 6" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/><circle cx="53" cy="42" r="5"/>
+            <path d="M32 43Q14 52 21 66M34 22l-5-9m11 7 3-10" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
+            <path d="M71 100 59 64l2-16 13 11 13 34" fill="var(--blue)" stroke="var(--ink)" stroke-width="4"/>
+          </svg>
+          <h3>Kai Draws</h3>
+          <span class="handle meta">@kaidraws</span>
+          <span class="count meta">412K subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Kai Draws, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="var(--cream)"/>
+            <g transform="rotate(32 50 50)" fill="var(--ink)">
+            <path d="M46 30 33 12m21 18 13-18M30 44l-13-7m12 21H11m22 13-13 9m50-36 13-7M71 58h18M67 71l13 9" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="50" cy="33" r="16"/><ellipse cx="50" cy="59" rx="28" ry="31" fill="hsl(7 86% 59%)" stroke="var(--ink)" stroke-width="4"/><path d="M50 28v62" stroke="var(--ink)" stroke-width="4"/>
+            <circle cx="39" cy="46" r="6"/><circle cx="61" cy="46" r="6"/><circle cx="35" cy="66" r="7"/><circle cx="65" cy="66" r="7"/></g>
+          </svg>
+          <h3>Daily Bug</h3>
+          <span class="handle meta">@dailybug</span>
+          <span class="count meta">2.4M subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Daily Bug, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="hsl(148 39% 69%)"/>
+            <g stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"><path d="M50 59V33m0 12Q18 49 16 21Q53 19 50 45Q45 13 82 12Q81 39 50 41Z" fill="hsl(143 45% 39%)"/>
+            <path d="M24 50h52L68 86H32Z" fill="var(--sand)"/><rect x="21" y="46" rx="4" width="58" height="11" fill="var(--cream)"/></g>
+            <circle cx="41" cy="67" r="3"/><circle cx="59" cy="67" r="3"/><path d="M45 73q5 6 10 0" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          </svg>
+          <h3>Moss &amp; Co</h3>
+          <span class="handle meta">@mossco</span>
+          <span class="count meta">95K subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Moss &amp; Co, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="var(--blush)"/>
+            <path d="M12 100Q10 10 52 10Q91 15 88 100Z" fill="var(--ink)"/>
+            <path d="M24 105Q25 72 49 72Q76 72 77 105" fill="var(--cream)"/>
+            <ellipse cx="51" cy="51" rx="25" ry="28" fill="hsl(25 61% 57%)"/>
+            <path d="M26 50q11-3 18-21 7 14 34 15Q70 5 41 17Q19 27 26 50Z" fill="var(--ink)"/>
+            <path d="M15 52Q18 12 50 12T86 52" stroke="var(--blue)" fill="none" stroke-width="8"/>
+            <path d="M19 48v15m63-15v15" stroke="var(--sky)" stroke-width="15" stroke-linecap="round"/>
+            <circle cx="41" cy="53" r="3"/><circle cx="62" cy="53" r="3"/><path d="M43 63q8 9 17 0" stroke="var(--ink)" stroke-width="3" fill="none"/>
+          </svg>
+          <h3>Ada Plays</h3>
+          <span class="handle meta">@adaplays</span>
+          <span class="count meta">3.1M subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Ada Plays, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="var(--sky)"/>
+            <path d="M53 51 84 16" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="43" cy="57" r="33" fill="var(--ink)"/>
+            <path d="M27 72C20 65 15 53 24 48Q26 26 47 33Q66 32 64 51Q76 64 60 72Q42 88 27 72" fill="var(--cream)"/>
+            <circle cx="43" cy="56" r="14" fill="var(--sun)"/><circle cx="39" cy="52" r="4" fill="var(--accent)"/>
+          </svg>
+          <h3>Tiny Kitchen</h3>
+          <span class="handle meta">@tinykitchen</span>
+          <span class="count meta">640K subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Tiny Kitchen, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+        <li class="channel">
+          <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="var(--dusk)"/>
+            <path d="M61 12A38 38 0 1 0 84 71Q61 80 46 57Q31 31 61 12" fill="var(--accent)"/>
+            <path d="m61 32-10 10 10 10m13-20 10 10-10 10" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <use href="#star" transform="translate(78 19) scale(.34)" fill="var(--paper)"/>
+          </svg>
+          <h3>Night Coder</h3>
+          <span class="handle meta">@nightcoder</span>
+          <span class="count meta">218K subscribers</span>
+          <button type="button" class="subscription" popovertarget="channel-options" aria-label="Subscribed to Night Coder, notification options">
+            <svg class="icon bell" aria-hidden="true"><use href="#bell"/></svg>
+            <span>Subscribed</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="#down"/></svg>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section id="p4" class="styles" aria-labelledby="text-styles">
+      <h2 class="section-title" id="text-styles">Text styles</h2>
+      <ul>
+        <li><span>Heading 1</span><span class="meta">18px · Bold</span></li>
+        <li><span class="title">Heading 2</span><span class="meta">16px · Bold</span></li>
+        <li><span>Body text</span><span class="meta">16px · Regular</span></li>
+        <li><span class="description">Secondary text</span><span class="meta">16px · Regular</span></li>
+        <li><span class="meta">Small secondary text</span><span class="meta">14px · Regular</span></li>
+      </ul>
+    </section>
+
+    <article id="p5" class="profile">
+      <div class="picture">
+        <svg viewBox="0 0 640 360" role="img" aria-label="The Polite Cat rests on a blue cushion and looks unimpressed.">
+          <defs>
+            <linearGradient id="window" x2="1" y2=".6">
+              <stop stop-color="hsl(47 95% 85%)"/><stop offset="1" stop-color="hsl(25 53% 54%)"/>
+            </linearGradient>
+            <radialGradient id="fur" cx=".28" cy=".35" r=".7">
+              <stop stop-color="var(--paper)"/><stop offset=".7" stop-color="var(--cream)"/><stop offset="1" stop-color="hsl(34 34% 72%)"/>
+            </radialGradient>
+            <radialGradient id="patch" cx=".3" cy=".3" r=".8">
+              <stop stop-color="hsl(213 12% 41%)"/><stop offset="1" stop-color="hsl(212 14% 20%)"/>
+            </radialGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+            <g id="eye">
+              <path d="M-39-5Q-4-16 39-2C15 26-21 26-39-5" fill="var(--ink)"/>
+              <path d="M-31-5Q-6-10 29-3Q23 14 2 15Q-23 13-31-5" fill="hsl(42 63% 53%)"/>
+              <ellipse rx="14" ry="15" cy="-2" fill="var(--ink)"/>
+              <ellipse rx="6" ry="3" cx="-7" cy="-2" fill="var(--paper)" opacity=".8"/>
+              <path d="M-40-7Q-5-17 37-3Q0-8-40-2" fill="var(--ink)"/>
+              <path d="M-34-16Q-8-27 28-14M-26 16Q1 28 26 17" stroke="var(--sand)" stroke-width="3" fill="none"/>
+            </g>
+          </defs>
+          <rect width="640" height="360" fill="url(#window)"/>
+          <g filter="url(#soft)">
+            <path d="M-40-40h226v330H-40Z" fill="var(--cream)"/>
+            <path d="M70-10v300M-10 111h241" stroke="var(--sand)" stroke-width="26"/>
+            <path d="M503-12h168v320H476Z" fill="hsl(33 27% 28%)"/>
+            <g fill="hsl(149 26% 32%)">
+              <ellipse cx="535" cy="159" rx="33" ry="141" transform="rotate(-35 535 159)"/>
+              <ellipse cx="585" cy="173" rx="35" ry="143" transform="rotate(33 585 173)"/>
+            </g>
+            <g fill="var(--cream)" opacity=".48"><circle cx="474" cy="71" r="32"/><circle cx="416" cy="34" r="13"/><circle cx="52" cy="168" r="34"/></g>
+          </g>
+          <path d="M0 235Q113 203 257 245Q460 206 640 226V360H0Z" fill="var(--dusk)"/>
+          <ellipse cx="346" cy="320" rx="240" ry="95" fill="url(#fur)"/>
+          <path d="M142 160Q113 30 134 14Q159 2 252 92Q322 72 377 93Q468 11 488 17Q508 37 479 169Q529 276 427 307Q326 343 206 306Q106 277 142 160" fill="url(#fur)"/>
+          <path d="M138 179Q117 37 135 15Q164 6 252 92Q280 82 309 84Q255 156 205 152Q146 171 136 208Z" fill="url(#patch)"/>
+          <path d="M335 85Q357 86 377 93Q461 16 487 17Q506 46 479 169Q494 204 490 230Q473 168 420 146Q363 136 335 85" fill="url(#patch)"/>
+          <path d="M157 128Q139 77 146 40Q174 48 216 105Q179 104 157 128M417 104Q446 56 478 43L466 136Q449 106 417 104" fill="hsl(15 44% 64%)"/>
+          <path d="M164 125q23-19 25-11l-22-23 44 14-20-20 36 14M459 130l-17-21 20-23-39 19 13-21-35 22" fill="var(--cream)"/>
+          <path d="M132 202l-8 22 15-7-10 34 14-9 5 30 8-7 17 20 57-69m250-18 17 26-14-4 9 36-14-11-3 27-9-6-18 17-44-71" fill="url(#fur)"/>
+          <use href="#eye" transform="translate(238 181) rotate(4)"/>
+          <use href="#eye" transform="translate(385 181) scale(-1 1) rotate(4)"/>
+          <path d="M312 170Q295 219 251 222Q222 275 304 287Q390 282 377 233Q337 227 312 170" fill="var(--paper)" opacity=".52"/>
+          <path d="M296 222Q311 215 329 222Q331 227 312 238Q291 227 296 222" fill="hsl(7 58% 65%)"/>
+          <path d="M312 237v12m-34 7q13 5 34-7 20 12 35 6" fill="none" stroke="hsl(19 23% 25%)" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="var(--cream)" fill="none" stroke-width="2" opacity=".92">
+            <path d="M265 238Q143 207 59 232M261 247Q161 244 71 278M265 254Q178 271 108 314M355 238Q471 209 560 228M356 247Q470 242 555 278M355 256Q453 266 520 307"/>
+          </g>
+          <path d="M0 322Q145 276 330 310T640 296V360H0Z" fill="var(--blue)"/>
+          <path d="M0 345Q154 296 324 330T640 317" fill="none" stroke="var(--sky)" stroke-width="7"/>
+          <path d="M176 323Q166 276 225 282C268 284 286 337 252 341Q229 353 209 343Q178 344 176 323M401 343Q375 290 443 288C500 292 495 354 462 347Q442 357 431 349Q413 356 401 343" fill="url(#fur)"/>
+          <path d="M207 342q-6-9 1-23m25 26q-4-11 0-23m196 27q-4-10 1-20m27 20q4-9 0-22" fill="none" stroke="hsl(36 26% 63%)" stroke-width="3"/>
+          <rect width="640" height="360" filter="url(#grain)" opacity=".13"/>
+        </svg>
+      </div>
+      <div class="bio">
+        <h2>The Polite Cat</h2>
+        <p>My face when someone expects me to be excited about something that I'm not excited about.</p>
+        <a class="action" href="#p8">Learn more<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></a>
+      </div>
+    </article>
+
+    <article id="p6" class="media">
+      <div class="picture">
+        <svg viewBox="0 0 480 270" role="img" aria-label="A courier on a motorcycle speeds through a city under a golden moon.">
+          <defs>
+            <linearGradient id="midnight" x2="0" y2="1">
+              <stop stop-color="var(--night)"/><stop offset="1" stop-color="var(--blue)"/>
+            </linearGradient>
+            <pattern id="windows" width="21" height="30" patternUnits="userSpaceOnUse">
+              <path d="M0 0h8v3H0Zm14 9h6v4h-6Z" fill="var(--sky)" opacity=".55"/>
+              <path d="M6 22h7v4H6Z" fill="var(--accent)" opacity=".8"/>
+            </pattern>
+            <g id="city" fill="var(--night)">
+              <path id="buildings" d="M0 212V92h25V69h7V21h4v48h12v58h21V83h24v67h31V88h23v18h21v54h22V98h12V81h12v42h37v25h48v-33h28v-14h26V61h19V18h3v43h15v46h22V30h27v52h21V54h25v166Z"/>
+              <use href="#buildings" fill="url(#windows)" style="mix-blend-mode:screen"/>
+              <path d="M0 164h65v-37h20v48h40v-17h92v39h69v-30h42v-38h34v42h35V96h43v42h40v95H0Z" fill="var(--ink)"/>
+              <path d="M18 127h23m-23 7h23m96 40h35m240-65h5m8 0h4m-17 8h5m25 30h32" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            </g>
+            <g id="rider" fill="var(--ink)" stroke="var(--ink)" stroke-linejoin="round">
+              <circle cx="20" cy="122" r="29" stroke-width="10" stroke="var(--night)"/>
+              <circle cx="174" cy="122" r="29" stroke-width="10" stroke="var(--night)"/>
+              <g fill="none" stroke-width="7">
+                <path d="M5 99 23 122 90 114 44 84M142 64l32 58"/>
+                <path d="M20 111a11 11 0 1 1-1 0m155 0a11 11 0 1 1-1 0" stroke="var(--dusk)"/>
+              </g>
+              <path d="M-12 75 78 90Q103 61 136 71L118 109 96 132H64L45 99 0 95Z"/>
+              <path d="M118 56Q157 54 169 73L134 91Z"/>
+              <path d="M-10 80 38 86" stroke="var(--blush)" stroke-width="5"/>
+              <path d="M151 64 169 70 157 78Z" fill="var(--cream)" stroke="none"/>
+              <path d="M16 43 50 16 81 49 43 74Z"/>
+              <path d="M45 87Q42 55 74 28Q93 14 106 24L118 31 130 51 149 53 149 62 116 62 93 47 79 65 113 86 96 124H77L85 94Z" stroke-width="5"/>
+              <path d="M99 23C87 12 96-13 114-12Q138-13 138 9L133 26 119 28Z"/>
+              <path d="m122 5 15-5-1 9-11 4Z" fill="var(--accent)" stroke="none"/>
+              <path d="M98 9Q105-16 131-3M76 29 55 50M22 41l26-20 9 8" fill="none" stroke="var(--sky)" stroke-width="3"/>
+              <path d="M110 27Q79 19 41 1L0 6 46 13 83 29Z" stroke="none" fill="var(--accent)"/>
+            </g>
+          </defs>
+          <rect width="480" height="270" fill="url(#midnight)"/>
+          <circle cx="270" cy="105" r="86" fill="var(--accent)"/>
+          <path d="M118 48h122m71 26h164M92 134h210" stroke="var(--blue)" stroke-width="4" opacity=".55"/>
+          <use href="#city"/>
+          <path d="M0 211h480v59H0Z" fill="var(--dusk)"/>
+          <path d="M0 230h152m203 0h120M35 264h209m26-11h90" stroke="var(--sky)" stroke-width="4" opacity=".55"/>
+          <path d="M0 185h110M17 200h81m-98 9h67" stroke="var(--blue)" stroke-width="4"/>
+          <ellipse cx="220" cy="235" rx="161" ry="9" fill="var(--night)"/>
+          <path d="M298 150 480 123V218Z" fill="var(--cream)" opacity=".4"/>
+          <use href="#rider" transform="translate(113 74) scale(1.05)"/>
+        </svg>
+        <time class="duration" datetime="PT1H41M3S">01:41:03</time>
+      </div>
+      <div class="media-copy">
+        <h2>Night Courier</h2>
+        <p class="meta">2014 · Action, Crime, Thriller</p>
+        <p class="rating meta"><strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 1 15 8l8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>
+        </svg>86%</strong> Critics score</p>
+      </div>
+      <button class="more" type="button" aria-label="More options for Night Courier" popovertarget="video-options"><svg class="icon" aria-hidden="true"><use href="#dots"/></svg></button>
+    </article>
+
+    <article id="p7" class="media">
+      <div class="picture">
+        <svg viewBox="0 0 480 270" role="img" aria-label="A close view of the courier, with city lights reflected in the helmet.">
+          <rect width="480" height="270" fill="var(--sun)"/>
+          <circle cx="355" cy="83" r="126" fill="var(--accent)"/>
+          <use href="#city" transform="translate(0 56)"/>
+          <path d="M14 270Q38 199 79 190L130 133 237 184 197 209 280 270" fill="var(--night)"/>
+          <path d="M1 270Q42 214 106 192L196 229 214 270Z" fill="var(--ink)"/>
+          <path d="M98 168Q70 108 101 54C156-34 285 10 297 95L279 107 299 143 270 207 207 212Z" fill="var(--ink)"/>
+          <path d="M99 139Q85 17 211 21L159 44 198 47Q102 74 99 139" fill="var(--dusk)"/>
+          <path d="M180 96 288 74 296 90 275 119 292 140 263 175 208 145Z" fill="var(--blue)"/>
+          <path d="M188 100 292 84 274 113 242 111 202 134Z" fill="var(--sky)"/>
+          <path d="M214 135 252 91 261 88 228 146Zm20 14 25-31 6 4-23 31Z" fill="var(--cream)" opacity=".8"/>
+          <path d="M0 156Q47 146 106 173L214 219 178 249 93 204Q48 183 0 197Z" fill="var(--accent)"/>
+          <circle cx="160" cy="126" r="13" fill="var(--night)" stroke="var(--dusk)" stroke-width="5"/>
+          <path d="M321 137h159m-115 20h115m-88 12h88" stroke="var(--cream)" stroke-width="3" opacity=".7"/>
+        </svg>
+        <time class="duration" datetime="PT12M46S">12:46</time>
+      </div>
+      <div class="media-copy">
+        <h2>Night Courier Story Explained</h2>
+        <p class="meta">Mr. Reel<br>20K views, 3 days ago</p>
+      </div>
+      <button class="more" type="button" aria-label="More options for Night Courier Story Explained" popovertarget="video-options"><svg class="icon" aria-hidden="true"><use href="#dots"/></svg></button>
+    </article>
+
+    <section id="p8" aria-labelledby="latest">
+      <h2 class="section-title" id="latest">More from Polite cat</h2>
+      <div class="videos">
+        <article class="preview">
+          <div class="picture">
+            <svg viewBox="0 0 400 225" role="img" aria-label="Two cats raise their paws on either side of a lightning bolt.">
+            <path fill="var(--blue)" d="M0 0h400v225H0z"/>
+            <path fill="var(--sun)" d="M236 0h164v225H173Z"/>
+            <path fill="url(#screen)" d="M0 0h400v225H0z"/>
+            <path d="M0 4 136 89 0 42Zm0 75 119 27L0 110Zm400-73L266 94l134-46Zm0 80-116 26 116-2Z" fill="var(--cream)"/>
+            <g transform="translate(78 135) rotate(14)">
+              <use href="#pet" color="var(--cream)"/>
+              <path d="m-40-18 25 12m34 0 25-12" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="-24" cy="-2" r="7"/><circle cx="27" cy="-2" r="7"/>
+            </g>
+            <g transform="translate(322 136) rotate(-14)">
+              <use href="#pet" color="var(--accent)"/>
+              <path d="m-40-18 25 12m34 0 25-12" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="-24" cy="-2" r="7"/><circle cx="27" cy="-2" r="7"/>
+            </g>
+            <path d="M25 242q22-71 88-56l36-54c20-24 47-3 35 23l-45 87" fill="var(--cream)" stroke="var(--ink)" stroke-width="5"/>
+            <path d="M375 242q-22-71-88-56l-36-54c-20-24-47-3-35 23l45 87" fill="var(--accent)" stroke="var(--ink)" stroke-width="5"/>
+            <path d="M226-4 153 99l41-7-31 86 82-109-40 7L264-4" stroke="var(--ink)" stroke-width="4" fill="var(--paper)"/>
+            </svg>
+          </div>
+          <div class="caption">
+            <svg class="avatar" aria-hidden="true" viewBox="0 0 100 100"><use href="#polite-avatar"/></svg>
+            <div>
+              <h3>Epic cat fight</h3>
+              <p class="meta">Polite cat<br>1M views, 1 week ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="preview">
+          <div class="picture">
+            <svg viewBox="0 0 400 225" role="img" aria-label="A cat stares at a slice of pizza.">
+            <rect width="400" height="225" fill="var(--blush)"/>
+            <circle cx="122" cy="106" r="116" fill="var(--cream)"/>
+            <use href="#pet" color="var(--accent)" transform="translate(280 169) rotate(-14) scale(1.4)"/>
+            <use href="#wide-eyes" transform="translate(280 169) rotate(-14) scale(1.4)"/>
+            <path d="M38 85Q115 12 179 56L141 184Z" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" fill="var(--accent)"/>
+            <path d="M36 88Q91 29 179 52" stroke="var(--ink)" stroke-linecap="round" fill="none" stroke-width="30"/>
+            <path d="M36 88Q91 29 179 52" stroke="var(--sun)" stroke-linecap="round" fill="none" stroke-width="21"/>
+            <g fill="hsl(7 80% 56%)"><circle cx="91" cy="90" r="15"/><circle cx="140" cy="82" r="14"/><circle cx="129" cy="127" r="12"/></g>
+            <use href="#star" transform="translate(216 46)" fill="var(--paper)"/>
+            </svg>
+          </div>
+          <div class="caption">
+            <svg class="avatar" aria-hidden="true" viewBox="0 0 100 100"><use href="#polite-avatar"/></svg>
+            <div>
+              <h3>Who ate the last slice?</h3>
+              <p class="meta">Polite cat<br>1M views, 1 week ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="preview">
+          <div class="picture">
+            <svg viewBox="0 0 400 225" role="img" aria-label="The Polite Cat squeezes into a tiny cardboard box.">
+            <rect width="400" height="225" fill="var(--sky)"/>
+            <path d="M0 156h400v69H0Z" fill="var(--blue)"/>
+            <ellipse cx="198" cy="209" rx="158" ry="12" fill="var(--dusk)"/>
+            <path d="M98 174C-11 138 61 24 83 65Q89 76 73 100Q58 133 102 125" fill="var(--cream)" stroke="var(--ink)" stroke-width="4"/>
+            <path d="M107 137 69 99h270l-30 38Z" fill="var(--sun)" stroke="var(--ink)" stroke-width="4"/>
+            <use href="#polite" transform="translate(207 88)"/>
+            <g stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" fill="var(--sand)">
+              <path d="M102 129h207v79H102Z"/><path d="M102 129h207l36 32H68Z"/>
+              <path d="M190 161h29v46h-29Z" fill="var(--sun)" stroke="none"/>
+              <path d="M133 146q-9-33 10-33t13 33q-10 14-23 0m118 0q-9-33 10-33t13 33q-10 14-23 0" fill="var(--cream)"/>
+            </g>
+            </svg>
+          </div>
+          <div class="caption">
+            <svg class="avatar" aria-hidden="true" viewBox="0 0 100 100"><use href="#polite-avatar"/></svg>
+            <div>
+              <h3>A box just my size</h3>
+              <p class="meta">Polite cat<br>1M views, 1 week ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="preview">
+          <div class="picture">
+            <svg viewBox="0 0 400 225" role="img" aria-label="Bubba in sunglasses at the beach, beside a bright orange sun.">
+            <rect width="400" height="225" fill="var(--sky)"/>
+            <circle cx="305" cy="70" r="55" fill="var(--accent)"/>
+            <path d="M0 114h400v111H0Z" fill="var(--blue)"/>
+            <path d="M0 181q83-29 184 0t216-8v52H0Z" fill="var(--sand)"/>
+            <path d="M7 139h62m184-9h80m-9 22h54" stroke="var(--cream)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M56 228Q36 157 136 149T247 230" fill="var(--sun)" stroke="var(--ink)" stroke-width="5"/>
+            <use href="#bubba-head" transform="translate(138 108) rotate(-7) scale(.91)"/>
+            <use href="#star" transform="translate(238 45)" fill="var(--paper)"/>
+            <path d="m299 188 42-61m-42 61 9 38" stroke="var(--ink)" stroke-width="4"/>
+            <path d="M267 176Q281 141 338 163L322 226H282Z" stroke="var(--ink)" stroke-width="4" fill="var(--cream)"/>
+            </svg>
+          </div>
+          <div class="caption">
+            <svg class="avatar" aria-hidden="true" viewBox="0 0 100 100"><use href="#polite-avatar"/></svg>
+            <div>
+              <h3>Bubba hits the beach</h3>
+              <p class="meta">Polite cat<br>1M views, 1 week ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="preview">
+          <div class="picture">
+            <svg viewBox="0 0 400 225" role="img" aria-label="A wide-eyed cat chases a little red dot.">
+            <rect width="400" height="225" fill="var(--night)"/>
+            <path d="M0 147h400v78H0Z" fill="var(--dusk)"/>
+            <path d="M0 116q45-19 121 34l61 75H0Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="5"/>
+            <g transform="translate(115 116) rotate(10) scale(1.14)"><use href="#pet" color="var(--accent)"/><use href="#wide-eyes"/></g>
+            <path d="M65 193Q149 174 222 173C266 165 260 219 231 214H93" fill="var(--accent)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M235 214q7-15 0-19m-14 19q8-11 0-17" stroke="var(--ink)" stroke-width="3" fill="none"/>
+            <path d="m340 173 60-142" stroke="var(--blush)" stroke-width="2" opacity=".6"/>
+            <g fill="hsl(6 100% 62%)"><circle cx="340" cy="173" r="28" opacity=".17"/><circle cx="340" cy="173" r="15" opacity=".5"/><circle cx="340" cy="173" r="8"/></g>
+            <path d="m246 82 22-4m-31-13 22-18m-39 4 8-20" stroke="var(--cream)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="caption">
+            <svg class="avatar" aria-hidden="true" viewBox="0 0 100 100"><use href="#polite-avatar"/></svg>
+            <div>
+              <h3>The red dot returns</h3>
+              <p class="meta">Polite cat<br>1M views, 1 week ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="preview">
+          <div class="picture">
+            <svg viewBox="0 0 400 225" role="img" aria-label="A half-asleep cat guards a fish by moonlight.">
+            <rect width="400" height="225" fill="var(--dusk)"/>
+            <path d="M117 25Q79 55 113 86Q128 99 148 89A48 48 0 1 1 117 25Z" fill="var(--accent)"/>
+            <g fill="var(--cream)"><use href="#star" transform="translate(168 48) scale(.45)"/><use href="#star" transform="translate(44 96) scale(.5)"/><use href="#star" transform="translate(361 76) scale(.52)"/></g>
+            <path d="M0 175H400V225H0Z" fill="var(--night)"/>
+            <g transform="translate(262 133) rotate(-11)"><use href="#pet" color="var(--cream)"/><use href="#sleepy"/></g>
+            <ellipse cx="116" cy="191" rx="94" ry="15" fill="var(--cream)"/>
+            <path d="m48 140 38 16q56-43 99 10-47 41-99 8l-33 13Z" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" fill="var(--sky)"/>
+            <path d="M131 145q-18 18 2 38" stroke="var(--ink)" stroke-width="4" fill="none"/><circle cx="153" cy="160" r="5"/>
+            </svg>
+          </div>
+          <div class="caption">
+            <svg class="avatar" aria-hidden="true" viewBox="0 0 100 100"><use href="#polite-avatar"/></svg>
+            <div>
+              <h3>Midnight snack patrol</h3>
+              <p class="meta">Polite cat<br>1M views, 1 week ago</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="channel-options" popover role="group" aria-label="Channel options">
+    <button type="button" value="all">All notifications</button>
+    <button type="button" value="personalized">Personalized</button>
+    <button type="button" value="none">No notifications</button>
+    <button type="button" value="off">Unsubscribe</button>
+  </div>
+  <div id="video-options" popover role="group" aria-label="Video options">
+    <button type="button" value="saved">Save for later</button>
+    <button type="button" value="watched">Mark as watched</button>
+  </div>
+  <div role="status"></div>
+
+  <script>
+    const channels = document.querySelector('#channel-options');
+    const videos = document.querySelector('#video-options');
+    const feedback = document.querySelector('[role="status"]');
+    const states = new Map();
+    let trigger;
+    let title;
+    let timer;
+
+    function announce(message) {
+      feedback.textContent = message;
+      clearTimeout(timer);
+      timer = setTimeout(() => { feedback.textContent = ''; }, 2500);
+    }
+
+    function placeMenu(menu) {
+      const rect = trigger.getBoundingClientRect();
+      const width = menu.offsetWidth;
+      const height = menu.offsetHeight;
+      menu.style.left = Math.max(8, Math.min(rect.right - width, innerWidth - width - 8)) + 'px';
+      menu.style.top = (rect.bottom + height + 8 < innerHeight
+        ? rect.bottom + 4
+        : Math.max(8, rect.top - height - 4)) + 'px';
+    }
+
+    function setChannel(choice) {
+      const off = choice === 'off';
+      trigger.dataset.notifications = choice;
+      trigger.classList.toggle('off', off);
+      trigger.querySelector('span').textContent = off ? 'Subscribe' : 'Subscribed';
+      trigger.querySelector('.bell use').setAttribute('href', choice === 'none' ? '#muted' : '#bell');
+      trigger.setAttribute('aria-label', off ? 'Subscribe to ' + title : 'Subscribed to ' + title + ', notification options');
+    }
+
+    document.querySelectorAll('[popovertarget]').forEach(button => {
+      button.addEventListener('click', event => {
+        trigger = button;
+        const menu = button.popoverTargetElement;
+        if (menu === channels) {
+          title = button.closest('li').querySelector('h3').textContent;
+          if (button.classList.contains('off')) {
+            event.preventDefault();
+            setChannel('personalized');
+            announce('Subscribed to ' + title);
+            return;
+          }
+          const selected = button.dataset.notifications || 'personalized';
+          channels.querySelectorAll('button:not([value="off"])').forEach(item => {
+            item.setAttribute('aria-pressed', item.value === selected);
+          });
+        } else {
+          title = button.closest('article').querySelector('h2').textContent;
+          if (!states.has(title)) states.set(title, new Set());
+          const state = states.get(title);
+          videos.classList.toggle('blue', Boolean(button.closest('.blue')));
+          videos.children[0].textContent = state.has('saved') ? 'Remove from saved' : 'Save for later';
+          videos.children[1].textContent = state.has('watched') ? 'Mark as unwatched' : 'Mark as watched';
+        }
+        requestAnimationFrame(() => {
+          if (menu.matches(':popover-open')) placeMenu(menu);
+        });
+      });
+    });
+
+    channels.addEventListener('click', event => {
+      const item = event.target.closest('button');
+      if (!item) return;
+      setChannel(item.value);
+      announce(item.value === 'off' ? 'Unsubscribed from ' + title : title + ' · ' + item.textContent);
+      channels.hidePopover();
+      trigger.focus({ preventScroll: true });
+    });
+
+    videos.addEventListener('click', event => {
+      const item = event.target.closest('button');
+      if (!item) return;
+      const state = states.get(title);
+      const key = item.value;
+      const remove = state.has(key);
+      if (remove) state.delete(key);
+      else state.add(key);
+      document.querySelectorAll('.more').forEach(button => {
+        if (button.closest('article').querySelector('h2').textContent === title) {
+          button.toggleAttribute('data-marked', state.size > 0);
+        }
+      });
+      const saved = remove ? 'Removed from saved' : 'Saved for later';
+      const watched = remove ? 'Marked as unwatched' : 'Marked as watched';
+      announce(key === 'saved' ? saved : watched);
+      videos.hidePopover();
+      trigger.focus({ preventScroll: true });
+    });
+
+    for (const event of ['scroll', 'resize']) {
+      window.addEventListener(event, () => {
+        const open = document.querySelector(':popover-open');
+        if (open) placeMenu(open);
+      });
+    }
+  </script>
+</body>
+</html>

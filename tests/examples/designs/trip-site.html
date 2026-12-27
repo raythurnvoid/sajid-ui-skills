@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiking trips: Let's plan your next adventure</title>
+<meta name="description" content="We plan the route, book the huts and pack the maps. You only bring your boots and good weather.">
+<meta name="theme-color" content="#FEFAE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23606C38'/%3E%3Ccircle cx='25' cy='11' r='4' fill='%23DDA15E'/%3E%3Cpath d='M5 27 14 13l5 7 3-4 9 11z' fill='%23FEFAE0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+
+  /* the five colors from the designer, unchanged */
+  --olive: #606C38;
+  --forest: #283618;
+  --cream: #FEFAE0;
+  --tan: #DDA15E;
+  --rust: #BC6C25;
+
+  /* lighter and darker steps of the same hues, mostly for the pictures */
+  --mist: hsl(76 38% 80%);
+  --sage: hsl(80 30% 60%);
+  --moss: hsl(78 30% 46%);
+  --pine: hsl(80 34% 23%);
+  --sand: hsl(34 72% 83%);
+  --clay: hsl(30 62% 53%);
+  --bark: hsl(28 60% 24%);
+  --skin: hsl(28 48% 66%);
+
+  /* roles */
+  --bg: var(--cream);
+  --bg-light: hsl(53 100% 98%);
+  --text: var(--forest);
+  --text-muted: hsl(82 20% 27%);
+  --border: hsl(74 14% 46%);
+  --accent: var(--olive);
+  --accent-hover: var(--forest);
+  --on-accent: var(--cream);
+
+  /* text styles: weight, size / line height, family */
+  --ff: "Inter", system-ui, sans-serif;
+  --h1: 700 clamp(2.5rem, 1.4rem + 4vw, 5rem)/1.05 var(--ff);
+  --h2: 700 clamp(2rem, 1.25rem + 2.4vw, 3rem)/1.2 var(--ff);
+  --h3: 700 1.5rem/1.35 var(--ff);
+  --lead: 400 clamp(1.125rem, 1rem + 0.3vw, 1.25rem)/1.6 var(--ff);
+  --body: 400 1rem/1.6 var(--ff);
+  --label: 600 1rem/1.5 var(--ff);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;  --space-24: 6rem; --space-32: 8rem;
+
+  --gutter: clamp(1rem, 5.6vw, 5rem);
+  --header: 5.5rem;
+  --radius: 0.75rem;
+  --radius-big: 1.25rem;
+  --shadow-s: inset 0 1px 1px #ffffff30, 0 1px 2px #28361830, 0 3px 6px #28361820;
+  --shadow-l: 0 4px 8px #28361830, 0 24px 48px #28361840;
+  --transition: all 0.3s ease-in-out;
+  --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+dialog { margin: auto; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: var(--body); color: var(--text-muted); background: var(--bg); }
+h1, h2, h3 { color: var(--text); text-wrap: balance; }
+h1 { font: var(--h1); letter-spacing: -0.025em; }
+h2 { font: var(--h2); letter-spacing: -0.02em; }
+h3 { font: var(--h3); letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+
+.container { width: calc(100% - 2 * var(--gutter)); max-width: 80rem; margin-inline: auto; }
+.lead { font: var(--lead); }
+
+/* Buttons */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--radius);
+  font: var(--label); font-size: 1.125rem;
+  background: var(--accent); color: var(--on-accent);
+  box-shadow: var(--shadow-s); transition: var(--transition);
+}
+.icon-button {
+  flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 2px solid var(--accent); border-radius: var(--radius);
+  background: transparent; color: var(--accent); transition: var(--transition);
+}
+.icon-button svg { width: 1.25rem; height: 1.25rem; }
+.text-link {
+  padding: var(--space-2) 0; border: 0; background: none; color: inherit; white-space: nowrap;
+  font: var(--label); text-decoration: underline 2px transparent; text-underline-offset: 0.375rem;
+  transition: var(--transition);
+}
+
+/* Fills and lines of the pictures */
+.c-cream { fill: var(--cream); } .c-sand { fill: var(--sand); } .c-tan { fill: var(--tan); }
+.c-clay { fill: var(--clay); }   .c-rust { fill: var(--rust); } .c-bark { fill: var(--bark); }
+.c-skin { fill: var(--skin); }   .c-mist { fill: var(--mist); } .c-sage { fill: var(--sage); }
+.c-moss { fill: var(--moss); }   .c-olive { fill: var(--olive); } .c-pine { fill: var(--pine); }
+.c-forest { fill: var(--forest); }
+.line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.l-cream { stroke: var(--cream); } .l-tan { stroke: var(--tan); } .l-bark { stroke: var(--bark); }
+.l-rust { stroke: hsl(28 67% 38%); } .l-forest { stroke: var(--forest); } .l-sage { stroke: var(--sage); }
+.hut-cream { fill: var(--cream); color: var(--rust); }
+.hut-red { fill: var(--rust); color: var(--forest); }
+
+/* Header */
+.site-header { position: absolute; inset: 0 0 auto; z-index: 2; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: var(--header); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-3); font: var(--label); font-weight: 700; color: inherit; text-decoration: none; white-space: nowrap; }
+.logo svg { width: 2.25rem; height: 2.25rem; }
+.site-header .logo, .site-header .text-link { color: var(--text); }
+
+/* First section. The sky of the picture is the page, so the text stands in the sky.
+   The height grows with the width, so the hills never reach the text. */
+.hero { position: relative; min-height: max(min(100svh, 70vw), calc(37.5rem + 20.8vw)); }
+.hero-text { position: relative; z-index: 1; padding-top: calc(var(--header) + clamp(4rem, 6.7vw, 6rem)); }
+.hero-text h1 { max-width: 40rem; }
+.hero-text p { max-width: min(34rem, 44vw); margin: var(--space-6) 0 var(--space-10); }
+.hero-picture { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.dots { stroke: var(--cream); stroke-width: 7; stroke-dasharray: 0.01 2.7; }
+.route-draw { stroke: #fff; stroke-width: 20; stroke-dasharray: 100; animation: draw 1.8s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.flag { animation: raise 0.5s 1.9s var(--overshoot) both; }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes raise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Destinations */
+.destinations { padding-block: var(--space-32) var(--space-24); }
+.destinations .lead { max-width: 34rem; margin-top: var(--space-4); }
+.places { list-style: none; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-16) var(--space-8); margin-top: var(--space-12); }
+.place { position: relative; grid-column: span 5; }
+.place.wide { grid-column: span 7; }
+.place-scene { height: 23rem; overflow: hidden; border-radius: var(--radius-big); background: var(--mist); }
+.place-scene svg { width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.place-text { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-5); }
+.place-text p { margin-top: var(--space-1); }
+.place .icon-button::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-big); }  /* the whole card is the button */
+.place .icon-button:focus-visible { outline: none; }
+.place .icon-button:focus-visible::after { outline: 3px solid var(--rust); outline-offset: 6px; }
+
+/* Footer */
+.footer-ridge { width: 100%; height: clamp(3.75rem, 8.4vw, 7.5rem); margin-bottom: -1px; }
+.footer-main { background: var(--forest); color: var(--cream); padding-block: var(--space-6) var(--space-10); }
+.footer-main .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.footer-main .text-link { text-decoration-color: currentColor; }
+
+/* Plan trip popup */
+.plan {
+  width: min(28rem, calc(100% - 2rem)); padding: var(--space-8); border: 0; border-radius: var(--radius-big);
+  background: var(--bg-light); color: var(--text-muted); box-shadow: var(--shadow-l);
+}
+.plan::backdrop { background: hsl(88 38% 10% / 0.6); }
+.plan form { display: grid; gap: var(--space-6); }
+.plan-head { display: flex; align-items: center; justify-content: space-between; }
+.plan h2 { font: var(--h3); letter-spacing: -0.01em; }
+.plan .icon-button { border-color: transparent; margin-right: calc(-1 * var(--space-3)); color: var(--text); }
+.field { display: grid; gap: var(--space-2); }
+.field label { font: var(--label); color: var(--text); }
+.field input {
+  width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--border);
+  border-radius: var(--radius); background: #fff; color: var(--text);
+}
+.plan-end { display: grid; gap: var(--space-3); }
+
+@media (hover: hover) {
+  .button:hover { background: var(--accent-hover); transform: translateY(-2px); }
+  .button:active { transform: translateY(1px); }
+  .site-header .text-link:hover { text-decoration-color: currentColor; }
+  .footer-main .text-link:hover { color: var(--tan); }
+  .plan .icon-button:hover { background: var(--mist); }
+  .place:hover .icon-button { background: var(--accent); color: var(--on-accent); }
+  .place:hover .place-scene svg { transform: scale(1.04); }
+}
+
+/* Tablet and phone: text first, the picture below it */
+@media (max-width: 1099px) {
+  .hero { min-height: 0; }
+  .hero-text { padding-top: calc(var(--header) + var(--space-8)); padding-bottom: var(--space-6); }
+  .hero-text p { max-width: 34rem; margin: var(--space-5) 0 var(--space-6); }
+  .hero-picture { position: static; height: clamp(27rem, 62vw, 40rem); margin-top: clamp(-6rem, -9vw, -3.5rem); }
+  .destinations { padding-block: var(--space-24) var(--space-16); }
+  .places { grid-template-columns: 1fr 1fr; gap: var(--space-12) var(--space-6); }
+  .place, .place.wide { grid-column: auto; }
+  .place-scene { height: auto; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 640px) {
+  :root { --header: 4.5rem; }
+  .destinations { padding-block: var(--space-16); }
+  .places { grid-template-columns: 1fr; gap: var(--space-10); margin-top: var(--space-8); }
+  .place-text { margin-top: var(--space-4); }
+  .plan { padding: var(--space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div id="page">
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="#page">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="c-olive" width="36" height="36" rx="10"/><circle class="c-tan" cx="25" cy="11" r="4"/><path class="c-cream" d="M5 27 14 13l5 7 3-4 9 11z"/></svg>
+      Hiking trips
+    </a>
+    <a class="text-link" href="#p3">Top destinations</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="p1" aria-labelledby="hero-title">
+    <div class="container hero-text">
+      <h1 id="hero-title">Let's plan your next adventure</h1>
+      <p class="lead">Tell us where you want to go and how long you have. We plan the route, book the huts and pack the maps. You only bring your boots and good weather.</p>
+      <button class="button" id="p2" type="button" data-plan="">Plan trip</button>
+    </div>
+
+    <svg class="hero-picture" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A person with a backpack stands on a hill and looks at green mountains. A dotted route goes past two huts to a flag on the top.">
+      <defs>
+        <linearGradient id="fade-peaks" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color: hsl(80 30% 54%)"/><stop offset="0.75" style="stop-color: hsl(78 34% 70%)"/>
+        </linearGradient>
+        <linearGradient id="fade-ridge" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color: hsl(78 31% 45%)"/><stop offset="0.7" style="stop-color: hsl(78 32% 56%)"/>
+        </linearGradient>
+
+        <path id="route" pathLength="100" d="M912 806 C930 764 850 742 872 704 C890 674 975 668 986 628 C996 592 925 585 930 545 C935 505 1000 500 992 455 C988 430 982 405 985 380"/>
+        <mask id="route-mask" maskUnits="userSpaceOnUse" x="780" y="340" width="300" height="500">
+          <use class="line route-draw" href="#route"/>
+        </mask>
+
+        <g id="pine"><path d="M-3 -8h6v8h-6z"/><path d="M0 -70 14 -46H8L20 -26H12L26 -6H-26L-12 -26H-20L-8 -46H-14z"/></g>
+
+        <g id="hut">
+          <path fill="currentColor" d="M6 -34h5v14h-5z"/>
+          <path d="M-14 -17h28v17h-28z"/>
+          <path fill="currentColor" d="M-19 -15 0 -32 19 -15z"/>
+          <path class="c-bark" d="M-4 -11h8v11h-8z"/>
+        </g>
+
+        <!-- The hiker, seen from behind. The feet are at 0 0. The same hiker walks through all four places below. -->
+        <g id="hiker">
+          <path class="line l-bark" stroke-width="4" d="M69 -160 84 0"/>
+          <path class="c-forest" d="M-32 -148H-2L-9 -14H-36zM2 -148H32L38 -14H11z"/>
+          <path class="c-bark" d="M-38 -18H-7V-4a4 4 0 0 1 -4 4H-38a5 5 0 0 1 -5 -5V-10zM9 -18H40L45 -10V-5a5 5 0 0 1 -5 5H13a4 4 0 0 1 -4 -4z"/>
+          <path class="line l-rust" stroke-width="19" d="M-37 -212 -61 -178 -40 -166M37 -212 57 -180 69 -152"/>
+          <circle class="c-skin" cx="70" cy="-146" r="8"/>
+          <path class="c-rust" d="M-20 -236C-34 -234 -44 -226 -46 -210L-38 -138H38L46 -210C44 -226 34 -234 20 -236z"/>
+          <path class="c-skin" d="M-9 -252h18v20h-18z"/>
+          <circle class="c-skin" cx="-21" cy="-260" r="4"/><circle class="c-skin" cx="21" cy="-260" r="4"/>
+          <circle class="c-bark" cx="0" cy="-264" r="21"/>
+          <circle class="c-tan" cx="0" cy="-291" r="7"/>
+          <path class="c-cream" d="M-23 -264a23 23 0 0 1 46 0z"/>
+          <rect class="c-tan" x="-25" y="-270" width="50" height="11" rx="5.5"/>
+          <rect class="c-tan" x="-33" y="-230" width="66" height="94" rx="17"/>
+          <path class="line l-bark" stroke-width="4" d="M-15 -226V-142M15 -226V-142"/>
+          <rect class="c-clay" x="-30" y="-242" width="60" height="32" rx="13"/>
+          <rect class="c-clay" x="-22" y="-192" width="44" height="38" rx="10"/>
+          <rect class="c-cream" x="-43" y="-146" width="86" height="22" rx="11"/>
+          <path class="line l-bark" stroke-width="4" d="M-20 -146V-124M20 -146V-124"/>
+        </g>
+      </defs>
+
+      <circle class="c-tan" cx="1130" cy="290" r="76"/>
+
+      <!-- far to near, each layer is darker -->
+      <path class="c-mist" d="M560 700 680 632 760 560 820 480 870 425 905 350 950 372 1010 305 1060 345 1110 330 1170 360 1235 262 1300 325 1365 290 1440 335V900H560z"/>
+      <path fill="url(#fade-peaks)" d="M0 705C160 680 300 700 440 690C560 682 660 660 740 625L820 560 880 490 935 420 985 372 1030 400 1075 365 1130 420 1190 470 1260 415 1330 365 1400 400 1440 385V900H0z"/>
+      <path class="c-moss" opacity="0.55" d="M985 372 935 420 880 490 820 560 900 566 940 505 966 470 958 428zM1330 365 1260 415 1190 470 1250 494 1292 452 1302 418z"/>
+      <path fill="url(#fade-ridge)" d="M0 760C120 735 260 745 400 752C560 760 700 720 820 690C900 672 960 640 1040 632C1120 624 1180 640 1250 600C1320 560 1380 540 1440 545V900H0z"/>
+      <path class="c-olive" d="M0 800C150 770 300 790 460 802C640 815 780 790 900 745C980 716 1060 712 1130 716C1240 722 1340 690 1440 660V900H0z"/>
+
+      <g class="c-pine">
+        <use href="#pine" transform="translate(96 794) scale(1.1)"/><use href="#pine" transform="translate(140 792) scale(0.8)"/>
+        <use href="#pine" transform="translate(212 792) scale(1.25)"/><use href="#pine" transform="translate(254 794) scale(0.9)"/>
+        <use href="#pine" transform="translate(352 800)"/><use href="#pine" transform="translate(612 812) scale(0.9)"/>
+        <use href="#pine" transform="translate(648 812) scale(0.7)"/><use href="#pine" transform="translate(742 798) scale(0.8)"/>
+        <use href="#pine" transform="translate(1262 714) scale(1.1)"/><use href="#pine" transform="translate(1300 708) scale(0.8)"/>
+        <use href="#pine" transform="translate(1352 694) scale(1.35)"/><use href="#pine" transform="translate(1402 684)"/>
+      </g>
+
+      <!-- the planned trip: route, two huts, the top -->
+      <g mask="url(#route-mask)"><use class="line dots" href="#route"/></g>
+      <use class="hut-cream" href="#hut" transform="translate(838 698) scale(1.3)"/>
+      <use class="hut-cream" href="#hut" transform="translate(894 553) scale(1.05)"/>
+      <g class="flag"><path class="line l-forest" stroke-width="4" d="M985 376V320"/><path class="c-rust" d="M985 318 1020 331 985 344z"/></g>
+
+      <path class="c-forest" d="M0 862C200 838 420 868 640 866C760 864 850 842 930 800C960 784 1000 772 1040 770H1200C1290 768 1360 742 1440 728V900H0z"/>
+      <path class="line l-forest" stroke-width="4" d="M1000 780q-2 -16 -10 -22M1004 780q0 -16 4 -26M1008 780q4 -12 12 -16M1246 768q-2 -16 -10 -22M1250 768q0 -16 4 -26M1254 768q4 -12 12 -16"/>
+      <g transform="translate(1110 772) scale(1.15)"><use href="#hiker"/></g>
+    </svg>
+  </section>
+
+  <section class="destinations" id="p3" aria-labelledby="places-title">
+    <div class="container">
+      <h2 id="places-title">Top destinations</h2>
+      <p class="lead">Four places our guides go back to every year, also on their own holidays.</p>
+
+      <ul class="places" role="list">
+        <li class="place wide">
+          <div class="place-scene">
+            <svg viewBox="0 0 740 372" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path class="c-sand" d="M0 0h740v372H0z"/>
+              <path fill="hsl(31 58% 74%)" d="M0 230 60 190 110 205 170 150 215 185 270 140 330 190 400 150 470 195 540 135 600 180 660 150 740 200V372H0z"/>
+              <path class="c-tan" d="M186 268 200 170 222 120 246 100 262 128 272 180 284 200 296 120 318 66 346 48 372 70 384 130 392 196 404 190 414 128 438 92 462 104 476 150 486 215 522 268z"/>
+              <path class="c-rust" d="M246 100 262 128 272 180 284 200 288 268H240L252 180zM346 48 372 70 384 130 392 196 396 268H340L356 150zM438 92 462 104 476 150 486 215 522 268H446L452 170z"/>
+              <path class="c-moss" d="M0 262C120 236 220 248 330 250C460 252 600 232 740 258V372H0z"/>
+              <path class="c-olive" d="M0 318C160 286 330 300 470 306C590 310 680 296 740 300V372H0z"/>
+              <path class="line l-cream" stroke-width="5" stroke-dasharray="0.1 13" d="M120 356C170 330 240 334 290 340C350 346 400 338 460 342C530 346 580 336 640 352"/>
+              <g class="c-pine"><use href="#pine" transform="translate(140 302) scale(0.7)"/><use href="#pine" transform="translate(292 300) scale(0.6)"/><use href="#pine" transform="translate(618 306) scale(0.85)"/><use href="#pine" transform="translate(650 306) scale(0.6)"/></g>
+              <use class="hut-cream" href="#hut" transform="translate(214 310) scale(1.7)"/>
+              <use class="hut-cream" href="#hut" transform="translate(373 314) scale(1.7)"/>
+              <use class="hut-cream" href="#hut" transform="translate(546 314) scale(1.7)"/>
+              <path class="line l-cream" stroke-width="5" d="M388 248q-9 -10 0 -20t0 -20"/>
+              <use href="#hiker" transform="translate(462 344) scale(0.25)"/>
+            </svg>
+          </div>
+          <div class="place-text">
+            <div><h3>Dolomites</h3><p>Three huts, five days, one very good soup</p></div>
+            <button class="icon-button" type="button" data-plan="Dolomites" aria-label="Plan trip: Dolomites"><svg viewBox="0 0 20 20" class="line" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </li>
+
+        <li class="place">
+          <div class="place-scene">
+            <svg viewBox="0 0 516 372" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path class="c-mist" d="M0 0h516v372H0z"/>
+              <path class="c-cream" d="M299 96h72a10 10 0 0 1 0 20h-72a10 10 0 0 1 0 -20zM269 116h128a10 10 0 0 1 0 20H269a10 10 0 0 1 0 -20zM430 60h60a9 9 0 0 1 0 18h-60a9 9 0 0 1 0 -18z"/>
+              <circle class="c-tan" cx="346" cy="262" r="46"/>
+              <path class="c-moss" d="M516 196 476 206 448 232 430 262H516z"/>
+              <path class="c-sage" d="M200 262h316v110H200z"/>
+              <path class="line l-cream" stroke-width="5" d="M322 276h48M310 292h28M396 298h54M330 322h36M452 330h34M300 350h30M404 354h44"/>
+              <path class="c-olive" d="M0 36 64 50 122 80 168 124 196 176 222 214 232 262 262 312 276 372H0z"/>
+              <path class="c-moss" d="M0 36 64 50 122 80 168 124 130 112 92 92 44 82 0 78z"/>
+              <path class="c-pine" d="M0 250C80 244 150 236 227 226L232 262 262 312 276 372H150L122 306 62 282 0 288z"/>
+              <path class="c-cream" d="M0 220C80 214 150 206 213 196L221 208C150 218 80 226 0 232z"/>
+              <path class="line l-sage" stroke-width="3" d="M20 225l34 -3M84 219l30 -4M146 211l30 -4"/>
+              <path class="c-tan" d="M0 232C80 226 150 218 221 208L229 226C150 238 80 246 0 252z"/>
+              <use href="#hiker" transform="translate(126 234) scale(0.27)"/>
+            </svg>
+          </div>
+          <div class="place-text">
+            <div><h3>Madeira</h3><p>Paths next to the water, high above the sea</p></div>
+            <button class="icon-button" type="button" data-plan="Madeira" aria-label="Plan trip: Madeira"><svg viewBox="0 0 20 20" class="line" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </li>
+
+        <li class="place">
+          <div class="place-scene">
+            <svg viewBox="0 0 516 372" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path fill="hsl(46 78% 87%)" d="M0 0h516v372H0z"/>
+              <path class="c-mist" d="M0 270V196L44 150 90 190 140 160 260 120 300 150 340 130 440 140 480 110 516 150V270z"/>
+              <path class="c-olive" d="M34 270 96 150 128 176 176 70 214 128 240 112 300 190 330 160 372 92 410 160 436 150 506 270z"/>
+              <path class="c-moss" d="M96 150 128 176 140 150 150 210 146 270H112L110 200zM176 70 214 128 240 112 300 190 292 270H196L204 180 186 130zM372 92 410 160 436 150 506 270H402L394 190 378 140z"/>
+              <path class="c-cream" d="M176 70 160.5 104 175 98 186 109 197 102zM372 92 353.5 122 367 116 377 127 387.6 120z"/>
+              <path class="c-sand" d="M0 262C120 254 380 256 516 264V304C400 292 260 318 140 306C80 300 40 306 0 312z"/>
+              <path class="c-pine" d="M0 312C40 306 80 300 140 306C260 318 400 292 516 304V372H0z"/>
+              <path class="line l-cream" stroke-width="6" d="M-4 312C40 306 80 300 140 306C260 318 400 292 520 304"/>
+              <path class="line l-sage" stroke-width="5" d="M60 332h44M178 344h60M300 330h36M380 346h52M450 326h30"/>
+              <use class="hut-red" href="#hut" transform="translate(376 284) scale(1.5)"/>
+              <use class="hut-red" href="#hut" transform="translate(438 286) scale(1.5)"/>
+              <use href="#hiker" transform="translate(168 298) scale(0.27)"/>
+            </svg>
+          </div>
+          <div class="place-text">
+            <div><h3>Lofoten</h3><p>Mountains that start on the beach</p></div>
+            <button class="icon-button" type="button" data-plan="Lofoten" aria-label="Plan trip: Lofoten"><svg viewBox="0 0 20 20" class="line" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </li>
+
+        <li class="place wide">
+          <div class="place-scene">
+            <svg viewBox="0 0 740 372" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path class="c-sand" d="M0 0h740v372H0z"/>
+              <circle class="c-tan" cx="196" cy="172" r="48"/>
+              <path class="c-mist" d="M0 230 60 190 120 214 190 178 250 206 320 176 390 216 460 190 740 230V372H0z"/>
+              <path class="c-sage" d="M0 268 70 236 140 260 210 222 290 262 360 232 430 270V372H0z"/>
+              <path class="c-moss" d="M330 372 452 214 500 172 548 96 588 34 626 82 664 58 704 104 740 92V372z"/>
+              <path class="c-olive" d="M588 34 626 82 664 58 704 104 740 92V220L664 172 624 132 600 92z"/>
+              <path class="c-olive" d="M0 308C80 290 160 300 250 330C300 346 340 360 360 372H0z"/>
+              <g class="c-pine"><use href="#pine" transform="translate(112 312) scale(0.95)"/><use href="#pine" transform="translate(148 312) scale(0.65)"/><use href="#pine" transform="translate(196 324) scale(0.8)"/></g>
+              <path class="c-forest" d="M250 372V348h36v-24h36v-24h36v-24h36v-24h36v-24h36v-24h36v-24h36v-24H740V372z"/>
+              <path class="line l-tan" stroke-width="6" d="M250 348h36v-24h36v-24h36v-24h36v-24h36v-24h36v-24h36v-24h36v-24H744"/>
+              <use href="#hiker" transform="translate(411 250) scale(0.27)"/>
+            </svg>
+          </div>
+          <div class="place-text">
+            <div><h3>Tatra</h3><p>Short days, steep steps, big views</p></div>
+            <button class="icon-button" type="button" data-plan="Tatra" aria-label="Plan trip: Tatra"><svg viewBox="0 0 20 20" class="line" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="footer-ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="c-olive" d="M0 120V40C200 70 380 10 600 30C840 52 980 10 1200 34C1320 46 1400 60 1440 50V120z"/>
+    <path class="c-forest" d="M0 120V70C180 20 320 60 520 58C760 54 900 100 1100 70C1240 50 1340 64 1440 84V120z"/>
+  </svg>
+  <div class="footer-main">
+    <div class="container">
+      <a class="logo" href="#page">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="c-olive" width="36" height="36" rx="10"/><circle class="c-tan" cx="25" cy="11" r="4"/><path class="c-cream" d="M5 27 14 13l5 7 3-4 9 11z"/></svg>
+        Hiking trips
+      </a>
+      <button class="text-link" type="button" data-plan="">Plan trip</button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="plan" id="plan" aria-labelledby="plan-title" closedby="any">
+  <form>
+    <div class="plan-head">
+      <h2 id="plan-title">Plan trip</h2>
+      <button class="icon-button" id="plan-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" class="line" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </div>
+    <div class="field">
+      <label for="place">Where do you want to go?</label>
+      <input id="place" name="place" list="place-list" autocomplete="off" required pattern=".*\S.*" autofocus>
+      <datalist id="place-list"><option value="Dolomites"></option><option value="Madeira"></option><option value="Lofoten"></option><option value="Tatra"></option></datalist>
+    </div>
+    <div class="field">
+      <label for="days">How many days do you have?</label>
+      <input id="days" name="days" type="number" inputmode="numeric" min="1" step="1" required>
+    </div>
+    <div class="plan-end">
+      <button class="button" type="submit">Write email</button>
+      <p id="plan-status" role="status">Opens your email app. Nothing is sent before you send it there.</p>
+    </div>
+  </form>
+</dialog>
+
+</div>
+
+<script>
+  // Put the real address of the company here.
+  const address = "hello@example.com";
+
+  const plan = document.querySelector("#plan");
+  const form = plan.querySelector("form");
+  const place = document.querySelector("#place");
+  const days = document.querySelector("#days");
+  const planStatus = document.querySelector("#plan-status");
+  const startText = planStatus.textContent;
+
+  // Every "Plan trip" button opens the same popup. A destination fills in the first field.
+  document.querySelectorAll("[data-plan]").forEach((button) => {
+    button.addEventListener("click", () => {
+      planStatus.textContent = startText;
+      if (button.dataset.plan) place.value = button.dataset.plan;
+      plan.showModal();
+      if (button.dataset.plan) days.focus();
+    });
+  });
+
+  document.querySelector("#plan-close").addEventListener("click", () => plan.close());
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const time = `${days.value} ${days.value === "1" ? "day" : "days"}`;
+    const subject = `Plan trip: ${place.value.trim()}, ${time}`;
+    const body = `Hello,\r\n\r\nI want to go here: ${place.value.trim()}\r\nI have ${time}.\r\n`;
+    location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    planStatus.textContent = `Your email app opens with this trip: ${place.value.trim()}, ${time}.`;
+  });
+</script>
+</body>
+</html>

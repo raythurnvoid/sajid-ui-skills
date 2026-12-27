@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elevation, Milo and settings</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: oklch(.16 .009 225);
+      --bg: oklch(.26 .012 225);
+      --bg-light: oklch(.36 .015 225);
+      --bg-high: oklch(.42 .017 225);
+      --text: oklch(.96 .004 225);
+      --text-muted: oklch(.76 .017 225);
+      --accent: oklch(.83 .116 166);
+      --mint: oklch(.92 .075 166);
+      --teal: oklch(.64 .107 166);
+      --ink: oklch(.21 .024 205);
+      --shadow-s: inset 0 1px 2px #ffffff30, 0 1px 2px #00000030, 0 2px 4px #00000015;
+      --shadow-m: inset 0 1px 2px #ffffff50, 0 2px 4px #00000030, 0 4px 8px #00000015;
+      --shadow-l: inset 0 1px 2px #ffffff70, 0 4px 6px #00000030, 0 6px 10px #00000015;
+      --inset: inset 0 2px 4px #00000060, inset 0 -1px 1px #ffffff29;
+      --font: "DM Sans", system-ui, sans-serif;
+      --name: 700 1.5rem/1.2 var(--font);
+      --heading: 700 1.125rem/1.4 var(--font);
+      --label: 600 1rem/1.4 var(--font);
+      --body: 400 1rem/1.4 var(--font);
+      --small: 500 .875rem/1.4 var(--font);
+      --s1: .25rem;
+      --s2: .5rem;
+      --s3: .75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+      --s12: 3rem;
+      --radius: 1.5rem;
+      --control: .75rem;
+      --square: 2.75rem;
+      --transition: all .3s ease-in-out;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-dark); color: var(--text); font: var(--body); }
+    h1, h2 { font: var(--heading); letter-spacing: -.025em; }
+    h3 { font: var(--label); }
+    a { color: inherit; text-decoration: none; text-underline-offset: var(--s1); }
+    input, select, button { font: inherit; color: inherit; border: 0; background: none; }
+    a, button, select, label, input[type="checkbox"], input[type="radio"] { cursor: pointer; }
+    a, button, select, .search, .choice, .switch, .switch::before { transition: var(--transition); }
+    :is(a, button, select, .switch):focus-visible, .search:focus-within,
+    .choice:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+    svg { display: block; flex: none; }
+    .icon {
+      width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    #page {
+      width: min(54rem, 100% - var(--s8)); min-height: 100svh; margin-inline: auto;
+      padding-block: var(--s12); display: flex; flex-direction: column;
+      justify-content: center; gap: var(--s8);
+    }
+    #page > * { scroll-margin-block: var(--s8); min-width: 0; }
+    .panel {
+      width: min(100%, 38rem); margin-inline: auto; background: var(--bg);
+      border-radius: var(--radius); box-shadow: var(--shadow-s);
+    }
+    .raised {
+      background: linear-gradient(0deg, var(--bg-light) 70%, var(--bg-high));
+      border-radius: var(--control); box-shadow: var(--shadow-s);
+    }
+    .square { width: var(--square); aspect-ratio: 1; display: grid; place-items: center; }
+    .square:active { transform: translateY(1px); box-shadow: var(--inset); }
+    [inert] { opacity: .35; }
+
+    /* App bar */
+    #p1 {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--s6); padding: var(--s4); border-radius: var(--radius);
+      background: var(--bg); box-shadow: var(--shadow-s);
+    }
+    .brand { width: 2.25rem; margin-left: var(--s1); }
+    .search {
+      display: flex; align-items: center; gap: var(--s2); min-width: 0;
+      flex: 1; max-width: 18rem; padding: var(--s2) var(--s4); min-height: var(--square);
+    }
+    .search input { width: 100%; min-width: 0; outline: none; }
+    .search input::placeholder { color: var(--text-muted); opacity: 1; }
+    .search input::-webkit-calendar-picker-indicator { display: none !important; }
+    kbd {
+      display: grid; place-items: center; width: var(--s6); height: var(--s6); flex: none;
+      color: var(--text-muted); background: var(--bg); font: var(--small); border-radius: var(--s1);
+    }
+    #p1 nav {
+      display: flex; align-items: center; justify-content: center; flex: 1;
+      gap: var(--s8); font: var(--label); color: var(--text-muted);
+    }
+    #p1 nav a { padding-block: var(--s2); }
+    #p1 nav a[aria-current] { color: var(--text); text-decoration: underline var(--accent) 2px; }
+    #power[aria-pressed="true"] { color: var(--accent); }
+    #power[aria-pressed="false"] { box-shadow: var(--inset); background: var(--bg-dark); }
+
+    /* The samples use the same shadows as the dark controls. */
+    #p2 {
+      color-scheme: light;
+      --bg-dark: oklch(.92 .009 225);
+      --bg: oklch(.96 .005 225);
+      --bg-light: oklch(1 0 225);
+      --text: oklch(.2 .014 225);
+      --text-muted: oklch(.45 .021 225);
+      padding: var(--s8); border-radius: var(--radius); background: var(--bg-dark); color: var(--text);
+    }
+    .levels {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5);
+      margin-top: var(--s6); list-style: none;
+    }
+    .levels li { background: var(--bg-light); padding: var(--s5); border-radius: var(--s4); }
+    .levels li:first-child { background: var(--bg); box-shadow: none; }
+    .levels li:nth-child(2) { box-shadow: var(--shadow-s); }
+    .levels li:nth-child(3) { box-shadow: var(--shadow-m); }
+    .levels li:nth-child(4) { box-shadow: var(--shadow-l); }
+    .levels svg { width: var(--s12); margin-bottom: var(--s4); }
+    .levels p, .handle, .counts span { font: var(--small); color: var(--text-muted); margin-top: var(--s1); }
+
+    /* Profile */
+    .identity {
+      display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap;
+      padding: var(--s6); border-radius: var(--radius) var(--radius) 0 0;
+      background: linear-gradient(0deg, var(--bg-light), var(--bg-high));
+      box-shadow: var(--shadow-s);
+    }
+    .avatar { width: 5rem; border-radius: 50%; background: var(--mint); box-shadow: var(--shadow-m); }
+    #p3 h2 { font: var(--name); }
+    .counts { display: flex; gap: var(--s8); margin-left: auto; margin-right: var(--s4); }
+    .counts strong, .counts span { display: block; }
+    .counts strong { font: var(--heading); }
+    .profile-body { padding: var(--s6); }
+    .bio { line-height: 1.6; color: var(--text-muted); }
+    .bio strong { font-weight: 500; color: var(--text); }
+    .social { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s5); }
+    .social .icon { width: 1.375rem; height: 1.375rem; }
+
+    /* Settings */
+    #p4 { display: grid; gap: var(--s6); padding: var(--s6); }
+    .scope {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1);
+      padding: var(--s1); border-radius: var(--s4); background: var(--bg-dark); box-shadow: var(--inset);
+    }
+    .choice {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      padding: var(--s2) var(--s4); min-height: var(--square); gap: var(--s2);
+      font: var(--label); color: var(--text-muted); border-radius: var(--control);
+    }
+    .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+    .choice:has(:checked) {
+      color: var(--text); background: linear-gradient(0deg, var(--bg-light), var(--bg-high));
+      box-shadow: var(--shadow-s);
+    }
+    .choice:has(:checked) svg { color: var(--accent); }
+    .options { display: grid; gap: var(--s4); }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: var(--s3); min-height: 2.5rem;
+    }
+    .picker { position: relative; width: 8.25rem; color: var(--text); font: var(--small); }
+    .picker select {
+      appearance: none; width: 100%; min-height: 2.5rem;
+      padding: var(--s2) var(--s8) var(--s2) var(--s4); border-radius: inherit;
+    }
+    .picker option { background: var(--bg-light); }
+    .picker svg {
+      position: absolute; right: var(--s3); top: 50%; transform: translateY(-50%);
+      pointer-events: none; width: var(--s4); color: var(--text-muted);
+    }
+    .switch {
+      appearance: none; display: flex; align-items: center; flex: none;
+      width: var(--s12); height: 1.75rem; border-radius: 2rem;
+      background: var(--bg-high); padding: var(--s1); box-shadow: var(--inset);
+    }
+    .switch::before {
+      content: ""; height: var(--s5); width: var(--s5); border-radius: 50%;
+      background: var(--text); box-shadow: var(--shadow-s);
+    }
+    .switch:checked { background: var(--accent); }
+    .switch:checked::before { transform: translateX(var(--s5)); background: var(--ink); }
+
+    @media (hover: hover) {
+      #p1 nav a:hover { color: var(--text); text-decoration: underline; }
+      .square:hover, .search:hover, .picker:hover, .switch:hover { filter: brightness(1.15); }
+      .social a:hover { color: var(--accent); transform: translateY(-.25rem); box-shadow: var(--shadow-m); }
+      .choice:not(:has(:checked)):hover { background: var(--bg); color: var(--text); }
+    }
+    @media (max-width: 44rem) {
+      #p1 { flex-wrap: wrap; gap: var(--s2) var(--s4); padding-bottom: var(--s2); }
+      #p1 nav { order: 1; flex-basis: 100%; justify-content: space-evenly; gap: var(--s2); }
+      .search { max-width: none; }
+      .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8) var(--s4); }
+    }
+    @media (max-width: 32rem) {
+      :root { --radius: 1.25rem; }
+      #page { padding-block: var(--s6); gap: var(--s6); }
+      #p1, #p1 nav { gap: var(--s2) var(--s3); }
+      .brand { width: var(--s8); margin-left: 0; }
+      kbd { display: none; }
+      #p2, .identity, .profile-body, #p4 { padding: var(--s5); }
+      .levels { margin-top: var(--s5); }
+      .levels li { padding: var(--s4); }
+      .avatar { width: 4.25rem; }
+      .counts { margin: 0; flex-basis: 100%; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+      .counts p { display: flex; align-items: baseline; gap: var(--s1); }
+      .counts strong { font: var(--label); }
+      .social { gap: var(--s3); justify-content: space-between; }
+      .choice { padding-inline: var(--s2); font: var(--small); }
+      .picker { width: 7rem; }
+      .picker select { padding-left: var(--s3); }
+      .picker svg { right: var(--s2); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none; }
+      .social a:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="top" x2="0" y2="1">
+        <stop stop-color="var(--mint)"/>
+        <stop offset="1" stop-color="var(--accent)"/>
+      </linearGradient>
+      <g id="sheet">
+        <path fill="var(--ink)" d="M2 11h52v4q0 1.3-2 2L30 27q-2 1-4 0L4 17q-2-.7-2-2Z"/>
+        <path fill="currentColor" d="M3 10 26 0q2-1 4 0l23 10q2.5 1.2 0 2.5l-23 10q-2 1-4 0l-23-10Q.5 11.2 3 10Z"/>
+      </g>
+      <g id="cap" color="var(--accent)">
+        <use href="#sheet"/>
+        <path fill="url(#top)" d="M3 10 26 0q2-1 4 0l23 10q2.5 1.2 0 2.5l-23 10q-2 1-4 0l-23-10Q.5 11.2 3 10Z"/>
+      </g>
+      <g id="stack" color="var(--teal)">
+        <use href="#sheet" y="24"/>
+        <use href="#sheet" y="16"/>
+        <use href="#cap" y="8"/>
+      </g>
+      <path id="down" d="m6 9 6 6 6-6"/>
+    </defs>
+  </svg>
+
+  <main id="page">
+    <header id="p1">
+      <svg class="brand" viewBox="0 5 56 50" aria-hidden="true"><use href="#stack"/></svg>
+      <form class="search raised" role="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
+        </svg>
+        <input type="search" inputmode="search" aria-label="Search this page" aria-keyshortcuts="/"
+               placeholder="Search" list="sections" autocomplete="off" required>
+        <datalist id="sections">
+          <option value="Elevation guide"></option>
+          <option value="Milo"></option>
+          <option value="Settings"></option>
+        </datalist>
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <nav aria-label="Main">
+        <a href="#p2">Docs</a>
+        <a href="#p3">Components</a>
+        <a href="#p4">Product</a>
+      </nav>
+      <button id="power" class="square raised" type="button" aria-label="App power" aria-pressed="true" title="Turn off">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v10M6.5 5.4a9 9 0 1 0 11 0" stroke-width="2.2"/>
+        </svg>
+      </button>
+    </header>
+
+    <section id="p2" aria-labelledby="guide-title">
+      <h1 id="guide-title">Elevation guide</h1>
+      <ol class="levels" start="0">
+        <li>
+          <svg viewBox="0 -2 56 56" aria-hidden="true"><use href="#cap" y="24"/></svg>
+          <h3>Level 0</h3>
+          <p>Flat</p>
+        </li>
+        <li>
+          <svg viewBox="0 -2 56 56" aria-hidden="true">
+            <use href="#sheet" color="var(--teal)" y="24"/><use href="#cap" y="16"/>
+          </svg>
+          <h3>Level 1</h3>
+          <p>Small</p>
+        </li>
+        <li>
+          <svg viewBox="0 -2 56 56" aria-hidden="true"><use href="#stack"/></svg>
+          <h3>Level 2</h3>
+          <p>Medium</p>
+        </li>
+        <li>
+          <svg viewBox="0 -2 56 56" aria-hidden="true">
+            <use href="#stack"/><use href="#cap"/>
+          </svg>
+          <h3>Level 3</h3>
+          <p>Large</p>
+        </li>
+      </ol>
+    </section>
+
+    <article id="p3" class="panel" aria-labelledby="profile-title">
+      <header class="identity">
+        <svg class="avatar" viewBox="0 0 100 100" role="img" aria-label="Portrait of Milo">
+          <g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path fill="var(--ink)" d="M7 105Q9 81 37 74h24q28 4 33 31"/>
+            <path fill="var(--accent)" d="M21 98q0-24 19-25h20q20 2 22 28"/>
+            <path fill="var(--mint)" d="M40 60v16q9 13 20 1V60Z"/>
+            <path fill="var(--ink)" d="M40 68q9 8 20 2v-6H40Z"/>
+            <path fill="var(--mint)" d="M28 34q6-19 25-18 25 3 22 31 8-4 8 4 0 8-10 10-5 14-22 14-16 0-23-15-10-1-10-10 0-6 8-4Z"/>
+            <path fill="var(--ink)" d="M26 48Q13 39 22 28l-5-2q3-8 15-10-4-3-3-7 9 4 17 1Q63 3 70 14q10 0 7 11 10 6-2 23l-5-12-5-10q-7 9-21 10l5-8q-8 9-19 9Z"/>
+            <path d="M34 22q6-5 15-5M55 17q5-2 10 1" stroke="var(--bg-high)" fill="none"/>
+            <g fill="none" stroke-width="3">
+              <circle cx="40" cy="49" r="10"/><circle cx="64" cy="49" r="10"/>
+              <path d="M50 47q2-2 4 0m-24 0-5-2m49 2 3-2"/>
+            </g>
+            <path d="M41 47v3m22-3v3m-16 13q6 5 11-1M52 51l-2 5h3" fill="none"/>
+            <path fill="var(--teal)" d="M42 73Q25 70 24 79l20 13 6-9Zm17 0q16-2 17 7L56 92l-6-9Z"/>
+            <path d="M43 92v7m14-7v7"/>
+          </g>
+        </svg>
+        <div>
+          <h2 id="profile-title">Milo</h2>
+          <p class="handle">@milo</p>
+        </div>
+        <div class="counts">
+          <p><strong>1.2M</strong> <span>subscribers</span></p>
+          <p><strong>67</strong> <span>videos</span></p>
+        </div>
+      </header>
+      <div class="profile-body">
+        <p class="bio"><strong>Design, Code &amp; Memes.</strong> Now imagine some info about me. Are you doing it? No? Never mind, enjoy the video.</p>
+        <nav class="social" aria-label="Milo’s links">
+          <a class="square raised" href="https://example.com/video" aria-label="Video channel" title="Video channel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">V</text></svg>
+          </a>
+          <a class="square raised" href="https://example.com/code" aria-label="Code page" title="Code page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">C</text></svg>
+          </a>
+          <a class="square raised" href="https://example.com/messages" aria-label="Short messages" title="Short messages">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">S</text></svg>
+          </a>
+          <a class="square raised" href="https://example.com/source" aria-label="Open source" title="Open source">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">O</text></svg>
+          </a>
+          <a class="square raised" href="mailto:milo@example.com" aria-label="Mail" title="Mail">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </article>
+
+    <section id="p4" class="panel" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div class="scope" role="radiogroup" aria-label="Settings for">
+        <label class="choice">
+          <input type="radio" name="scope" value="app" aria-label="App">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          App
+        </label>
+        <label class="choice">
+          <input type="radio" name="scope" value="database" aria-label="Database" checked>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="5.5" rx="8" ry="3"/>
+            <path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>
+          </svg>
+          Database
+        </label>
+      </div>
+      <div class="options">
+        <label class="row">App usage
+          <span class="picker raised">
+            <select aria-label="App usage">
+              <option>All</option><option>Active</option><option>Inactive</option>
+            </select>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg>
+          </span>
+        </label>
+        <label class="row">Sort by
+          <span class="picker raised">
+            <select aria-label="Sort by">
+              <option>Priority</option><option>Name</option><option>Recent</option>
+            </select>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg>
+          </span>
+        </label>
+        <label class="row">Show recent activity
+          <input class="switch" type="checkbox" role="switch" aria-label="Show recent activity">
+        </label>
+        <label class="row">Fast refresh enabled
+          <input class="switch" type="checkbox" role="switch" aria-label="Fast refresh enabled" checked>
+        </label>
+        <label class="row">Max refresh limit
+          <span class="picker raised">
+            <select aria-label="Max refresh limit">
+              <option>5 secs</option><option selected>10 secs</option><option>15 secs</option><option>30 secs</option>
+            </select>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg>
+          </span>
+        </label>
+      </div>
+    </section>
+  </main>
+  <script>
+    const power = document.querySelector('#power');
+    const search = document.querySelector('.search');
+    const field = search.querySelector('input');
+    const links = document.querySelectorAll('#p1 nav a');
+    const sections = [...document.querySelectorAll('#p2, #p3, #p4')];
+
+    power.addEventListener('click', () => {
+      const on = power.getAttribute('aria-pressed') !== 'true';
+      power.setAttribute('aria-pressed', String(on));
+      power.title = on ? 'Turn off' : 'Turn on';
+      for (const part of [search, document.querySelector('#p1 nav'), ...sections]) part.inert = !on;
+    });
+
+    function showLocation() {
+      for (const link of links) {
+        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('hashchange', showLocation);
+    showLocation();
+
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && !search.inert && event.target !== field && !event.ctrlKey && !event.metaKey) {
+        event.preventDefault();
+        field.focus();
+      }
+    });
+    field.addEventListener('input', () => field.setCustomValidity(''));
+    search.addEventListener('submit', event => {
+      event.preventDefault();
+      const term = field.value.trim().toLowerCase();
+      const match = sections.find((part, i) =>
+        term && (part.textContent + ' ' + links[i].textContent).toLowerCase().includes(term));
+      if (!match) {
+        field.setCustomValidity('No match. Try “Elevation guide”, “Milo” or “Settings”.');
+        field.reportValidity();
+        return;
+      }
+      field.blur();
+      location.hash = match.id;
+      match.scrollIntoView({ block: 'center' });
+    });
+
+    // Keep each set of choices while this page is open.
+    const controls = [...document.querySelectorAll('.options select, .options input')];
+    const values = () => controls.map(control => control.type === 'checkbox' ? control.checked : control.value);
+    const settings = { app: values(), database: values() };
+    let active = document.querySelector('.scope :checked').value;
+    document.querySelector('.scope').addEventListener('change', event => {
+      settings[active] = values();
+      active = event.target.value;
+      controls.forEach((control, i) => {
+        if (control.type === 'checkbox') control.checked = settings[active][i];
+        else control.value = settings[active][i];
+      });
+    });
+  </script>
+</body>
+</html>

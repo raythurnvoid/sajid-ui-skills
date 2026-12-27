@@ -1,0 +1,104 @@
+[
+ {
+  "test": "rooms-open",
+  "page": "examples/designs/rooms-open.html",
+  "run": "first",
+  "steps": [
+   {"step":"click beside card 1","result":"yes"},
+   {"step":"click picture card 1","result":"yes"},
+   {"step":"click beside card 2","result":"yes"},
+   {"step":"back to the list","result":"yes"},
+   {"step":"click picture card 2","result":"yes"},
+   {"step":"click beside card 3","result":"yes"},
+   {"step":"click picture card 3","result":"yes"},
+   {"step":"click bookmark card 1","result":"yes"},
+   {"step":"click bookmark card 1 again","result":"yes"},
+   {"step":"keyboard: room of card 1 with Enter","result":"yes"},
+   {"step":"keyboard: bookmark of card 1 with Enter","result":"yes"}
+  ]
+ },
+ {
+  "test": "ai-settings",
+  "page": "examples/designs/ai-settings.html",
+  "run": "first",
+  "steps": [
+   {"step":"first values are the ones of the brief","result":"yes"},
+   {"step":"the toggle is on at the start","result":"yes"},
+   {"step":"a click on the toggle changes it","result":"yes"},
+   {"step":"the slider moves and the number follows","result":"yes"},
+   {"step":"a typed number moves the slider","result":"yes"},
+   {"step":"a number that is too big does not break the pair","result":"yes"},
+   {"step":"another choice in the first dropdown","result":"yes"},
+   {"step":"Reset brings back all first values","result":"yes"},
+   {"step":"Apply says that the settings are saved","result":"yes"},
+   {"step":"Apply keeps the changed toggle","result":"yes"},
+   {"step":"a click picks another model","result":"yes"},
+   {"step":"GitHub says at the start that it is not connected","result":"yes"},
+   {"step":"Email says at the start that it is connected","result":"yes"},
+   {"step":"GitHub can be connected and only its row changes","result":"yes"},
+   {"step":"the options of a connected app open","result":"yes"},
+   {"step":"Escape closes the options","result":"yes"}
+  ]
+ },
+ {
+  "test": "travo-app",
+  "page": "examples/designs/travo-app.html",
+  "run": "first, measured too early",
+  "note": "This run measured the card when it did not move for 0.6 seconds. After the swipe to the right the card stood at x 592. It started at x 708.",
+  "steps": [
+   {"step":"the counter starts at 5 days","result":"yes"},
+   {"step":"plus makes 6 days","result":"yes"},
+   {"step":"minus makes 5 days","result":"yes"},
+   {"step":"minus again makes 4 days","result":"yes"},
+   {"step":"a click on the heart likes the place","result":"yes"},
+   {"step":"a second click takes the like back","result":"yes"},
+   {"step":"a swipe to the left moves the card away and the next one comes","result":"yes","from":708,"to":400},
+   {"step":"a swipe to the right brings the first card back","result":"no","to":592}
+  ]
+ },
+ {
+  "test": "travo-app",
+  "page": "examples/designs/travo-app.html",
+  "run": "again 1, the same page, waits until the card stands still for 3 seconds",
+  "steps": [
+   {"step":"the counter starts at 5 days","result":"yes"},
+   {"step":"plus makes 6 days","result":"yes"},
+   {"step":"minus makes 5 days","result":"yes"},
+   {"step":"minus again makes 4 days","result":"yes"},
+   {"step":"a click on the heart likes the place","result":"yes"},
+   {"step":"a second click takes the like back","result":"yes"},
+   {"step":"a swipe to the left moves the card away and the next one comes","result":"yes","from":708,"to":400,"stoodStill":true,"positions":[[167,407],[335,400]]},
+   {"step":"a swipe to the right brings the first card back","result":"yes","to":708,"stoodStill":true,"positions":[[165,592],[1099,594],[2038,708]]}
+  ]
+ },
+ {
+  "test": "travo-app",
+  "page": "examples/designs/travo-app.html",
+  "run": "again 2, the same page, waits until the card stands still for 3 seconds",
+  "steps": [
+   {"step":"the counter starts at 5 days","result":"yes"},
+   {"step":"plus makes 6 days","result":"yes"},
+   {"step":"minus makes 5 days","result":"yes"},
+   {"step":"minus again makes 4 days","result":"yes"},
+   {"step":"a click on the heart likes the place","result":"yes"},
+   {"step":"a second click takes the like back","result":"yes"},
+   {"step":"a swipe to the left moves the card away and the next one comes","result":"yes","from":708,"to":400,"stoodStill":true,"positions":[[159,415],[315,400]]},
+   {"step":"a swipe to the right brings the first card back","result":"yes","to":708,"stoodStill":true,"positions":[[159,592],[1096,594],[2031,708]]}
+  ]
+ },
+ {
+  "test": "travo-app",
+  "page": "examples/designs/travo-app.html",
+  "run": "again 3, the same page, waits until the card stands still for 3 seconds",
+  "steps": [
+   {"step":"the counter starts at 5 days","result":"yes"},
+   {"step":"plus makes 6 days","result":"yes"},
+   {"step":"minus makes 5 days","result":"yes"},
+   {"step":"minus again makes 4 days","result":"yes"},
+   {"step":"a click on the heart likes the place","result":"yes"},
+   {"step":"a second click takes the like back","result":"yes"},
+   {"step":"a swipe to the left moves the card away and the next one comes","result":"yes","from":708,"to":400,"stoodStill":true,"positions":[[160,516],[1092,514],[2029,400]]},
+   {"step":"a swipe to the right brings the first card back","result":"yes","to":708,"stoodStill":true,"positions":[[157,594],[1093,708]]}
+  ]
+ }
+]

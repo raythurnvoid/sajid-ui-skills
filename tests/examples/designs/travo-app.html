@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travo</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+
+  /* neutrals: one hue, only the lightness changes a lot */
+  --bg-dark: hsl(252 28% 93%);      /* sunken parts */
+  --bg: hsl(252 40% 98%);           /* app screen */
+  --bg-light: hsl(0 0% 100%);       /* page and raised parts */
+  --text: hsl(252 35% 14%);
+  --text-muted: hsl(252 11% 42%);
+  --dot: hsl(252 10% 57%);
+  --frame: hsl(252 24% 12%);
+  --frame-edge: hsl(252 10% 42%);
+
+  /* two accents, each one with one job */
+  --primary: #F66E3D;               /* main button, news */
+  --primary-hover: hsl(16 91% 67%);
+  --chosen: hsl(253 40% 52%);       /* everything that is chosen */
+  --chosen-soft: hsl(253 60% 94%);
+
+  --font: "DM Sans", system-ui, sans-serif;
+  --type-title: 700 1.5rem/1.2 var(--font);
+  --type-heading: 700 1.125rem/1.3 var(--font);
+  --type-strong: 700 1rem/1.4 var(--font);
+  --type-body: 400 1rem/1.5 var(--font);
+  --type-small: 500 0.875rem/1.4 var(--font);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-card: 1.5rem;
+  --radius-small: 1rem;
+  --round: 99px;
+
+  --shadow-s: 0 1px 2px hsl(252 45% 20% / 0.18), 0 2px 4px hsl(252 45% 20% / 0.1);
+  --shadow-m: 0 2px 4px hsl(252 45% 20% / 0.18), 0 4px 10px hsl(252 45% 20% / 0.12);
+  --shadow-phone: 0 0.5rem 1.5rem hsl(252 45% 15% / 0.24), 0 2rem 4rem hsl(252 45% 15% / 0.2);
+
+  --transition: all 0.3s ease-in-out;
+
+  /* the phones */
+  --phone-w: 24rem;
+  --phone-h: 49.5rem;
+  --phone-radius: 3.25rem;
+  --bezel: 0.5rem;
+  --shift-x: 19.5rem;               /* how far the front phone moves away */
+  --shift-y: 2.5rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font: var(--type-body); color: var(--text); background: var(--bg-light); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--chosen); outline-offset: 2px; }
+
+.sprite { position: absolute; width: 0; height: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- one picture with two phones ---------- */
+.picture { min-height: 56.25rem; padding: var(--space-8) 0; display: grid; place-items: center; }
+.phones { position: relative; width: calc(var(--phone-w) + var(--shift-x)); height: calc(var(--phone-h) + var(--shift-y)); }
+.phone {
+  position: absolute; width: var(--phone-w); height: var(--phone-h); padding: var(--bezel);
+  border-radius: var(--phone-radius); background: var(--frame);
+  box-shadow: inset 0 0 0 0.125rem var(--frame-edge), var(--shadow-phone);
+}
+.phone-front { right: 0; bottom: 0; z-index: 1; }
+.phone-back { left: 0; top: 0; }
+
+.screen {
+  position: relative; isolation: isolate; overflow: hidden; height: 100%;
+  display: flex; flex-direction: column;
+  border-radius: calc(var(--phone-radius) - var(--bezel)); background: var(--bg);
+}
+/* camera at the top, home line at the bottom */
+.screen::before, .screen::after { content: ""; position: absolute; left: 50%; translate: -50% 0; z-index: 5; border-radius: var(--round); }
+.screen::before { top: 0.625rem; width: 5.5rem; height: 1.5rem; background: var(--frame); }
+.screen::after { bottom: var(--space-2); width: 7.5rem; height: 0.25rem; background: var(--text); }
+
+.status { flex: none; height: 2.75rem; padding: 0 var(--space-6); display: flex; align-items: center; justify-content: space-between; font: var(--type-small); font-weight: 700; }
+.status-icons { width: 4.3125rem; height: 0.75rem; fill: currentColor; stroke: none; }
+
+/* ---------- shared parts of the app ---------- */
+.icon { flex: none; display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-small { width: 1rem; height: 1rem; }
+.icon-star { fill: currentColor; stroke-width: 1; }
+
+.icon-button {
+  flex: none; width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-s); transition: var(--transition);
+}
+.like[aria-pressed="true"], .like.is-liked { color: var(--chosen); }
+.like[aria-pressed="true"] .icon, .like.is-liked .icon { fill: currentColor; }
+.like .is-popping { animation: pop 0.7s ease-in-out; }
+@keyframes pop {
+  0%, 100% { transform: none; filter: none; }
+  25% { transform: scale(0.9) translateY(2px) rotate(5deg); }
+  50% { transform: scale(1.2) translateY(-4px) rotate(-5deg); filter: drop-shadow(0 0 10px var(--chosen)); }
+}
+
+.scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.screen-title { font: var(--type-title); letter-spacing: -0.01em; }
+.rating { flex: none; display: inline-flex; align-items: center; gap: var(--space-1); font: var(--type-small); font-weight: 700; color: var(--text); }
+.rating-pill { padding: var(--space-1) var(--space-2); border-radius: var(--round); background: var(--bg-light); }
+
+/* ---------- start screen ---------- */
+.top-bar { flex: none; padding: 0 var(--space-4) var(--space-1); display: flex; align-items: center; gap: var(--space-3); }
+.person { position: relative; flex: none; width: 2.75rem; height: 2.75rem; margin-left: auto; border-radius: 50%; }
+.avatar { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.news-dot { position: absolute; top: 0; right: 0; width: 0.875rem; height: 0.875rem; border-radius: 50%; border: 2px solid var(--bg); background: var(--primary); }
+
+.tabs { flex: none; margin-bottom: var(--space-3); padding: 0 var(--space-4); display: flex; justify-content: space-between; gap: var(--space-3); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar, .track::-webkit-scrollbar { display: none; }
+.tab { position: relative; flex: none; height: 2.5rem; display: inline-flex; align-items: center; font: var(--type-small); color: var(--text-muted); white-space: nowrap; transition: color 0.3s ease-in-out; }
+.tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--space-1); height: 0.1875rem; border-radius: var(--round); background: var(--chosen); transform: scaleX(0); transition: var(--transition); }
+.tab[aria-pressed="true"], .tab.is-chosen { color: var(--chosen); font-weight: 700; }
+.tab[aria-pressed="true"]::after, .tab.is-chosen::after { transform: scaleX(1); }
+.tab:focus-visible { outline-offset: -3px; border-radius: var(--space-2); }
+
+.track {
+  flex: 1; min-height: 0; padding: 0 var(--space-4) var(--space-3); display: flex; gap: var(--space-3);
+  overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-4); scrollbar-width: none;
+  cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.track.is-moving { scroll-snap-type: none; cursor: grabbing; }
+.track:focus-visible { outline-offset: -3px; border-radius: var(--radius-card); }
+.place {
+  position: relative; isolation: isolate; overflow: hidden; flex: 0 0 calc(100% - 2.5rem);
+  scroll-snap-align: start; scroll-snap-stop: always; border-radius: var(--radius-card); box-shadow: var(--shadow-m);
+}
+.place[hidden] { display: none; }
+.track.is-single .place { flex-basis: 100%; }
+/* dark shade, so the white name is easy to read on every picture */
+.place::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(to top, hsl(252 45% 12% / 0.82), hsl(252 45% 12% / 0)); }
+.place-text { position: absolute; inset: auto var(--space-4) var(--space-4); z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.place-name { min-width: 0; font: var(--type-heading); color: var(--bg-light); overflow-wrap: anywhere; }
+.place .like { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; }
+
+.dots { flex: none; height: 1.5rem; display: flex; justify-content: center; }
+.dot { width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+.dot::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--round); background: var(--dot); transition: var(--transition); }
+.dot[aria-current="true"]::before, .dot.is-chosen::before { width: 1.25rem; background: var(--chosen); }
+
+.recommended { flex: none; padding: 0 var(--space-4) var(--space-3); }
+.recommended-head { height: 2.5rem; display: flex; align-items: center; justify-content: space-between; }
+.recommended-title { font: var(--type-heading); }
+.view-all { height: 2.5rem; font: var(--type-small); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.recommended-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.thumb { position: relative; overflow: hidden; height: 6rem; border-radius: var(--radius-small); }
+.thumb .rating { position: absolute; right: var(--space-2); bottom: var(--space-2); }
+.recommended-name { margin-top: var(--space-2); font: var(--type-small); font-weight: 600; letter-spacing: -0.01em; }
+
+.app-nav {
+  flex: none; padding: var(--space-2) var(--space-4) var(--space-6); display: flex; align-items: center; justify-content: space-between;
+  border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--bg-light); box-shadow: 0 -1px 2px hsl(252 45% 20% / 0.06), 0 -4px 12px hsl(252 45% 20% / 0.06);
+}
+.nav-item { height: 3rem; padding: 0 var(--space-3); display: inline-flex; align-items: center; gap: var(--space-2); border-radius: var(--round); font: var(--type-small); font-weight: 700; color: var(--text-muted); transition: var(--transition); }
+.nav-item[aria-current="page"], .nav-item.is-chosen { padding: 0 var(--space-4); background: var(--chosen-soft); color: var(--chosen); }
+.nav-item[aria-current="page"] .icon, .nav-item.is-chosen .icon { fill: currentColor; }
+
+/* ---------- screen of one place ---------- */
+.place-screen .status { position: absolute; inset: 0 0 auto; z-index: 2; }
+.hero { position: relative; flex: 1; min-height: 0; margin-bottom: calc(-1 * var(--space-8)); }
+.hero-actions { position: absolute; inset: 3rem var(--space-4) auto; z-index: 1; display: flex; justify-content: space-between; }
+.sheet {
+  position: relative; flex: none; padding: var(--space-6) var(--space-5) var(--space-8); display: grid; gap: var(--space-5);
+  border-radius: var(--space-8) var(--space-8) 0 0; background: var(--bg-light); box-shadow: 0 -4px 16px hsl(252 45% 20% / 0.12);
+}
+.sheet-head { display: grid; gap: var(--space-1); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font: var(--type-small); color: var(--text-muted); }
+.location { display: inline-flex; align-items: center; gap: var(--space-1); }
+.days { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.days-label { font: var(--type-strong); }
+.stepper {
+  display: inline-flex; align-items: center; padding: var(--space-1); border-radius: var(--round); background: var(--bg-dark);
+  box-shadow: inset 0 1px 2px hsl(252 45% 20% / 0.16), inset 0 -1px 2px hsl(0 0% 100% / 0.8);
+}
+.days-value { min-width: 4.5rem; text-align: center; font: var(--type-strong); font-variant-numeric: tabular-nums; color: var(--chosen); }
+.icon-button[aria-disabled="true"] { color: var(--dot); background: transparent; box-shadow: none; cursor: not-allowed; }
+.about { color: var(--text-muted); }
+
+/* dark label: white on this orange has a contrast of only 2.9 */
+.button-primary {
+  width: 100%; min-height: 3.5rem; padding: var(--space-3) var(--space-6); display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  border-radius: var(--round); background: var(--primary); color: var(--text); font: var(--type-strong);
+  box-shadow: var(--shadow-s), 0 0.5rem 1rem -0.25rem hsl(16 91% 60% / 0.45); transition: var(--transition);
+}
+.button-primary .icon { display: none; }
+.button-primary.is-selected { background: var(--chosen); color: var(--bg-light); box-shadow: var(--shadow-s); }
+.button-primary.is-selected .icon { display: block; }
+.button-primary:active { transform: translateY(1px); }
+
+@media (hover: hover) {
+  .icon-button:not([aria-disabled="true"]):hover { scale: 1.05; box-shadow: var(--shadow-m); }
+  .tab:hover, .nav-item:not([aria-current]):hover { color: var(--text); }
+  .tab[aria-pressed="true"]:hover { color: var(--chosen); }
+  .button-primary:not(.is-selected):hover { background: var(--primary-hover); }
+}
+
+/* small screens: the front phone comes first, the other one looks out below it */
+@media (max-width: 46rem) {
+  :root {
+    --phone-w: min(24rem, 100vw - 3rem);
+    --phone-h: 46rem;
+    --phone-radius: 2.75rem;
+    --bezel: 0.375rem;
+    --shift-x: 1rem;
+    --shift-y: 30rem;
+  }
+  .picture { min-height: 0; padding: var(--space-6) 0; }
+  .phone-front { inset: 0 auto auto 0; }
+  .phone-back { inset: auto 0 0 auto; }
+  .tabs { gap: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- all icons and landscapes, drawn one time and used on every screen -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sky-northern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC4EC"/><stop offset="0.65" stop-color="#E8F4FB"/></linearGradient>
+    <linearGradient id="sky-fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBCFC2"/><stop offset="0.65" stop-color="#FFF2E3"/></linearGradient>
+    <linearGradient id="water-fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5D5F2"/><stop offset="1" stop-color="#8FADDD"/></linearGradient>
+    <linearGradient id="sky-tabaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2E0EE"/><stop offset="0.6" stop-color="#FDF4D8"/></linearGradient>
+    <linearGradient id="water-tabaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CCBD0"/><stop offset="1" stop-color="#2C8CA4"/></linearGradient>
+    <linearGradient id="sky-greenough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86C6EF"/><stop offset="0.6" stop-color="#EAF6F8"/></linearGradient>
+    <linearGradient id="sky-north" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6A184"/><stop offset="0.6" stop-color="#FFE6C2"/></linearGradient>
+    <g id="pine"><path d="M0 -46L13 -22H7L17 0H-17L-7 -22H-13Z"/><path d="M-2.5 0H2.5V8H-2.5Z"/></g>
+    <path id="cloud" d="M-34 10a11 11 0 0 1 3-21a18 18 0 0 1 33-6a14 14 0 0 1 22 8a10 10 0 0 1 4 19Z"/>
+  </defs>
+
+  <!-- snow peaks, pine wood and a small cabin -->
+  <symbol id="scene-northern" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="400" fill="url(#sky-northern)"/>
+    <circle cx="306" cy="104" r="26" fill="#FFF3CF"/>
+    <g fill="#fff" opacity="0.85"><use href="#cloud" transform="translate(92 112)"/><use href="#cloud" transform="translate(338 146) scale(0.7)"/></g>
+    <path d="M0 242L48 196L92 226L140 180L300 214L372 190L400 208V320H0Z" fill="#B4CAE8"/>
+    <g stroke-linejoin="round" stroke-width="6">
+      <path d="M-20 300L92 158L190 300Z" fill="#8AA0D2" stroke="#8AA0D2"/>
+      <path d="M92 158L64 194L78 190L90 204L102 188L117 194Z" fill="#fff" stroke="#fff"/>
+      <path d="M250 300L336 176L430 300Z" fill="#8AA0D2" stroke="#8AA0D2"/>
+      <path d="M336 176L314 208L326 204L336 216L346 203L360 208Z" fill="#fff" stroke="#fff"/>
+      <path d="M58 300L200 100L350 300Z" fill="#6C83BF" stroke="#6C83BF"/>
+      <path d="M200 100L350 300H236L216 240L228 196L208 150Z" fill="#566BA8" stroke="#566BA8"/>
+      <path d="M200 100L150 170L168 162L182 184L198 164L214 188L230 166L252 170Z" fill="#fff" stroke="#fff"/>
+    </g>
+    <path d="M203 104L252 170L230 166L214 188L206 176L212 142Z" fill="#DDE6F6"/>
+    <path d="M0 290Q80 258 170 284T400 270V400H0Z" fill="#74B79C"/>
+    <g fill="#4A917D"><use href="#pine" transform="translate(40 280) scale(0.6)"/><use href="#pine" transform="translate(66 278) scale(0.75)"/><use href="#pine" transform="translate(206 296) scale(0.6)"/><use href="#pine" transform="translate(320 292) scale(0.75)"/><use href="#pine" transform="translate(346 286) scale(0.6)"/></g>
+    <path d="M256 274H288V298H256Z" fill="#B9714C"/><path d="M248 276L272 256L296 276Z" fill="#7D4634"/><path d="M267 282H277V292H267Z" fill="#FFE3A1"/>
+    <path d="M0 326Q120 286 240 318T400 306V400H0Z" fill="#3F8474"/>
+    <g fill="#2C665D"><use href="#pine" transform="translate(28 330)"/><use href="#pine" transform="translate(72 322) scale(1.2)"/><use href="#pine" transform="translate(116 326) scale(0.9)"/><use href="#pine" transform="translate(338 336) scale(1.1)"/><use href="#pine" transform="translate(378 330) scale(1.3)"/></g>
+    <path d="M0 362Q110 332 220 352T400 344V400H0Z" fill="#24544F"/>
+  </symbol>
+
+  <!-- the cone with snow, low clouds, a lake, a pagoda and cherry trees -->
+  <symbol id="scene-fuji" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="400" fill="url(#sky-fuji)"/>
+    <circle cx="290" cy="146" r="34" fill="#F58F72"/>
+    <path d="M-10 292C70 280 130 210 168 142Q176 132 186 134H214Q224 132 232 142C270 210 330 280 410 292Z" fill="#7488C8"/>
+    <path d="M214 134Q224 132 232 142C270 210 330 280 410 292H240C236 240 228 190 214 134Z" fill="#5D70B2"/>
+    <path d="M168 142Q176 132 186 134H214Q224 132 232 142C240 156 248 170 257 183L240 178L230 200L214 180L200 208L186 180L170 200L160 178L143 183C152 170 160 156 168 142Z" fill="#fff"/>
+    <path d="M214 134Q224 132 232 142C240 156 248 170 257 183L240 178L230 200L219 187C221 168 219 150 214 134Z" fill="#DFE2F5"/>
+    <g fill="#fff" opacity="0.9"><rect x="30" y="222" width="96" height="12" rx="6"/><rect x="58" y="232" width="112" height="12" rx="6"/><rect x="268" y="212" width="104" height="12" rx="6"/><rect x="242" y="222" width="88" height="12" rx="6"/></g>
+    <path d="M0 286Q60 262 130 282T270 280T400 270V312H0Z" fill="#6FA294"/>
+    <rect y="298" width="400" height="102" fill="url(#water-fuji)"/>
+    <path d="M96 298H304L226 352Q200 366 174 352Z" fill="#7488C8" opacity="0.35"/>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7"><path d="M150 312H198"/><path d="M212 324H246"/><path d="M168 338H190"/></g>
+    <path d="M0 344Q60 322 128 346Q190 366 250 344Q320 312 400 326V400H0Z" fill="#3F7F74"/>
+    <g transform="translate(314 328)">
+      <path d="M-11 0V-60H11V0Z" fill="#FBE7D9"/>
+      <path d="M0 -86V-66" stroke="#A8412F" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-26 -14Q-15 -18 -12 -25H12Q15 -18 26 -14ZM-23 -35Q-13 -39 -10 -46H10Q13 -39 23 -35ZM-20 -56Q-11 -60 -8 -67H8Q11 -60 20 -56Z" fill="#CC543D"/>
+      <path d="M-4 0V-9H4V0Z" fill="#A8412F"/>
+    </g>
+    <path d="M72 342V306M72 322L56 308M72 316L90 304" stroke="#7A4B47" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <g fill="#F5A3B5"><circle cx="72" cy="284" r="24"/><circle cx="50" cy="300" r="17"/><circle cx="96" cy="298" r="18"/></g>
+    <g fill="#FBC9D3"><circle cx="66" cy="278" r="13"/><circle cx="46" cy="296" r="8"/><circle cx="98" cy="292" r="9"/></g>
+    <path d="M356 340V318" stroke="#7A4B47" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#F5A3B5"><circle cx="356" cy="306" r="16"/><circle cx="370" cy="314" r="12"/></g>
+    <circle cx="352" cy="302" r="8" fill="#FBC9D3"/>
+  </symbol>
+
+  <!-- a clear lake between green hills, a sailing boat and a jetty -->
+  <symbol id="scene-tabaza" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="400" fill="url(#sky-tabaza)"/>
+    <circle cx="120" cy="128" r="26" fill="#FFDF8E"/>
+    <g fill="#fff" opacity="0.85"><use href="#cloud" transform="translate(286 118) scale(0.9)"/><use href="#cloud" transform="translate(60 168) scale(0.55)"/></g>
+    <path d="M-10 232L64 160L128 208L196 138L266 212L322 166L410 226V290H-10Z" fill="#9CC6D0" stroke="#9CC6D0" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M196 138L172 163L186 160L196 174L208 160L220 164Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0 200Q52 186 98 228Q134 258 186 268V290H0Z" fill="#6BB08F"/>
+    <path d="M400 184Q344 190 302 230Q268 260 212 268V290H400Z" fill="#4F9A84"/>
+    <g fill="#3E8272"><use href="#pine" transform="translate(28 228) scale(0.6)"/><use href="#pine" transform="translate(54 236) scale(0.75)"/><use href="#pine" transform="translate(84 252) scale(0.6)"/><use href="#pine" transform="translate(334 240) scale(0.75)"/><use href="#pine" transform="translate(362 232) scale(0.9)"/></g>
+    <rect y="266" width="400" height="134" fill="url(#water-tabaza)"/>
+    <path d="M142 266H254L208 312Q198 320 188 312Z" fill="#fff" opacity="0.22"/>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.6"><path d="M96 284H138"/><path d="M252 290H300"/><path d="M116 324H146"/><path d="M226 334H262"/></g>
+    <g transform="translate(186 308)">
+      <path d="M-2 -48V-5H-26Z" fill="#fff"/><path d="M3 -42V-5H20Z" fill="#FFD79A"/>
+      <path d="M-26 0H26Q22 12 12 12H-12Q-22 12 -26 0Z" fill="#B9583E"/>
+    </g>
+    <path d="M286 340H400V349H286Z" fill="#A8744E"/><path d="M294 349H300V372H294ZM332 349H338V372H332ZM370 349H376V372H370Z" fill="#7F5338"/>
+    <path d="M0 332Q70 320 122 352Q158 376 168 400H0Z" fill="#2E6F5E"/>
+    <g fill="#245A4E"><use href="#pine" transform="translate(40 344) scale(1.2)"/><use href="#pine" transform="translate(76 350)"/><use href="#pine" transform="translate(14 346)"/></g>
+  </symbol>
+
+  <!-- wide golden fields, a river and a red barn -->
+  <symbol id="scene-greenough" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="400" fill="url(#sky-greenough)"/>
+    <g fill="#fff"><use href="#cloud" transform="translate(104 136) scale(1.2)"/><use href="#cloud" transform="translate(296 122) scale(0.9)"/></g>
+    <path d="M0 212L50 178L96 202L150 164L204 206L256 176L310 208L356 180L400 204V270H0Z" fill="#94B4DA" stroke="#94B4DA" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0 232Q100 214 200 230T400 224V290H0Z" fill="#5C9C80"/>
+    <g fill="#43806B"><use href="#pine" transform="translate(30 238) scale(0.6)"/><use href="#pine" transform="translate(52 236) scale(0.75)"/><use href="#pine" transform="translate(286 242) scale(0.75)"/><use href="#pine" transform="translate(310 240) scale(0.95)"/><use href="#pine" transform="translate(336 238) scale(0.7)"/></g>
+    <path d="M0 254Q110 232 220 254T400 246V400H0Z" fill="#F4CF79"/>
+    <path d="M112 236H146V260H112Z" fill="#C9583F"/><path d="M106 238L129 218L152 238Z" fill="#86382B"/><path d="M123 246H135V260H123Z" fill="#FBE7D9"/>
+    <path d="M0 304Q120 274 230 302T400 290V400H0Z" fill="#E3B04F"/>
+    <path d="M226 252C190 268 262 284 212 304C150 330 226 356 170 400H262C300 356 214 334 254 308C300 284 226 268 236 253Z" fill="#74C2E0"/>
+    <path d="M0 340Q80 326 128 362Q150 380 152 400H0Z" fill="#5C9C62"/>
+    <path d="M400 330Q330 334 300 366Q284 384 282 400H400Z" fill="#4C8A5B"/>
+    <g fill="#35705A"><use href="#pine" transform="translate(48 358) scale(1.2)"/><use href="#pine" transform="translate(360 356) scale(1.3)"/></g>
+  </symbol>
+
+  <!-- a sharp peak in the evening -->
+  <symbol id="scene-north" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="400" fill="url(#sky-north)"/>
+    <circle cx="254" cy="164" r="44" fill="#FFF5DC"/>
+    <path d="M0 238L70 190L128 226L220 186L300 222L352 188L400 218V320H0Z" fill="#E3A09A" stroke="#E3A09A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M30 310L172 122L318 310Z" fill="#A96F93" stroke="#A96F93" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M172 122L318 310H212L188 232L202 196L180 158Z" fill="#8A5985" stroke="#8A5985" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M172 122L146 156L158 154L170 172L182 154L198 156Z" fill="#FFF1E4" stroke="#FFF1E4" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0 280Q70 244 150 276T290 270T400 258V400H0Z" fill="#6F4C80"/>
+    <g fill="#54396B"><use href="#pine" transform="translate(44 278) scale(0.8)"/><use href="#pine" transform="translate(70 276)"/><use href="#pine" transform="translate(304 278)"/><use href="#pine" transform="translate(332 276) scale(1.2)"/></g>
+    <path d="M0 326Q110 292 220 318T400 306V400H0Z" fill="#453260"/>
+  </symbol>
+
+  <symbol id="person-picture" viewBox="0 0 44 44">
+    <rect width="44" height="44" fill="#D8D1F1"/>
+    <path d="M12 30Q9 8 22 8T32 30Z" fill="#3B2B3F"/>
+    <path d="M5 44C5 35 12 31 22 31S39 35 39 44Z" fill="#4E9189"/>
+    <path d="M18 25H26V32Q22 36 18 32Z" fill="#DDA27E"/>
+    <circle cx="22" cy="20" r="7.5" fill="#EDB993"/>
+    <path d="M14 20Q14 11 22 11T30 20Q28 15 23 14Q19 18 14 20Z" fill="#3B2B3F"/>
+  </symbol>
+
+  <symbol id="icon-status" viewBox="0 0 69 12">
+    <path d="M0 8.5h3V12H0ZM5 6h3v6H5ZM10 3h3v9h-3ZM15 0h3v12h-3Z"/>
+    <g transform="translate(24)"><path d="M8 12L5.4 9.1a3.8 3.8 0 0 1 5.2 0Z"/><path d="M3 6.6a7.2 7.2 0 0 1 10 0M0.8 3.8a10.4 10.4 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g transform="translate(45)"><rect x="0.5" y="0.5" width="20" height="11" rx="3.2" fill="none" stroke="currentColor" opacity="0.5"/><rect x="2.2" y="2.2" width="14" height="7.6" rx="1.8"/><path d="M22 4v4a2.2 2.2 0 0 0 0-4Z" opacity="0.5"/></g>
+  </symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.9 4.9 0 0 1 12 6.1A4.9 4.9 0 0 1 20.5 9.4C20.5 15.6 12 20.5 12 20.5Z"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1L3.2 9.6l6.1-.8Z"/></symbol>
+  <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 11L12 4L20 11V19A1.5 1.5 0 0 1 18.5 20.5H15V15A1 1 0 0 0 14 14H10A1 1 0 0 0 9 15V20.5H5.5A1.5 1.5 0 0 1 4 19Z"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+  <symbol id="icon-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="icon-back" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<main id="page">
+  <h1 class="visually-hidden">Travo, the app for travelers</h1>
+
+  <!-- picture 1: the start screen -->
+  <figure class="picture" id="p1" aria-label="Two phones with the start screen of Travo">
+    <div class="phones">
+
+      <div class="phone phone-front">
+        <section class="screen" aria-label="Start screen">
+          <div class="status" aria-hidden="true"><span>9:41</span><svg class="status-icons"><use href="#icon-status"/></svg></div>
+
+          <header class="top-bar">
+            <button type="button" class="icon-button" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg></button>
+            <h2 class="screen-title">Discover</h2>
+            <button type="button" class="person" aria-label="Your account, you have news"><svg class="avatar" aria-hidden="true"><use href="#person-picture"/></svg><span class="news-dot"></span></button>
+          </header>
+
+          <div class="tabs" role="group" aria-label="Groups of places">
+            <button type="button" class="tab" data-group="popular" aria-pressed="true">Popular</button>
+            <button type="button" class="tab" data-group="featured" aria-pressed="false">Featured</button>
+            <button type="button" class="tab" data-group="visited" aria-pressed="false">Most visited</button>
+            <button type="button" class="tab" data-group="europe" aria-pressed="false">Europe</button>
+            <button type="button" class="tab" data-group="asia" aria-pressed="false">Asia</button>
+          </div>
+
+          <div class="track" id="places" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Places, swipe or use the arrow keys">
+            <article class="place" data-groups="popular visited europe">
+              <svg class="scene" aria-hidden="true"><use href="#scene-northern"/></svg>
+              <div class="place-text">
+                <h3 class="place-name">Northern Mountain</h3>
+                <span class="rating rating-pill"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.5<span class="visually-hidden"> of 5 stars</span></span>
+              </div>
+              <button type="button" class="icon-button like" data-place="northern" aria-pressed="false" aria-label="Like Northern Mountain"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+            </article>
+            <article class="place" data-groups="popular visited asia">
+              <svg class="scene" aria-hidden="true"><use href="#scene-fuji"/></svg>
+              <div class="place-text">
+                <h3 class="place-name">Mount Fuji</h3>
+                <span class="rating rating-pill"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.9<span class="visually-hidden"> of 5 stars</span></span>
+              </div>
+              <button type="button" class="icon-button like" data-place="fuji" aria-pressed="false" aria-label="Like Mount Fuji"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+            </article>
+            <article class="place" data-groups="popular featured europe">
+              <svg class="scene" aria-hidden="true"><use href="#scene-tabaza"/></svg>
+              <div class="place-text">
+                <h3 class="place-name">Lake Tabaza</h3>
+                <span class="rating rating-pill"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.7<span class="visually-hidden"> of 5 stars</span></span>
+              </div>
+              <button type="button" class="icon-button like" data-place="tabaza" aria-pressed="false" aria-label="Like Lake Tabaza"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+            </article>
+            <article class="place" data-groups="featured" hidden>
+              <svg class="scene" aria-hidden="true"><use href="#scene-greenough"/></svg>
+              <div class="place-text">
+                <h3 class="place-name">Greenough, Montana</h3>
+                <span class="rating rating-pill"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.5<span class="visually-hidden"> of 5 stars</span></span>
+              </div>
+              <button type="button" class="icon-button like" data-place="greenough" aria-pressed="false" aria-label="Like Greenough, Montana"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+            </article>
+            <article class="place" data-groups="featured visited" hidden>
+              <svg class="scene" aria-hidden="true"><use href="#scene-north"/></svg>
+              <div class="place-text">
+                <h3 class="place-name">North Mountain</h3>
+                <span class="rating rating-pill"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.5<span class="visually-hidden"> of 5 stars</span></span>
+              </div>
+              <button type="button" class="icon-button like" data-place="north" aria-pressed="false" aria-label="Like North Mountain"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+            </article>
+          </div>
+          <div class="dots" id="dots" role="group" aria-label="Choose a place"></div>
+
+          <div class="recommended">
+            <div class="recommended-head">
+              <h3 class="recommended-title">Recommended</h3>
+              <button type="button" class="view-all">View all</button>
+            </div>
+            <ul class="recommended-list">
+              <li>
+                <div class="thumb">
+                  <svg class="scene" aria-hidden="true"><use href="#scene-greenough"/></svg>
+                  <span class="rating rating-pill"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.5<span class="visually-hidden"> of 5 stars</span></span>
+                </div>
+                <p class="recommended-name">Greenough, Montana</p>
+              </li>
+              <li>
+                <div class="thumb">
+                  <svg class="scene" aria-hidden="true"><use href="#scene-north"/></svg>
+                  <span class="rating rating-pill"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.5<span class="visually-hidden"> of 5 stars</span></span>
+                </div>
+                <p class="recommended-name">North Mountain</p>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="app-nav" aria-label="Travo app">
+            <button type="button" class="nav-item" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>Home</button>
+            <button type="button" class="nav-item" aria-label="Calendar"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg></button>
+            <button type="button" class="nav-item" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></button>
+            <button type="button" class="nav-item" aria-label="Profile"><svg class="icon" aria-hidden="true"><use href="#icon-profile"/></svg></button>
+          </nav>
+        </section>
+      </div>
+
+      <!-- only a picture: the same screen with the group Featured -->
+      <div class="phone phone-back" role="img" aria-label="Second phone: the start screen with the group Featured and a liked card, Lake Tabaza">
+        <div class="screen" inert>
+          <div class="status"><span>9:41</span><svg class="status-icons"><use href="#icon-status"/></svg></div>
+          <div class="top-bar">
+            <span class="icon-button"><svg class="icon"><use href="#icon-menu"/></svg></span>
+            <span class="screen-title">Discover</span>
+            <span class="person"><svg class="avatar"><use href="#person-picture"/></svg></span>
+          </div>
+          <div class="tabs">
+            <span class="tab">Popular</span><span class="tab is-chosen">Featured</span><span class="tab">Most visited</span><span class="tab">Europe</span><span class="tab">Asia</span>
+          </div>
+          <div class="track">
+            <div class="place">
+              <svg class="scene"><use href="#scene-tabaza"/></svg>
+              <div class="place-text">
+                <span class="place-name">Lake Tabaza</span>
+                <span class="rating rating-pill"><svg class="icon icon-small icon-star"><use href="#icon-star"/></svg>4.7</span>
+              </div>
+              <span class="icon-button like is-liked"><svg class="icon"><use href="#icon-heart"/></svg></span>
+            </div>
+            <div class="place">
+              <svg class="scene"><use href="#scene-greenough"/></svg>
+            </div>
+          </div>
+          <div class="dots"><span class="dot is-chosen"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="recommended">
+            <div class="recommended-head"><span class="recommended-title">Recommended</span></div>
+            <ul class="recommended-list">
+              <li>
+                <div class="thumb">
+                  <svg class="scene"><use href="#scene-fuji"/></svg>
+                  <span class="rating rating-pill"><svg class="icon icon-small icon-star"><use href="#icon-star"/></svg>4.9</span>
+                </div>
+                <p class="recommended-name">Mount Fuji</p>
+              </li>
+              <li>
+                <div class="thumb">
+                  <svg class="scene"><use href="#scene-northern"/></svg>
+                  <span class="rating rating-pill"><svg class="icon icon-small icon-star"><use href="#icon-star"/></svg>4.5</span>
+                </div>
+                <p class="recommended-name">Northern Mountain</p>
+              </li>
+            </ul>
+          </div>
+          <div class="app-nav">
+            <span class="nav-item is-chosen"><svg class="icon"><use href="#icon-home"/></svg>Home</span>
+            <span class="nav-item"><svg class="icon"><use href="#icon-calendar"/></svg></span>
+            <span class="nav-item"><svg class="icon"><use href="#icon-search"/></svg></span>
+            <span class="nav-item"><svg class="icon"><use href="#icon-profile"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </figure>
+
+  <!-- picture 2: the screen of one place -->
+  <figure class="picture" id="p2" aria-label="Two phones with the screen of one place">
+    <div class="phones">
+
+      <div class="phone phone-front">
+        <section class="screen place-screen" aria-label="Screen of Mount Fuji">
+          <div class="status" aria-hidden="true"><span>9:41</span><svg class="status-icons"><use href="#icon-status"/></svg></div>
+          <div class="hero">
+            <svg class="scene" role="img" aria-label="Mount Fuji behind a lake, with a red pagoda and cherry trees"><use href="#scene-fuji"/></svg>
+            <div class="hero-actions">
+              <a class="icon-button" href="#p1" aria-label="Back to Discover"><svg class="icon" aria-hidden="true"><use href="#icon-back"/></svg></a>
+              <button type="button" class="icon-button like" data-place="fuji" aria-pressed="false" aria-label="Like Mount Fuji"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="sheet-head">
+              <h2 class="screen-title">Mount Fuji</h2>
+              <p class="facts">
+                <span class="location"><svg class="icon icon-small" aria-hidden="true"><use href="#icon-pin"/></svg>Honshu, Japan</span>
+                <span class="rating"><svg class="icon icon-small icon-star" aria-hidden="true"><use href="#icon-star"/></svg>4.9<span class="visually-hidden"> of 5 stars</span></span>
+              </p>
+            </div>
+            <div class="days">
+              <span class="days-label" id="days-label">Trip length</span>
+              <div class="stepper" role="group" aria-labelledby="days-label">
+                <button type="button" class="icon-button" id="fewer-days" aria-label="Fewer days"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
+                <output class="days-value" id="days">5 days</output>
+                <button type="button" class="icon-button" id="more-days" aria-label="More days"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+              </div>
+            </div>
+            <p class="about">The highest mountain in Japan, 3,776 m. Climb it from July to early September, or enjoy the view from the lakes at its foot.</p>
+            <button type="button" class="button-primary" id="select-place"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span aria-live="polite">Select destination</span></button>
+          </div>
+        </section>
+      </div>
+
+      <!-- only a picture: the same screen for another place -->
+      <div class="phone phone-back" role="img" aria-label="Second phone: the same screen for Lake Tabaza, 4.7 stars, 3 days">
+        <div class="screen place-screen" inert>
+          <div class="status"><span>9:41</span><svg class="status-icons"><use href="#icon-status"/></svg></div>
+          <div class="hero">
+            <svg class="scene"><use href="#scene-tabaza"/></svg>
+            <div class="hero-actions">
+              <span class="icon-button"><svg class="icon"><use href="#icon-back"/></svg></span>
+              <span class="icon-button like is-liked"><svg class="icon"><use href="#icon-heart"/></svg></span>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="sheet-head">
+              <span class="screen-title">Lake Tabaza</span>
+              <p class="facts">
+                <span class="location"><svg class="icon icon-small"><use href="#icon-pin"/></svg>Northern Lakes, Europe</span>
+                <span class="rating"><svg class="icon icon-small icon-star"><use href="#icon-star"/></svg>4.7</span>
+              </p>
+            </div>
+            <div class="days">
+              <span class="days-label">Trip length</span>
+              <div class="stepper">
+                <span class="icon-button"><svg class="icon"><use href="#icon-minus"/></svg></span>
+                <span class="days-value">3 days</span>
+                <span class="icon-button"><svg class="icon"><use href="#icon-plus"/></svg></span>
+              </div>
+            </div>
+            <p class="about">A quiet lake between green hills. Rent a small boat, walk along the shore and swim from the wooden jetty in summer.</p>
+            <span class="button-primary">Select destination</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </figure>
+</main>
+
+<script>
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* like: the same place gets the same heart on both pictures */
+const likeButtons = document.querySelectorAll("button.like");
+likeButtons.forEach((button) => {
+  const icon = button.querySelector(".icon");
+  button.addEventListener("click", () => {
+    const liked = button.getAttribute("aria-pressed") !== "true";
+    likeButtons.forEach((other) => {
+      if (other.dataset.place === button.dataset.place) other.setAttribute("aria-pressed", liked);
+    });
+    icon.classList.toggle("is-popping", liked);
+  });
+  icon.addEventListener("animationend", () => icon.classList.remove("is-popping"));
+});
+
+/* swipe: touch uses the scrolling of the browser, the mouse can drag the cards */
+const track = document.querySelector("#places");
+const dots = document.querySelector("#dots");
+const tabs = document.querySelectorAll("button.tab");
+const places = [...track.children];
+const shownPlaces = () => places.filter((place) => !place.hidden);
+let drag = null;
+let snapTimer;
+
+function stops() {
+  const cards = shownPlaces();
+  const end = track.scrollWidth - track.clientWidth;
+  return cards.map((card) => Math.min(card.offsetLeft - cards[0].offsetLeft, end));
+}
+
+function currentPlace() {
+  const distances = stops().map((stop) => Math.abs(stop - track.scrollLeft));
+  return distances.indexOf(Math.min(...distances));
+}
+
+function goTo(index) {
+  const list = stops();
+  const left = list[Math.max(0, Math.min(index, list.length - 1))];
+  /* no snapping while the card slides, or the browser jumps */
+  track.classList.add("is-moving");
+  track.scrollTo({ left, behavior: lessMotion.matches ? "auto" : "smooth" });
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => track.classList.remove("is-moving"), 700);
+}
+
+function markDot() {
+  const current = currentPlace();
+  [...dots.children].forEach((dot, index) => dot.setAttribute("aria-current", index === current));
+}
+
+function drawDots() {
+  const cards = shownPlaces();
+  dots.replaceChildren(...(cards.length > 1 ? cards : []).map((card, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.setAttribute("aria-label", `Show ${card.querySelector(".place-name").textContent}`);
+    dot.addEventListener("click", () => goTo(index));
+    return dot;
+  }));
+  markDot();
+}
+
+track.addEventListener("scroll", markDot);
+
+track.addEventListener("keydown", (event) => {
+  if (event.target !== track || (event.key !== "ArrowRight" && event.key !== "ArrowLeft")) return;
+  event.preventDefault();
+  goTo(currentPlace() + (event.key === "ArrowRight" ? 1 : -1));
+});
+
+track.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("button")) return;
+  const card = shownPlaces().indexOf(event.target.closest(".place"));
+  const from = currentPlace();
+  drag = { x: event.clientX, left: track.scrollLeft, from, card: card < 0 ? from : card };
+  clearTimeout(snapTimer);
+  track.classList.add("is-moving");
+  track.setPointerCapture(event.pointerId);
+});
+track.addEventListener("pointermove", (event) => {
+  if (drag) track.scrollLeft = drag.left - (event.clientX - drag.x);
+});
+function endDrag(event) {
+  if (!drag) return;
+  const moved = event.clientX - drag.x;
+  /* a drag goes one card on, a click shows the card under the mouse */
+  const next = Math.abs(moved) > 40 ? drag.from - Math.sign(moved) : drag.card;
+  drag = null;
+  goTo(next);
+}
+track.addEventListener("pointerup", endDrag);
+track.addEventListener("pointercancel", endDrag);
+
+/* groups: show only the cards of the chosen group */
+tabs.forEach((tab) => tab.addEventListener("click", () => {
+  tabs.forEach((other) => other.setAttribute("aria-pressed", other === tab));
+  places.forEach((place) => { place.hidden = !place.dataset.groups.split(" ").includes(tab.dataset.group); });
+  track.classList.toggle("is-single", shownPlaces().length === 1);
+  track.scrollLeft = 0;
+  if (!lessMotion.matches) track.animate({ opacity: [0, 1] }, { duration: 300, easing: "ease-in-out" });
+  tab.scrollIntoView({ inline: "nearest", block: "nearest" });
+  drawDots();
+}));
+
+drawDots();
+
+/* number of days: 1 to 30 */
+const daysValue = document.querySelector("#days");
+const fewerDays = document.querySelector("#fewer-days");
+const moreDays = document.querySelector("#more-days");
+let days = 5;
+function setDays(next) {
+  days = Math.max(1, Math.min(next, 30));
+  daysValue.textContent = days === 1 ? "1 day" : `${days} days`;
+  fewerDays.setAttribute("aria-disabled", days === 1);
+  moreDays.setAttribute("aria-disabled", days === 30);
+}
+fewerDays.addEventListener("click", () => setDays(days - 1));
+moreDays.addEventListener("click", () => setDays(days + 1));
+
+/* main button: a second click takes the choice back */
+const selectButton = document.querySelector("#select-place");
+selectButton.addEventListener("click", () => {
+  const selected = selectButton.classList.toggle("is-selected");
+  selectButton.querySelector("span").textContent = selected ? "Destination selected" : "Select destination";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en" data-on="slow-static" data-playing>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wax: lossless music, dug by humans</title>
+<meta name="description" content="A small, well-dug catalog of great records. Streamed lossless, in a player that wears the color of whatever's on.">
+<meta name="theme-color" content="#120c08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23120c08'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23574a41'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23ec8a4a'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%23120c08'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap">
+<style>
+/* Registered colors can fade from one record to the next */
+@property --accent       { syntax: "<color>"; inherits: true; initial-value: #ec8a4a; }
+@property --accent-hover { syntax: "<color>"; inherits: true; initial-value: #ff9f62; }
+@property --on-accent    { syntax: "<color>"; inherits: true; initial-value: #1f0f06; }
+@property --bg-dark      { syntax: "<color>"; inherits: true; initial-value: #120c08; }
+@property --bg           { syntax: "<color>"; inherits: true; initial-value: #1c1410; }
+@property --bg-light     { syntax: "<color>"; inherits: true; initial-value: #2e231d; }
+@property --bg-top       { syntax: "<color>"; inherits: true; initial-value: #43352d; }
+@property --line         { syntax: "<color>"; inherits: true; initial-value: #44372f; }
+@property --text         { syntax: "<color>"; inherits: true; initial-value: #f5ece5; }
+@property --text-muted   { syntax: "<color>"; inherits: true; initial-value: #bfb0a5; }
+@property --paper        { syntax: "<color>"; inherits: true; initial-value: #efe0d0; }
+@property --ink          { syntax: "<color>"; inherits: true; initial-value: #26170e; }
+@property --wood         { syntax: "<color>"; inherits: true; initial-value: #4c3a2e; }
+@property --wood-dark    { syntax: "<color>"; inherits: true; initial-value: #3a2c23; }
+@property --ink-muted    { syntax: "<color>"; inherits: true; initial-value: #5f4a3d; }
+
+:root {
+  color-scheme: dark;
+
+  /* The record that is on gives three numbers: lightness, chroma, hue */
+  --l: 0.74; --c: 0.155; --h: 52;
+
+  --accent: oklch(var(--l) var(--c) var(--h));
+  --accent-hover: oklch(calc(var(--l) + 0.06) var(--c) var(--h));
+  --on-accent: oklch(0.19 0.035 var(--h));
+  --bg-dark: oklch(0.155 0.016 var(--h));
+  --bg: oklch(0.2 0.02 var(--h));
+  --bg-light: oklch(0.27 0.027 var(--h));
+  --bg-top: oklch(0.34 0.034 var(--h));
+  --line: oklch(0.36 0.026 var(--h));
+  --text: oklch(0.95 0.013 var(--h));
+  --text-muted: oklch(0.77 0.024 var(--h));
+  --paper: oklch(0.91 0.028 var(--h));
+  --ink: oklch(0.22 0.035 var(--h));
+  --ink-muted: oklch(0.42 0.04 var(--h));
+  --wood: oklch(0.37 0.045 var(--h));
+  --wood-dark: oklch(0.3 0.037 var(--h));
+
+  --font-display: "Gloock", "Playfair Display", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --type-hero: 400 clamp(4rem, 6.9vw, 6.5rem)/0.98 var(--font-display);
+  --type-h2: 400 clamp(2.5rem, 4.6vw, 4.25rem)/1.05 var(--font-display);
+  --type-h3: 400 1.75rem/1.2 var(--font-display);
+  --type-title: 400 1.25rem/1.25 var(--font-display);
+  --type-lead: 400 1.25rem/1.6 var(--font-body);
+  --type-body: 400 1rem/1.6 var(--font-body);
+  --type-strong: 600 1rem/1.4 var(--font-body);
+  --type-small: 400 0.875rem/1.45 var(--font-body);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2.5rem; --space-7: 4rem;
+  --section: clamp(5.5rem, 10vw, 10rem);
+  --gutter: clamp(1rem, 5vw, 4.75rem);
+
+  --radius: 0.75rem;
+  --radius-small: 0.5rem;
+  --radius-sleeve: 0.1875rem;
+
+  --shadow-s: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.25);
+  --shadow-m: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 4px 8px rgb(0 0 0 / 0.4), 0 18px 40px rgb(0 0 0 / 0.4);
+
+  --smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.15);
+  --move: 0.3s var(--smooth);
+  --fade: 0.9s var(--smooth);
+
+  transition:
+    --accent var(--fade), --accent-hover var(--fade), --on-accent var(--fade),
+    --bg-dark var(--fade), --bg var(--fade), --bg-light var(--fade), --bg-top var(--fade),
+    --line var(--fade), --text var(--fade), --text-muted var(--fade),
+    --paper var(--fade), --ink var(--fade), --ink-muted var(--fade), --wood var(--fade), --wood-dark var(--fade);
+}
+
+/* One line per record. Used by the page (data-on) and by the small discs (data-record) */
+[data-on="slow-static"],      [data-record="slow-static"]      { --l: 0.74; --c: 0.155; --h: 52; }
+[data-on="blue-hour"],        [data-record="blue-hour"]        { --l: 0.74; --c: 0.125; --h: 255; }
+[data-on="neon-pressing"],    [data-record="neon-pressing"]    { --l: 0.74; --c: 0.17;  --h: 355; }
+[data-on="green-room"],       [data-record="green-room"]       { --l: 0.77; --c: 0.11;  --h: 182; }
+[data-on="paper-sleeves"],    [data-record="paper-sleeves"]    { --l: 0.82; --c: 0.135; --h: 86; }
+[data-on="midnight-press"],   [data-record="midnight-press"]   { --l: 0.69; --c: 0.165; --h: 27; }
+[data-on="warm-fold"],        [data-record="warm-fold"]        { --l: 0.8;  --c: 0.1;   --h: 40; }
+[data-on="dust-and-grooves"], [data-record="dust-and-grooves"] { --l: 0.8;  --c: 0.12;  --h: 115; }
+[data-record] { --label: oklch(var(--l) var(--c) var(--h)); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+dialog { margin: auto; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: var(--type-body); color: var(--text-muted); background: var(--bg-dark); -webkit-font-smoothing: antialiased; }
+#page { position: relative; overflow-x: clip; }
+/* film grain over the whole page */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0.07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1, h2, h3 { color: var(--text); font-weight: 400; text-wrap: balance; }
+h1 { font: var(--type-hero); letter-spacing: -0.015em; }
+h2 { font: var(--type-h2); letter-spacing: -0.01em; scroll-margin-top: 7rem; }
+h3 { font: var(--type-h3); }
+main { scroll-margin-top: 6rem; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; text-align: left; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--radius-sleeve); }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+.wrap { width: min(100% - 2 * var(--gutter), 85rem); margin-inline: auto; }
+.section { padding-top: var(--section); }
+.head { display: grid; gap: var(--space-4); max-width: 46rem; margin-bottom: var(--space-7); }
+.lead { font: var(--type-lead); max-width: 37rem; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--gutter); top: -5rem; z-index: 40; padding: var(--space-3) var(--space-4); background: var(--paper); color: var(--ink); border-radius: var(--radius-small); }
+.skip:focus { top: var(--space-3); }
+
+/* Two actions: a filled button and an underlined link */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 3.375rem; padding: 0.875rem 1.75rem; border-radius: 99px;
+  background: var(--accent); color: var(--on-accent); font: var(--type-strong); white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.35);
+  transition: scale var(--move);
+}
+.button.small { min-height: 2.75rem; padding: 0.5rem 1.25rem; }
+.link {
+  display: inline-block; padding-block: var(--space-2); color: var(--text); font: var(--type-strong);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.375rem;
+}
+
+/* A cardboard sleeve: light from the top left, a dark spine, a faint ring of wear */
+.sleeve { display: block; position: relative; border-radius: var(--radius-sleeve); overflow: hidden; box-shadow: 0 2px 4px rgb(0 0 0 / 0.45), 0 14px 30px rgb(0 0 0 / 0.4); }
+.sleeve::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.16) 1.2%, transparent 3%),
+    radial-gradient(circle, transparent 44%, rgb(255 255 255 / 0.07) 45.5%, transparent 48%),
+    linear-gradient(155deg, rgb(255 255 255 / 0.13), transparent 42%, rgb(0 0 0 / 0.16));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.cover { width: 100%; height: auto; aspect-ratio: 1; }
+.cover-title { font: 400 42px/1 var(--font-display); }
+.cover-artist { font: 600 17px/1 var(--font-body); }
+
+/* The record. Label and grooves turn, the shine of the lamp stays in place */
+.disc { display: block; position: relative; aspect-ratio: 1; border-radius: 50%; }
+.disc svg { width: 100%; height: 100%; }
+.disc.turns svg { animation: turn 1.8s linear infinite paused; will-change: transform; }  /* 33 1/3 turns a minute */
+[data-playing] .disc.turns svg { animation-play-state: running; }
+.disc.turns::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 18deg, transparent 4%, rgb(255 255 255 / 0.17) 11%, transparent 20% 52%, rgb(255 255 255 / 0.12) 61%, transparent 70%);
+  -webkit-mask: radial-gradient(circle, transparent 23.8%, #000 24%);
+  mask: radial-gradient(circle, transparent 23.8%, #000 24%);
+}
+.disc-vinyl { fill: #0d0a09; stroke: rgb(255 255 255 / 0.2); }
+.disc-grooves { fill: none; stroke: rgb(255 255 255 / 0.075); }
+.disc-label { fill: var(--label, var(--accent)); }
+.disc-ring { fill: none; stroke: var(--on-accent); stroke-opacity: 0.35; }
+.disc-text { fill: var(--on-accent); text-anchor: middle; }
+.disc-text .big { font: 400 15px/1 var(--font-display); }
+.disc-text .tiny { font: 600 8px/1 var(--font-body); }
+.disc-hole { fill: #0d0a09; }
+@keyframes turn { to { transform: rotate(1turn); } }
+
+/* ---------- Header ---------- */
+.header { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--bg-dark) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-4); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font: 400 1.75rem/1 var(--font-display); }
+.logo-disc { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: radial-gradient(circle, var(--bg-dark) 0 9%, var(--accent) 11% 42%, #0d0a09 44%); box-shadow: 0 0 0 1px var(--line); }
+.header-right { display: flex; align-items: center; gap: var(--space-6); }
+.nav {
+  display: flex; align-items: center; gap: var(--space-6);
+  position: static; inset: auto; width: auto; height: auto; border: 0; background: none; color: var(--text-muted); overflow: visible;
+}
+.nav a { position: relative; padding-block: var(--space-2); }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.125rem; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--move); }
+.icon-button.menu-button { display: none; }
+
+/* ---------- First section ---------- */
+.hero { padding-top: var(--space-5); background: radial-gradient(ellipse 50rem 36rem at 70% 38%, color-mix(in oklab, var(--accent) 36%, transparent), transparent 72%); }
+.hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+.hero-copy { flex: 1 1 0; min-width: 0; align-self: center; padding-bottom: var(--space-6); }
+.hero-copy .lead { margin-top: 1.25rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: 1.75rem; }
+
+/* The sleeve stands on the counter. The record looks out by two thirds */
+.stage { --size: clamp(17rem, 28.5vw, 27rem); position: relative; flex: none; width: calc(var(--size) * 1.63); height: var(--size); }
+.stage .sleeve { position: absolute; left: 0; bottom: 0; width: var(--size); z-index: 1; box-shadow: 14px 0 34px rgb(0 0 0 / 0.55), 0 2px 4px rgb(0 0 0 / 0.5); }
+.stage .disc {
+  position: absolute; width: 59.1%; left: 40.9%; bottom: calc(var(--size) * 0.0185);
+  transition: transform 0.8s var(--overshoot); box-shadow: 0 10px 26px rgb(0 0 0 / 0.55);
+}
+.stage.is-in .disc { transform: translateX(-67.3%); transition: transform 0.36s var(--smooth); }
+
+/* ---------- Counter: player, wave, five records ---------- */
+.counter {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-4) var(--space-5); align-items: center;
+  padding: 1.25rem var(--space-5); border-radius: var(--radius);
+  background: linear-gradient(0deg, var(--bg), var(--bg-light)); box-shadow: var(--shadow-m);
+}
+.player { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.play {
+  flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.4); transition: scale var(--move);
+}
+.play:focus-visible { border-radius: 50%; }
+.play .icon-play { translate: 1px 0; }
+[data-playing] .play .icon-play, html:not([data-playing]) .play .icon-pause { display: none; }
+.player-text { min-width: 0; font: var(--type-small); }
+.player-title { font: 400 1.375rem/1.2 var(--font-display); color: var(--text); }
+
+.wave { display: flex; align-items: center; gap: var(--space-5); min-width: 0; }
+.wave-box { position: relative; flex: 1; min-width: 0; height: 3.75rem; --played: 82.35%; border-radius: var(--radius-sleeve); }
+.wave-box svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wave-rest { color: var(--text-muted); opacity: 0.38; }
+.wave-done { color: var(--accent); clip-path: inset(0 calc(100% - var(--played)) 0 0); }
+.wave-head { position: absolute; top: 0; bottom: 0; left: var(--played); width: 2px; margin-left: -1px; border-radius: 2px; background: var(--text); pointer-events: none; }
+.wave-seek { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.wave-seek::-webkit-slider-runnable-track { height: 100%; }
+.wave-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 100%; }
+.wave-seek::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+.wave-box:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 4px; }
+.wave-time { flex: none; min-width: 6.25rem; text-align: right; font-variant-numeric: tabular-nums; }
+.wave-time strong { color: var(--text); font-weight: 600; }
+
+.picks {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-3) var(--space-5); align-items: center;
+  padding-top: var(--space-4); border-top: 1px solid var(--line);
+}
+.picks-text { font: var(--type-small); }
+.picks-text strong { display: block; font: var(--type-strong); color: var(--text); }
+.picks-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
+.pick { display: flex; align-items: center; gap: 1rem; width: 100%; height: 100%; padding: var(--space-2); border-radius: var(--radius-small); }
+.pick-art { display: block; position: relative; flex: none; width: 3.25rem; }
+.pick-art .disc { position: absolute; inset: 2%; transition: translate 0.4s var(--overshoot); }
+.pick-art .sleeve { box-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+.pick-text { min-width: 0; font: var(--type-small); }
+.pick-text strong { display: block; font: 600 0.9375rem/1.3 var(--font-body); color: var(--text); }
+.pick[aria-pressed="true"] { background: var(--bg-top); box-shadow: var(--shadow-s); }
+.pick[aria-pressed="true"] .disc { translate: 0.625rem 0; }
+
+/* ---------- Three facts: three spines in a pile ---------- */
+.facts { padding-top: var(--space-7); }
+.spines { display: grid; gap: 3px; }
+.spine {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-5);
+  padding: 0.875rem 1.75rem 1rem; border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -3px 6px rgb(0 0 0 / 0.22), 0 6px 14px rgb(0 0 0 / 0.3);
+}
+.spine strong { font: 400 2.25rem/1.15 var(--font-display); }
+.spine span { font: 400 1.125rem/1.5 var(--font-body); }
+.spine:nth-child(1) { margin-right: 2.25rem; background: var(--paper); color: var(--ink); }
+.spine:nth-child(2) { margin-left: 1.5rem; background: var(--bg-top); }
+.spine:nth-child(3) { margin-inline: 0.5rem 1.25rem; background: var(--bg-light); }
+.spine:not(:first-child) strong { color: var(--text); }
+
+/* ---------- Built for people who actually listen ---------- */
+.tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); }
+.tile { display: flex; flex-direction: column; overflow: hidden; padding: 2rem; border-radius: var(--radius); background: linear-gradient(0deg, var(--bg), var(--bg-light)); box-shadow: var(--shadow-s); }
+.tile h3 { margin-bottom: var(--space-2); }
+.tile-lossless { grid-column: span 7; grid-row: span 2; }
+.tile-humans, .tile-color { grid-column: span 5; }
+.samples { margin-top: auto; padding-top: var(--space-6); }
+.samples svg { width: 100%; height: 16rem; overflow: visible; }
+.samples path { fill: none; vector-effect: non-scaling-stroke; }
+.samples .stems { stroke: var(--line); stroke-width: 1; }
+.samples .dots { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+.samples-axis { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); justify-content: space-between; margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); font: var(--type-small); }
+.samples-axis strong { color: var(--text); font-weight: 500; }
+.tile-humans { padding-bottom: 0; }
+.dividers { margin-top: auto; padding-top: 4rem; }
+.dividers li { position: relative; height: 3rem; border-radius: var(--radius-small) var(--radius-small) 0 0; box-shadow: 0 -8px 16px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.14); }
+.dividers li:nth-child(1) { --i: 0; background: var(--bg-top); color: var(--text); }
+.dividers li:nth-child(2) { --i: 1; background: color-mix(in oklab, var(--bg-top) 84%, #fff); color: var(--text); }
+.dividers li:nth-child(3) { --i: 2; background: var(--paper); color: var(--ink); }
+.dividers span { position: absolute; bottom: calc(100% - 1px); left: calc(var(--i) * 29%); padding: 0.375rem 0.875rem 0.25rem; border-radius: var(--radius-small) var(--radius-small) 0 0; background: inherit; font: 600 0.875rem/1.4 var(--font-body); white-space: nowrap; }
+.tile-color { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-5); background: var(--accent); color: var(--on-accent); }
+.tile-color h3 { color: inherit; }
+.tile-color .sleeve { flex: none; width: 11.5rem; rotate: 4deg; }
+
+/* ---------- A wall of sound ---------- */
+.library { background: linear-gradient(var(--bg-dark), var(--bg) 22% 82%, var(--bg-dark)); padding-bottom: var(--space-7); }
+.wall { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 6rem 1.5rem; padding-top: var(--space-6); }
+.wall li { grid-column: span 3; }
+.wall li:nth-child(-n+3) { grid-column: span 5; }
+.hang { display: block; width: 100%; }
+.hang-art { position: relative; display: block; }
+.hang-art .disc { position: absolute; inset: 2.5%; transition: translate 0.45s var(--overshoot); }
+.hang[aria-pressed="true"] .disc { translate: 0 -15%; }
+/* the rail runs through the gaps, so one row is one shelf */
+.hang-rail { display: block; position: relative; height: 0.625rem; margin-inline: -0.75rem; background: linear-gradient(0deg, var(--bg-light), var(--bg-top)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 12px 18px rgb(0 0 0 / 0.45); }
+.hang-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4); padding-top: var(--space-4); font: var(--type-small); }
+.hang-text strong { flex: 1 0 100%; font: var(--type-title); color: var(--text); }
+.hang-state { display: none; color: var(--accent); font-weight: 600; }
+.hang[aria-pressed="true"] .hang-state { display: inline; }
+
+/* ---------- Dug by Mara Okafor ---------- */
+.week { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 4rem; align-items: start; }
+.week-head { position: sticky; top: 7rem; display: grid; gap: var(--space-4); justify-items: start; }
+.week-head .link { margin-top: var(--space-2); }
+.tracks { border-top: 1px solid var(--line); }
+.track {
+  position: relative; display: grid; align-items: center; gap: var(--space-4);
+  grid-template-columns: 2rem minmax(0, 1.35fr) minmax(0, 1.15fr) minmax(0, 0.9fr) 7.25rem 2.75rem;
+  min-height: 4.25rem; padding: var(--space-3); border-bottom: 1px solid var(--line);
+}
+.track-num, .track-time { font-variant-numeric: tabular-nums; }
+.track-time { text-align: right; color: var(--text); }
+.track-title { font: var(--type-title); color: var(--text); }
+.track-title::after { content: ""; position: absolute; inset: 0; }     /* the whole row can be clicked */
+.track-title:focus-visible { outline: 0; }
+.track-title:focus-visible::after { outline: 2px solid var(--text); outline-offset: -2px; }
+.track-quality { font: var(--type-small); white-space: nowrap; }
+.track-bars { display: none; align-items: flex-end; gap: 3px; height: 1rem; }
+.track-bars i { width: 4px; height: 100%; background: var(--accent); transform-origin: bottom; transform: scaleY(0.4); animation: bars 0.9s ease-in-out infinite alternate paused; }
+.track-bars i:nth-child(2) { animation-delay: -0.5s; }
+.track-bars i:nth-child(3) { animation-delay: -0.2s; }
+[data-playing] .track-bars i { animation-play-state: running; }
+.track:has([aria-pressed="true"]) { background: var(--bg-light); }
+.track:has([aria-pressed="true"]) .track-bars { display: flex; }
+.track:has([aria-pressed="true"]) .track-digit { display: none; }
+@keyframes bars { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+/* ---------- Every crate has a name on it ---------- */
+.crates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.crate { display: flex; flex-direction: column; }
+.crate-sleeves { position: relative; height: 13rem; margin-inline: 9%; }
+.crate-sleeves .sleeve { position: absolute; width: 62%; transition: translate 0.45s var(--overshoot); }
+.crate-sleeves .sleeve:nth-child(1) { left: 0; top: 0; rotate: -4deg; }
+.crate-sleeves .sleeve:nth-child(2) { right: 0; top: 1.5rem; rotate: 3deg; }
+.crate-sleeves .sleeve:nth-child(3) { left: 14%; top: 4rem; rotate: -1deg; }
+.crate-front {
+  position: relative; z-index: 1; flex: 1; padding: 3.75rem 1.75rem 1.75rem; border-radius: 0.25rem;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 1.25rem calc(100% - 1.25rem), rgb(0 0 0 / 0.3)),
+    repeating-linear-gradient(0deg, var(--wood-dark) 0, var(--wood) 4.75rem, var(--bg-dark) 4.75rem 5.125rem);
+  box-shadow: 0 -10px 24px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18), 0 24px 30px -12px rgb(0 0 0 / 0.7);
+}
+/* the hole to carry it */
+.crate-front::before { content: ""; position: absolute; top: 1.125rem; left: 50%; width: 5.5rem; height: 1.375rem; translate: -50% 0; border-radius: 99px; background: var(--bg-dark); box-shadow: inset 0 3px 5px rgb(0 0 0 / 0.8), 0 1px 0 rgb(255 255 255 / 0.14); }
+.crate-card { min-height: 9rem; padding: 1.25rem; border-radius: 0.125rem; background: var(--paper); color: var(--ink); box-shadow: 0 2px 6px rgb(0 0 0 / 0.45); }
+.crate-card h3 { color: inherit; margin-bottom: var(--space-2); }
+.crate-card blockquote { font: 400 1.125rem/1.5 var(--font-body); color: var(--ink-muted); }
+
+/* ---------- One plan ---------- */
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 6rem; align-items: center; }
+.plan-copy .lead { margin-top: var(--space-4); }
+.periods { display: grid; gap: var(--space-3); max-width: 33rem; margin-block: var(--space-6) 1.75rem; border: 0; }
+.period { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 var(--space-4); padding: 1.125rem 1.25rem; border-radius: var(--radius); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.period input { grid-row: span 2; width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+.period-price { font: 400 1.5rem/1.25 var(--font-display); color: var(--text); }
+.period-note { font: var(--type-small); }
+.period:has(:checked) { background: var(--bg-top); box-shadow: inset 0 0 0 2px var(--accent); }
+.period:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+.period input:focus-visible { outline: 0; }
+.plan-start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+
+.receipt-place { rotate: 1.5deg; filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.55)); }
+.receipt {
+  padding: 2rem 2rem 2.75rem; background: linear-gradient(180deg, var(--paper), color-mix(in oklab, var(--paper) 90%, #000)); color: var(--ink);
+  -webkit-mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% / 1rem 100%;
+  mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% / 1rem 100%;
+}
+.receipt-top { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: var(--space-4); border-bottom: 2px solid var(--ink); }
+.receipt-top strong { font: var(--type-h3); }
+.receipt-list { display: grid; gap: var(--space-3); padding-block: 1.25rem; }
+.receipt-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.receipt-sum { padding-top: var(--space-4); border-top: 2px dashed var(--ink-muted); }
+.receipt-sum div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.receipt-sum dd { font-variant-numeric: tabular-nums; font-weight: 600; }
+.receipt-sum .receipt-total { margin-top: var(--space-2); }
+.receipt-total dd { font: 400 2.25rem/1.2 var(--font-display); white-space: nowrap; }
+.per-year, .plan-section:has(#year:checked) .per-month { display: none; }
+.plan-section:has(#year:checked) .per-year { display: inline; }
+
+/* ---------- The moving line ---------- */
+.ticker { position: relative; margin-top: var(--section); border-block: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+.ticker-track { display: flex; width: max-content; animation: ticker 70s linear infinite; }
+.ticker ul { display: flex; flex: none; }
+.ticker li { display: flex; align-items: center; gap: var(--space-4); padding: 1.375rem 1.25rem; white-space: nowrap; }
+.ticker li strong { font: 400 2.25rem/1.2 var(--font-display); color: var(--text); }
+.ticker li::after { content: ""; width: 1.5rem; height: 1.5rem; margin-left: 1.5rem; border-radius: 50%; background: radial-gradient(circle, var(--bg) 0 8%, var(--accent) 10% 38%, var(--bg-top) 40%); }
+.ticker-stop { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 var(--gutter) 0 5rem; background: linear-gradient(90deg, transparent, var(--bg) 45%); pointer-events: none; }
+.ticker-stop button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--bg-top); color: var(--text); box-shadow: var(--shadow-s); pointer-events: auto; }
+.ticker-stop button:focus-visible { border-radius: 50%; }
+.ticker.is-still .ticker-track { animation-play-state: paused; }
+.ticker .icon-play, .ticker.is-still .icon-pause { display: none; }
+.ticker .icon-pause, .ticker.is-still .icon-play { display: block; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* ---------- The end ---------- */
+.end { text-align: center; background: radial-gradient(ellipse 60rem 28rem at 50% 100%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 72%); }
+.end h2 { font-size: clamp(3.25rem, 8.4vw, 8rem); line-height: 1; }
+.end .button { margin-top: 2.5rem; }
+.end p { margin-top: var(--space-4); }
+.end-window { position: relative; height: clamp(14rem, 27.5vw, 26rem); margin-top: var(--space-7); overflow: clip; }
+.end-window .disc { position: absolute; top: 0; left: 50%; width: min(68rem, 150vw); translate: -50% 0; }
+
+/* ---------- Footer ---------- */
+.footer { position: relative; background: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 -14px 30px rgb(0 0 0 / 0.4); }
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding-block: 2rem; }
+
+/* ---------- Start window ---------- */
+.start { width: min(27rem, 100% - 2rem); padding: 2rem; border: 0; border-radius: var(--radius); background: var(--bg-light); color: var(--text-muted); box-shadow: var(--shadow-m); }
+.start::backdrop { background: rgb(0 0 0 / 0.65); }
+.start-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-2); }
+.start-head h2 { font: var(--type-h3); letter-spacing: 0; }
+.icon-button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--bg-top); color: var(--text); box-shadow: var(--shadow-s); }
+.start-head .icon-button { margin: -0.5rem -0.5rem 0 0; }
+.start label { display: block; margin-top: var(--space-5); color: var(--text); font: var(--type-strong); }
+.start input { display: block; width: 100%; min-height: 3.125rem; margin-block: var(--space-2) var(--space-4); padding: 0.625rem 1rem; border: 1px solid var(--text-muted); border-radius: var(--radius-small); background: var(--bg-dark); color: var(--text); }
+.start .button { width: 100%; }
+.start output { display: block; }
+.start output:not(:empty) { margin-top: var(--space-4); color: var(--text); }
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .nav a:hover { color: var(--text); }
+  .nav a:hover::after { transform: scaleX(1); }
+  .button:hover, .play:hover { background: var(--accent-hover); scale: 1.03; }
+  .link:hover { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+  .pick:not([aria-pressed="true"]):hover { background: var(--bg-light); box-shadow: var(--shadow-s); }
+  .pick:hover .disc { translate: 0.625rem 0; }
+  .hang:hover .disc { translate: 0 -15%; }
+  .track:not(:has([aria-pressed="true"])):hover { background: var(--bg); }
+  .crate:hover .sleeve:nth-child(1) { translate: 0 -0.5rem; }
+  .crate:hover .sleeve:nth-child(2) { translate: 0 -0.875rem; }
+  .crate:hover .sleeve:nth-child(3) { translate: 0 -1.25rem; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+}
+.hang:focus-visible .disc { translate: 0 -15%; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 85rem) {
+  .picks { grid-template-columns: minmax(0, 1fr); }
+  .picks-text strong { display: inline; margin-right: var(--space-2); }
+  .plan { gap: 4rem; }
+}
+@media (max-width: 68rem) {
+  .week { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .week-head { position: static; }
+  .tile-lossless { grid-column: 1 / -1; grid-row: auto; }
+  .tile-humans, .tile-color { grid-column: span 6; }
+  .tile-color { flex-direction: column; align-items: flex-start; }
+  .tile-color .sleeve { width: 9rem; }
+  .crates { gap: 1.25rem; }
+  .crate-sleeves { height: 9rem; }
+  .crate-front { padding-inline: 1rem; }
+}
+@media (max-width: 58rem) {
+  .hero-top { flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+  .hero-copy { align-self: stretch; padding-bottom: 0; }
+  .stage { --size: min(22rem, calc((100vw - 2 * var(--gutter)) / 1.64)); }
+  .pick { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .pick-art { width: calc(100% - 0.625rem); }
+  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 1.5rem; }
+  .wall li, .wall li:nth-child(-n+3) { grid-column: auto; }
+  .plan { grid-template-columns: minmax(0, 1fr); }
+  .receipt-place { max-width: 27rem; }
+  .header-right { gap: var(--space-3); }
+  .icon-button.menu-button { display: grid; }
+  .nav { display: none; }
+  .nav:popover-open {
+    display: grid; gap: 0; position: fixed; inset: 5rem 1rem auto 1rem; padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius); background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-m);
+  }
+  .nav a { padding-block: var(--space-4); font: 400 1.5rem/1.25 var(--font-display); }
+  .nav a:not(:last-child) { border-bottom: 1px solid var(--line); }
+  .nav a::after { display: none; }
+}
+@media (max-width: 44rem) {
+  .head { margin-bottom: var(--space-6); }
+  .lead { font-size: 1.125rem; }
+  .counter { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); }
+  .wave { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .wave-box { flex: none; }
+  .wave-time { text-align: left; }
+  .picks-text strong { display: block; }
+  .picks-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); margin-inline: calc(-1 * var(--space-2)); }
+  .pick { flex-direction: row; align-items: center; gap: 1.25rem; }
+  .pick-art { width: 3rem; }
+  .spine { flex-direction: column; gap: 0; padding: 0.75rem 1.25rem 0.875rem; }
+  .spine strong { font-size: 1.75rem; }
+  .spine span { font-size: 1rem; }
+  .spine:nth-child(1) { margin-right: 0.75rem; }
+  .spine:nth-child(2) { margin-left: 0.5rem; }
+  .spine:nth-child(3) { margin-inline: 0.25rem 0.5rem; }
+  .tile { padding: 1.5rem; }
+  .tile-humans { padding-bottom: 0; }
+  .tile-humans, .tile-color { grid-column: 1 / -1; }
+  .samples svg { height: 10rem; }
+  .samples .dots { stroke-width: 2.5; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1rem; }
+  .hang-rail { margin-inline: -0.5rem; }
+  .track { grid-template-columns: 1.75rem auto minmax(0, 1fr) auto; gap: 0 var(--space-3); padding-block: var(--space-4); }
+  .track-num { grid-row: 1; }
+  .track-title { grid-column: 2 / 4; grid-row: 1; }
+  .track-time { grid-column: 4; grid-row: 1; }
+  .track-artist { grid-column: 2 / -1; grid-row: 2; }
+  .track-genre, .track-quality { grid-row: 3; margin-top: var(--space-1); font: var(--type-small); }
+  .track-genre { grid-column: 2; }
+  .track-quality { grid-column: 3 / -1; }
+  .crates { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .crate-sleeves { height: 10rem; }
+  .crate-card { min-height: 0; }
+  .receipt { padding: 1.5rem 1.5rem 2.5rem; }
+  .ticker li strong { font-size: 1.75rem; }
+  .ticker-stop { padding-left: 3rem; }
+  .footer-row { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :root { --fade: 0.01s; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .ticker { overflow-x: auto; }
+  .ticker-stop { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Drawings, each one time. The page uses them by name -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="disc" viewBox="0 0 400 400">
+    <circle class="disc-vinyl" cx="200" cy="200" r="199"/>
+    <g class="disc-grooves"><circle cx="200" cy="200" r="74"/><circle cx="200" cy="200" r="78"/><circle cx="200" cy="200" r="82"/><circle cx="200" cy="200" r="86"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="94"/><circle cx="200" cy="200" r="98"/><circle cx="200" cy="200" r="106"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="114"/><circle cx="200" cy="200" r="118"/><circle cx="200" cy="200" r="122"/><circle cx="200" cy="200" r="126"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="134"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="146"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="154"/><circle cx="200" cy="200" r="158"/><circle cx="200" cy="200" r="162"/><circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="174"/><circle cx="200" cy="200" r="178"/><circle cx="200" cy="200" r="182"/><circle cx="200" cy="200" r="186"/><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="194"/></g>
+    <circle class="disc-label" cx="200" cy="200" r="67"/>
+    <circle class="disc-ring" cx="200" cy="200" r="62"/>
+    <g class="disc-text">
+      <text class="tiny" x="200" y="155">Wax</text>
+      <text class="big" x="200" y="181" id="label-title">Slow Static</text>
+      <text class="tiny" x="160" y="203">Side A</text>
+      <text class="tiny" x="240" y="203">33⅓</text>
+      <text class="tiny" x="200" y="228" id="label-artist">Otis Vega</text>
+      <text class="tiny" x="200" y="245">Lossless</text>
+    </g>
+    <circle class="disc-hole" cx="200" cy="200" r="5"/>
+  </symbol>
+
+  <symbol id="cover-slow-static" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#e0702c"/>
+    <path fill="#2a1208" d="M0 121.1L400 121.1V122.9L0 122.9ZM0 134.1L164.3 134.1L169.8 133.3L185.1 132.7L206 132.5L226.9 132.7L242.2 133.3L247.7 134.1L400 134.1V135.9L247.7 135.9L242.2 136.7L226.9 137.3L206 137.5L185.1 137.3L169.8 136.7L164.3 135.9L0 135.9ZM0 147.1L137.3 147.1L140.7 146.3L150.4 145.5L165.6 144.9L184.8 144.5L206 144.4L227.2 144.5L246.4 144.9L261.6 145.5L271.3 146.3L274.7 147.1L400 147.1V148.9L274.7 148.9L271.3 149.7L261.6 150.5L246.4 151.1L227.2 151.5L206 151.6L184.8 151.5L165.6 151.1L150.4 150.5L140.7 149.7L137.3 148.9L0 148.9ZM0 160.1L120.2 160.1L123.1 159.2L131.7 158.4L145.3 157.7L163.1 157.2L183.8 156.9L206 156.7L228.2 156.9L248.9 157.2L266.7 157.7L280.3 158.4L288.9 159.2L291.8 160.1L400 160.1V161.9L291.8 161.9L288.9 162.8L280.3 163.6L266.7 164.3L248.9 164.8L228.2 165.1L206 165.3L183.8 165.1L163.1 164.8L145.3 164.3L131.7 163.6L123.1 162.8L120.2 161.9L0 161.9ZM0 173.1L107.7 173.1L110.2 172.2L117.4 171.4L129.2 170.7L144.7 170.1L163.4 169.6L184.1 169.4L206 169.3L227.9 169.4L248.6 169.6L267.3 170.1L282.8 170.7L294.6 171.4L301.8 172.2L304.3 173.1L400 173.1V174.9L304.3 174.9L301.8 175.8L294.6 176.6L282.8 177.3L267.3 177.9L248.6 178.4L227.9 178.6L206 178.7L184.1 178.6L163.4 178.4L144.7 177.9L129.2 177.3L117.4 176.6L110.2 175.8L107.7 174.9L0 174.9ZM0 186.1L98.2 186.1L100.5 185.2L107.5 184.4L118.8 183.6L133.9 183L152.1 182.5L172.7 182.1L194.7 181.9L217.3 181.9L239.3 182.1L259.9 182.5L278.1 183L293.2 183.6L304.5 184.4L311.5 185.2L313.8 186.1L400 186.1V187.9L313.8 187.9L311.5 188.8L304.5 189.6L293.2 190.4L278.1 191L259.9 191.5L239.3 191.9L217.3 192.1L194.7 192.1L172.7 191.9L152.1 191.5L133.9 191L118.8 190.4L107.5 189.6L100.5 188.8L98.2 187.9L0 187.9ZM0 199.1L102.9 199.1L105.1 198.2L111.7 197.4L122.3 196.6L136.6 195.9L154.1 195.4L174 194.9L195.5 194.7L218 194.6L240.5 194.7L262 194.9L281.9 195.4L299.4 195.9L313.7 196.6L324.3 197.4L330.9 198.2L333.1 199.1L400 199.1V200.9L333.1 200.9L330.9 201.8L324.3 202.6L313.7 203.4L299.4 204.1L281.9 204.6L262 205.1L240.5 205.3L218 205.4L195.5 205.3L174 205.1L154.1 204.6L136.6 204.1L122.3 203.4L111.7 202.6L105.1 201.8L102.9 200.9L0 200.9ZM0 212.1L97.4 212.1L99.5 211.2L105.6 210.4L115.5 209.6L128.9 208.9L145.3 208.3L164.3 207.9L185 207.6L206.9 207.4L229.1 207.4L251 207.6L271.7 207.9L290.7 208.3L307.1 208.9L320.5 209.6L330.4 210.4L336.5 211.2L338.6 212.1L400 212.1V213.9L338.6 213.9L336.5 214.8L330.4 215.6L320.5 216.4L307.1 217.1L290.7 217.7L271.7 218.1L251 218.4L229.1 218.6L206.9 218.6L185 218.4L164.3 218.1L145.3 217.7L128.9 217.1L115.5 216.4L105.6 215.6L99.5 214.8L97.4 213.9L0 213.9ZM0 225.1L81.6 225.1L83.5 224.3L89.1 223.4L98.2 222.7L110.7 222L126 221.4L143.8 220.9L163.4 220.5L184.4 220.3L206 220.2L227.6 220.3L248.6 220.5L268.2 220.9L286 221.4L301.3 222L313.8 222.7L322.9 223.4L328.5 224.3L330.4 225.1L400 225.1V226.9L330.4 226.9L328.5 227.7L322.9 228.6L313.8 229.3L301.3 230L286 230.6L268.2 231.1L248.6 231.5L227.6 231.7L206 231.8L184.4 231.7L163.4 231.5L143.8 231.1L126 230.6L110.7 230L98.2 229.3L89.1 228.6L83.5 227.7L81.6 226.9L0 226.9ZM0 238.1L79.1 238.1L81.1 237.2L86.8 236.4L96.1 235.6L108.8 234.9L124.5 234.3L142.6 233.8L162.6 233.4L184 233.2L206 233.1L228 233.2L249.4 233.4L269.4 233.8L287.5 234.3L303.2 234.9L315.9 235.6L325.2 236.4L330.9 237.2L332.9 238.1L400 238.1V239.9L332.9 239.9L330.9 240.8L325.2 241.6L315.9 242.4L303.2 243.1L287.5 243.7L269.4 244.2L249.4 244.6L228 244.8L206 244.9L184 244.8L162.6 244.6L142.6 244.2L124.5 243.7L108.8 243.1L96.1 242.4L86.8 241.6L81.1 240.8L79.1 239.9L0 239.9ZM0 251.1L78.1 251.1L80 250.2L85.8 249.4L95.2 248.6L108 247.9L123.8 247.3L142 246.8L162.2 246.4L183.8 246.2L206 246.1L228.2 246.2L249.8 246.4L270 246.8L288.2 247.3L304 247.9L316.8 248.6L326.2 249.4L332 250.2L333.9 251.1L400 251.1V252.9L333.9 252.9L332 253.8L326.2 254.6L316.8 255.4L304 256.1L288.2 256.7L270 257.2L249.8 257.6L228.2 257.8L206 257.9L183.8 257.8L162.2 257.6L142 257.2L123.8 256.7L108 256.1L95.2 255.4L85.8 254.6L80 253.8L78.1 252.9L0 252.9ZM0 264.1L78.3 264.1L80.3 263.2L86 262.4L95.4 261.6L108.2 260.9L123.9 260.3L142.2 259.8L162.3 259.4L183.8 259.2L206 259.1L228.2 259.2L249.7 259.4L269.8 259.8L288.1 260.3L303.8 260.9L316.6 261.6L326 262.4L331.7 263.2L333.7 264.1L400 264.1V265.9L333.7 265.9L331.7 266.8L326 267.6L316.6 268.4L303.8 269.1L288.1 269.7L269.8 270.2L249.7 270.6L228.2 270.8L206 270.9L183.8 270.8L162.3 270.6L142.2 270.2L123.9 269.7L108.2 269.1L95.4 268.4L86 267.6L80.3 266.8L78.3 265.9L0 265.9ZM0 277.1L63.9 277.1L65.8 276.2L71.5 275.4L80.8 274.6L93.4 273.9L108.9 273.3L127 272.8L146.9 272.5L168.1 272.2L190 272.2L211.9 272.2L233.1 272.5L253 272.8L271.1 273.3L286.6 273.9L299.2 274.6L308.5 275.4L314.2 276.2L316.1 277.1L400 277.1V278.9L316.1 278.9L314.2 279.8L308.5 280.6L299.2 281.4L286.6 282.1L271.1 282.7L253 283.2L233.1 283.5L211.9 283.8L190 283.8L168.1 283.8L146.9 283.5L127 283.2L108.9 282.7L93.4 282.1L80.8 281.4L71.5 280.6L65.8 279.8L63.9 278.9L0 278.9ZM0 290.1L104.9 290.1L106.7 289.3L112.3 288.5L121.4 287.7L133.7 287L148.9 286.4L166.4 285.9L185.9 285.6L206.6 285.4L228 285.3L249.4 285.4L270.1 285.6L289.6 285.9L307.1 286.4L322.3 287L334.6 287.7L343.7 288.5L349.3 289.3L351.1 290.1L400 290.1V291.9L351.1 291.9L349.3 292.7L343.7 293.5L334.6 294.3L322.3 295L307.1 295.6L289.6 296.1L270.1 296.4L249.4 296.6L228 296.7L206.6 296.6L185.9 296.4L166.4 296.1L148.9 295.6L133.7 295L121.4 294.3L112.3 293.5L106.7 292.7L104.9 291.9L0 291.9ZM0 303.1L87.3 303.1L89.4 302.2L95.4 301.4L105.1 300.7L118.3 300L134.5 299.4L153.1 299L173.5 298.6L195.1 298.5L216.9 298.5L238.5 298.6L258.9 299L277.5 299.4L293.7 300L306.9 300.7L316.6 301.4L322.6 302.2L324.7 303.1L400 303.1V304.9L324.7 304.9L322.6 305.8L316.6 306.6L306.9 307.3L293.7 308L277.5 308.6L258.9 309L238.5 309.4L216.9 309.5L195.1 309.5L173.5 309.4L153.1 309L134.5 308.6L118.3 308L105.1 307.3L95.4 306.6L89.4 305.8L87.3 304.9L0 304.9ZM0 316.1L93.5 316.1L95.6 315.2L102 314.4L112.4 313.7L126.4 313L143.5 312.4L162.9 312L184 311.8L206 311.7L228 311.8L249.1 312L268.5 312.4L285.6 313L299.6 313.7L310 314.4L316.4 315.2L318.5 316.1L400 316.1V317.9L318.5 317.9L316.4 318.8L310 319.6L299.6 320.3L285.6 321L268.5 321.6L249.1 322L228 322.2L206 322.3L184 322.2L162.9 322L143.5 321.6L126.4 321L112.4 320.3L102 319.6L95.6 318.8L93.5 317.9L0 317.9ZM0 329.1L101.6 329.1L103.8 328.3L110.6 327.4L121.5 326.7L136.1 326.1L153.8 325.6L173.7 325.2L195.1 325L216.9 325L238.3 325.2L258.2 325.6L275.9 326.1L290.5 326.7L301.4 327.4L308.2 328.3L310.4 329.1L400 329.1V330.9L310.4 330.9L308.2 331.7L301.4 332.6L290.5 333.3L275.9 333.9L258.2 334.4L238.3 334.8L216.9 335L195.1 335L173.7 334.8L153.8 334.4L136.1 333.9L121.5 333.3L110.6 332.6L103.8 331.7L101.6 330.9L0 330.9ZM0 342.1L103.1 342.1L105.8 341.2L113.9 340.4L126.7 339.7L143.7 339.1L163.7 338.7L185.7 338.5L208.3 338.5L230.3 338.7L250.3 339.1L267.3 339.7L280.1 340.4L288.2 341.2L290.9 342.1L400 342.1V343.9L290.9 343.9L288.2 344.8L280.1 345.6L267.3 346.3L250.3 346.9L230.3 347.3L208.3 347.5L185.7 347.5L163.7 347.3L143.7 346.9L126.7 346.3L113.9 345.6L105.8 344.8L103.1 343.9L0 343.9ZM0 355.1L126.1 355.1L129.3 354.2L138.8 353.4L153.7 352.7L172.8 352.3L194.6 352L217.4 352L239.2 352.3L258.3 352.7L273.2 353.4L282.7 354.2L285.9 355.1L400 355.1V356.9L285.9 356.9L282.7 357.8L273.2 358.6L258.3 359.3L239.2 359.7L217.4 360L194.6 360L172.8 359.7L153.7 359.3L138.8 358.6L129.3 357.8L126.1 356.9L0 356.9ZM0 368.1L145.9 368.1L149.5 367.3L159.9 366.6L175.9 366.1L195.6 365.8L216.4 365.8L236.1 366.1L252.1 366.6L262.5 367.3L266.1 368.1L400 368.1V369.9L266.1 369.9L262.5 370.7L252.1 371.4L236.1 371.9L216.4 372.2L195.6 372.2L175.9 371.9L159.9 371.4L149.5 370.7L145.9 369.9L0 369.9ZM0 381.1L183.5 381.1L186.5 380.7L194.7 380.3L206 380.2L217.3 380.3L225.5 380.7L228.5 381.1L400 381.1V382.9L228.5 382.9L225.5 383.3L217.3 383.7L206 383.8L194.7 383.7L186.5 383.3L183.5 382.9L0 382.9Z"/>
+    <text class="cover-title" x="28" y="66" fill="#2a1208">Slow Static</text>
+    <text class="cover-artist" x="29" y="94" fill="#2a1208">Otis Vega</text>
+  </symbol>
+
+  <symbol id="cover-blue-hour" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#24479a"/>
+    <rect x="28" y="28" width="60" height="76" fill="#1b3678"/><path d="M58 28v76M28 54h60" stroke="#24479a" stroke-width="3"/><rect x="99" y="28" width="60" height="76" fill="#17306d"/><path d="M129 28v76M99 54h60" stroke="#24479a" stroke-width="3"/><rect x="170" y="28" width="60" height="76" fill="#2f5ab8"/><path d="M200 28v76M170 54h60" stroke="#24479a" stroke-width="3"/><rect x="241" y="28" width="60" height="76" fill="#1b3678"/><path d="M271 28v76M241 54h60" stroke="#24479a" stroke-width="3"/><rect x="312" y="28" width="60" height="76" fill="#4a7ad6"/><path d="M342 28v76M312 54h60" stroke="#24479a" stroke-width="3"/><rect x="28" y="120" width="60" height="76" fill="#17306d"/><path d="M58 120v76M28 146h60" stroke="#24479a" stroke-width="3"/><rect x="99" y="120" width="60" height="76" fill="#2f5ab8"/><path d="M129 120v76M99 146h60" stroke="#24479a" stroke-width="3"/><rect x="170" y="120" width="60" height="76" fill="#1b3678"/><path d="M200 120v76M170 146h60" stroke="#24479a" stroke-width="3"/><rect x="241" y="120" width="60" height="76" fill="#ffd27d"/><path d="M271 120v76M241 146h60" stroke="#24479a" stroke-width="3"/><rect x="312" y="120" width="60" height="76" fill="#17306d"/><path d="M342 120v76M312 146h60" stroke="#24479a" stroke-width="3"/><rect x="28" y="212" width="60" height="76" fill="#1b3678"/><path d="M58 212v76M28 238h60" stroke="#24479a" stroke-width="3"/><rect x="99" y="212" width="60" height="76" fill="#4a7ad6"/><path d="M129 212v76M99 238h60" stroke="#24479a" stroke-width="3"/><rect x="170" y="212" width="60" height="76" fill="#17306d"/><path d="M200 212v76M170 238h60" stroke="#24479a" stroke-width="3"/><rect x="241" y="212" width="60" height="76" fill="#2f5ab8"/><path d="M271 212v76M241 238h60" stroke="#24479a" stroke-width="3"/><rect x="312" y="212" width="60" height="76" fill="#1b3678"/><path d="M342 212v76M312 238h60" stroke="#24479a" stroke-width="3"/>
+    <text class="cover-title" x="28" y="346" fill="#dfe9ff">Blue Hour</text>
+    <text class="cover-artist" x="29" y="374" fill="#a9c2f5">Mara Linden</text>
+  </symbol>
+
+  <path id="neon" d="M72 128H328a22 22 0 0 1 22 22V318a22 22 0 0 1-22 22H72a22 22 0 0 1-22-22V150a22 22 0 0 1 22-22ZM134 172H266a33 33 0 0 1 0 66H134a33 33 0 0 1 0-66ZM134 189a16 16 0 1 0 .1 0M266 189a16 16 0 1 0 .1 0M168 205H232M112 340 130 288H270L288 340" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <symbol id="cover-neon-pressing" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#2c0a1d"/>
+    <use href="#neon" stroke="#ff3f97" stroke-width="26" opacity=".13"/>
+    <use href="#neon" stroke="#ff3f97" stroke-width="15" opacity=".25"/>
+    <use href="#neon" stroke="#ff5fa8" stroke-width="7"/>
+    <use href="#neon" stroke="#ffe3ef" stroke-width="2.5"/>
+    <text class="cover-title" x="28" y="66" fill="#ff8fc1">Neon Pressing</text>
+    <text class="cover-artist" x="29" y="94" fill="#ffd3e5">Cassette Club</text>
+  </symbol>
+
+  <symbol id="cover-green-room" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#0e5c56"/>
+    <path fill="#0a4541" d="M40 400V278A160 160 0 0 1 360 278V400Z"/><path fill="#157a70" d="M74 400V286A126 126 0 0 1 326 286V400Z"/><path fill="#3db3a2" d="M106 400V296A94 94 0 0 1 294 296V400Z"/><path fill="#9fe3d2" d="M137 400V307A63 63 0 0 1 263 307V400Z"/><path fill="#fbf6d2" d="M167 400V321A33 33 0 0 1 233 321V400Z"/>
+    <text class="cover-title" x="28" y="66" fill="#d9fff4">Green Room</text>
+    <text class="cover-artist" x="29" y="94" fill="#93dccb">Tidewell</text>
+  </symbol>
+
+  <symbol id="cover-paper-sleeves" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#dcaa3c"/>
+    <g stroke="#2b1d07" stroke-opacity=".18">
+      <rect x="98" y="148" width="204" height="204" fill="#a97520" transform="rotate(-15 200 250)"/>
+      <rect x="98" y="148" width="204" height="204" fill="#efd28b" transform="rotate(9 200 250)"/>
+      <rect x="98" y="148" width="204" height="204" fill="#fbf2da" transform="rotate(-3 200 250)"/>
+    </g>
+    <circle cx="200" cy="250" r="44" fill="#2b1d07"/>
+    <circle cx="200" cy="250" r="30" fill="#dcaa3c"/>
+    <circle cx="200" cy="250" r="4" fill="#2b1d07"/>
+    <text class="cover-title" x="28" y="66" fill="#2b1d07">Paper Sleeves</text>
+    <text class="cover-artist" x="29" y="94" fill="#2b1d07">The Analogues</text>
+  </symbol>
+
+  <symbol id="cover-midnight-press" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#1d1112"/>
+    <circle cx="196" cy="250" r="118" fill="#dc4b3a"/>
+    <circle cx="238" cy="226" r="106" fill="#1d1112"/>
+    <g fill="#f4e3d7"><circle cx="262" cy="196" r="3"/><circle cx="318" cy="262" r="2.5"/><circle cx="246" cy="268" r="2"/><circle cx="342" cy="158" r="2"/><circle cx="58" cy="142" r="2.5"/><circle cx="352" cy="344" r="3"/><circle cx="44" cy="352" r="2"/></g>
+    <text class="cover-title" x="28" y="66" fill="#f4e3d7">Midnight Press</text>
+    <text class="cover-artist" x="29" y="94" fill="#dc7b6d">Vela Cruz</text>
+  </symbol>
+
+  <symbol id="cover-warm-fold" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#f1c6a6"/>
+    <path fill="#df8f6a" d="M0 176 67 136V400H0ZM133 176 200 136V400H133ZM267 176 333 136V400H267Z"/>
+    <path fill="#b85a3d" d="M67 136 133 176V400H67ZM200 136 267 176V400H200ZM333 136 400 176V400H333Z"/>
+    <path fill="#8f3f29" d="M67 400V330L133 400ZM200 400V330L267 400ZM333 400V330L400 400Z"/>
+    <text class="cover-title" x="28" y="66" fill="#4a1f12">Warm Fold</text>
+    <text class="cover-artist" x="29" y="94" fill="#7a3a26">Isaac Ren</text>
+  </symbol>
+
+  <symbol id="cover-dust-and-grooves" viewBox="0 0 400 400">
+    <rect width="400" height="400" fill="#525c28"/>
+    <g fill="none" stroke="#dfe2a8"><circle cx="256" cy="426" r="48" stroke-width="9"/><circle cx="256" cy="426" r="72" stroke-width="3"/><circle cx="256" cy="426" r="96" stroke-width="6"/><circle cx="256" cy="426" r="120" stroke-width="12"/><circle cx="256" cy="426" r="144" stroke-width="2"/><circle cx="256" cy="426" r="168" stroke-width="7"/><circle cx="256" cy="426" r="192" stroke-width="3"/><circle cx="256" cy="426" r="216" stroke-width="10"/><circle cx="256" cy="426" r="240" stroke-width="4"/><circle cx="256" cy="426" r="264" stroke-width="2"/><circle cx="256" cy="426" r="288" stroke-width="6"/></g>
+    <g fill="#f4f5d8"><circle cx="20" cy="360" r="1.5"/><circle cx="96" cy="311" r="2.1"/><circle cx="139" cy="317" r="2.6"/><circle cx="215" cy="299" r="2.3"/><circle cx="314" cy="186" r="1.7"/><circle cx="275" cy="303" r="1"/><circle cx="266" cy="244" r="2.9"/><circle cx="311" cy="155" r="2"/><circle cx="352" cy="300" r="2.3"/><circle cx="228" cy="357" r="2.9"/><circle cx="154" cy="210" r="2.7"/><circle cx="140" cy="163" r="1.6"/><circle cx="174" cy="199" r="3"/><circle cx="221" cy="311" r="2.8"/><circle cx="41" cy="194" r="2.1"/><circle cx="203" cy="232" r="1.3"/><circle cx="347" cy="138" r="1.7"/><circle cx="144" cy="294" r="2.9"/><circle cx="205" cy="166" r="1.8"/><circle cx="122" cy="217" r="1.8"/><circle cx="140" cy="260" r="2.3"/><circle cx="104" cy="356" r="1.9"/><circle cx="331" cy="287" r="2.3"/><circle cx="206" cy="253" r="2.4"/><circle cx="358" cy="226" r="2.5"/><circle cx="110" cy="274" r="1.7"/><circle cx="139" cy="224" r="2.6"/><circle cx="336" cy="152" r="2.7"/><circle cx="48" cy="228" r="1.2"/><circle cx="48" cy="379" r="1.4"/></g>
+    <text class="cover-title" x="28" y="66" fill="#f4f5d8">Dust &amp; Grooves</text>
+    <text class="cover-artist" x="29" y="94" fill="#cfd490">Kaya Mbeki</text>
+  </symbol>
+
+  <symbol id="wave-shape" viewBox="0 0 960 100" preserveAspectRatio="none">
+    <path id="wave-path" fill="currentColor" d="M2 44.5h6v11h-6zM12 37h6v26h-6zM22 34.5h6v31h-6zM32 32h6v36h-6zM42 31.5h6v37h-6zM52 16.5h6v67h-6zM62 13.5h6v73h-6zM72 15.5h6v69h-6zM82 15h6v70h-6zM92 15.5h6v69h-6zM102 29h6v42h-6zM112 14h6v72h-6zM122 14.5h6v71h-6zM132 20.5h6v59h-6zM142 10h6v80h-6zM152 23h6v54h-6zM162 22h6v56h-6zM172 27h6v46h-6zM182 11.5h6v77h-6zM192 19h6v62h-6zM202 17h6v66h-6zM212 19h6v62h-6zM222 35.5h6v29h-6zM232 26h6v48h-6zM242 23h6v54h-6zM252 35h6v30h-6zM262 27.5h6v45h-6zM272 35.5h6v29h-6zM282 21.5h6v57h-6zM292 33h6v34h-6zM302 29h6v42h-6zM312 23.5h6v53h-6zM322 26.5h6v47h-6zM332 24.5h6v51h-6zM342 19.5h6v61h-6zM352 29.5h6v41h-6zM362 16h6v68h-6zM372 7h6v86h-6zM382 24h6v52h-6zM392 23.5h6v53h-6zM402 9.5h6v81h-6zM412 7h6v86h-6zM422 12h6v76h-6zM432 27h6v46h-6zM442 15.5h6v69h-6zM452 7.5h6v85h-6zM462 9.5h6v81h-6zM472 27h6v46h-6zM482 18h6v64h-6zM492 4h6v92h-6zM502 7h6v86h-6zM512 18.5h6v63h-6zM522 22.5h6v55h-6zM532 20h6v60h-6zM542 30.5h6v39h-6zM552 12.5h6v75h-6zM562 27h6v46h-6zM572 27h6v46h-6zM582 23h6v54h-6zM592 24.5h6v51h-6zM602 27.5h6v45h-6zM612 32.5h6v35h-6zM622 23.5h6v53h-6zM632 25h6v50h-6zM642 36h6v28h-6zM652 26h6v48h-6zM662 35h6v30h-6zM672 17.5h6v65h-6zM682 24.5h6v51h-6zM692 26h6v48h-6zM702 21h6v58h-6zM712 23h6v54h-6zM722 21.5h6v57h-6zM732 31.5h6v37h-6zM742 13.5h6v73h-6zM752 22.5h6v55h-6zM762 24.5h6v51h-6zM772 8.5h6v83h-6zM782 4h6v92h-6zM792 22.5h6v55h-6zM802 27h6v46h-6zM812 15h6v70h-6zM822 19h6v62h-6zM832 11h6v78h-6zM842 9h6v82h-6zM852 13h6v74h-6zM862 16.5h6v67h-6zM872 30.5h6v39h-6zM882 26.5h6v47h-6zM892 27.5h6v45h-6zM902 36.5h6v27h-6zM912 38h6v24h-6zM922 34h6v32h-6zM932 40h6v20h-6zM942 42.5h6v15h-6zM952 44.5h6v11h-6z"/>
+  </symbol>
+  <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm7 0h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5 6.5 12 13 4.5"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></symbol>
+  <symbol id="icon-menu" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 6h14M3 14h14"/></symbol>
+</svg>
+
+<div id="page">
+  <a class="skip" href="#content">Skip to the music</a>
+
+  <header id="p1" class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="#content"><span class="logo-disc" aria-hidden="true"></span>Wax</a>
+      <div class="header-right">
+        <nav id="menu" class="nav" popover aria-label="Main">
+          <a href="#crates">Crates</a>
+          <a href="#library">Library</a>
+          <a href="#diggers">Diggers</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+        <a class="button small" href="#pricing" data-start>Listen free</a>
+        <button class="icon-button menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg width="20" height="20" aria-hidden="true"><use href="#icon-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="p2" class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <h1 id="hero-title">Hear it the <br>way it was <br>pressed.</h1>
+            <p class="lead">A small, well-dug catalog of great records. Streamed lossless, in a player that wears the color of whatever's on.</p>
+            <div class="hero-actions">
+              <a class="button" href="#pricing" data-start>Start listening</a>
+              <a class="link" href="#crates">Browse the crates</a>
+            </div>
+          </div>
+          <div class="stage" id="stage" aria-hidden="true">
+            <div class="disc turns"><svg><use href="#disc"/></svg></div>
+            <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use data-now="cover" href="#cover-slow-static"/></svg></div>
+          </div>
+        </div>
+
+        <div class="counter">
+          <div id="p3" class="player" role="group" aria-label="Player">
+            <button class="play" id="play" type="button" aria-label="Pause">
+              <svg class="icon-play" width="24" height="24" aria-hidden="true"><use href="#icon-play"/></svg>
+              <svg class="icon-pause" width="24" height="24" aria-hidden="true"><use href="#icon-pause"/></svg>
+            </button>
+            <div class="player-text">
+              <p id="play-state">Now playing</p>
+              <div aria-live="polite">
+                <p class="player-title" data-now="title">Slow Static</p>
+                <p data-now="artist">Otis Vega</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="p4" class="wave">
+            <div class="wave-box" id="wave">
+              <svg class="wave-rest" aria-hidden="true"><use href="#wave-shape"/></svg>
+              <svg class="wave-done" aria-hidden="true"><use href="#wave-shape"/></svg>
+              <input class="wave-seek" id="seek" type="range" min="0" max="187" step="1" value="154" aria-label="Place in the song" aria-valuetext="2:34 of 3:07">
+              <span class="wave-head" aria-hidden="true"></span>
+            </div>
+            <p class="wave-time"><strong id="time-now">2:34</strong> of <span id="time-all">3:07</span></p>
+          </div>
+
+          <div id="p5" class="picks" role="group" aria-labelledby="picks-title">
+            <p class="picks-text"><strong id="picks-title">Put another one on.</strong> The whole page takes its color.</p>
+            <ul class="picks-list">
+              <li><button class="pick" type="button" data-record="slow-static" aria-pressed="true"><span class="pick-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-slow-static"/></svg></span></span><span class="pick-text"><strong>Slow Static</strong> Otis Vega</span></button></li>
+              <li><button class="pick" type="button" data-record="blue-hour" aria-pressed="false"><span class="pick-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-blue-hour"/></svg></span></span><span class="pick-text"><strong>Blue Hour</strong> Mara Linden</span></button></li>
+              <li><button class="pick" type="button" data-record="neon-pressing" aria-pressed="false"><span class="pick-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-neon-pressing"/></svg></span></span><span class="pick-text"><strong>Neon Pressing</strong> Cassette Club</span></button></li>
+              <li><button class="pick" type="button" data-record="green-room" aria-pressed="false"><span class="pick-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-green-room"/></svg></span></span><span class="pick-text"><strong>Green Room</strong> Tidewell</span></button></li>
+              <li><button class="pick" type="button" data-record="paper-sleeves" aria-pressed="false"><span class="pick-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-paper-sleeves"/></svg></span></span><span class="pick-text"><strong>Paper Sleeves</strong> The Analogues</span></button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p6" class="facts" aria-label="Three facts">
+      <ul class="wrap spines">
+        <li class="spine"><strong>Lossless</strong><span>24-bit, always on</span></li>
+        <li class="spine"><strong>No ads</strong><span>Not now, not ever</span></li>
+        <li class="spine"><strong>Humans</strong><span>Every playlist is made by hand</span></li>
+      </ul>
+    </section>
+
+    <section id="p7" class="section" aria-labelledby="listen-title">
+      <div class="wrap">
+        <div class="head"><h2 id="listen-title">Built for people who actually listen</h2></div>
+        <div class="tiles">
+          <article class="tile tile-lossless">
+            <h3>Lossless, always</h3>
+            <p>Full studio resolution on every record, for no extra fee.</p>
+            <div class="samples">
+              <svg viewBox="0 0 960 120" preserveAspectRatio="none" role="img" aria-label="A sound wave drawn with 96 dots, one for each sample in a millisecond">
+                <path class="stems" d="M5 60V34.9M15 60V25.3M25 60V19.3M35 60V17.7M45 60V20.5M55 60V26.3M65 60V33.1M75 60V39.1M85 60V42.8M95 60V43.8M105 60V42.6M115 60V40.7M125 60V39.1M135 60V38.9M145 60V40M155 60V42M165 60V43.8M175 60V44.7M185 60V44.6M195 60V44.2M205 60V44.8M215 60V47.7M225 60V54.1M235 60V63.8M245 60V75.8M255 60V88.3M265 60V98.9M275 60V106M285 60V108.6M295 60V107M305 60V102.4M315 60V96.5M325 60V90.9M335 60V86.4M345 60V83.1M355 60V80.3M365 60V77.1M375 60V72.8M385 60V67.6M395 60V62.1M405 60V57.8M415 60V55.5M425 60V56M435 60V58.7M445 60V62.3M455 60V65M465 60V65M475 60V61.2M485 60V53.7M495 60V43.7M505 60V33.1M515 60V24M525 60V17.7M535 60V15M545 60V15.3M555 60V17.7M565 60V20.9M575 60V24.1M585 60V27.2M595 60V30.9M605 60V35.9M615 60V43M625 60V52M635 60V62.2M645 60V71.8M655 60V79.3M665 60V83.1M675 60V83M685 60V79.5M695 60V74.5M705 60V69.9M715 60V67.5M725 60V68.3M735 60V72.1M745 60V77.9M755 60V84M765 60V89.1M775 60V92.2M785 60V93.4M795 60V93.4M805 60V93M815 60V92.9M825 60V93.1M835 60V92.7M845 60V90.5M855 60V85.4M865 60V76.9M875 60V65.5M885 60V52.5M895 60V40.1M905 60V30.4M915 60V24.7M925 60V23.4M935 60V25.7M945 60V30M955 60V34.5"/>
+                <path class="dots" d="M5 34.9h.01M15 25.3h.01M25 19.3h.01M35 17.7h.01M45 20.5h.01M55 26.3h.01M65 33.1h.01M75 39.1h.01M85 42.8h.01M95 43.8h.01M105 42.6h.01M115 40.7h.01M125 39.1h.01M135 38.9h.01M145 40h.01M155 42h.01M165 43.8h.01M175 44.7h.01M185 44.6h.01M195 44.2h.01M205 44.8h.01M215 47.7h.01M225 54.1h.01M235 63.8h.01M245 75.8h.01M255 88.3h.01M265 98.9h.01M275 106h.01M285 108.6h.01M295 107h.01M305 102.4h.01M315 96.5h.01M325 90.9h.01M335 86.4h.01M345 83.1h.01M355 80.3h.01M365 77.1h.01M375 72.8h.01M385 67.6h.01M395 62.1h.01M405 57.8h.01M415 55.5h.01M425 56h.01M435 58.7h.01M445 62.3h.01M455 65h.01M465 65h.01M475 61.2h.01M485 53.7h.01M495 43.7h.01M505 33.1h.01M515 24h.01M525 17.7h.01M535 15h.01M545 15.3h.01M555 17.7h.01M565 20.9h.01M575 24.1h.01M585 27.2h.01M595 30.9h.01M605 35.9h.01M615 43h.01M625 52h.01M635 62.2h.01M645 71.8h.01M655 79.3h.01M665 83.1h.01M675 83h.01M685 79.5h.01M695 74.5h.01M705 69.9h.01M715 67.5h.01M725 68.3h.01M735 72.1h.01M745 77.9h.01M755 84h.01M765 89.1h.01M775 92.2h.01M785 93.4h.01M795 93.4h.01M805 93h.01M815 92.9h.01M825 93.1h.01M835 92.7h.01M845 90.5h.01M855 85.4h.01M865 76.9h.01M875 65.5h.01M885 52.5h.01M895 40.1h.01M905 30.4h.01M915 24.7h.01M925 23.4h.01M935 25.7h.01M945 30h.01M955 34.5h.01"/>
+              </svg>
+              <p class="samples-axis"><strong>One millisecond of sound at 24/96</strong> <span>96 dots, 96 samples</span></p>
+            </div>
+          </article>
+          <article class="tile tile-humans">
+            <h3>Dug by humans</h3>
+            <p>There is a real name on every playlist.</p>
+            <ul class="dividers">
+              <li><span>Mara Okafor</span></li>
+              <li><span>Theo Vance</span></li>
+              <li><span>Priya Raman</span></li>
+            </ul>
+          </article>
+          <article class="tile tile-color">
+            <div>
+              <h3>Colored by the cover</h3>
+              <p>The page takes its color from the art. Right now that is <span data-now="title">Slow Static</span>.</p>
+            </div>
+            <div class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use data-now="cover" href="#cover-slow-static"/></svg></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="p8" class="section library" aria-labelledby="library">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="library">A wall of sound</h2>
+          <p class="lead">Eight records from the library. Pick one, and it goes on the player.</p>
+        </div>
+        <ul class="wall">
+          <li><button class="hang" type="button" data-record="slow-static" aria-pressed="true"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-slow-static"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Slow Static</strong> <span>Otis Vega</span> <span class="hang-state">On now</span></span></button></li>
+          <li><button class="hang" type="button" data-record="blue-hour" aria-pressed="false"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-blue-hour"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Blue Hour</strong> <span>Mara Linden</span> <span class="hang-state">On now</span></span></button></li>
+          <li><button class="hang" type="button" data-record="neon-pressing" aria-pressed="false"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-neon-pressing"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Neon Pressing</strong> <span>Cassette Club</span> <span class="hang-state">On now</span></span></button></li>
+          <li><button class="hang" type="button" data-record="green-room" aria-pressed="false"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-green-room"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Green Room</strong> <span>Tidewell</span> <span class="hang-state">On now</span></span></button></li>
+          <li><button class="hang" type="button" data-record="paper-sleeves" aria-pressed="false"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-paper-sleeves"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Paper Sleeves</strong> <span>The Analogues</span> <span class="hang-state">On now</span></span></button></li>
+          <li><button class="hang" type="button" data-record="midnight-press" aria-pressed="false"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-midnight-press"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Midnight Press</strong> <span>Vela Cruz</span> <span class="hang-state">On now</span></span></button></li>
+          <li><button class="hang" type="button" data-record="warm-fold" aria-pressed="false"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-warm-fold"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Warm Fold</strong> <span>Isaac Ren</span> <span class="hang-state">On now</span></span></button></li>
+          <li><button class="hang" type="button" data-record="dust-and-grooves" aria-pressed="false"><span class="hang-art"><span class="disc" aria-hidden="true"><svg><use href="#disc"/></svg></span><span class="sleeve" aria-hidden="true"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-dust-and-grooves"/></svg></span></span><span class="hang-rail"></span><span class="hang-text"><strong>Dust &amp; Grooves</strong> <span>Kaya Mbeki</span> <span class="hang-state">On now</span></span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="p9" class="section" aria-labelledby="crates">
+      <div class="wrap week">
+        <div class="week-head">
+          <h2 id="crates">Dug by Mara Okafor</h2>
+          <p class="lead">This week's crate. Eight records, 27 minutes, best played in this order.</p>
+          <button class="link" type="button" id="play-top">Play from the top</button>
+        </div>
+        <ol class="tracks">
+          <li class="track"><span class="track-num"><span class="track-digit">1</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="slow-static" aria-pressed="true">Slow Static</button><span class="track-artist">Otis Vega</span><span class="track-genre">Slow soul</span><span class="track-quality">Lossless 24/96</span><span class="track-time">3:07</span></li>
+          <li class="track"><span class="track-num"><span class="track-digit">2</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="blue-hour" aria-pressed="false">Blue Hour</button><span class="track-artist">Mara Linden</span><span class="track-genre">Ambient</span><span class="track-quality">Lossless 24/96</span><span class="track-time">3:34</span></li>
+          <li class="track"><span class="track-num"><span class="track-digit">3</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="neon-pressing" aria-pressed="false">Neon Pressing</button><span class="track-artist">Cassette Club</span><span class="track-genre">Synth pop</span><span class="track-quality">Lossless 24/96</span><span class="track-time">2:48</span></li>
+          <li class="track"><span class="track-num"><span class="track-digit">4</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="green-room" aria-pressed="false">Green Room</button><span class="track-artist">Tidewell</span><span class="track-genre">Dub</span><span class="track-quality">Lossless 24/96</span><span class="track-time">3:23</span></li>
+          <li class="track"><span class="track-num"><span class="track-digit">5</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="paper-sleeves" aria-pressed="false">Paper Sleeves</button><span class="track-artist">The Analogues</span><span class="track-genre">Indie folk</span><span class="track-quality">Lossless 24/96</span><span class="track-time">3:49</span></li>
+          <li class="track"><span class="track-num"><span class="track-digit">6</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="midnight-press" aria-pressed="false">Midnight Press</button><span class="track-artist">Vela Cruz</span><span class="track-genre">Late jazz</span><span class="track-quality">Lossless 24/96</span><span class="track-time">3:15</span></li>
+          <li class="track"><span class="track-num"><span class="track-digit">7</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="warm-fold" aria-pressed="false">Warm Fold</button><span class="track-artist">Isaac Ren</span><span class="track-genre">Neo soul</span><span class="track-quality">Lossless 24/96</span><span class="track-time">2:56</span></li>
+          <li class="track"><span class="track-num"><span class="track-digit">8</span><span class="track-bars" aria-hidden="true"><i></i><i></i><i></i></span></span><button class="track-title" type="button" data-record="dust-and-grooves" aria-pressed="false">Dust &amp; Grooves</button><span class="track-artist">Kaya Mbeki</span><span class="track-genre">Afro funk</span><span class="track-quality">Lossless 24/96</span><span class="track-time">4:01</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="p10" class="section" aria-labelledby="diggers">
+      <div class="wrap">
+        <div class="head"><h2 id="diggers">Every crate has a name on it</h2></div>
+        <div class="crates">
+          <article class="crate">
+            <div class="crate-sleeves" aria-hidden="true">
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-green-room"/></svg></div>
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-warm-fold"/></svg></div>
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-slow-static"/></svg></div>
+            </div>
+            <div class="crate-front"><div class="crate-card"><h3>Mara Okafor</h3><blockquote>“A slow set for a night at home.”</blockquote></div></div>
+          </article>
+          <article class="crate">
+            <div class="crate-sleeves" aria-hidden="true">
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-midnight-press"/></svg></div>
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-paper-sleeves"/></svg></div>
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-dust-and-grooves"/></svg></div>
+            </div>
+            <div class="crate-front"><div class="crate-card"><h3>Theo Vance</h3><blockquote>“Old jazz and soul, a little dusty.”</blockquote></div></div>
+          </article>
+          <article class="crate">
+            <div class="crate-sleeves" aria-hidden="true">
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-blue-hour"/></svg></div>
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-midnight-press"/></svg></div>
+              <div class="sleeve"><svg class="cover" viewBox="0 0 400 400"><use href="#cover-neon-pressing"/></svg></div>
+            </div>
+            <div class="crate-front"><div class="crate-card"><h3>Priya Raman</h3><blockquote>“Strange music for two in the morning.”</blockquote></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="p11" class="section plan-section" aria-labelledby="pricing">
+      <div class="wrap plan">
+        <div class="plan-copy">
+          <h2 id="pricing">One plan. The whole shop.</h2>
+          <p class="lead">Try it free for 30 days. Pay by the month or by the year.</p>
+          <fieldset class="periods">
+            <legend class="hidden-text">How do you want to pay?</legend>
+            <label class="period"><input type="radio" name="period" id="month" value="month" checked><span class="period-price">$9 a month</span><span class="period-note">Pay month by month.</span></label>
+            <label class="period"><input type="radio" name="period" id="year" value="year"><span class="period-price">$90 a year</span><span class="period-note">Twelve months for the price of ten.</span></label>
+          </fieldset>
+          <div class="plan-start">
+            <a class="button" href="#pricing" data-start>Start 30 free days</a>
+            <p>Cancel in two taps.</p>
+          </div>
+        </div>
+        <div class="receipt-place">
+          <div class="receipt">
+            <p class="receipt-top"><strong>Wax</strong> <span>One plan</span></p>
+            <ul class="receipt-list">
+              <li>Lossless 24/96 <svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg></li>
+              <li>No ads <svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg></li>
+              <li>Crates by humans <svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg></li>
+              <li>Offline listening <svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg></li>
+              <li>Every device <svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg></li>
+              <li>No algorithm <svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg></li>
+            </ul>
+            <dl class="receipt-sum">
+              <div><dt>First 30 days</dt><dd>$0</dd></div>
+              <div class="receipt-total"><dt>Then</dt><dd><span class="per-month">$9 a month</span><span class="per-year">$90 a year</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p12" class="ticker" aria-label="Titles and artists">
+      <div class="ticker-track">
+        <ul><li><strong>Slow Static</strong> <span>Otis Vega</span></li><li><strong>Blue Hour</strong> <span>Mara Linden</span></li><li><strong>Neon Pressing</strong> <span>Cassette Club</span></li><li><strong>Green Room</strong> <span>Tidewell</span></li><li><strong>Paper Sleeves</strong> <span>The Analogues</span></li><li><strong>Midnight Press</strong> <span>Vela Cruz</span></li><li><strong>Warm Fold</strong> <span>Isaac Ren</span></li><li><strong>Dust &amp; Grooves</strong> <span>Kaya Mbeki</span></li></ul>
+        <ul aria-hidden="true"><li><strong>Slow Static</strong> <span>Otis Vega</span></li><li><strong>Blue Hour</strong> <span>Mara Linden</span></li><li><strong>Neon Pressing</strong> <span>Cassette Club</span></li><li><strong>Green Room</strong> <span>Tidewell</span></li><li><strong>Paper Sleeves</strong> <span>The Analogues</span></li><li><strong>Midnight Press</strong> <span>Vela Cruz</span></li><li><strong>Warm Fold</strong> <span>Isaac Ren</span></li><li><strong>Dust &amp; Grooves</strong> <span>Kaya Mbeki</span></li></ul>
+      </div>
+      <div class="ticker-stop">
+        <button type="button" id="ticker-stop" aria-label="Stop the moving line">
+          <svg class="icon-play" width="18" height="18" aria-hidden="true"><use href="#icon-play"/></svg>
+          <svg class="icon-pause" width="18" height="18" aria-hidden="true"><use href="#icon-pause"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="p13" class="section end" aria-labelledby="end-title">
+      <div class="wrap">
+        <h2 id="end-title">Put something good on.</h2>
+        <a class="button" href="#pricing" data-start>Listen free for 30 days</a>
+        <p>Works on everything you own.</p>
+      </div>
+      <div class="end-window" aria-hidden="true"><div class="disc turns"><svg><use href="#disc"/></svg></div></div>
+    </section>
+  </main>
+
+  <footer id="p14" class="footer">
+    <div class="wrap footer-row">
+      <a class="logo" href="#content"><span class="logo-disc" aria-hidden="true"></span>Wax</a>
+      <p>Lossless music, dug by humans.</p>
+      <p>2026</p>
+    </div>
+  </footer>
+
+  <dialog class="start" id="start" aria-labelledby="start-title">
+    <div class="start-head">
+      <h2 id="start-title">Start your 30 free days</h2>
+      <button class="icon-button" type="button" id="start-close" aria-label="Close"><svg width="16" height="16" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <p>Then <span id="start-price">$9 a month</span>. Cancel in two taps.</p>
+    <form id="start-form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+      <button class="button" type="submit">Start listening</button>
+      <output id="start-note"></output>
+    </form>
+  </dialog>
+</div>
+
+<script>
+const root = document.documentElement;
+const get = (id) => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const seeds = { "slow-static": 1, "blue-hour": 2, "neon-pressing": 3, "green-room": 4, "paper-sleeves": 5, "midnight-press": 6, "warm-fold": 7, "dust-and-grooves": 8 };
+
+/* The list of the week is the only place with titles, artists and times */
+const records = {};
+document.querySelectorAll(".track").forEach((track) => {
+  const [minutes, seconds] = track.querySelector(".track-time").textContent.split(":").map(Number);
+  records[track.querySelector("[data-record]").dataset.record] = {
+    title: track.querySelector(".track-title").textContent,
+    artist: track.querySelector(".track-artist").textContent,
+    length: minutes * 60 + seconds,
+  };
+});
+
+let on = "slow-static";
+let position = 154;
+let playing = false;
+let lastTick = 0;
+let swapTimer;
+
+const clock = (time) => `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, "0")}`;
+
+/* 96 bars. The number of the record decides the shape */
+function wavePath(seed) {
+  const noise = (n) => { const x = Math.sin(n * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
+  let d = "";
+  for (let i = 0; i < 96; i++) {
+    const part = 0.45 + 0.4 * Math.abs(Math.sin(i * 0.07 * (1 + noise(500) * 0.6) + seed));
+    const edge = Math.min(1, (i + 2) / 9, (97 - i) / 12);
+    const height = Math.round(Math.max(6, 98 * part * edge * (0.5 + 0.65 * noise(i))));
+    d += `M${i * 10 + 2} ${50 - height / 2}h6v${height}h-6z`;
+  }
+  return d;
+}
+
+function showPosition() {
+  const { length } = records[on];
+  const text = clock(position);
+  get("wave").style.setProperty("--played", `${(position / length) * 100}%`);
+  if (get("time-now").textContent === text) return;
+  get("time-now").textContent = text;
+  get("seek").value = position;
+  get("seek").setAttribute("aria-valuetext", `${text} of ${clock(length)}`);
+}
+
+function setPlaying(value) {
+  playing = value;
+  lastTick = performance.now();
+  root.toggleAttribute("data-playing", value);
+  get("play").setAttribute("aria-label", value ? "Pause" : "Play");
+  get("play-state").textContent = value ? "Now playing" : "Paused";
+}
+
+function showArt() {
+  document.querySelectorAll('[data-now="cover"]').forEach((use) => use.setAttribute("href", `#cover-${on}`));
+  get("label-title").textContent = records[on].title;
+  get("label-artist").textContent = records[on].artist;
+}
+
+/* The record goes back in, the sleeve changes, the new record comes out */
+function swapRecord() {
+  clearTimeout(swapTimer);
+  if (calm.matches) return showArt();
+  const stage = get("stage");
+  stage.classList.add("is-in");
+  swapTimer = setTimeout(() => {
+    showArt();
+    stage.classList.remove("is-in");
+    stage.querySelector(".sleeve").animate(
+      [{ transform: "translateY(-1.25rem)" }, { transform: "translateY(0)" }],
+      { duration: 450, easing: "cubic-bezier(0.3, 0.8, 0.2, 1.15)" },
+    );
+  }, 380);
+}
+
+function putOn(id) {
+  if (id !== on) {
+    on = id;
+    position = 0;
+    const { title, artist, length } = records[id];
+    root.dataset.on = id;
+    document.querySelectorAll("button[data-record]").forEach((button) => button.setAttribute("aria-pressed", button.dataset.record === id));
+    document.querySelectorAll('[data-now="title"]').forEach((element) => { element.textContent = title; });
+    document.querySelectorAll('[data-now="artist"]').forEach((element) => { element.textContent = artist; });
+    get("wave-path").setAttribute("d", wavePath(seeds[id]));
+    get("time-all").textContent = clock(length);
+    get("seek").max = length;
+    get("time-now").textContent = "";   // so the texts are written again
+    swapRecord();
+    showPosition();
+  }
+  setPlaying(true);
+}
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-record]");
+  if (button) putOn(button.dataset.record);
+});
+get("play").addEventListener("click", () => setPlaying(!playing));
+get("play-top").addEventListener("click", () => {
+  putOn("slow-static");
+  position = 0;
+  showPosition();
+});
+get("seek").addEventListener("input", (event) => {
+  position = Number(event.target.value);
+  showPosition();
+});
+
+setInterval(() => {
+  if (!playing) return;
+  const now = performance.now();
+  position += (now - lastTick) / 1000;
+  lastTick = now;
+  if (position >= records[on].length) position = 0;   // the needle goes back to the start
+  showPosition();
+}, 250);
+
+/* On load the record slides out of its sleeve, then it starts to turn */
+if (calm.matches) {
+  setPlaying(false);
+} else {
+  get("stage").classList.add("is-in");
+  setTimeout(() => get("stage").classList.remove("is-in"), 150);
+  setTimeout(() => { if (!playing) setPlaying(true); }, 1100);
+}
+
+get("ticker-stop").addEventListener("click", () => {
+  const still = get("p12").classList.toggle("is-still");
+  get("ticker-stop").setAttribute("aria-label", still ? "Start the moving line" : "Stop the moving line");
+});
+
+get("menu").addEventListener("click", (event) => {
+  if (event.target.closest("a") && get("menu").matches(":popover-open")) get("menu").hidePopover();
+});
+
+document.querySelectorAll("[data-start]").forEach((link) => link.addEventListener("click", (event) => {
+  event.preventDefault();
+  get("start-price").textContent = get("year").checked ? "$90 a year" : "$9 a month";
+  get("start-note").textContent = "";
+  get("start").showModal();
+}));
+get("start-close").addEventListener("click", () => get("start").close());
+get("start").addEventListener("click", (event) => { if (event.target === get("start")) get("start").close(); });
+get("start-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  get("start-note").textContent = "Sign-up is not connected yet. Your email was not sent or saved.";
+});
+</script>
+</body>
+</html>

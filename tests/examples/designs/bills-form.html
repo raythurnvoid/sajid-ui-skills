@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December bills - Recurring</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23b18cf5'/%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1-1.7-4M17.5 5v3.5H14' fill='none' stroke='%2314101f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ---------- Variables ---------- */
+:root {
+  color-scheme: dark;
+
+  /* Layers: page, panel, field, hover. Lighter means closer. */
+  --bg-dark: hsl(250 16% 4%);
+  --bg: hsl(250 14% 8%);
+  --bg-light: hsl(250 12% 13%);
+  --bg-lighter: hsl(250 11% 19%);
+  --border-muted: hsl(250 12% 15%);
+  --border: hsl(250 10% 30%);
+  --highlight: hsl(250 12% 24%);
+  --text: hsl(250 20% 95%);
+  --text-muted: hsl(250 8% 68%);
+
+  /* Blue: the main action. Purple: what is selected, and the paid part of the bar. */
+  --blue: hsl(221 83% 52%);
+  --blue-hover: hsl(221 83% 56%);
+  --blue-busy: hsl(221 45% 34%);
+  --on-blue: hsl(0 0% 100%);
+  --focus: hsl(217 91% 70%);
+  --purple: hsl(262 83% 76%);
+  --purple-bg: hsl(262 32% 16%);
+  --on-purple: hsl(262 40% 9%);
+
+  --danger: hsl(4 90% 76%);
+  --danger-bg: hsl(4 42% 12%);
+  --danger-border: hsl(4 45% 36%);
+
+  /* Text styles: weight, size, line height, font */
+  --font: "Inter", system-ui, sans-serif;
+  --number: 700 1.75rem/1.2 var(--font);
+  --h1: 700 1.125rem/1.4 var(--font);
+  --p: 400 1rem/1.4 var(--font);
+  --p-strong: 500 1rem/1.4 var(--font);
+  --p2: 400 0.875rem/1.4 var(--font);
+  --p2-strong: 600 0.875rem/1.4 var(--font);
+
+  --radius: 0.625rem;
+  --radius-panel: 1rem;
+  --transition: 0.2s ease-in-out;
+}
+
+/* ---------- Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font: var(--p); color: var(--text); background: var(--bg-dark); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.icon {
+  width: 1.25rem; height: 1.25rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.muted { color: var(--text-muted); }
+
+.icon-button {
+  display: grid; place-items: center; flex: none;
+  width: 2.25rem; height: 2.25rem;
+  color: var(--text-muted); border-radius: var(--radius);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* ---------- Three columns ---------- */
+.page {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr) clamp(24rem, 28vw, 30rem);
+  height: 100vh; height: 100dvh;
+}
+
+/* ---------- Side menu ---------- */
+.sidebar {
+  position: static; width: auto; height: auto;
+  display: flex; flex-direction: column; gap: 2rem;
+  padding: 1.5rem 1rem;
+  color: inherit; background: var(--bg-dark);
+  border: 0; border-right: 1px solid var(--border-muted);
+  overflow-y: auto;
+}
+.sidebar-top { display: flex; align-items: center; justify-content: space-between; min-height: 2.25rem; padding-left: 0.75rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; font: var(--h1); }
+.brand-mark {
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  color: var(--on-purple); background: var(--purple); border-radius: 0.5rem;
+}
+.brand-mark .icon { width: 1.125rem; height: 1.125rem; stroke-width: 2.25; }
+.nav { display: grid; gap: 0.25rem; }
+.nav a {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 0.75rem; min-height: 2.5rem;
+  color: var(--text-muted); border-radius: var(--radius);
+  transition: background-color var(--transition), color var(--transition);
+}
+.nav a[aria-current] { font: var(--p-strong); color: var(--text); background: var(--bg-light); }
+.nav a[aria-current] .icon { color: var(--purple); }
+
+.accounts { display: grid; gap: 0.75rem; padding: 0 0.75rem; }
+.accounts h2 { font: var(--p2-strong); color: var(--text); }
+.accounts ul { display: grid; gap: 0.25rem; }
+.accounts li { display: flex; align-items: center; gap: 0.75rem; min-height: 2.25rem; font: var(--p2); color: var(--text-muted); }
+.accounts li span { flex: 1; min-width: 0; }
+.accounts li b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- List of bills ---------- */
+.list { position: relative; container-type: inline-size; padding: 1.5rem 2rem; overflow-y: auto; }
+.list-inner { display: grid; gap: 1.5rem; max-width: 60rem; margin: 0 auto; }
+.list-head { display: flex; align-items: center; gap: 0.75rem; }
+.list-head h1 { flex: 1; min-width: 0; font: var(--h1); }
+.menu-button { display: none; }
+
+/* Blue while it is the main action. With the form open, the blue moves to "Create bill". */
+.add { color: var(--on-blue); background: var(--blue); }
+.add[aria-expanded="true"] { color: var(--text-muted); background: var(--bg-light); }
+
+.summary { display: grid; gap: 0.75rem; }
+.summary-numbers { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.summary-numbers p { color: var(--text-muted); }
+.summary-numbers b { font-variant-numeric: tabular-nums; }
+.left b { font: var(--number); letter-spacing: -0.02em; color: var(--text); margin-right: 0.25rem; }
+.paid b { font-weight: 500; color: var(--text); }
+.paid::before {
+  content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem;
+  background: var(--purple); border-radius: 99px;
+}
+.bar { appearance: none; display: block; width: 100%; height: 0.5rem; border: 0; border-radius: 99px; overflow: hidden; background: var(--bg-lighter); }
+.bar::-webkit-progress-bar { background: var(--bg-lighter); }
+.bar::-webkit-progress-value { background: var(--purple); border-radius: 99px; }
+.bar::-moz-progress-bar { background: var(--purple); border-radius: 99px; }
+
+.groups { display: grid; gap: 1.5rem; }
+.group { display: grid; gap: 0.5rem; }
+.group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font: var(--p2); color: var(--text-muted); }
+.group-head h2 { font: var(--p2-strong); color: var(--text); }
+/* The row fill goes a little outside, so the text lines up with the headings. */
+.group ul { margin: 0 -0.75rem; }
+
+.bill {
+  display: grid; align-items: center; column-gap: 1rem;
+  grid-template-columns: 3.5rem 2.25rem minmax(0, 1fr) 7rem 1.25rem minmax(6.5rem, auto);
+  grid-template-areas: "date tile name category check amount";
+  width: 100%; min-height: 3.25rem; padding: 0.5rem 0.75rem;
+  text-align: left; border-radius: var(--radius);
+  transition: background-color var(--transition);
+}
+.bill:focus-visible { outline-offset: -2px; }
+.bill-date { grid-area: date; font: var(--p2); color: var(--text-muted); }
+.bill .tile { grid-area: tile; }
+.bill-name { grid-area: name; font: var(--p-strong); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bill-category { grid-area: category; font: var(--p2); color: var(--text-muted); }
+.bill-check { grid-area: check; display: grid; color: var(--text-muted); }
+.bill-amount { grid-area: amount; text-align: right; font: var(--p-strong); font-variant-numeric: tabular-nums; }
+.bill.is-paid .bill-name, .bill.is-paid .bill-amount { font-weight: 400; color: var(--text-muted); }
+.bill[aria-current] { background: var(--purple-bg); }
+.bill[aria-current] .bill-name, .bill[aria-current] .bill-amount { color: var(--text); }
+.bill[aria-current] .tile { color: var(--purple); background: hsl(262 28% 24%); }
+
+.tile {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  color: var(--text-muted); background: var(--bg-light); border-radius: var(--radius);
+}
+
+/* ---------- Third column ---------- */
+.panel {
+  position: relative; display: flex; flex-direction: column; min-height: 0;
+  margin: 0.75rem 0.75rem 0.75rem 0;
+  background: linear-gradient(0deg, var(--bg) 85%, hsl(250 13% 10%));
+  border: 1px solid var(--border-muted); border-top-color: var(--highlight);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 2px 4px hsl(0 0% 0% / 0.3), 0 8px 24px hsl(0 0% 0% / 0.3);
+  overflow: hidden;
+}
+
+/* The form: head, error and button stay in place. Only the fields scroll. */
+.bill-form { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem 0.75rem; }
+.panel-head h2 { font: var(--h1); }
+.panel-head .icon-button { margin-right: -0.5rem; }
+
+.alert {
+  display: flex; gap: 0.75rem; margin: 0 1.5rem 0.75rem; padding: 0.75rem 1rem;
+  font: var(--p2); color: var(--text);
+  background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: var(--radius);
+  animation: appear 0.3s ease-out;
+}
+.alert .icon { color: var(--danger); }
+.alert strong { display: block; font: var(--p2-strong); color: var(--danger); }
+@keyframes appear { from { opacity: 0; transform: translateY(-0.5rem); } }
+
+.fields {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 0.25rem 1.5rem 1rem;
+  transition: opacity var(--transition);
+}
+.fields[inert] { opacity: 0.5; }
+.field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.field label { font: var(--p2-strong); }
+.field label span { font-weight: 400; color: var(--text-muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.25rem, 100%), 1fr)); gap: 1rem; }
+.with-hint { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.input {
+  width: 100%; min-width: 0; height: 2.5rem; padding: 0.5rem 0.75rem;
+  background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.input::placeholder, .tag-box input::placeholder { color: var(--text-muted); opacity: 1; }
+.input:focus-visible, .tag-box:focus-within { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-bg); }
+
+.money { position: relative; }
+.money span { position: absolute; left: 0.75rem; top: 0; font: var(--number); line-height: 3rem; color: var(--text-muted); pointer-events: none; }
+.money .input { height: 3rem; padding-left: 2.25rem; font: var(--number); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+.money .input::placeholder { color: hsl(250 8% 50%); }
+
+.hint { display: flex; align-items: flex-start; gap: 0.25rem; font: var(--p2); color: var(--text-muted); }
+.hint .icon { width: 1rem; height: 1rem; margin-top: 0.125rem; stroke-width: 2; }
+.hint.is-error { font-weight: 500; color: var(--danger); }
+
+.select { position: relative; }
+.select select { appearance: none; padding-right: 2rem; cursor: pointer; text-overflow: ellipsis; }
+.select .icon { position: absolute; right: 0.5rem; top: 0.625rem; color: var(--text-muted); pointer-events: none; }
+
+.tag-box {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+  min-height: 2.5rem; padding: 0.25rem 0.75rem;
+  background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius);
+  cursor: text;
+}
+.tag-list { display: contents; }
+.tag-box input { flex: 1; min-width: 8rem; height: 1.75rem; background: none; border: 0; outline: 0; }
+.tag {
+  display: inline-flex; align-items: center; gap: 0.25rem; max-width: 100%; min-height: 1.75rem; padding: 0 0.75rem;
+  font: var(--p2); color: var(--purple); background: hsl(262 28% 24%); border-radius: 99px;
+  overflow-wrap: anywhere;
+}
+.tag-box .tag { padding-right: 0.25rem; margin-left: -0.25rem; }
+.tag button { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; color: inherit; border-radius: 99px; }
+.tag button .icon { width: 0.875rem; height: 0.875rem; stroke-width: 2.25; }
+
+/* The note takes the free height, and gives it back when the error comes. */
+.field-note { flex: 1 0 auto; max-height: 8rem; }
+.field-note textarea { flex: 1; height: auto; min-height: 2.5rem; line-height: 1.4; resize: none; }
+
+.panel-foot { padding: 1rem 1.5rem 1.25rem; border-top: 1px solid var(--border-muted); }
+.create {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  width: 100%; height: 2.75rem; padding: 0 1rem;
+  font-weight: 600; color: var(--on-blue); background: var(--blue); border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.2), 0 1px 2px hsl(0 0% 0% / 0.4);
+  transition: background-color var(--transition);
+}
+.create[aria-disabled="true"] { background: var(--blue-busy); box-shadow: none; cursor: progress; }
+.spinner { width: 1.125rem; height: 1.125rem; stroke-width: 3; animation: spin 0.8s linear infinite; }
+.spinner circle { opacity: 0.3; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* The details of one bill */
+.details { flex: 1; min-height: 0; overflow-y: auto; width: 100%; padding: 1.5rem; }
+.details-inner { display: grid; gap: 1.5rem; }
+.details-top { display: flex; align-items: center; gap: 0.75rem; }
+.details-top .tile { width: 3rem; height: 3rem; color: var(--purple); background: var(--purple-bg); }
+.details-top .tile .icon { width: 1.5rem; height: 1.5rem; }
+.pill {
+  display: inline-flex; align-items: center; gap: 0.25rem; margin-left: auto; padding: 0.25rem 0.75rem;
+  font: var(--p2); font-weight: 500; background: var(--bg-light); border-radius: 99px;
+}
+.pill .icon { width: 1rem; height: 1rem; stroke-width: 2.25; }
+.close-details { display: none; }
+.details-title { display: grid; gap: 0.25rem; }
+.details-title h2 { font: var(--h1); overflow-wrap: anywhere; }
+.details-title h2:focus { outline: 0; }
+.details-title p { color: var(--text-muted); }
+.details-title b { font: var(--number); letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.facts, .payments { display: grid; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border-muted); }
+.facts div, .payments li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.facts dt, .payments li { color: var(--text-muted); }
+.facts dd { min-width: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.facts .fact-note { display: grid; gap: 0.25rem; }
+.facts .fact-note dd { text-align: left; white-space: pre-line; }
+.fact-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.payments h3 { font: var(--p2-strong); }
+.payments ul { display: grid; gap: 0.75rem; }
+.payments b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- Short message ---------- */
+.toast-area { position: fixed; left: 50%; bottom: 1.5rem; z-index: 10; transform: translateX(-50%); width: max-content; max-width: min(30rem, calc(100vw - 2rem)); }
+.toast {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem;
+  font: var(--p2); font-weight: 500; background: var(--bg-lighter);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 8px 24px hsl(0 0% 0% / 0.5);
+  animation: rise 0.3s ease-out;
+}
+.toast span { min-width: 0; overflow-wrap: anywhere; }
+.toast.is-error .icon { color: var(--danger); }
+.toast button { flex: none; font-weight: 600; padding: 0.25rem 0; text-decoration: underline; text-underline-offset: 4px; }
+@keyframes rise { from { opacity: 0; transform: translateY(0.5rem); } }
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .icon-button:hover, .nav a:hover { color: var(--text); background: var(--bg-light); }
+  .add:hover { color: var(--on-blue); background: var(--blue-hover); }
+  .add[aria-expanded="true"]:hover { color: var(--text); background: var(--bg-lighter); }
+  .bill:hover { background: var(--bg); }
+  .bill[aria-current]:hover { background: var(--purple-bg); }
+  .create:not([aria-disabled="true"]):hover { background: var(--blue-hover); }
+  .input:hover:not([aria-invalid="true"]), .tag-box:hover { border-color: hsl(250 10% 42%); }
+  .tag button:hover { background: hsl(262 28% 34%); }
+}
+
+/* ---------- Narrow list: the category goes below the name ---------- */
+@container (max-width: 40rem) {
+  .bill {
+    grid-template-columns: 3.5rem 2.25rem minmax(0, 1fr) 1.25rem auto;
+    grid-template-areas: "date tile name check amount" "date tile category check amount";
+    min-height: 3.75rem; column-gap: 0.75rem;
+  }
+}
+@container (max-width: 27rem) {
+  .bill {
+    grid-template-columns: 2.25rem auto minmax(0, 1fr) 1.25rem auto;
+    grid-template-areas: "tile name name check amount" "tile date category check amount";
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 74.99rem) {
+  .page { grid-template-columns: minmax(0, 1fr) clamp(22rem, 42vw, 26rem); }
+  .list { padding: 1.5rem; }
+  .menu-button { display: grid; margin-left: -0.5rem; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: 17rem; max-width: 85vw; height: 100vh; height: 100dvh; background: var(--bg); }
+  .sidebar:not(:popover-open) { display: none; }
+  .sidebar::backdrop { background: hsl(250 20% 2% / 0.7); }
+}
+@media (min-width: 75rem) {
+  .close-menu { display: none; }
+}
+/* Phone: one column. The third column takes the place of the list. */
+@media (max-width: 55.99rem) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .list { padding: 1rem; }
+  .panel { display: none; margin: 0; border: 0; border-radius: 0; align-items: center; }
+  .page.panel-open .list { display: none; }
+  .page.panel-open .panel { display: flex; }
+  .bill-form, .details { max-width: 36rem; }
+  .panel-head { padding: 1rem 1rem 0.75rem; }
+  .alert { margin: 0 1rem 0.75rem; }
+  .fields { padding: 0.25rem 1rem 1rem; }
+  .panel-foot { padding: 1rem; }
+  .details { padding: 1rem; }
+  .close-details { display: grid; margin-right: -0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icons -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-transactions" viewBox="0 0 24 24"><path d="M7 4v16m0 0-3.5-3.5M7 20l3.5-3.5M17 20V4m0 0-3.5 3.5M17 4l3.5 3.5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 3H5a2 2 0 0 0-2 2v7.6a2 2 0 0 0 .6 1.4l7 7a2 2 0 0 0 2.8 0l7.6-7.6a2 2 0 0 0 0-2.8l-7-7a2 2 0 0 0-1.4-.6Z"/><circle cx="8" cy="8" r="1.25"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="m3.5 9.5 8.5-6 8.5 6ZM5 20.5h14M6.5 12.5v5M12 12.5v5M17.5 12.5v5"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14ZM6.5 11.5V16c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.5"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.75"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19ZM9.5 20.5V14h5v6.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.3-8.5 11.2-8.5 11.2Z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5"/></symbol>
+</svg>
+
+<div class="page" id="page">
+
+  <!-- Column 1: pages and accounts -->
+  <aside class="sidebar" id="menu" popover aria-label="Menu">
+    <div class="sidebar-top">
+      <p class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span>Recurring</p>
+      <button type="button" class="icon-button close-menu" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Pages">
+      <a href="#dashboard"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Dashboard</a>
+      <a href="#transactions"><svg class="icon" aria-hidden="true"><use href="#i-transactions"/></svg>Transactions</a>
+      <a href="#accounts"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Accounts</a>
+      <a href="#investments"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Investments</a>
+      <a href="#categories"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>Categories</a>
+      <a href="#recurring" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Recurring</a>
+    </nav>
+    <section class="accounts">
+      <h2>Your accounts</h2>
+      <ul>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg><span>Oak Checking</span><b>$4,179</b></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><span>Roth IRA</span><b>$13,566</b></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg><span>Meme Stocks</span><b>$69</b></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg><span>Student Loan</span><b>$27,450</b></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg><span>Cash</span><b>$288</b></li>
+      </ul>
+    </section>
+  </aside>
+
+  <!-- Column 2: the bills -->
+  <main class="list">
+    <div class="list-inner">
+      <header class="list-head">
+        <button type="button" class="icon-button menu-button" popovertarget="menu" aria-label="Open the menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <h1>December bills</h1>
+        <button type="button" class="icon-button add" id="add" aria-label="Add a bill" title="Add a bill" aria-controls="p1" aria-expanded="false"><svg class="icon" aria-hidden="true" style="stroke-width:2.25"><use href="#i-plus"/></svg></button>
+      </header>
+      <section class="summary" aria-label="December total">
+        <div class="summary-numbers">
+          <p class="left"><b id="left-total"></b> left to pay</p>
+          <p class="paid"><b id="paid-total"></b> paid</p>
+        </div>
+        <progress class="bar" id="bar" aria-label="Paid part of the December bills"></progress>
+      </section>
+      <div class="groups" id="groups"></div>
+    </div>
+  </main>
+
+  <!-- Column 3: the form, or the details of one bill -->
+  <section class="panel" id="p1" aria-label="Bill">
+    <form class="bill-form" id="form" novalidate hidden aria-labelledby="form-title">
+      <header class="panel-head">
+        <h2 id="form-title">New bill</h2>
+        <button type="button" class="icon-button" id="close-form" aria-label="Close the form" title="Close the form"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+
+      <div class="alert" id="p3" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong>Couldn't save your bill</strong>Our server failed, so nothing was saved. What you typed is still here.</p>
+      </div>
+
+      <div class="fields" id="fields">
+        <div class="field" id="p4">
+          <label for="amount">Amount</label>
+          <div class="money">
+            <span aria-hidden="true">$</span>
+            <input class="input" id="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="0.00" aria-required="true" aria-describedby="amount-hint">
+          </div>
+          <p class="hint" id="amount-hint"></p>
+        </div>
+
+        <div class="field">
+          <label for="bill-name">Name</label>
+          <input class="input" id="bill-name" type="text" autocomplete="off" maxlength="80" placeholder="Phone plan" aria-required="true" aria-describedby="bill-name-hint">
+          <p class="hint" id="bill-name-hint" hidden></p>
+        </div>
+
+        <div class="with-hint">
+          <div class="pair">
+            <div class="field">
+              <label for="first-date">First payment</label>
+              <input class="input" id="first-date" type="date" min="2000-01-01" max="2100-12-31" aria-required="true" aria-describedby="first-date-hint">
+            </div>
+            <div class="field">
+              <label for="repeats">Repeats</label>
+              <div class="select">
+                <select class="input" id="repeats">
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Every 3 months</option>
+                  <option value="yearly">Yearly</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="first-date-hint"></p>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="account">Account</label>
+            <div class="select">
+              <select class="input" id="account">
+                <option>Oak Checking</option>
+                <option>Roth IRA</option>
+                <option>Meme Stocks</option>
+                <option>Student Loan</option>
+                <option>Cash</option>
+              </select>
+              <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <div class="select">
+              <select class="input" id="category">
+                <option>Other</option>
+                <option>Fun</option>
+                <option>Health</option>
+                <option>Housing</option>
+                <option>Software</option>
+                <option>Utilities</option>
+              </select>
+              <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="tag-input">Tags <span>(optional)</span></label>
+          <div class="tag-box" id="tag-box">
+            <span class="tag-list" id="tag-list"></span>
+            <input id="tag-input" type="text" autocomplete="off" maxlength="24" enterkeyhint="done" placeholder="Type a tag, press Enter">
+          </div>
+        </div>
+
+        <div class="field field-note">
+          <label for="note">Note <span>(optional)</span></label>
+          <textarea class="input" id="note" rows="1" maxlength="300"></textarea>
+        </div>
+      </div>
+
+      <footer class="panel-foot">
+        <button type="submit" class="create" id="p2">
+          <svg class="icon spinner" id="spinner" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>
+          <span id="create-label">Create bill</span>
+        </button>
+        <p class="sr-only" role="status" id="save-status"></p>
+      </footer>
+    </form>
+
+    <div class="details" id="details"></div>
+  </section>
+
+  <div class="toast-area" role="status">
+    <div class="toast" id="toast" hidden>
+      <svg class="icon" aria-hidden="true"><use id="toast-icon" href="#i-check"/></svg>
+      <span id="toast-text"></span>
+      <button type="button" id="toast-action" hidden>Open the form</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Data ---------- */
+const MONTH = 2026 * 12 + 11;   // December 2026, counted in months
+const STEP = { monthly: 1, quarterly: 3, yearly: 12 };
+const EVERY = { monthly: "every month", quarterly: "every 3 months", yearly: "every year" };
+const CATEGORY_ICON = { Housing: "home", Software: "code", Fun: "play", Utilities: "bolt", Health: "heart", Other: "dots" };
+
+const bills = [
+  { id: 1, first: "2026-12-01", name: "Rent Payment", category: "Housing", cents: 135000, paid: true },
+  { id: 2, first: "2026-12-03", name: "Claude Pro", category: "Software", cents: 2000, paid: true },
+  { id: 3, first: "2026-12-05", name: "Music Premium", category: "Fun", cents: 1199, paid: true },
+  { id: 4, first: "2026-12-09", name: "Electricity Bill", category: "Utilities", cents: 6700, paid: true },
+  { id: 5, first: "2026-12-15", name: "Cloud Free Tier", category: "Software", cents: 31248, paid: false },
+  { id: 6, first: "2026-12-20", name: "nextbigidea.dev Renewal", category: "Software", cents: 1200, paid: false },
+  { id: 7, first: "2026-12-28", name: "Films Standard", category: "Fun", cents: 1799, paid: false },
+].map((bill) => ({ account: "Oak Checking", repeats: "monthly", tags: [], note: "", ...bill }));
+
+let selectedId = 5;   // the next bill to pay
+let tags = [];
+let saving = false;
+
+/* ---------- Server of this version: 2 seconds, the first try fails ---------- */
+let tries = 0;
+function sendBill(bill) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      tries += 1;
+      if (tries === 1) return reject(new Error("Server error"));
+      tries = 0;
+      resolve({ ...bill, id: bills.length + 1 });
+    }, 2000);
+  });
+}
+
+/* ---------- Text helpers ---------- */
+const money = (cents) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+const dollars = (cents) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const longDate = (date) => date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const monthAndDay = (date) => date.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+const shortDate = (date, withYear) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: withYear ? "numeric" : undefined });
+const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const safe = (text) => text.replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`);
+
+function ordinal(day) {
+  if (day > 10 && day < 14) return `${day}th`;
+  return day + (["th", "st", "nd", "rd"][day % 10] || "th");
+}
+
+/* "1,350.00" gives 135000. An empty text gives 0. A text that is no amount gives null. */
+function toCents(text) {
+  const clean = text.replace(/[\s$]/g, "");
+  if (clean === "") return 0;
+  if (!/^-?(\d+|\d{1,3}(,\d{3})+)?(\.\d{0,2})?$/.test(clean)) return null;
+  const cents = Math.round(Number(clean.replace(/,/g, "")) * 100);
+  return Number.isNaN(cents) ? null : cents;
+}
+
+/* ---------- Dates of the payments ---------- */
+const monthOf = (date) => date.getFullYear() * 12 + date.getMonth();
+const isThisMonth = (date) => monthOf(date) === MONTH;
+
+/* The next payments, from December on. Day 31 becomes the last day in short months. */
+function nextPayments(bill, count) {
+  const [year, month, day] = bill.first.split("-").map(Number);
+  const step = STEP[bill.repeats];
+  let start = year * 12 + month - 1;
+  if (start < MONTH) start += Math.ceil((MONTH - start) / step) * step;
+  return Array.from({ length: count }, (_, i) => {
+    const index = start + i * step;
+    const lastDay = new Date(Math.floor(index / 12), (index % 12) + 1, 0).getDate();
+    return new Date(Math.floor(index / 12), index % 12, Math.min(day, lastDay));
+  });
+}
+
+/* ---------- Column 2 ---------- */
+function renderList() {
+  const rows = bills
+    .map((bill) => ({ bill, date: nextPayments(bill, 1)[0] }))
+    .sort((a, b) => a.date - b.date);
+  const december = rows.filter((row) => isThisMonth(row.date));
+  const left = december.filter((row) => !row.bill.paid);
+  const paid = december.filter((row) => row.bill.paid);
+  const later = rows.filter((row) => !isThisMonth(row.date));
+
+  const sum = (list) => list.reduce((total, row) => total + row.bill.cents, 0);
+  $("left-total").textContent = dollars(sum(left));
+  $("paid-total").textContent = dollars(sum(paid));
+  $("bar").max = sum(december);
+  $("bar").value = sum(paid);
+
+  $("groups").innerHTML = [["Left to pay", left], ["Paid", paid], ["After December", later]]
+    .filter(([, list]) => list.length > 0)
+    .map(([title, list]) => `
+      <section class="group">
+        <div class="group-head"><h2>${title}</h2><span>${list.length === 1 ? "1 bill" : `${list.length} bills`}</span></div>
+        <ul>${list.map(billRow).join("")}</ul>
+      </section>`)
+    .join("");
+}
+
+function billRow({ bill, date }) {
+  const isPaid = bill.paid && isThisMonth(date);
+  return `
+    <li><button type="button" class="bill ${isPaid ? "is-paid" : ""}" data-id="${bill.id}">
+      <span class="bill-date">${shortDate(date, monthOf(date) > MONTH + 11)}</span>
+      <span class="tile">${icon(CATEGORY_ICON[bill.category])}</span>
+      <span class="bill-name">${safe(bill.name)}</span>
+      <span class="bill-category">${bill.category}</span>
+      <span class="bill-check">${isPaid ? `${icon("check")}<span class="sr-only">Paid</span>` : ""}</span>
+      <span class="bill-amount">${money(bill.cents)}</span>
+    </button></li>`;
+}
+
+function markSelected() {
+  for (const row of document.querySelectorAll(".bill")) {
+    const isSelected = $("form").hidden && Number(row.dataset.id) === selectedId;
+    if (isSelected) row.setAttribute("aria-current", "true");
+    else row.removeAttribute("aria-current");
+  }
+}
+
+/* ---------- Column 3: details ---------- */
+function renderDetails() {
+  const bill = bills.find((item) => item.id === selectedId);
+  const dates = nextPayments(bill, 3);
+  const isPaid = bill.paid && isThisMonth(dates[0]);
+  const isFirst = longDate(dates[0]) === longDate(new Date(`${bill.first}T00:00`));
+
+  let state = `Due ${shortDate(dates[0])}`;
+  if (isPaid) state = `${icon("check")}Paid ${shortDate(dates[0])}`;
+  else if (!isThisMonth(dates[0])) state = `${isFirst ? "Starts" : "Next"} ${shortDate(dates[0], true)}`;
+
+  $("details").innerHTML = `
+    <div class="details-inner">
+      <div class="details-top">
+        <span class="tile">${icon(CATEGORY_ICON[bill.category])}</span>
+        <span class="pill">${state}</span>
+        <button type="button" class="icon-button close-details" id="close-details" aria-label="Close the details">${icon("close")}</button>
+      </div>
+      <div class="details-title">
+        <h2 id="details-name" tabindex="-1">${safe(bill.name)}</h2>
+        <p><b>${money(bill.cents)}</b> ${EVERY[bill.repeats]}</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Category</dt><dd>${bill.category}</dd></div>
+        <div><dt>Account</dt><dd>${bill.account}</dd></div>
+        <div><dt>Cost in one year</dt><dd>${money(yearCents(bill.cents, bill.repeats))}</dd></div>
+        ${bill.tags.length ? `<div><dt>Tags</dt><dd class="fact-tags">${bill.tags.map((tag) => `<span class="tag">${safe(tag)}</span>`).join("")}</dd></div>` : ""}
+        ${bill.note ? `<div class="fact-note"><dt>Note</dt><dd>${safe(bill.note)}</dd></div>` : ""}
+      </dl>
+      <section class="payments">
+        <h3>Next payments</h3>
+        <ul>${dates.concat(isPaid ? nextPayments(bill, 4)[3] : []).slice(isPaid ? 1 : 0)
+          .map((date) => `<li><span>${longDate(date)}</span><b>${money(bill.cents)}</b></li>`).join("")}</ul>
+      </section>
+    </div>`;
+}
+
+const yearCents = (cents, repeats) => cents * 12 / STEP[repeats];
+
+function showDetails() {
+  $("form").hidden = true;
+  $("details").hidden = false;
+  $("add").setAttribute("aria-expanded", "false");
+  renderDetails();
+  markSelected();
+}
+
+/* On a phone only one column fits. This class shows column 3 there. */
+const openPanel = (open) => $("page").classList.toggle("panel-open", open);
+
+/* ---------- Column 3: form ---------- */
+function showForm() {
+  $("form").hidden = false;
+  $("details").hidden = true;
+  $("add").setAttribute("aria-expanded", "true");
+  $("toast").hidden = true;
+  markSelected();
+  openPanel(true);
+}
+
+/* Each check gives a message, or an empty text when the field is fine. */
+const checks = {
+  "amount": () => {
+    const cents = toCents($("amount").value);
+    if (cents === null) return "Enter a number, like 40 or 12.99";
+    return cents > 0 ? "" : "Enter an amount above $0";
+  },
+  "bill-name": () => ($("bill-name").value.trim() ? "" : "Enter a name"),
+  "first-date": () => {
+    if (!$("first-date").value) return "Pick the date of the first payment";
+    return $("first-date").validity.valid ? "" : "Pick a date between 2000 and 2100";
+  },
+};
+
+/* The gray line below a field. An error takes its place, so nothing jumps. */
+const hints = {
+  "amount": () => {
+    const cents = toCents($("amount").value);
+    return cents > 0 ? `${money(yearCents(cents, $("repeats").value))} in one year` : "What you pay each time";
+  },
+  "bill-name": () => "",
+  "first-date": () => {
+    const input = $("first-date");
+    if (!input.value || !input.validity.valid) return "The next dates follow from this one";
+    const date = new Date(`${input.value}T00:00`);
+    const day = date.getDate();
+    const shortMonths = day > 28 ? ", or on the last day" : "";
+    if ($("repeats").value === "yearly") return `${longDate(date)}, then every year on ${monthAndDay(date)}`;
+    if ($("repeats").value === "quarterly") return `${longDate(date)}, then on the ${ordinal(day)} every 3 months${shortMonths}`;
+    return `${longDate(date)}, then on the ${ordinal(day)} of every month${shortMonths}`;
+  },
+};
+
+const hasError = (id) => $(id).getAttribute("aria-invalid") === "true";
+
+function updateField(id, withCheck) {
+  const error = withCheck ? checks[id]() : "";
+  const text = error || hints[id]();
+  const hint = $(`${id}-hint`);
+  $(id).setAttribute("aria-invalid", String(Boolean(error)));
+  hint.classList.toggle("is-error", Boolean(error));
+  hint.innerHTML = `${error ? icon("alert") : ""}<span>${text}</span>`;
+  hint.hidden = !text;
+  return !error;
+}
+
+const typed = new Set();   // fields the user has changed
+for (const id of Object.keys(checks)) {
+  // While typing: only look again at a field that is already red.
+  $(id).addEventListener("input", () => { typed.add(id); updateField(id, hasError(id)); });
+  // When the user leaves the field: check it.
+  $(id).addEventListener("blur", () => { if (typed.has(id)) updateField(id, true); });
+}
+$("repeats").addEventListener("change", () => {
+  updateField("amount", hasError("amount"));
+  updateField("first-date", hasError("first-date"));
+});
+
+/* Tags */
+function addTags(text) {
+  const words = text.split(",").map((word) => word.trim()).filter(Boolean);
+  $("tag-input").value = "";
+  if (!words.length) return;
+  for (const word of words) {
+    if (!tags.some((tag) => tag.toLowerCase() === word.toLowerCase())) tags.push(word);
+  }
+  renderTags();
+}
+function renderTags() {
+  $("tag-list").innerHTML = tags.map((tag, i) =>
+    `<span class="tag">${safe(tag)}<button type="button" data-tag="${i}" aria-label="Remove the tag ${safe(tag)}">${icon("close")}</button></span>`).join("");
+  $("tag-input").placeholder = tags.length ? "Add another" : "Type a tag, press Enter";
+}
+$("tag-input").addEventListener("keydown", (event) => {
+  if (event.isComposing) return;
+  if (event.key === "Enter") {
+    event.preventDefault();   // Enter adds the tag and does not send the form
+    addTags(event.target.value);
+  } else if (event.key === "Backspace" && !event.target.value && tags.length) {
+    tags.pop();
+    renderTags();
+  }
+});
+$("tag-input").addEventListener("input", (event) => {
+  if (event.target.value.includes(",")) addTags(event.target.value);
+});
+$("tag-input").addEventListener("blur", (event) => addTags(event.target.value));
+$("tag-box").addEventListener("click", (event) => {
+  const remove = event.target.closest("[data-tag]");
+  if (remove) {
+    tags.splice(Number(remove.dataset.tag), 1);
+    renderTags();
+  }
+  $("tag-input").focus();
+});
+
+/* Save */
+function setSaving(isSaving) {
+  saving = isSaving;
+  $("p2").setAttribute("aria-disabled", String(isSaving));
+  $("spinner").toggleAttribute("hidden", !isSaving);
+  if (isSaving) {
+    $("p2").focus();   // before inert, so the keyboard focus is not lost
+    $("p3").hidden = true;
+    $("create-label").textContent = "Creating bill…";
+    $("save-status").textContent = "Creating the bill";
+  } else {
+    $("save-status").textContent = "";
+  }
+  $("fields").inert = isSaving;
+}
+
+async function save(event) {
+  event.preventDefault();
+  if (saving) return;   // more clicks do nothing
+
+  const wrong = Object.keys(checks).filter((id) => !updateField(id, true));
+  if (wrong.length) return $(wrong[0]).focus();
+
+  addTags($("tag-input").value);
+  const bill = {
+    name: $("bill-name").value.trim(),
+    cents: toCents($("amount").value),
+    first: $("first-date").value,
+    repeats: $("repeats").value,
+    account: $("account").value,
+    category: $("category").value,
+    tags: [...tags],
+    note: $("note").value.trim(),
+    paid: false,
+  };
+
+  setSaving(true);
+  let saved;
+  try {
+    saved = await sendBill(bill);
+  } catch {
+    setSaving(false);
+    $("create-label").textContent = "Try again";
+    $("p3").hidden = false;
+    // The user looks at another bill: say it there too, and keep it on the screen.
+    if ($("form").hidden) showToast(`Couldn't save ${bill.name}`, true);
+    return;
+  }
+
+  setSaving(false);
+  bills.push(saved);
+  renderList();
+  if ($("form").hidden) {
+    markSelected();
+  } else {
+    selectedId = saved.id;
+    showDetails();
+    document.querySelector(".bill[aria-current]").scrollIntoView({ block: "nearest" });
+    $("details-name").focus({ preventScroll: true });
+  }
+  clearForm();
+  showToast(`Added ${bill.name}`);
+}
+
+function clearForm() {
+  $("form").reset();
+  tags = [];
+  typed.clear();
+  renderTags();
+  $("p3").hidden = true;
+  $("create-label").textContent = "Create bill";
+  for (const id of Object.keys(checks)) updateField(id, false);
+}
+
+/* ---------- Short message ---------- */
+let toastTimer;
+function showToast(text, isError = false) {
+  clearTimeout(toastTimer);
+  $("toast-text").textContent = text;
+  $("toast-icon").setAttribute("href", isError ? "#i-alert" : "#i-check");
+  $("toast").classList.toggle("is-error", isError);
+  $("toast-action").hidden = !isError;
+  $("toast").hidden = false;
+  if (!isError) toastTimer = setTimeout(() => { $("toast").hidden = true; }, 5000);
+}
+
+/* ---------- Clicks ---------- */
+$("form").addEventListener("submit", save);
+$("add").addEventListener("click", () => { showForm(); $("amount").focus(); });
+$("toast-action").addEventListener("click", () => { showForm(); $("p2").focus(); });
+
+// What the user typed stays in the form. "+" brings it back.
+$("close-form").addEventListener("click", () => { showDetails(); openPanel(false); $("add").focus(); });
+
+$("groups").addEventListener("click", (event) => {
+  const row = event.target.closest(".bill");
+  if (!row) return;
+  selectedId = Number(row.dataset.id);
+  showDetails();
+  openPanel(true);
+  $("close-details").focus();   // only there on a phone, does nothing on a wide screen
+});
+$("details").addEventListener("click", (event) => {
+  if (!event.target.closest("#close-details")) return;
+  openPanel(false);
+  document.querySelector(".bill[aria-current]").focus();
+});
+
+$("nav").addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  event.preventDefault();
+  if ($("menu").matches(":popover-open")) $("menu").hidePopover();
+  if (!link.hasAttribute("aria-current")) showToast(`${link.textContent} is not part of this version yet`);
+});
+matchMedia("(min-width: 75rem)").addEventListener("change", () => {
+  if ($("menu").matches(":popover-open")) $("menu").hidePopover();
+});
+
+/* ---------- Start ---------- */
+renderList();
+showDetails();
+clearForm();
+if (new URLSearchParams(location.search).get("form") === "1") {
+  $("amount").value = "40";
+  $("bill-name").value = "Gym (starting January)";
+  $("first-date").value = "2027-01-01";
+  $("account").value = "Oak Checking";
+  $("category").value = "Health";
+  $("repeats").value = "monthly";
+  $("note").value = "This year for real.";
+  for (const id of Object.keys(checks)) updateField(id, false);
+  showForm();
+}
+</script>
+</body>
+</html>

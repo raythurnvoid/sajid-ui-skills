@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color &amp; depth · Style guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(220 7% 8%);
+      --bg: hsl(220 6% 13%);
+      --bg-light: hsl(220 5% 19%);
+      --border: hsl(220 4% 34%);
+      --line: hsl(220 5% 23%);
+      --text: hsl(220 8% 96%);
+      --text-muted: hsl(220 6% 71%);
+      --primary: hsl(81 91% 66%);
+      --primary-hover: hsl(81 91% 74%);
+      --on-primary: hsl(81 48% 9%);
+      --danger: hsl(7 90% 73%);
+      --warning: hsl(41 91% 66%);
+      --highlight: hsl(0 0% 100% / 18%);
+      --short: 0 2px 4px hsl(220 20% 2% / 35%);
+      --long: 0 12px 24px hsl(220 20% 2% / 19%);
+      --font: "DM Sans", "Segoe UI", sans-serif;
+      --display: 700 2.25rem/1.2 var(--font);
+      --heading: 700 1.25rem/1.4 var(--font);
+      --body: 400 1rem/1.5 var(--font);
+      --control: 600 0.875rem/1.4 var(--font);
+      --label: 700 0.75rem/1.5 var(--font);
+      --s1: 0.25rem;
+      --s2: 0.5rem;
+      --s3: 0.75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s7: 1.75rem;
+      --s8: 2rem;
+      --s10: 2.5rem;
+      --s12: 3rem;
+      --gutter: max(5%, (100% - 67.5rem) / 2);
+      --pad: var(--s7);
+      --radius: var(--s4);
+      --corner: var(--s2);
+      --rule: 1px solid var(--line);
+      --transition: 0.3s ease-in-out;
+    }
+
+    .light {
+      color-scheme: light;
+      --bg-dark: hsl(220 10% 92%);
+      --bg: hsl(220 10% 96%);
+      --bg-light: hsl(220 10% 100%);
+      --border: hsl(220 6% 55%);
+      --line: hsl(220 8% 80%);
+      --text: hsl(220 8% 11%);
+      --text-muted: hsl(220 6% 35%);
+      --primary: hsl(81 79% 23%);
+      --primary-hover: hsl(81 79% 18%);
+      --on-primary: hsl(81 48% 98%);
+      --highlight: hsl(0 0% 100% / 90%);
+      --short: 0 2px 4px hsl(220 16% 12% / 20%);
+      --long: 0 12px 24px hsl(220 16% 12% / 13%);
+    }
+
+    body { font: var(--body); background: var(--bg-dark); color: var(--text); }
+    h1 { font: var(--display); letter-spacing: -0.045em; margin-top: var(--s2); }
+    h2, h3 { font: var(--heading); letter-spacing: -0.025em; }
+    p { color: var(--text-muted); margin-top: var(--s1); }
+    svg { display: block; }
+    .icon {
+      width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .pair {
+      display: grid; gap: var(--s8);
+      grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    }
+    .label {
+      display: flex; align-items: center; gap: var(--s2); color: var(--text-muted);
+      font: var(--label); text-transform: uppercase; letter-spacing: 0.14em;
+    }
+    h2.label { margin-bottom: var(--s6); }
+    h2.label::after { content: ""; flex: 1; margin-left: var(--s2); border-top: var(--rule); }
+    .card {
+      display: flex; flex-direction: column; min-width: 0; gap: var(--s6);
+      padding: var(--pad); background: var(--bg); border-radius: var(--radius);
+      box-shadow: inset 0 1px 1px var(--highlight), var(--short), var(--long);
+    }
+    .actions {
+      display: flex; flex-wrap: wrap; justify-content: flex-end;
+      gap: var(--s4); margin-top: auto;
+    }
+    button, select {
+      font: var(--control); color: var(--text); background: var(--bg-light);
+      min-height: var(--s10); padding: var(--s2) var(--s4); border: none;
+      border-radius: var(--corner); cursor: pointer;
+      box-shadow: inset 0 1px 1px var(--highlight), var(--short);
+      transition: background-color var(--transition);
+    }
+    button { display: inline-flex; gap: var(--s2); align-items: center; justify-content: center; }
+    button .icon { width: var(--s4); height: var(--s4); stroke-width: 2; }
+    .primary { color: var(--on-primary); background: var(--primary); }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: var(--s1); }
+    button:active { box-shadow: inset 0 2px 4px var(--on-primary); }
+
+    #p1 { align-items: center; padding: var(--s10) var(--gutter); }
+    .mark { width: var(--s6); fill: var(--primary); }
+    .palette { width: min(100%, 28rem); margin-top: var(--s3); font: var(--control); }
+    .palette text { fill: var(--text-muted); }
+    .palette .accent { fill: var(--primary); }
+    .palette .guide { fill: none; stroke: var(--text-muted); stroke-opacity: 0.55; }
+    .palette .surface { stroke: var(--border); stroke-width: 1.5; }
+    #p1 p { max-width: 42ch; margin-top: var(--s2); }
+    .setting {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: var(--s3);
+    }
+    .setting label { font: var(--control); }
+    .picker { position: relative; display: grid; align-items: center; }
+    select { appearance: none; padding-inline: var(--s10); }
+    .picker .icon, .picker::before { position: absolute; pointer-events: none; }
+    .picker .icon { right: var(--s3); color: var(--text-muted); }
+    .picker::before {
+      content: ""; left: var(--s3); width: var(--s4); height: var(--s4);
+      background: var(--sample, var(--bg-light)); border-radius: var(--s1);
+      border: 1px solid var(--text-muted);
+    }
+    #p2 { padding: 0 var(--gutter) var(--s10); }
+    .message { display: flex; align-items: flex-start; gap: var(--s4); }
+    .signal {
+      display: grid; place-items: center; width: var(--s12); aspect-ratio: 1;
+      flex: none; border-radius: var(--s3); color: var(--tone);
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+    .signal .icon { width: var(--s6); height: var(--s6); }
+    .error { --tone: var(--danger); }
+    .warning { --tone: var(--warning); }
+
+    #p3 { display: flex; }
+    .mode, #p4 { background: var(--bg-dark); color: var(--text); border-top: var(--rule); }
+    .mode { flex: 1; min-width: 0; padding: var(--s10) var(--s4) var(--s10) var(--gutter); }
+    .mode.light { padding-inline: var(--s4) var(--gutter); }
+    .mode .card { background: var(--sample, var(--bg-light)); }
+    .mode .card.flat { box-shadow: none; }
+    #p4 { min-height: 18.75rem; padding: var(--s10) var(--gutter) var(--s12); }
+    #p4 h2 { margin-bottom: var(--s8); }
+    .samples {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s10) var(--s8);
+    }
+    .sample {
+      display: flex; align-items: center; gap: var(--s5);
+      border-radius: var(--radius); padding: var(--pad);
+      min-height: 8.5rem; background: var(--bg-light);
+    }
+    .sample p { font: var(--control); font-weight: 400; }
+    .sample svg { width: 3.5rem; flex: none; fill: var(--bg); stroke: var(--text-muted); stroke-width: 1.5; }
+    .sample .top { fill: var(--bg-light); stroke: var(--text); }
+    .short { box-shadow: var(--short); }
+    .long { box-shadow: var(--long); }
+    .both { box-shadow: var(--short), var(--long); }
+    #feedback {
+      position: fixed; bottom: var(--s6); left: 50%; transform: translateX(-50%);
+      width: max-content; max-width: 90%; background: var(--bg-light);
+      color: var(--text); box-shadow: var(--short), var(--long);
+      border-radius: var(--corner); font: var(--control); padding: var(--s3) var(--s5);
+    }
+    #feedback:empty { padding: 0; }
+
+    @media (hover: hover) {
+      button:hover, select:hover { background-color: var(--border); }
+      button.primary:hover { background-color: var(--primary-hover); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button, select { transition: none; }
+    }
+    @media (max-width: 65rem) {
+      :root { --pad: var(--s5); }
+      .sample { flex-direction: column; align-items: flex-start; gap: var(--s3); }
+    }
+    @media (max-width: 47rem) {
+      .pair, .samples { grid-template-columns: minmax(0, 1fr); }
+      #p3 { flex-direction: column; }
+      .mode, .mode.light { padding-inline: var(--gutter); }
+      .sample { flex-direction: row; align-items: center; gap: var(--s5); min-height: 7rem; }
+      .palette { margin-inline: auto; }
+      .signal { width: var(--s10); }
+      .message { gap: var(--s3); }
+      .actions { gap: var(--s3); }
+      button, select { min-height: 2.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page">
+    <section id="p1" class="pair" aria-labelledby="guide-title">
+      <header>
+        <div class="label">
+          <svg class="mark" viewBox="0 0 24 16" aria-hidden="true">
+            <path d="M0 15 6 1h4L4 15zm7 0 6-14h4l-6 14zm7 0 6-14h4l-6 14z"/>
+          </svg>
+          Style guide
+        </div>
+        <h1 id="guide-title">Color &amp; depth</h1>
+        <svg class="palette" viewBox="0 0 440 190" role="img" aria-label="Lime primary over three dark gray backgrounds, from bg-light to bg and bg-dark">
+          <defs>
+            <path id="layer" d="M18 45 131 4Q142 0 153 4L266 45Q276 49 266 53L153 94Q142 98 131 94L18 53Q8 49 18 45Z"/>
+            <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="7" cy="7" r="1" fill="var(--border)"/>
+            </pattern>
+            <linearGradient id="lime" x2="0" y2="1">
+              <stop stop-color="var(--primary-hover)"/>
+              <stop offset="1" stop-color="var(--primary)"/>
+            </linearGradient>
+          </defs>
+          <rect width="286" height="190" fill="url(#dots)" opacity=".55"/>
+          <path class="guide" stroke-dasharray="3 4" d="M13 49v90M271 49v90"/>
+          <g class="surface">
+            <use href="#layer" y="90" fill="var(--bg-dark)"/>
+            <use href="#layer" y="60" fill="var(--bg)"/>
+            <use href="#layer" y="30" fill="var(--bg-light)"/>
+          </g>
+          <use href="#layer" y="4" fill="var(--primary)" opacity=".55"/>
+          <use href="#layer" fill="url(#lime)"/>
+          <path fill="var(--on-primary)" transform="matrix(1.9 .69 -1.9 .69 134 35)" d="M0 15 6 1h4L4 15zm7 0 6-14h4l-6 14zm7 0 6-14h4l-6 14z"/>
+          <path class="guide" d="M246 49h47l12-12h14M246 79h47l6-6h20M246 109h73M246 139h47l6 6h20"/>
+          <g fill="var(--text-muted)">
+            <circle cx="246" cy="49" r="3" fill="var(--on-primary)"/>
+            <circle cx="246" cy="79" r="3"/>
+            <circle cx="246" cy="109" r="3"/>
+            <circle cx="246" cy="139" r="3"/>
+          </g>
+          <text x="332" y="42" class="accent">primary</text>
+          <text x="332" y="78">bg-light</text>
+          <text x="332" y="114">bg</text>
+          <text x="332" y="150">bg-dark</text>
+        </svg>
+      </header>
+      <form class="card" id="colors">
+        <div>
+          <h2>Text color</h2>
+          <p>A muted shade for the rest of the text, so it is not always in your face.</p>
+        </div>
+        <div class="setting">
+          <label for="background">Card background</label>
+          <div class="picker">
+            <select id="background" aria-controls="p3">
+              <option>bg-light</option>
+              <option>bg</option>
+              <option>bg-dark</option>
+            </select>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="reset">Reset</button>
+          <button class="primary" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+            Apply
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="p2" aria-labelledby="messages">
+      <h2 class="label" id="messages">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 9a6 6 0 0 0-12 0c0 5-2.5 6-2.5 8h17C20.5 15 18 14 18 9ZM10 20a2.5 2.5 0 0 0 4 0M12 2v1"/>
+        </svg>
+        App messages
+      </h2>
+      <div class="pair">
+        <article class="card">
+          <div class="message">
+            <div class="signal error">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 2.5 8 0L21.5 8v8L16 21.5H8L2.5 16V8Z M12 7.5v5M12 16h.01"/>
+              </svg>
+            </div>
+            <div><h3>Payment failed.</h3><p>Your account will be closed within 48 hours.</p></div>
+          </div>
+          <div class="actions">
+            <button type="button" data-note="Retry canceled.">Cancel</button>
+            <button type="button" class="primary" data-note="Payment preview only. No charge was made.">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.6 7.2"/></svg>
+              Try again
+            </button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="message">
+            <div class="signal warning">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.3 4.1a2 2 0 0 1 3.4 0l8.1 14A1.9 1.9 0 0 1 20.1 21H3.9a1.9 1.9 0 0 1-1.7-2.9Z M12 9v4.5M12 17h.01"/>
+              </svg>
+            </div>
+            <div><h3>Plan expires soon.</h3><p>Your plan will end on June 30.</p></div>
+          </div>
+          <div class="actions">
+            <button type="button" data-note="Renewal canceled.">Cancel</button>
+            <button type="button" class="primary" data-note="Renewal preview only. Your plan stayed the same.">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18m-12 5 2 2 4-4"/>
+              </svg>
+              Renew plan
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="p3" aria-label="Card in both themes">
+      <div class="mode">
+        <h2 class="label">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          Dark mode
+        </h2>
+        <article class="card">
+          <div><h3>Sharp heading</h3><p>A muted shade for the rest of the text.</p></div>
+          <div class="actions">
+            <button type="button" class="primary" title="Toggle the card shadow" aria-pressed="false">
+              Some action
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+      <div class="mode light">
+        <h2 class="label">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+          Light mode
+        </h2>
+        <article class="card">
+          <div><h3>Sharp heading</h3><p>A muted shade for the rest of the text.</p></div>
+          <div class="actions">
+            <button type="button" class="primary" title="Toggle the card shadow" aria-pressed="false">
+              Some action
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="p4" class="light" aria-labelledby="shadows">
+      <h2 class="label" id="shadows">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>
+        Shadows
+      </h2>
+      <div class="samples">
+        <article class="sample short">
+          <svg viewBox="0 0 56 56" aria-hidden="true">
+            <defs><path id="tile" d="M4 17 26 6q2-1 4 0l22 11q3 1.5 0 3L30 31q-2 1-4 0L4 20q-3-1.5 0-3Z"/></defs>
+            <use href="#tile" y="12"/><use href="#tile" y="7" class="top"/>
+          </svg>
+          <div><h3>Short shadow</h3><p>2px offset, 4px blur</p></div>
+        </article>
+        <article class="sample long">
+          <svg viewBox="0 0 56 56" aria-hidden="true">
+            <use href="#tile" y="18"/><use href="#tile" class="top"/>
+          </svg>
+          <div><h3>Long shadow</h3><p>12px offset, 24px blur</p></div>
+        </article>
+        <article class="sample both">
+          <svg viewBox="0 0 56 56" aria-hidden="true">
+            <use href="#tile" y="18"/><use href="#tile" y="5"/><use href="#tile" class="top"/>
+          </svg>
+          <div><h3>Both shadows</h3><p>Short + long</p></div>
+        </article>
+      </div>
+    </section>
+    <output id="feedback" aria-live="polite"></output>
+  </main>
+
+  <script>
+    const form = document.querySelector('#colors');
+    const background = document.querySelector('#background');
+    const previews = document.querySelectorAll('.mode .card');
+    const feedback = document.querySelector('#feedback');
+    let timer;
+
+    function announce(message) {
+      clearTimeout(timer);
+      feedback.textContent = message;
+      timer = setTimeout(() => { feedback.textContent = ''; }, 3000);
+    }
+
+    background.addEventListener('change', () => {
+      background.parentElement.style.setProperty('--sample', 'var(--' + background.value + ')');
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      for (const card of previews) {
+        card.style.setProperty('--sample', 'var(--' + background.value + ')');
+      }
+      announce('Both theme cards now use ' + background.value + '.');
+    });
+
+    form.addEventListener('reset', () => {
+      background.parentElement.style.removeProperty('--sample');
+      for (const card of previews) card.style.removeProperty('--sample');
+      announce('Both theme cards now use bg-light.');
+    });
+
+    for (const button of document.querySelectorAll('[data-note]')) {
+      button.addEventListener('click', () => announce(button.dataset.note));
+    }
+
+    for (const card of previews) {
+      const button = card.querySelector('button');
+      button.addEventListener('click', () => {
+        const flat = card.classList.toggle('flat');
+        button.setAttribute('aria-pressed', String(flat));
+        announce(flat ? 'Card shadow off.' : 'Card shadow on.');
+      });
+    }
+  </script>
+</body>
+</html>

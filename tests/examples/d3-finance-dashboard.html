@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<meta name="description" content="Your money at a glance: revenue, daily activity, transactions and cards.">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5cf3d' d='M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<script>
+  // Before the first paint, so a closed menu does not flash open.
+  try {
+    if (localStorage.getItem("menu") === "closed") document.documentElement.classList.add("menu-wide-closed");
+  } catch {}
+</script>
+<style>
+/* ---------- Variables ---------- */
+:root {
+  color-scheme: dark;
+
+  /* One hue for all grays. Lighter means closer to the user. */
+  --bg-dark: oklch(0.145 0.012 265);   /* page */
+  --bg: oklch(0.2 0.014 265);          /* panels, top bar, side menu */
+  --bg-light: oklch(0.275 0.017 265);  /* controls, current quarter */
+  --bg-hover: oklch(0.33 0.019 265);
+  --line: oklch(0.27 0.015 265);
+  --border: oklch(0.4 0.018 265);
+  --text: oklch(0.96 0.004 265);
+  --text-muted: oklch(0.75 0.014 265);
+
+  /* Bolt yellow: real, current data and the one main action */
+  --accent: oklch(0.87 0.16 92);
+  --accent-hover: oklch(0.92 0.14 92);
+  --on-accent: oklch(0.2 0.04 92);
+  --good: oklch(0.81 0.14 155);
+  --bad: oklch(0.76 0.14 25);
+
+  /* weight size/line-height family */
+  --font: "Figtree", system-ui, sans-serif;
+  --type-value: 600 1.5rem/1.2 var(--font);
+  --type-title: 600 1.125rem/1.4 var(--font);
+  --type-strong: 600 1rem/1.4 var(--font);
+  --type-body: 400 1rem/1.4 var(--font);
+  --type-small: 500 0.875rem/1.4 var(--font);
+  --type-axis: 500 0.75rem/1.4 var(--font);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+
+  --shadow-s:
+    inset 0 1px 0 oklch(1 0 0 / 0.05),
+    0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-m:
+    inset 0 1px 0 oklch(1 0 0 / 0.12),
+    0 2px 4px oklch(0 0 0 / 0.35),
+    0 8px 20px oklch(0 0 0 / 0.25);
+
+  --topbar: 4rem;
+  --sidebar: 15rem;
+  --transition: 0.3s ease-in-out;
+}
+
+/* ---------- Reset and global styles ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  font: var(--type-body);
+  color: var(--text);
+  background: var(--bg-dark);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2 { font: var(--type-title); }
+h3 { font: var(--type-strong); }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-solid { fill: currentColor; stroke: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-4);
+  z-index: 50;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  font: var(--type-small);
+  white-space: nowrap;
+  background: var(--bg-light);
+  box-shadow: var(--shadow-s);
+  transition: background-color var(--transition);
+}
+.button-main { background: var(--accent); color: var(--on-accent); }
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--topbar);
+  padding-inline: var(--space-4);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-start, .topbar-end {
+  flex: 1 1 0;
+  min-width: max-content;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.topbar-end { justify-content: flex-end; }
+.magic-button { min-height: 2.5rem; }
+.magic-button .icon { color: var(--accent); }
+.logo { display: grid; place-items: center; color: var(--accent); border-radius: var(--radius-control); }
+.logo .icon { width: 1.75rem; height: 1.75rem; }
+
+.search { flex: 0 1 25%; min-width: 16rem; position: relative; }
+.search-field { flex: 1; position: relative; display: flex; align-items: center; }
+.search-field .icon { position: absolute; left: var(--space-3); color: var(--text-muted); pointer-events: none; }
+.search-field input {
+  width: 100%;
+  height: 2.5rem;
+  padding-inline: 2.75rem var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--bg-light);
+  box-shadow: var(--shadow-s);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-field input::placeholder { color: var(--text-muted); opacity: 1; }
+.search-open, .search-close { display: none; }
+
+.search-results {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  inset-inline: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-panel);
+  background: var(--bg-light);
+  box-shadow: var(--shadow-m);
+}
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+}
+.search-result span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.search-empty { display: grid; justify-items: start; gap: var(--space-3); padding: var(--space-3); overflow-wrap: anywhere; }
+.search-empty .button { background: var(--bg-hover); }
+
+/* ---------- Shell and side menu ---------- */
+.shell { display: flex; }
+.sidebar {
+  position: sticky;
+  top: var(--topbar);
+  z-index: 20;
+  flex: none;
+  align-self: flex-start;
+  width: var(--sidebar);
+  height: calc(100vh - var(--topbar));
+  height: calc(100dvh - var(--topbar));
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+  background: var(--bg);
+}
+.nav { display: flex; flex-direction: column; gap: var(--space-1); min-height: 100%; }
+.nav li:last-child { margin-top: auto; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: background-color var(--transition), color var(--transition);
+}
+.nav-link .icon { margin-inline: 0.125rem; }
+.nav-link[aria-current] { background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-s); }
+.scrim { display: none; }
+
+/* ---------- Page grid. It reacts to its own width, so the open menu counts too. ---------- */
+.page { flex: 1; min-width: 0; container: page / inline-size; outline: none; }
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 140rem;
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+.year { display: grid; gap: inherit; }
+
+.section { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 2.25rem;
+}
+.section-head small { margin-left: var(--space-1); font: var(--type-small); color: var(--text-muted); white-space: nowrap; }
+
+.panel {
+  flex: 1;
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  box-shadow: var(--shadow-s);
+}
+
+/* ---------- Quarters: four tiles that read as one year ---------- */
+.quarters { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.quarter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-3) var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  box-shadow: var(--shadow-s);
+}
+.quarter h3 { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); }
+.quarter h3 span { font: var(--type-small); color: var(--text-muted); }
+.quarter-label { font: var(--type-small); color: var(--text-muted); }
+.quarter-value { font: var(--type-value); font-variant-numeric: tabular-nums; }
+.change { display: flex; align-items: center; gap: var(--space-1); margin-top: var(--space-1); font: var(--type-small); font-variant-numeric: tabular-nums; }
+.change .icon { width: 1rem; height: 1rem; stroke-width: 2.25; }
+.change.is-up { color: var(--good); }
+.change.is-down { color: var(--bad); }
+
+/* All four columns share one scale: $5,600 is the full height. */
+.quarter-bar { position: relative; flex: none; width: 0.75rem; }
+.quarter-bar::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--share) * 100%);
+  border-radius: 0.25rem;
+  background: var(--border);
+}
+.quarter.is-now {
+  --text-muted: oklch(0.82 0.014 265);
+  background: var(--bg-light);
+  box-shadow: var(--shadow-m);
+}
+.quarter.is-now h3 span { padding-inline: var(--space-2); border-radius: 99px; background: oklch(0.87 0.16 92 / 0.14); color: var(--accent); }
+.quarter.is-now .quarter-bar::before { background: var(--accent); }
+.quarter.is-forecast { background: none; border: 1px dashed var(--border); box-shadow: none; }
+.quarter.is-forecast .quarter-bar::before {
+  border: 1px solid var(--border);
+  background: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 5px);
+}
+
+/* ---------- Analytics chart ---------- */
+.chart { container: chart / inline-size; display: flex; flex-direction: column; gap: var(--space-5); }
+.chart-facts { display: flex; justify-content: space-between; gap: var(--space-3); }
+.chart-facts dt { display: flex; align-items: center; gap: var(--space-1); font: var(--type-small); color: var(--text-muted); }
+.chart-facts dd { font: var(--type-title); font-variant-numeric: tabular-nums; }
+.chart-facts small { display: block; font: var(--type-small); color: var(--text-muted); }
+.dash { width: 0.875rem; border-top: 2px dashed var(--text-muted); }
+
+.plot {
+  --plot-min: 12rem;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  grid-template-rows: minmax(var(--plot-min), 1fr) 1.25rem;
+  gap: var(--space-2) var(--space-3);
+  padding-right: var(--space-2);
+  font: var(--type-axis);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.plot-y, .plot-x { position: relative; }
+.plot-y span { position: absolute; right: 0; translate: 0 -50%; }
+.plot-x { grid-column: 2; }
+.plot-x span { position: absolute; white-space: nowrap; translate: -50% 0; }
+.plot-x .is-extra { display: none; }
+
+.plot-area { --x: 1; --y: 0.155; position: relative; touch-action: pan-y; border-radius: 0.25rem; }
+.plot-area:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 0.5rem; }
+.plot-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot-area path { fill: none; vector-effect: non-scaling-stroke; }
+.plot-area .grid-lines { stroke: var(--line); stroke-width: 1; }
+.plot-area .average { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.plot-area .area { fill: url(#area-fill); }
+.plot-area .line { stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+#area-fill stop { stop-color: var(--accent); }
+.dot {
+  position: absolute;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  translate: -50% -50%;
+}
+.cursor {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--x) * 100%);
+  z-index: 2;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-in-out;
+}
+.cursor::before { content: ""; position: absolute; inset-block: 0; left: -0.5px; width: 1px; background: var(--text-muted); }
+.cursor .dot { top: calc(var(--y) * 100%); left: 0; background: var(--text); }
+/* The tip moves left by the same share as the cursor, so it never leaves the chart. */
+.tip {
+  position: absolute;
+  bottom: calc((1 - var(--y)) * 100% + 1rem);
+  left: 0;
+  width: max-content;
+  translate: calc(var(--x) * -100%) 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  font: var(--type-small);
+  white-space: nowrap;
+  background: var(--bg-hover);
+  box-shadow: var(--shadow-m);
+}
+.tip strong { font: var(--type-strong); color: var(--text); }
+.plot-area.is-active .cursor { opacity: 1; }
+.plot-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+
+/* ---------- Stats ---------- */
+.stats-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  align-content: center;
+  gap: var(--space-5) var(--space-8);
+}
+.stat-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-2); }
+.stat-head p { font: var(--type-small); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.stat-head strong { font: var(--type-title); color: var(--text); }
+progress {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+progress::-webkit-progress-bar { background: var(--bg-light); }
+progress::-webkit-progress-value { border-radius: 99px; background: var(--accent); }
+progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
+
+/* ---------- Recent transactions ---------- */
+.tx-list { display: grid; grid-auto-rows: minmax(3.25rem, 1fr); padding: var(--space-2); }
+.tx {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  scroll-margin-block: calc(var(--topbar) + var(--space-4)) var(--space-4);
+  transition: background-color var(--transition);
+}
+.tx:target { background: var(--bg-light); }
+/* Same lightness and strength for every sign. Only the hue changes. */
+.tx-sign {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-control);
+  font: var(--type-axis);
+  font-weight: 600;
+  background: oklch(0.34 var(--c, 0.06) var(--h));
+  color: oklch(0.88 calc(var(--c, 0.06) * 1.1) var(--h));
+}
+.tx-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-amount { font: var(--type-strong); font-variant-numeric: tabular-nums; }
+
+/* ---------- Cards ---------- */
+.select { position: relative; display: inline-flex; align-items: center; min-width: 0; }
+.select select {
+  -webkit-appearance: none;
+  appearance: none;
+  field-sizing: content;
+  max-width: 100%;
+  padding: var(--space-2) 2.5rem var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  font: var(--type-small);
+  background: var(--bg-light);
+  box-shadow: var(--shadow-s);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.select .icon { position: absolute; right: var(--space-3); width: 1rem; height: 1rem; color: var(--text-muted); pointer-events: none; }
+
+/* Phone: a row to swipe. The next card always shows a part of itself. */
+.card-list {
+  display: flex;
+  gap: var(--space-4);
+  margin-inline: calc(var(--space-4) * -1);
+  padding: 0 var(--space-4) var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-4);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.bank-card {
+  flex: 0 0 min(18rem, 82%);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1.586;             /* the shape of a real bank card */
+  max-height: 13.5rem;
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  scroll-snap-align: start;
+  scroll-margin-block: calc(var(--topbar) + var(--space-4)) var(--space-4);
+  background: linear-gradient(170deg, oklch(0.4 0.085 var(--h)), oklch(0.27 0.06 var(--h)));
+  box-shadow: var(--shadow-s);
+}
+.bank-card:target { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bank-card h3, .bank-meta { color: oklch(0.88 0.035 var(--h)); }
+.bank-balance { font: var(--type-value); font-variant-numeric: tabular-nums; }
+.bank-number { margin-top: auto; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bank-meta { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-1); font: var(--type-small); }
+.bank-art {
+  position: absolute;
+  top: 50%;
+  right: -12%;
+  z-index: -1;
+  height: 125%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  fill: none;
+  stroke: oklch(0.8 0.1 var(--h));
+  stroke-width: 1.5;
+  opacity: 0.22;
+}
+
+/* ---------- Magic, the AI helper ---------- */
+.magic {
+  width: min(27rem, 100%);
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border: 0;
+  color: var(--text);
+  background: var(--bg);
+  box-shadow: var(--shadow-m);
+}
+.magic::backdrop { background: oklch(0.08 0.01 265 / 0.65); }
+.magic[open] { animation: slide-in 0.3s ease-out; }
+@keyframes slide-in { from { transform: translateX(3rem); opacity: 0; } }
+.magic-body { display: flex; flex-direction: column; gap: var(--space-6); min-height: 100%; padding: var(--space-6); }
+.magic-head { display: flex; align-items: center; justify-content: space-between; }
+.magic-head h2 { display: flex; align-items: center; gap: var(--space-2); }
+.magic-head h2 .icon { color: var(--accent); }
+.magic-intro { color: var(--text-muted); }
+.magic-questions { display: grid; gap: var(--space-2); }
+.magic-questions details { border-radius: var(--radius-control); background: var(--bg-light); }
+.magic-questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.magic-questions summary::-webkit-details-marker { display: none; }
+.magic-questions summary .icon { color: var(--text-muted); transition: rotate var(--transition); }
+.magic-questions [open] summary .icon { rotate: 180deg; }
+.magic-questions p { padding: 0 var(--space-4) var(--space-4); color: oklch(0.82 0.014 265); }
+.magic-form { display: grid; gap: var(--space-2); margin-top: auto; }
+.magic-form label { font: var(--type-small); color: var(--text-muted); }
+.magic-form-row { display: flex; gap: var(--space-2); }
+.magic-form input { flex: 1; min-width: 0; height: 2.75rem; padding-inline: var(--space-4); border: 0; border-radius: var(--radius-control); background: var(--bg-light); }
+.magic-message { display: flex; gap: var(--space-2); font: var(--type-small); color: var(--bad); }
+
+/* ---------- Hover, only for a real pointer ---------- */
+@media (hover: hover) {
+  .button:hover, .select select:hover { background: var(--bg-hover); }
+  .button-main:hover { background: var(--accent-hover); }
+  .icon-button:hover { background: var(--bg-light); color: var(--text); }
+  .nav-link:hover { background: var(--bg-light); color: var(--text); }
+  .search-result:hover { background: var(--bg-hover); }
+  .tx:hover { background: var(--bg-light); }
+}
+
+/* ---------- Widths: chart panel ---------- */
+@container chart (min-width: 34rem) {
+  .chart-facts { justify-content: flex-start; gap: var(--space-8); }
+  .chart-facts small { display: inline; margin-left: var(--space-1); }
+  .plot-x .is-extra { display: inline; }
+}
+
+/* ---------- Widths: page. Small, 640px and up ---------- */
+@container page (min-width: 40rem) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "year  year"
+      "chart chart"
+      "stats stats"
+      "tx    cards";
+  }
+  .year { grid-area: year; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analytics { grid-area: chart; }
+  .stats { grid-area: stats; }
+  .transactions { grid-area: tx; }
+  .cards { grid-area: cards; }
+  .plot { --plot-min: 15rem; }
+
+  .card-list {
+    flex: 1;
+    display: grid;
+    grid-auto-rows: 1fr;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .bank-card { width: 100%; min-height: 12.5rem; aspect-ratio: auto; }
+}
+
+/* Medium, 928px and up: transactions go beside the chart, cards get the last row */
+@container page (min-width: 58rem) {
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      "year  year  year"
+      "chart chart tx"
+      "stats stats tx"
+      "cards cards cards";
+    padding: var(--space-6);
+  }
+  .panel, .quarter, .bank-card { padding: var(--space-5); }
+  .tx-list { padding: var(--space-2); }
+  .quarter h3 { grid-column: 1; }
+  .quarter-bar { grid-area: 1 / 2 / span 2; width: 1.5rem; }
+  .plot { --plot-min: 12rem; }
+  .card-list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .bank-card { min-height: auto; aspect-ratio: 1.586; }
+}
+
+/* Very wide, 1360px and up: cards get their own column, all fits on one 1080px screen */
+@container page (min-width: 85rem) {
+  .board {
+    grid-template-columns: minmax(0, 1fr) clamp(19rem, 22%, 25rem) clamp(18.5rem, 20%, 21.5rem);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "year  year stats"
+      "chart tx   cards";
+    gap: var(--space-8);
+    min-height: min(calc(100vh - var(--topbar)), 64rem);
+    padding: var(--space-6) var(--space-8);
+  }
+  .quarter-bar { width: 2.5rem; }
+  .plot { --plot-min: 16rem; }
+  .card-list { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  .bank-card { min-height: 12.5rem; aspect-ratio: auto; }
+}
+
+/* ---------- Widths: window. The menu makes room, or lies on top ---------- */
+@media (min-width: 64rem) {
+  .sidebar { transition: margin-inline-start var(--transition), visibility var(--transition); }
+  .menu-wide-closed .sidebar { margin-inline-start: calc(var(--sidebar) * -1); visibility: hidden; }
+}
+@media (max-width: 63.99rem) {
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: min(17rem, 82vw);
+    height: auto;
+    box-shadow: var(--shadow-m);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform var(--transition), visibility var(--transition);
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: var(--topbar) 0 0;
+    z-index: 15;
+    background: oklch(0.08 0.01 265 / 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+  }
+  .menu-narrow-open { overflow: hidden; }
+  .menu-narrow-open .sidebar { transform: none; visibility: visible; }
+  .menu-narrow-open .scrim { opacity: 1; visibility: visible; }
+}
+
+/* The search field becomes a button that opens it over the bar */
+@media (max-width: 39.99rem) {
+  .topbar { gap: var(--space-2); }
+  .topbar-start, .topbar-end { gap: var(--space-2); }
+  .search { display: none; }
+  .search-open { display: inline-grid; }
+  .is-searching .search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding-inline: var(--space-4) var(--space-2);
+    background: var(--bg);
+  }
+  .is-searching .search-close { display: inline-grid; }
+  .search-results { inset-inline: var(--space-4); }
+  .magic-button { padding-inline: var(--space-3); }
+
+  .magic { width: 100%; height: fit-content; max-height: 88dvh; margin: auto 0 0; border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
+  @keyframes slide-in { from { transform: translateY(3rem); opacity: 0; } }
+}
+@media (max-width: 23.99rem) {
+  .magic-button { width: 2.5rem; padding: 0; }
+  .magic-button-text { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icons, used with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-magic" viewBox="0 0 24 24"><path d="M12 3c.9 5.2 3.8 8.1 9 9-5.2.9-8.1 3.8-9 9-.9-5.2-3.8-8.1-9-9 5.2-.9 8.1-3.8 9-9Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></symbol>
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-accounts" viewBox="0 0 24 24"><path d="M4 9.5 12 4l8 5.5ZM6.5 12.5V17M12 12.5V17M17.5 12.5V17M4 20h16"/></symbol>
+  <symbol id="i-transactions" viewBox="0 0 24 24"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></symbol>
+  <symbol id="i-budgets" viewBox="0 0 24 24"><path d="M11 5a8 8 0 1 0 8 8h-8Z"/><path d="M15 3.5A7.5 7.5 0 0 1 20.500 9H15Z"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7.500h8.500M17.500 7.500H20M4 16.500h2.500M11.500 16.500H20"/><circle cx="15" cy="7.500" r="2.500"/><circle cx="9" cy="16.500" r="2.500"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500V13M12 16.500v.01"/></symbol>
+</svg>
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-start">
+    <button class="icon-button" id="menu-button" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="true">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <h1>Dashboard</h1>
+  </div>
+
+  <form class="search" id="search" role="search">
+    <div class="search-field">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search" aria-label="Search transactions, cards and pages">
+    </div>
+    <button class="icon-button search-close" id="search-close" type="button" aria-label="Close search">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="search-results" id="search-results" aria-live="polite" hidden></div>
+  </form>
+
+  <div class="topbar-end">
+    <button class="icon-button search-open" id="search-open" type="button" aria-label="Search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    </button>
+    <button class="button magic-button" id="magic-button" type="button" aria-label="Magic, the AI helper" aria-haspopup="dialog">
+      <svg class="icon icon-solid" aria-hidden="true"><use href="#i-magic"/></svg>
+      <span class="magic-button-text">Magic</span>
+    </button>
+    <a class="logo" href="#/dashboard" aria-label="Home">
+      <svg class="icon icon-solid" aria-hidden="true"><use href="#i-bolt"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="menu" aria-label="Main">
+    <ul class="nav">
+      <li><a class="nav-link" href="#/dashboard" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Dashboard</a></li>
+      <li><a class="nav-link" href="#/accounts"><svg class="icon" aria-hidden="true"><use href="#i-accounts"/></svg>Accounts</a></li>
+      <li><a class="nav-link" href="#/transactions"><svg class="icon" aria-hidden="true"><use href="#i-transactions"/></svg>Transactions</a></li>
+      <li><a class="nav-link" href="#/budgets"><svg class="icon" aria-hidden="true"><use href="#i-budgets"/></svg>Budgets</a></li>
+      <li><a class="nav-link" href="#/reports"><svg class="icon" aria-hidden="true"><use href="#i-reports"/></svg>Reports</a></li>
+      <li><a class="nav-link" href="#/settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a></li>
+    </ul>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="page" id="content" tabindex="-1">
+    <div class="board">
+
+      <div class="year">
+        <section class="section" aria-labelledby="overview-title">
+          <div class="section-head"><h2 id="overview-title">Overview</h2></div>
+          <div class="quarters">
+            <article class="quarter">
+              <h3>Q1 <span>Last</span></h3>
+              <div>
+                <p class="quarter-label">Revenue</p>
+                <p class="quarter-value">$3,680</p>
+                <p class="change is-up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span class="visually-hidden">Up</span> $69</p>
+              </div>
+              <div class="quarter-bar" style="--share: 0.657" aria-hidden="true"></div>
+            </article>
+            <article class="quarter is-now">
+              <h3>Q2 <span>Current</span></h3>
+              <div>
+                <p class="quarter-label">Revenue</p>
+                <p class="quarter-value">$4,680</p>
+                <p class="change is-up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span class="visually-hidden">Up</span> $420</p>
+              </div>
+              <div class="quarter-bar" style="--share: 0.836" aria-hidden="true"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="predictions-title">
+          <div class="section-head"><h2 id="predictions-title">Predictions</h2></div>
+          <div class="quarters">
+            <article class="quarter is-forecast">
+              <h3>Q3 <span>Next</span></h3>
+              <div>
+                <p class="quarter-label">Revenue</p>
+                <p class="quarter-value">$5,600</p>
+                <p class="change is-up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span class="visually-hidden">Up</span> $389</p>
+              </div>
+              <div class="quarter-bar" style="--share: 1" aria-hidden="true"></div>
+            </article>
+            <article class="quarter is-forecast">
+              <h3>Q4 <span>Upcoming</span></h3>
+              <div>
+                <p class="quarter-label">Revenue</p>
+                <p class="quarter-value">$2,600</p>
+                <p class="change is-down"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span class="visually-hidden">Down</span> $1,769</p>
+              </div>
+              <div class="quarter-bar" style="--share: 0.464" aria-hidden="true"></div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section class="section analytics" aria-labelledby="analytics-title">
+        <div class="section-head"><h2 id="analytics-title">Analytics <small>Last 28 days</small></h2></div>
+        <div class="panel chart">
+          <dl class="chart-facts">
+            <div><dt>Latest</dt><dd>169 <small>May 28</small></dd></div>
+            <div><dt>Average <span class="dash" aria-hidden="true"></span></dt><dd>81 <small>per day</small></dd></div>
+            <div><dt>Highest</dt><dd>190 <small>May 5</small></dd></div>
+            <div><dt>Lowest</dt><dd>11 <small>May 11</small></dd></div>
+          </dl>
+          <div class="plot">
+            <div class="plot-y" aria-hidden="true">
+              <span style="top: 0%">200</span>
+              <span style="top: 25%">150</span>
+              <span style="top: 50%">100</span>
+              <span style="top: 75%">50</span>
+              <span style="top: 100%">0</span>
+            </div>
+            <div class="plot-area" id="plot-area">
+              <!-- One unit to the right is one day. y is 200 minus the value. -->
+              <svg viewBox="0 0 27 200" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-opacity="0.22"/>
+                    <stop offset="1" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path class="grid-lines" d="M0 0H27M0 50H27M0 100H27M0 150H27M0 200H27"/>
+                <path class="area" d="M0 155L1 80L2 122L3 167L4 10L5 45L6 11L7 50L8 178L9 133L10 189L11 102L12 188L13 124L14 131L15 137L16 131L17 141L18 157L19 123L20 135L21 120L22 108L23 167L24 160L25 142L26 90L27 31V200H0Z"/>
+                <path class="average" d="M0 118.8H27"/>
+                <path class="line" d="M0 155L1 80L2 122L3 167L4 10L5 45L6 11L7 50L8 178L9 133L10 189L11 102L12 188L13 124L14 131L15 137L16 131L17 141L18 157L19 123L20 135L21 120L22 108L23 167L24 160L25 142L26 90L27 31"/>
+              </svg>
+              <span class="dot" style="left: 100%; top: 15.5%" aria-hidden="true"></span>
+              <div class="cursor" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="tip"><span id="tip-day">May 28</span> <strong id="tip-value">169</strong></span>
+              </div>
+              <!-- Not visible. It lets the keyboard and screen readers walk through the days. -->
+              <input class="plot-range" id="plot-range" type="range" min="1" max="28" value="28" aria-label="Day in May" aria-valuetext="May 28: 169">
+            </div>
+            <div class="plot-x" aria-hidden="true">
+              <span style="left: 0%">May 1</span>
+              <span class="is-extra" style="left: 11.11%">May 4</span>
+              <span class="is-extra" style="left: 22.22%">May 7</span>
+              <span style="left: 33.33%">May 10</span>
+              <span class="is-extra" style="left: 44.44%">May 13</span>
+              <span class="is-extra" style="left: 55.56%">May 16</span>
+              <span style="left: 66.67%">May 19</span>
+              <span class="is-extra" style="left: 77.78%">May 22</span>
+              <span class="is-extra" style="left: 88.89%">May 25</span>
+              <span style="left: 100%">May 28</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stats" aria-labelledby="stats-title">
+        <div class="section-head"><h2 id="stats-title">Stats <small>Last 28 days</small></h2></div>
+        <div class="panel stats-list">
+          <div>
+            <div class="stat-head"><h3>TT1</h3><p><strong>384</strong> of 1,000</p></div>
+            <progress value="384" max="1000" aria-label="TT1">384 of 1,000</progress>
+          </div>
+          <div>
+            <div class="stat-head"><h3>TT2</h3><p><strong>649</strong> of 1,000</p></div>
+            <progress value="649" max="1000" aria-label="TT2">649 of 1,000</progress>
+          </div>
+        </div>
+      </section>
+
+      <section class="section transactions" aria-labelledby="tx-title">
+        <div class="section-head">
+          <h2 id="tx-title">Recent Transactions</h2>
+          <a class="button" href="#/transactions">See all<span class="visually-hidden"> transactions</span></a>
+        </div>
+        <ul class="panel tx-list">
+          <li class="tx" id="tx-paypal"><span class="tx-sign" style="--h: 255" aria-hidden="true">PP</span><span class="tx-name">PayPal</span><span class="tx-amount">$4,000</span></li>
+          <li class="tx" id="tx-stripe"><span class="tx-sign" style="--h: 285" aria-hidden="true">St</span><span class="tx-name">Stripe</span><span class="tx-amount">$2,500</span></li>
+          <li class="tx" id="tx-chase"><span class="tx-sign" style="--h: 245" aria-hidden="true">Ch</span><span class="tx-name">Chase Bank</span><span class="tx-amount">$7,800</span></li>
+          <li class="tx" id="tx-wells-fargo"><span class="tx-sign" style="--h: 35" aria-hidden="true">WF</span><span class="tx-name">Wells Fargo</span><span class="tx-amount">$3,200</span></li>
+          <li class="tx" id="tx-venmo"><span class="tx-sign" style="--h: 230" aria-hidden="true">Ve</span><span class="tx-name">Venmo</span><span class="tx-amount">$1,500</span></li>
+          <li class="tx" id="tx-zelle"><span class="tx-sign" style="--h: 305" aria-hidden="true">Ze</span><span class="tx-name">Zelle</span><span class="tx-amount">$6,700</span></li>
+          <li class="tx" id="tx-square"><span class="tx-sign" style="--h: 265; --c: 0.015" aria-hidden="true">Sq</span><span class="tx-name">Square</span><span class="tx-amount">$5,400</span></li>
+          <li class="tx" id="tx-bofa"><span class="tx-sign" style="--h: 20" aria-hidden="true">BA</span><span class="tx-name">Bank of America</span><span class="tx-amount">$8,900</span></li>
+          <li class="tx" id="tx-google-pay"><span class="tx-sign" style="--h: 150" aria-hidden="true">GP</span><span class="tx-name">Google Pay</span><span class="tx-amount">$2,300</span></li>
+          <li class="tx" id="tx-apple-pay"><span class="tx-sign" style="--h: 265; --c: 0.015" aria-hidden="true">AP</span><span class="tx-name">Apple Pay</span><span class="tx-amount">$4,100</span></li>
+        </ul>
+      </section>
+
+      <section class="section cards" aria-labelledby="cards-title">
+        <div class="section-head">
+          <h2 id="cards-title">Cards</h2>
+          <span class="select">
+            <select id="card-filter" aria-label="Show cards of">
+              <option value="all">All</option>
+              <option value="card-valentine">Bank of Valentine</option>
+              <option value="card-saint-denis">Bank of Saint Denis</option>
+              <option value="card-rhodes">Bank of Rhodes</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </span>
+        </div>
+        <div class="card-list" id="card-list">
+          <article class="bank-card" id="card-valentine" style="--h: 8">
+            <svg class="bank-art" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M60 106C18 76 8 54 18 34c10-18 34-16 42 4 8-20 32-22 42-4 10 20 0 42-42 72Z"/>
+              <path d="M60 88C32 67 25 53 32 41c7-11 22-10 28 4 6-14 21-15 28-4 7 12 0 26-28 47Z"/>
+              <path d="M60 70C47 60 43 54 46 49c4-5 11-4 14 3 3-7 10-8 14-3 3 5-1 11-14 21Z"/>
+            </svg>
+            <h3>Bank of Valentine</h3>
+            <p class="bank-balance">$1,063.40</p>
+            <p class="bank-number">4320 6942 4820 9669</p>
+            <p class="bank-meta"><span>Arthur Mills</span><span>Valid 12/28</span></p>
+          </article>
+          <article class="bank-card" id="card-saint-denis" style="--h: 262">
+            <svg class="bank-art" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="47"/><circle cx="60" cy="60" r="16"/>
+              <circle cx="92" cy="60" r="12"/><circle cx="82.6" cy="82.6" r="12"/><circle cx="60" cy="92" r="12"/><circle cx="37.4" cy="82.6" r="12"/>
+              <circle cx="28" cy="60" r="12"/><circle cx="37.4" cy="37.4" r="12"/><circle cx="60" cy="28" r="12"/><circle cx="82.6" cy="37.4" r="12"/>
+            </svg>
+            <h3>Bank of Saint Denis</h3>
+            <p class="bank-balance">$23,849.00</p>
+            <p class="bank-number">5214 7896 1234 5678</p>
+            <p class="bank-meta"><span>Dana Reyes</span><span>Valid 11/29</span></p>
+          </article>
+          <article class="bank-card" id="card-rhodes" style="--h: 195">
+            <svg class="bank-art" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="26"/>
+              <circle cx="60" cy="60" r="44" stroke-width="24" pathLength="48" stroke-dasharray="0.5 1.5"/>
+            </svg>
+            <h3>Bank of Rhodes</h3>
+            <p class="bank-balance">$420.00</p>
+            <p class="bank-number">6789 4321 8765 4321</p>
+            <p class="bank-meta"><span>Mika Bell</span><span>Valid 08/28</span></p>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<dialog class="magic" id="magic" aria-labelledby="magic-title">
+  <div class="magic-body">
+    <div class="magic-head">
+      <h2 id="magic-title"><svg class="icon icon-solid" aria-hidden="true"><use href="#i-magic"/></svg>Magic</h2>
+      <button class="icon-button" id="magic-close" type="button" aria-label="Close Magic">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <p class="magic-intro">Answers from the numbers on this page.</p>
+    <div class="magic-questions">
+      <details name="magic" open>
+        <summary>Which quarter looks weakest?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>Q4. The prediction is $2,600 revenue, down $1,769.</p>
+      </details>
+      <details name="magic">
+        <summary>What was the best day in May?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>May 5, with 190. The average of the last 28 days is 81.</p>
+      </details>
+      <details name="magic">
+        <summary>Which card has the most money?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>Bank of Saint Denis, with $23,849.00.</p>
+      </details>
+    </div>
+    <form class="magic-form" id="magic-form" novalidate>
+      <label for="magic-input">Ask your own question</label>
+      <div class="magic-form-row">
+        <input id="magic-input" type="text" autocomplete="off" enterkeyhint="send" aria-describedby="magic-message">
+        <button class="button button-main" type="submit">Ask</button>
+      </div>
+      <p class="magic-message" id="magic-message" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <span id="magic-message-text"></span>
+      </p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Side menu ---------- */
+const root = document.documentElement;
+const wideWindow = matchMedia("(min-width: 64rem)");
+const menuButton = $("menu-button");
+const page = $("content");
+
+function syncMenu() {
+  const open = wideWindow.matches
+    ? !root.classList.contains("menu-wide-closed")
+    : root.classList.contains("menu-narrow-open");
+  menuButton.setAttribute("aria-expanded", open);
+  page.inert = open && !wideWindow.matches;   // the menu covers the page
+}
+function closeNarrowMenu() {
+  root.classList.remove("menu-narrow-open");
+  syncMenu();
+}
+menuButton.addEventListener("click", () => {
+  if (wideWindow.matches) {
+    const closed = root.classList.toggle("menu-wide-closed");
+    try { localStorage.setItem("menu", closed ? "closed" : "open"); } catch {}
+  } else {
+    root.classList.toggle("menu-narrow-open");
+  }
+  syncMenu();
+});
+wideWindow.addEventListener("change", closeNarrowMenu);
+$("scrim").addEventListener("click", closeNarrowMenu);
+$("menu").addEventListener("click", (event) => {
+  if (event.target.closest("a")) closeNarrowMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && root.classList.contains("menu-narrow-open")) {
+    closeNarrowMenu();
+    menuButton.focus();
+  }
+});
+syncMenu();
+
+/* ---------- Chart: exact value of one day ---------- */
+const values = [45, 120, 78, 33, 190, 155, 189, 150, 22, 67, 11, 98, 12, 76, 69, 63, 69, 59, 43, 77, 65, 80, 92, 33, 40, 58, 110, 169];
+const plotArea = $("plot-area");
+const plotRange = $("plot-range");
+
+function showDay(position) {
+  const last = values.length - 1;
+  const index = Math.min(last, Math.max(0, position));
+  const day = `May ${index + 1}`;
+  plotArea.style.setProperty("--x", index / last);
+  plotArea.style.setProperty("--y", 1 - values[index] / 200);
+  $("tip-day").textContent = day;
+  $("tip-value").textContent = values[index];
+  plotRange.value = index + 1;
+  plotRange.setAttribute("aria-valuetext", `${day}: ${values[index]}`);
+  plotArea.classList.add("is-active");
+}
+function hideDay() {
+  if (document.activeElement !== plotRange) plotArea.classList.remove("is-active");
+}
+function showDayAtPointer(event) {
+  const box = plotArea.getBoundingClientRect();
+  showDay(Math.round(((event.clientX - box.left) / box.width) * (values.length - 1)));
+}
+plotArea.addEventListener("pointerdown", showDayAtPointer);
+plotArea.addEventListener("pointermove", showDayAtPointer);
+plotArea.addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "mouse") hideDay();   // after a tap the value stays
+});
+document.addEventListener("pointerdown", (event) => {
+  if (!plotArea.contains(event.target)) hideDay();
+});
+plotRange.addEventListener("focus", () => showDay(plotRange.value - 1));
+plotRange.addEventListener("input", () => showDay(plotRange.value - 1));
+plotRange.addEventListener("blur", () => plotArea.classList.remove("is-active"));
+
+/* ---------- Card filter ---------- */
+const cardFilter = $("card-filter");
+function filterCards() {
+  for (const card of document.querySelectorAll(".bank-card")) {
+    card.hidden = cardFilter.value !== "all" && card.id !== cardFilter.value;
+  }
+  $("card-list").scrollLeft = 0;
+}
+cardFilter.addEventListener("change", filterCards);
+
+/* ---------- Search ---------- */
+const topbar = $("topbar");
+const search = $("search");
+const searchInput = $("search-input");
+const searchResults = $("search-results");
+const textOf = (element, selector) => element.querySelector(selector).textContent;
+
+const searchable = [
+  ...[...document.querySelectorAll(".tx")].map((tx) => ({
+    name: textOf(tx, ".tx-name"), note: textOf(tx, ".tx-amount"), href: `#${tx.id}`,
+  })),
+  ...[...document.querySelectorAll(".bank-card")].map((card) => ({
+    name: textOf(card, "h3"), note: textOf(card, ".bank-balance"), href: `#${card.id}`,
+  })),
+  ...[...document.querySelectorAll(".nav-link")].map((link) => ({
+    name: link.textContent.trim(), note: "Page", href: link.getAttribute("href"),
+  })),
+];
+
+function showResults() {
+  const query = searchInput.value.trim();
+  searchResults.hidden = !query;
+  searchResults.replaceChildren();
+  if (!query) return;
+
+  const found = searchable.filter((item) => item.name.toLowerCase().includes(query.toLowerCase())).slice(0, 6);
+  for (const item of found) {
+    const link = document.createElement("a");
+    link.className = "search-result";
+    link.href = item.href;
+    for (const text of [item.name, item.note]) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      link.append(span);
+    }
+    searchResults.append(link);
+  }
+  if (!found.length) {
+    const empty = document.createElement("div");
+    empty.className = "search-empty";
+    const text = document.createElement("p");
+    text.textContent = `Nothing matches “${query}”`;
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "button";
+    clear.textContent = "Clear search";
+    clear.addEventListener("click", () => {
+      searchInput.value = "";
+      showResults();
+      searchInput.focus();
+    });
+    empty.append(text, clear);
+    searchResults.append(empty);
+  }
+}
+function closeSearch() {
+  searchResults.hidden = true;
+  topbar.classList.remove("is-searching");
+}
+searchInput.addEventListener("input", showResults);
+searchInput.addEventListener("focus", showResults);
+search.addEventListener("submit", (event) => {
+  event.preventDefault();
+  searchResults.querySelector("a")?.click();
+});
+searchResults.addEventListener("click", (event) => {
+  if (!event.target.closest("a")) return;
+  cardFilter.value = "all";   // the card may be filtered out
+  filterCards();
+  closeNarrowMenu();
+  closeSearch();
+});
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeSearch();
+});
+document.addEventListener("pointerdown", (event) => {
+  if (!search.contains(event.target)) closeSearch();
+});
+search.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !search.contains(event.relatedTarget)) closeSearch();
+});
+$("search-open").addEventListener("click", () => {
+  topbar.classList.add("is-searching");
+  searchInput.focus();
+});
+$("search-close").addEventListener("click", () => {
+  searchInput.value = "";
+  closeSearch();
+  $("search-open").focus();
+});
+
+/* ---------- Magic ---------- */
+const magic = $("magic");
+const magicInput = $("magic-input");
+const magicMessage = $("magic-message");
+
+$("magic-button").addEventListener("click", () => {
+  closeNarrowMenu();
+  magic.showModal();
+});
+$("magic-close").addEventListener("click", () => magic.close());
+magic.addEventListener("click", (event) => {
+  if (event.target === magic) magic.close();   // a click beside the panel
+});
+$("magic-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  // There is no AI service behind this page yet. Say so and keep the text.
+  $("magic-message-text").textContent = magicInput.value.trim()
+    ? "Couldn't send your question. Magic is not connected yet. Your text is still here."
+    : "Write a question first.";
+  magicMessage.hidden = false;
+});
+magicInput.addEventListener("input", () => { magicMessage.hidden = true; });
+</script>
+</body>
+</html>

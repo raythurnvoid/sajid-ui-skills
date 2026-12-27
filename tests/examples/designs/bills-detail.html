@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>December bills · Recurring</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(225 16% 5%);
+      --bg: hsl(225 14% 8%);
+      --bg-light: hsl(225 12% 13%);
+      --raised: hsl(225 11% 17%);
+      --border: hsl(225 10% 23%);
+      --line: hsl(225 11% 16%);
+      --text: hsl(225 18% 95%);
+      --muted: hsl(225 10% 66%);
+      --blue: hsl(216 100% 72%);
+      --hover: hsl(216 100% 79%);
+      --on-blue: hsl(216 68% 10%);
+      --purple: hsl(258 92% 78%);
+      --paid: hsl(159 41% 65%);
+      --warning: hsl(35 77% 69%);
+      --shade: hsl(225 30% 1% / .24);
+      --shine: hsl(225 20% 96% / .08);
+      --font: Inter, "Segoe UI", system-ui, sans-serif;
+      --caption: 500 .75rem/1.4 var(--font);
+      --body: 450 .875rem/1.4 var(--font);
+      --h2: 600 1rem/1.4 var(--font);
+      --h1: 650 1.25rem/1.3 var(--font);
+      --number: 600 1.75rem/1.25 var(--font);
+      --xs: .25rem; --s: .5rem; --m: .75rem; --l: 1rem;
+      --xl: 1.25rem; --xxl: 1.5rem; --space: 2rem;
+      --pad: var(--space);
+      --radius: .5rem;
+      --card: .875rem;
+      --shadow: inset 0 1px 1px var(--shine), 0 1px 2px var(--shade), 0 3px 6px var(--shade);
+      --motion: .3s ease-in-out;
+    }
+    :root.light {
+      color-scheme: light;
+      --bg-dark: hsl(225 22% 93%); --bg: hsl(225 32% 98%);
+      --bg-light: hsl(225 30% 100%); --raised: hsl(225 16% 90%);
+      --border: hsl(225 13% 76%); --line: hsl(225 14% 86%);
+      --text: hsl(225 22% 12%); --muted: hsl(225 13% 38%);
+      --blue: hsl(216 80% 42%); --hover: hsl(216 80% 35%); --on-blue: hsl(216 100% 99%);
+      --purple: hsl(258 72% 48%); --paid: hsl(159 60% 28%); --warning: hsl(35 80% 34%);
+      --shade: hsl(225 30% 20% / .07); --shine: hsl(225 20% 100% / .8);
+    }
+    body { font: var(--body); color: var(--text); background: var(--bg-dark); -webkit-font-smoothing: antialiased }
+    h1, h2, h3, strong, b { font-weight: 600 }
+    h1, h2 { font: var(--h1); letter-spacing: -.035em }
+    h3 { font: var(--h2); letter-spacing: -.025em }
+    small, kbd { font: var(--caption); color: var(--muted) }
+    button, input, select, a { color: inherit; font: inherit; border: 0; border-radius: var(--radius) }
+    button, a {
+      cursor: pointer; background: transparent; text-align: left; text-decoration: none;
+      transition: background-color var(--motion), color var(--motion), box-shadow var(--motion);
+    }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s); font-weight: 550 }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+    [hidden] { display: none !important }
+    .icon { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none }
+    .pair, .line { display: flex; align-items: center; gap: var(--s) }
+    .line { justify-content: space-between }
+    .stack { min-width: 0; display: grid; gap: var(--xs) }
+    .muted, dt { color: var(--muted) }
+    .money { font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.015em; text-align: right }
+    .truncate { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+    .wrap { min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+    .action, .secondary { padding: var(--s) var(--l); min-height: 2.25rem; box-shadow: var(--shadow) }
+    .action { background: var(--blue); color: var(--on-blue); font-weight: 650 }
+    .secondary, .square { background: var(--bg-light); color: var(--text) }
+    .square { width: 2.25rem; aspect-ratio: 1; flex: none }
+    .mobile { display: none }
+    #page {
+      width: 100%; max-width: 108rem; margin-inline: auto; height: 100dvh;
+      display: grid; grid-template-columns: clamp(16rem, 17.75%, 18rem) minmax(0, 1fr) clamp(26rem, 32%, 34rem);
+    }
+    #page > * { min-width: 0; overflow: auto; scrollbar-color: var(--border) transparent; scrollbar-width: thin }
+    #sidebar, #p1 { background: var(--bg) }
+    #sidebar {
+      border-right: 1px solid var(--line); display: flex; flex-direction: column;
+      padding: var(--xxl) var(--l); gap: var(--xl);
+    }
+    .brand { display: flex; align-items: center; gap: var(--m); padding-inline: var(--m); min-height: 2.25rem; font: var(--h1); letter-spacing: -.045em }
+    .brand svg { width: 2rem; height: 2rem }
+    .brand button { margin-left: auto }
+    .search {
+      display: flex; align-items: center; gap: var(--s); padding: var(--s) var(--m);
+      background: var(--bg-light); color: var(--muted); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .search:focus-within { outline: 2px solid var(--blue) }
+    .search input { min-width: 0; width: 100%; background: transparent; color: var(--text); outline: none }
+    .search input::placeholder { color: var(--muted) }
+    kbd { padding-inline: var(--xs); white-space: nowrap; border: 1px solid var(--border); border-radius: var(--xs) }
+    .group-name { display: block; padding: 0 var(--m) var(--s); font: var(--caption); color: var(--muted); letter-spacing: .07em; text-transform: uppercase }
+    nav, .accounts { display: grid }
+    .nav-row, .account {
+      width: 100%; min-height: 2.5rem; padding: var(--s) var(--m); justify-content: flex-start;
+      color: var(--muted); gap: var(--m); font-weight: 500;
+    }
+    .nav-row[aria-current] { color: var(--text); background: var(--raised); box-shadow: var(--shadow) }
+    .nav-row[aria-current] .icon { color: var(--blue) }
+    .accounts { border-top: 1px solid var(--line); padding-top: var(--xxl) }
+    .account { min-height: 2.75rem; gap: var(--s); color: var(--text) }
+    .account .money { margin-left: auto; font: var(--caption); color: var(--muted); font-variant-numeric: tabular-nums }
+    .account .icon { width: 1rem; height: 1rem }
+    .coin, .avatar {
+      display: grid; place-items: center; border-radius: 50%; width: 1.75rem; aspect-ratio: 1;
+      color: var(--muted); background: var(--bg-light); flex: none;
+    }
+    .account:first-of-type .coin, .account:nth-of-type(4) .coin { color: var(--blue) }
+    .account:nth-of-type(2) .coin, #p5 .coin { color: var(--purple) }
+    .profile { margin-top: auto; border-top: 1px solid var(--line); padding: var(--xl) var(--s) 0; gap: var(--m) }
+    .profile .square { margin-left: auto; background: transparent; color: var(--muted) }
+    .avatar { width: 2.25rem; background: color-mix(in srgb, var(--purple) 18%, transparent); color: var(--purple) }
+    main { padding: var(--xxl) var(--pad) var(--l) }
+    .top { min-height: 2.25rem; margin-bottom: var(--xl) }
+    .top .action .icon { stroke-width: 2.25 }
+    .summary {
+      width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--xl);
+      padding: var(--xl) var(--xxl); background: linear-gradient(0deg, var(--bg) 75%, color-mix(in srgb, var(--bg-light) 55%, var(--bg)));
+      border: 1px solid var(--line); border-top-color: var(--border); border-radius: var(--card);
+      box-shadow: 0 2px 6px var(--shade); margin-bottom: var(--xl);
+    }
+    .stat { display: grid; gap: var(--xs); justify-items: start; color: var(--muted); min-width: 0 }
+    .stat + .stat { padding-left: var(--xxl); border-left: 1px solid var(--border) }
+    .stat b { font: var(--number); color: var(--text); letter-spacing: -.045em }
+    .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--purple) }
+    .stat + .stat .dot { background: var(--blue) }
+    .ring { position: relative; width: 4.875rem; aspect-ratio: 1; display: grid; align-content: center; justify-items: center }
+    .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 7 }
+    .ring strong { font: var(--h2); letter-spacing: -.04em }
+    .tools { min-height: 2.25rem; margin-bottom: var(--s) }
+    .tabs { background: var(--bg); padding: var(--xs); gap: var(--xs); border-radius: calc(var(--radius) + var(--xs)); box-shadow: inset 0 1px 2px var(--shade) }
+    .tabs button, .sort { color: var(--muted); padding: var(--xs) var(--m); min-height: 1.875rem; font-weight: 500 }
+    .tabs button[aria-pressed=true] { background: var(--raised); box-shadow: var(--shadow); color: var(--text) }
+    .sort .icon, .status .icon { width: 1rem; height: 1rem }
+    .bill {
+      display: grid; grid-template-columns: 3rem 2.25rem minmax(0, 1fr) 6.25rem 5.5rem;
+      align-items: center; column-gap: var(--l); padding: var(--xs) var(--l); min-height: 3.875rem;
+      position: relative; color: var(--text);
+    }
+    .bill + .bill::before { content: ""; position: absolute; top: 0; inset-inline: var(--l); height: 1px; background: var(--line) }
+    .bill[aria-current] { background: color-mix(in srgb, var(--blue) 13%, var(--bg-dark)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 56%, transparent) }
+    .bill[aria-current]::before, .bill[aria-current] + .bill::before { display: none }
+    .bill[aria-current] .date { color: var(--blue) }
+    .date { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums }
+    .merchant {
+      background: color-mix(in srgb, currentColor 14%, var(--bg)); color: var(--purple);
+      width: 2.25rem; aspect-ratio: 1; border-radius: .625rem; display: grid; place-items: center;
+      box-shadow: inset 0 1px 0 var(--shine);
+    }
+    .merchant .icon { width: 57%; height: 57%; stroke-width: 1.9 }
+    .merchant.housing, .merchant.utilities, .merchant.cloud, .merchant.films { color: var(--blue) }
+    .merchant.claude, .merchant.trial { color: var(--text) }
+    .bill-name { font-weight: 550; letter-spacing: -.01em; line-height: 1.3 }
+    .bill .stack { gap: 0 }
+    .bill .money { font-weight: 600 }
+    .status { font: var(--caption); color: var(--muted); gap: var(--xs) }
+    .status.done { color: var(--paid) }
+    .bill .missing { font-weight: 500; color: var(--muted) }
+    .empty { margin-top: var(--xxl); padding: var(--xxl); background: var(--bg); border-radius: var(--card); overflow-wrap: anywhere }
+    .empty p { margin: var(--s) 0 var(--l); color: var(--muted) }
+    #p1 { border-left: 1px solid var(--line); padding-inline: var(--xxl); container-type: inline-size }
+    .detail-bar { padding: var(--xxl) 0 var(--xl) }
+    .detail-bar .square { background: transparent; color: var(--muted) }
+    .detail-bar .pair { gap: var(--xs) }
+    .detail-bar .pair .square { box-shadow: inset 0 0 0 1px var(--border); width: 2rem }
+    #p6 { padding-bottom: var(--xl) }
+    .identity { gap: var(--l) }
+    .identity .merchant { width: 3rem; flex: none; border-radius: var(--card) }
+    .identity h2 { font-size: 1.125rem; letter-spacing: -.025em }
+    .next { background: var(--bg-light); border-radius: var(--radius); padding: var(--m) var(--l); margin-top: var(--l); flex-wrap: wrap }
+    .next .icon { color: var(--muted) }
+    .next .money { font: var(--h1); font-variant-numeric: tabular-nums }
+    .section { border-top: 1px solid var(--line); padding-block: var(--xl) }
+    .section h3 { margin-bottom: var(--m) }
+    .rules > div, .info-row { display: flex; align-items: center; justify-content: space-between; gap: var(--l); min-height: 1.875rem }
+    dt { display: flex; gap: var(--s); align-items: center; white-space: nowrap }
+    dt .icon { width: 1rem; height: 1rem }
+    dd { font-weight: 500; text-align: right }
+    #p2 { padding-bottom: 0 }
+    .chart-head { margin-bottom: var(--m); flex-wrap: wrap }
+    .legend { display: flex; align-items: center; gap: var(--m) }
+    .legend .pair { gap: var(--xs) }
+    .legend .dot.open { background: transparent; border: 1.5px solid var(--muted) }
+    .chart-head h3 { margin-bottom: 0 }
+    .graph { position: relative; min-height: 8.75rem; display: grid; align-content: center }
+    .graph > svg { width: 100%; display: block; overflow: visible }
+    .graph text { fill: var(--muted); font: var(--caption) }
+    .graph .curve { stroke: var(--purple); stroke-width: 2.5; stroke-linejoin: round; fill: none; stroke-linecap: round }
+    .graph .baseline { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 5; fill: none; opacity: .75 }
+    .hit { cursor: crosshair; outline: none }
+    .hit circle { opacity: 0; fill: var(--purple); stroke: var(--bg); stroke-width: 2 }
+    .hit:last-child circle, .hit:focus circle { opacity: 1 }
+    .tip { pointer-events: none; position: absolute; top: 0; left: 0; padding: var(--s) var(--m); background: var(--raised); border-radius: var(--radius); box-shadow: var(--shadow); font: var(--caption); z-index: 1 }
+    .issue { background: var(--bg-dark); padding: var(--l); border-radius: var(--radius); box-shadow: inset 0 1px 3px var(--shade); display: grid; grid-template-columns: auto 1fr; gap: var(--m); align-items: start }
+    .issue .icon { color: var(--warning) }
+    .issue p { font: var(--caption); color: var(--muted); margin: var(--xs) 0 var(--m) }
+    .issue button { font: var(--caption); font-weight: 600; min-width: 6rem }
+    .issue button .icon { color: inherit; width: 1rem; height: 1rem }
+    .totals { padding-bottom: var(--xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--l); gap: var(--s) }
+    .totals > :last-child { border-left: 1px solid var(--border); padding-left: var(--xl) }
+    .totals b { font: var(--h2); letter-spacing: -.025em; font-variant-numeric: tabular-nums }
+    .last-bank { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--m); width: 100%; min-height: 2.75rem }
+    .last-bank .merchant { color: var(--blue) }
+    .last-bank .stack { gap: 0 }
+    .last-bank .money { font-weight: 600 }
+    dialog {
+      margin: auto; width: min(28rem, calc(100% - var(--space))); color: var(--text); background: var(--bg);
+      padding: var(--xxl); border-radius: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+    }
+    dialog::backdrop { background: hsl(225 28% 2% / .72) }
+    dialog header { margin-bottom: var(--xl) }
+    .info-row { padding-block: var(--m); border-top: 1px solid var(--line); gap: var(--l) }
+    .info-row .stack { flex: 1 }
+    .info-row + p { margin-top: var(--l) }
+    form { display: grid; gap: var(--l) }
+    form label { display: grid; gap: var(--s); color: var(--muted) }
+    form input, select { width: 100%; padding: var(--s) var(--l); min-height: 2.75rem; background: var(--bg-light); border: 1px solid var(--border); color: var(--text) }
+    form .action { justify-self: end }
+    @media (hover: hover) {
+      .nav-row:hover, .account:hover, .sort:hover, .tabs button:hover, .bill:not([aria-current]):hover, .last-bank:hover, .square:hover, .secondary:hover { background-color: var(--raised); color: var(--text) }
+      .action:hover { background: var(--hover) }
+      .summary:hover { box-shadow: 0 0 0 1px var(--border), 0 3px 8px var(--shade) }
+      .hit:hover circle { opacity: 1 }
+    }
+    @media (max-width: 88rem) {
+      :root { --pad: var(--xxl) }
+      .bill { column-gap: var(--m); padding-inline: var(--m); grid-template-columns: 3rem 2.25rem minmax(0, 1fr) 5.5rem 5.25rem }
+    }
+    @media (max-width: 78rem) {
+      #page { grid-template-columns: minmax(0, 1fr) clamp(23rem, 38%, 30rem) }
+      #sidebar { display: none; position: fixed; inset: 0 auto 0 0; width: min(18rem, 95%); z-index: 4 }
+      #sidebar.open { display: flex; box-shadow: 0 0 0 100vmax hsl(225 28% 2% / .7) }
+      .menu-btn { display: inline-flex }
+      .top { gap: var(--m) }
+      .top h1 { margin-right: auto }
+    }
+    @media (max-width: 59rem) {
+      #page { display: block; height: auto }
+      #page main, #p1 { min-height: 100dvh; max-width: 46rem; margin-inline: auto }
+      #p1 { display: none; border: 0 }
+      #page.show-detail main { display: none }
+      #page.show-detail #p1 { display: block }
+      .back { display: inline-flex }
+      .detail-bar h3 { margin-right: auto }
+    }
+    @media (max-width: 37rem) {
+      :root { --pad: var(--l) }
+      main, .detail-bar { padding-top: var(--l) }
+      #p1 { padding-inline: var(--l) }
+      .summary { padding: var(--l); gap: var(--m) }
+      .stat + .stat { padding-left: var(--m) }
+      .stat b { font: var(--h1) }
+      .ring { width: 3.75rem }
+      .ring strong, .tabs button, .sort { font: var(--caption) }
+      .tabs, .tools { gap: 0 }
+      .tabs button, .sort { padding-inline: var(--s); gap: var(--xs) }
+      .bill { grid-template-columns: 2.5rem 2rem minmax(0, 1fr) auto; padding: var(--m) var(--s); column-gap: var(--s) }
+      .bill .merchant { width: 2rem }
+      .bill .status { grid-row: 2; grid-column: 4; justify-self: end }
+      .bill .money { grid-column: 4; grid-row: 1 }
+      .bill .date, .bill .merchant, .bill .stack { grid-row: 1 / 3 }
+      .bill .date { font: var(--caption) }
+      .top .action { padding-inline: var(--m) }
+      .top h1 { font-size: 1.125rem }
+    }
+    @media (max-width: 25rem) {
+      .tabs small, .ring, .top .action span { display: none }
+      .top .action { padding: var(--s); width: 2.25rem }
+      .summary { grid-template-columns: 1fr 1fr }
+      .bill { grid-template-columns: 2.5rem minmax(0, 1fr) auto }
+      .bill .merchant { display: none }
+      .bill .money, .bill .status { grid-column: 3 }
+    }
+    @container (max-width: 23rem) {
+      .identity { gap: var(--m) }
+      .identity .merchant { width: 2.5rem }
+      .identity h2 { font: var(--h2) }
+      .next .icon { display: none }
+      .next { padding: var(--m) }
+      .next .money { font: var(--h2) }
+      .last-bank { gap: var(--s) }
+    }
+    @media (prefers-reduced-motion: reduce) { :root { --motion: 0s } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="grid" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+      <path id="arrows" d="M3 7h17l-4-4M21 17H4l4 4"/>
+      <path id="bank" d="M2 9l10-6 10 6H2zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 21h18"/>
+      <path id="stocks" d="M2 17l7-7 4 4 8-9M14 5h7v7"/>
+      <path id="tag" d="M3 3h8l10 10-8 8L3 11zM8 8h.1"/>
+      <path id="repeat" d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 01-3 3H3"/>
+      <path id="cash" d="M2 5h20v14H2zM15 12a3 3 0 11-6 0 3 3 0 016 0zM5 12h.2M19 12h-.2"/>
+      <path id="cap" d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/>
+      <path id="pie" d="M10 3a9 9 0 1011 11H10zM14 2v8h8a9 9 0 00-8-8z"/>
+      <path id="person" d="M16 8a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 7 0 0116 0"/>
+      <path id="sun" d="M16 12a4 4 0 11-8 0 4 4 0 018 0zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+      <path id="moon" d="M21 14A9 9 0 1110 3a8 8 0 0011 11Z"/>
+      <path id="search" d="M17 10a7 7 0 11-14 0 7 7 0 0114 0zM15 15l6 6"/>
+      <path id="plus" d="M5 12h14M12 5v14"/>
+      <path id="close" d="M6 6l12 12M6 18L18 6"/>
+      <path id="menu" d="M3 5h18M3 12h18M3 19h18"/>
+      <path id="prev" d="M15 6l-6 6 6 6"/>
+      <path id="next" d="M9 6l6 6-6 6"/>
+      <path id="up" d="M12 20V4m-6 6 6-6 6 6"/>
+      <path id="down" d="M12 4v16m-6-6 6 6 6-6"/>
+      <path id="calendar" d="M6 5h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3V8a3 3 0 013-3zM7 3v4m10-4v4M3 10h18"/>
+      <path id="clock" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 7v5l3 2"/>
+      <path id="check" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM8 12l3 3 5-6"/>
+      <path id="alert" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 7v6m0 4v-.25"/>
+      <path id="text" d="M4 8V5h16v3m-8-3v14m-4 0h8"/>
+      <path id="housing" d="M3 10l9-7 9 7v10H15v-7H9v7H3z"/>
+      <path id="claude" stroke-width="2.5" d="M18 7a7.5 7.5 0 100 10"/>
+      <path id="music" d="M9 17V6l11-3v11M9 17a3.5 3 0 11-7 1 3.5 3 0 017-1zM20 14a3.5 3 0 11-7 1 3.5 3 0 017-1zM9 10l11-3"/>
+      <path id="utilities" d="M14 2L4 14h7l-1 8 10-12h-7z"/>
+      <path id="cloud" d="M7 19a5 5 0 01-1-10 7 7 0 0113 2 4 4 0 01-1 8H7z"/>
+      <path id="domain" d="M22 12a10 10 0 11-20 0 10 10 0 0120 0zM2 12h20M12 2q-8 10 0 20 8-10 0-20z"/>
+      <path id="films" d="M3 10h18v10H3zM3 10l-1-4 18-4 1 4zM7 5l4 3m2-4 4 3"/>
+      <path id="stream" d="M2 5h20v14H2zM10 9l5 3-5 3z"/>
+      <path id="software" d="M8 7l-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/>
+    </defs>
+  </svg>
+  <div id="page">
+    <aside id="sidebar" aria-label="Menu">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke="var(--blue)" d="M4 15a12 12 0 0121-7l2 3m0-7v7h-7"/>
+          <path stroke="var(--purple)" d="M28 17a12 12 0 01-21 7l-2-3m0 7v-7h7"/>
+        </svg>
+        Recurring
+        <button class="square mobile menu-btn" aria-label="Close menu" id="closeMenu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#search"/></svg>
+        <input type="search" inputmode="search" id="query" placeholder="Search bills" aria-label="Search bills">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <nav aria-label="Pages">
+        <h2 class="group-name">Menu</h2>
+        <button class="nav-row" data-icon="grid">Dashboard</button>
+        <button class="nav-row" data-icon="arrows">Transactions</button>
+        <button class="nav-row" data-icon="bank">Accounts</button>
+        <button class="nav-row" data-icon="stocks">Investments</button>
+        <button class="nav-row" data-icon="tag">Categories</button>
+        <button class="nav-row" data-icon="repeat" aria-current="page">Recurring</button>
+      </nav>
+      <section class="accounts" aria-label="Bank accounts">
+        <h2 class="group-name">Accounts</h2>
+        <button class="account" data-icon="bank"><span>Oak Checking</span><span class="money">$4,179</span></button>
+        <button class="account" data-icon="pie"><span>Roth IRA</span><span class="money">$13,566</span></button>
+        <button class="account" data-icon="stocks" id="p5" title="Meme Stocks · $1,302,447,016" aria-label="Meme Stocks, $1,302,447,016"><span>Meme Stocks</span><span class="money">$1.3B</span></button>
+        <button class="account" data-icon="cap"><span>Student Loan</span><span class="money">$27,450</span></button>
+        <button class="account" data-icon="cash"><span>Cash</span><span class="money">$288</span></button>
+      </section>
+      <div class="profile pair">
+        <span class="avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#person"/></svg></span>
+        <div><strong>Personal</strong><br><small>US Dollar · USD</small></div>
+        <button class="square" id="theme" aria-label="Use light theme" title="Use light theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#sun"/></svg></button>
+      </div>
+    </aside>
+    <main>
+      <header class="line top">
+        <button class="mobile menu-btn square" id="openMenu" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#menu"/></svg></button>
+        <h1>December bills</h1>
+        <button class="action" id="add" aria-label="Add bill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg><span>Add bill</span></button>
+      </header>
+      <button class="summary" id="summary" title="View December breakdown" aria-haspopup="dialog">
+        <span class="stat">
+          <span class="pair"><span class="dot"></span>Left to pay</span>
+          <b id="balance">$367</b>
+          <small id="dueCount">4 bills + 1 unpriced</small>
+        </span>
+        <span class="stat">
+          <span class="pair"><span class="dot"></span>Paid</span>
+          <b>$1,449</b>
+          <small>4 bills</small>
+        </span>
+        <span class="ring">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle id="paidArc" cx="40" cy="40" r="35" pathLength="100" stroke="var(--blue)" stroke-dasharray="78 100"/>
+            <circle id="dueArc" cx="40" cy="40" r="35" pathLength="100" stroke="var(--purple)" stroke-dasharray="18 100" stroke-dashoffset="-80"/>
+          </svg>
+          <strong id="percent">80%</strong><small>paid</small>
+        </span>
+      </button>
+      <div class="line tools">
+        <div class="tabs pair" role="group" aria-label="Filter by payment status">
+          <button data-filter="all" aria-pressed="true">All bills <small>9</small></button>
+          <button data-filter="upcoming" aria-pressed="false">Upcoming <small>5</small></button>
+          <button data-filter="paid" aria-pressed="false">Paid <small>4</small></button>
+        </div>
+        <button class="sort" aria-label="Sort by latest date first" id="sort"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#up"/></svg><span>Date</span></button>
+      </div>
+      <section id="p4" aria-label="Bills in December">
+        <noscript>Turn on JavaScript to open bills. December includes Rent Payment, Claude Pro, Music Premium, Electricity Bill, Cloud Free Tier, a domain renewal, Films Standard, Streaming Premium and a free trial.</noscript>
+      </section>
+    </main>
+    <aside id="p1" aria-label="Selected bill">
+      <div class="detail-bar line">
+        <button class="square mobile back" id="back" aria-label="Back to bills"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#prev"/></svg></button>
+        <h3>Bill details</h3>
+        <div class="pair">
+          <button class="square" id="previousBill" aria-label="Previous bill" title="Previous bill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button class="square" id="nextBill" aria-label="Next bill" title="Next bill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <header id="p6" aria-live="polite"></header>
+      <section class="section">
+        <h3>Matching rules</h3>
+        <dl class="rules">
+          <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#text"/></svg>Name</dt><dd class="wrap" id="ruleName"></dd></div>
+          <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cash"/></svg>Amount</dt><dd>$0 to $400</dd></div>
+          <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#repeat"/></svg>Frequency</dt><dd>Every month</dd></div>
+          <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#calendar"/></svg>Payment day</dt><dd>Any day</dd></div>
+        </dl>
+      </section>
+      <section class="section" id="p2">
+        <div class="line chart-head"><h3>Price history</h3><small class="legend" id="legend">Last 12 months</small></div>
+        <div class="graph" id="graph" aria-live="polite"></div>
+      </section>
+      <div class="totals">
+        <div class="stack"><small>Spent this year</small><b id="spent"></b></div>
+        <div class="stack"><small>Average payment</small><b id="average"></b></div>
+      </div>
+      <section class="section" id="p7">
+        <h3>Last paid from</h3>
+        <div id="lastBank"></div>
+      </section>
+    </aside>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <header class="line">
+      <h2 id="dialogTitle"></h2>
+      <button id="closeDialog" class="square" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button>
+    </header>
+    <div id="dialogBody"></div>
+  </dialog>
+  <script>
+
+    const $ = id => document.getElementById(id)
+    const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#${name}"/></svg>`
+    const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'})
+    const money = n => n == null ? 'Not set' : currency.format(n)
+    const sum = values => values.reduce((total, n) => total + n, 0)
+    const escapeText = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+    const oak = 'Oak Total Checking (Joint Account With Mom)'
+    const accounts = [
+      [oak, 'Checking account', '$4,179.15'],
+      ['Roth IRA', 'Retirement account', '$13,566'],
+      ['Meme Stocks', 'Investment account', '$1,302,447,016'],
+      ['Student Loan', 'Loan balance', '$27,450'],
+      ['Cash', 'Cash balance', '$288']
+    ]
+    // The sample history ends in December for paid bills and November for upcoming bills.
+    const bills = [
+      {id:'rent', day:1, name:'Rent Payment', category:'Housing', amount:1350, paid:true, history:[1250,1250,1250,1250,1250,1250,1350,1350,1350,1350,1350,1350]},
+      {id:'claude', day:3, name:'Claude Pro', category:'Software', amount:20, paid:true, history:Array(12).fill(20)},
+      {id:'music', day:5, name:'Music Premium', category:'Fun', amount:11.99, paid:true, history:[9.99,9.99,9.99,10.99,10.99,10.99,10.99,10.99,11.99,11.99,11.99,11.99]},
+      {id:'power', day:9, name:'Electricity Bill', category:'Utilities', amount:67, paid:true, history:[81,69,76,58,47,63,88,103,84,54,59,67]},
+      {id:'cloud', day:15, name:'Cloud Free Tier', category:'Software', amount:312.48, history:[54,60,78,67,92,112,106,135,182,156,209,247]},
+      {id:'domain', day:20, name:'ifthisstartupworksimquittingmyjobandmovingtoaustin.dev Renewal', category:'Software', amount:12, history:[9,9,10,10,10,11,11,10,10,12,12,12]},
+      {id:'films', day:28, name:'Films Standard', category:'Fun', amount:17.99, history:[14.99,14.99,14.99,14.99,14.99,15.99,15.99,15.99,15.99,17.99,17.99,17.99]},
+      {id:'stream', day:29, name:'Streaming Premium Ultra 4K HDR Family Plan With Extra Screens', category:'Fun', amount:24.89, history:[18.99,18.99,18.99,19.99,19.99,19.99,19.99,21.99,21.99,21.99,24.89,24.89]},
+      {id:'trial', day:31, name:'Free Trial (ends today)', category:'Software', amount:null, history:[]}
+    ]
+    const previousYear = {
+      rent: Array(12).fill(1200), claude: Array(12).fill(18), music: Array(12).fill(8.99),
+      power: [70,62,54,49,61,73,80,74,67,48,53,60], cloud: [22,30,31,42,38,51,49,53,47,63,59,65],
+      domain: [8,8,8,9,9,9,8,9,9,9,9,9], films: Array(12).fill(12.99), stream: Array(12).fill(17.99)
+    }
+    const paid = bills.filter(b => b.paid)
+    const paidTotal = sum(paid.map(b => b.amount))
+    const tabs = document.querySelectorAll('[data-filter]')
+    let active = bills[3], visible = bills, filter = 'all', ascending = true, chartAvailable = false
+    const merchant = b => {
+      const symbol = ['claude','music','cloud','domain','films','stream'].includes(b.id) ? b.id :
+        b.category === 'Fun' ? 'stream' : b.category.toLowerCase()
+      return `<span class="merchant ${symbol} ${b.id}">${icon(symbol)}</span>`
+    }
+    function summary() {
+      const unpaid = bills.filter(b => !b.paid)
+      const known = unpaid.filter(b => b.amount != null)
+      const missing = unpaid.length - known.length
+      const balance = sum(known.map(b => b.amount))
+      const percent = Math.round(paidTotal / (paidTotal + balance) * 100)
+      $('balance').textContent = '$' + Math.round(balance).toLocaleString('en-US')
+      $('dueCount').textContent = `${known.length} bills + ${missing} unpriced`
+      $('percent').textContent = `${percent}%`
+      $('paidArc').setAttribute('stroke-dasharray', `${Math.max(0, percent - 2)} 100`)
+      $('dueArc').setAttribute('stroke-dasharray', `${98 - percent} 100`)
+      $('dueArc').setAttribute('stroke-dashoffset', -percent)
+      $('summary').title = `View December breakdown · ${money(balance)} left to pay · ${money(paidTotal)} paid`
+    }
+    function matches(b, status) {
+      return (status === 'all' || (status === 'paid' ? b.paid : !b.paid))
+    }
+    function list() {
+      const term = $('query').value.trim().toLowerCase()
+      const found = bills.filter(b => `${b.name} ${b.category}`.toLowerCase().includes(term))
+      for (const tab of tabs) {
+        const status = tab.dataset.filter
+        tab.querySelector('small').textContent = found.filter(b => matches(b, status)).length
+        tab.setAttribute('aria-pressed', status === filter)
+      }
+      visible = found.filter(b => matches(b, filter)).sort((a,b) => ascending ? a.day-b.day : b.day-a.day)
+      if (!visible.length) {
+        $('p4').innerHTML = `<div class="empty"><h3>No bills match “${escapeText($('query').value.trim())}”</h3>
+          <p>Try a different name or category, or show all December bills.</p><button class="action" id="clear">Clear search</button></div>`
+        $('clear').onclick = clearSearch
+        return
+      }
+      $('p4').innerHTML = visible.map(b => `
+        <a class="bill" href="?bill=${b.id}" data-key="${b.id}" ${b.id === 'trial' ? 'id="p3"' : ''} ${b === active ? 'aria-current="true"' : ''}>
+          <span class="date">Dec ${b.day}</span>${merchant(b)}
+          <span class="stack"><span class="bill-name wrap" title="${escapeText(b.name)}">${escapeText(b.name)}</span><small>${b.category}${b.id === 'trial' ? ' · Monthly' : ''}</small></span>
+          <span class="pair status ${b.paid ? 'done' : ''}">${icon(b.paid ? 'check' : 'clock')}${b.paid ? 'Paid' : 'Upcoming'}</span>
+          <span class="money ${b.amount == null ? 'missing' : ''}">${money(b.amount)}</span>
+        </a>`).join('')
+    }
+    function chart(b) {
+      const box = $('graph')
+      const data = b.history
+      $('legend').textContent = 'Last 12 months'
+      if (b.id === 'cloud' && !chartAvailable) {
+        box.innerHTML = `<div class="issue" role="status">${icon('alert')}<div><strong>Couldn’t load the price chart</strong>
+          <p>Our chart server didn’t respond. Your bill details are still available.</p>
+          <button class="secondary" id="retry">${icon('repeat')}Try again</button></div></div>`
+        $('retry').onclick = () => {
+          chartAvailable = true
+          chart(b)
+        }
+        return
+      }
+      if (!data.length) {
+        box.innerHTML = `<div class="issue">${icon('calendar')}<div><strong>No payments yet</strong><p>Your price history will start when the first payment clears.</p></div></div>`
+        return
+      }
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+      if (!b.paid) months.unshift(months.pop())
+      $('legend').innerHTML = '<span class="pair"><span class="dot"></span>Last 12 months</span><span class="pair"><span class="dot open"></span>Prior year</span>'
+      const prior = previousYear[b.id]
+      const low = Math.min(...data, ...prior), high = Math.max(...data, ...prior)
+      const step = Math.max(1, Math.ceil(Math.max(high-low, high * .25) / 3))
+      const bottom = Math.max(0, Math.floor((high + low) / 2) - 2 * step)
+      const x = i => 48 + i * 31
+      const y = n => 112 - (n - bottom) * 96 / (4 * step)
+      const points = data.map((n,i) => `${x(i)},${y(n)}`).join(' ')
+      box.innerHTML = `<svg viewBox="0 0 408 140" aria-label="Monthly payments from ${months[0]} to ${months[11]}. Select a point to see its price.">
+        <defs><linearGradient id="tint" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="var(--purple)" stop-opacity=".26"/><stop offset="100%" stop-color="var(--purple)" stop-opacity="0"/>
+        </linearGradient></defs>
+        ${[0,2,4].map(t => `<line x1="48" x2="389" y1="${y(bottom+t*step)}" y2="${y(bottom+t*step)}" stroke="var(--border)" stroke-dasharray="3 4"/>
+          <text x="0" y="${y(bottom+t*step)+4}">$${bottom+t*step}</text>`).join('')}
+        <polygon points="48,112 ${points} 389,112" fill="url(#tint)"/>
+        <polyline class="baseline" points="${prior.map((n,i) => `${x(i)},${y(n)}`).join(' ')}"/>
+        <polyline class="curve" points="${points}"/>
+        ${data.map((v,i) => `<g class="hit" tabindex="0" role="img" aria-label="${months[i]} ${money(v)}, prior year ${money(prior[i])}">
+          ${i%2 === 0 || i === 11 ? `<text x="${x(i)}" y="136" text-anchor="middle">${months[i]}</text>` : ''}
+          <circle cx="${x(i)}" cy="${y(v)}" r="4.5"/><rect x="${x(i)-15.5}" y="0" width="31" height="120" fill="transparent"/>
+        </g>`).join('')}
+      </svg><div class="tip" hidden></div>`
+      const tip = box.querySelector('.tip')
+      box.querySelectorAll('.hit').forEach((point,i) => {
+        point.onfocus = point.onpointerenter = point.onpointerdown = () => {
+          tip.textContent = `${months[i]} · ${money(data[i])} · Prior ${money(prior[i])}`
+          tip.hidden = false
+          tip.style.left = `clamp(0px, calc(${100*x(i)/408}% - ${tip.offsetWidth/2}px), calc(100% - ${tip.offsetWidth}px))`
+          tip.style.top = y(data[i]) < 54 ? '55%' : '0'
+        }
+        point.onblur = point.onpointerleave = () => { tip.hidden = true }
+      })
+    }
+    function detail(b) {
+      active = b
+      $('p6').innerHTML = `<div class="pair identity">${merchant(b)}
+        <div class="stack"><h2 class="wrap" title="${escapeText(b.name)}">${escapeText(b.name)}</h2><span class="muted">${b.category} · Monthly</span></div></div>
+        <div class="line next"><span class="pair">${icon('calendar')}<span class="muted">Next payment</span> <strong>${b.paid ? 'Jan' : 'Dec'} ${b.day}</strong></span>
+        <span class="money">${money(b.amount)}</span></div>`
+      $('ruleName').textContent = $('ruleName').title = b.name
+      const year = b.paid ? b.history : b.history.slice(1)
+      $('spent').textContent = money(sum(year))
+      $('average').textContent = b.history.length ? money(sum(b.history) / b.history.length) : 'Not set'
+      chart(b)
+      $('lastBank').innerHTML = b.history.length ?
+        `<button class="last-bank" title="${oak}" aria-haspopup="dialog">
+          <span class="merchant">${icon('bank')}</span>
+          <span class="stack"><span class="truncate">${b.id === 'domain' ? oak : 'Oak Checking'}</span><small>Checking account</small></span>
+          <span class="money">$4,179.15</span>
+        </button>` : '<p class="muted">No payment account yet.</p>'
+      if (b.history.length) $('lastBank').firstElementChild.onclick = () => showAccount(0)
+      $('p1').scrollTop = 0
+    }
+
+    function setMenu(open) {
+      $('sidebar').classList.toggle('open', open)
+      $('openMenu').setAttribute('aria-expanded', open)
+      if (open) $('query').focus()
+    }
+    function clearSearch() {
+      filter = 'all'
+      $('query').value = ''
+      list()
+    }
+    function selectBill(b, navigate = true) {
+      detail(b)
+      $('page').classList.add('show-detail')
+      for (const row of $('p4').querySelectorAll('a')) {
+        if (row.dataset.key === b.id) row.setAttribute('aria-current', 'true')
+        else row.removeAttribute('aria-current')
+      }
+      if (navigate) {
+        const url = '?bill=' + b.id
+        if (location.search !== url) history.pushState(null, '', url)
+      }
+      if (matchMedia('(max-width: 59rem)').matches) window.scrollTo(0,0)
+    }
+    function readAddress() {
+      const key = new URLSearchParams(location.search).get('bill')
+      const target = bills.find(b => b.id === key)
+      clearSearch()
+      if (target) selectBill(target, false)
+      else {
+        $('page').classList.remove('show-detail')
+        detail(bills[3])
+        list()
+      }
+    }
+    function changeBill(delta) {
+      const choices = visible.includes(active) && visible.length > 1 ? visible : bills
+      const index = (choices.indexOf(active) + delta + choices.length) % choices.length
+      if (choices !== visible) clearSearch()
+      selectBill(choices[index])
+      $('p4').querySelector('[aria-current]').scrollIntoView({block:'nearest'})
+    }
+    $('p4').addEventListener('click', event => {
+      const row = event.target.closest('a')
+      if (!row || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      selectBill(bills.find(b => b.id === row.dataset.key))
+    })
+    $('previousBill').onclick = () => changeBill(-1)
+    $('nextBill').onclick = () => changeBill(1)
+    $('back').onclick = () => {
+      $('page').classList.remove('show-detail')
+      history.pushState(null, '', location.pathname)
+      $('p4').querySelector('[aria-current]')?.focus()
+    }
+    window.addEventListener('popstate', readAddress)
+    tabs.forEach(tab => tab.onclick = () => {
+      filter = tab.dataset.filter
+      list()
+      if (visible.length && !visible.includes(active)) selectBill(visible[0])
+      $('page').classList.remove('show-detail')
+    })
+    $('sort').onclick = () => {
+      ascending = !ascending
+      $('sort').querySelector('use').setAttribute('href', ascending ? '#up' : '#down')
+      $('sort').setAttribute('aria-label', `Sort by ${ascending ? 'latest' : 'earliest'} date first`)
+      list()
+    }
+    $('query').oninput = () => {
+      $('page').classList.remove('show-detail')
+      list()
+    }
+    $('query').onkeydown = event => {
+      if (event.key === 'Enter') {
+        setMenu(false)
+        $('p4').querySelector('a,button')?.focus()
+      }
+    }
+    $('openMenu').onclick = () => setMenu(true)
+    $('closeMenu').onclick = () => setMenu(false)
+    document.addEventListener('click', event => {
+      if ($('sidebar').classList.contains('open') && !event.target.closest('#sidebar,#openMenu')) setMenu(false)
+    })
+    document.addEventListener('keydown', event => {
+      if ($('dialog').open) return
+      if (event.key === 'Escape') setMenu(false)
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        if (matchMedia('(max-width: 78rem)').matches) setMenu(true)
+        $('query').focus()
+        $('query').select()
+      }
+    })
+    $('theme').onclick = () => {
+      const light = document.documentElement.classList.toggle('light')
+      $('theme').innerHTML = icon(light ? 'moon' : 'sun')
+      $('theme').title = `Use ${light ? 'dark' : 'light'} theme`
+      $('theme').setAttribute('aria-label', $('theme').title)
+    }
+    function show(title, content) {
+      $('dialogTitle').textContent = title
+      $('dialogBody').innerHTML = content
+      $('dialog').showModal()
+    }
+    $('closeDialog').onclick = () => $('dialog').close()
+    const info = (name, value, note = '') => `<div class="info-row">
+      <div class="stack"><span>${escapeText(name)}</span>${note ? `<small>${note}</small>` : ''}</div>
+      <strong class="money">${value}</strong></div>`
+    function showAccount(index) {
+      const [name, type, value] = accounts[index]
+      show(name, info(type, value))
+    }
+    function breakdown() {
+      const upcoming = bills.filter(b => !b.paid && b.amount != null)
+      const subtotal = day => sum(upcoming.filter(b => b.day <= day).map(b => b.amount))
+      const missing = bills.filter(b => b.amount == null).length
+      show('December breakdown',
+        info('Paid', money(paidTotal), '4 bills') +
+        info('Due through Dec 28', money(subtotal(28))) +
+        info('Due Dec 29–31', money(subtotal(31)-subtotal(28))) +
+        info('Total left to pay', money(subtotal(31))) +
+        `<p class="muted">${missing === 1 ? 'One bill has' : missing + ' bills have'} no price yet. Only known prices count toward the totals.</p>`)
+    }
+    $('summary').onclick = breakdown
+    document.querySelectorAll('.account').forEach((button,index) => {
+      button.insertAdjacentHTML('afterbegin', `<span class="coin">${icon(button.dataset.icon)}</span>`)
+      button.onclick = () => showAccount(index)
+    })
+    document.querySelectorAll('.nav-row').forEach(button => {
+      const title = button.textContent
+      button.insertAdjacentHTML('afterbegin', icon(button.dataset.icon))
+      button.onclick = () => {
+        if (title === 'Dashboard') return breakdown()
+        if (title === 'Transactions') return show('Paid in December', paid.map(b => info(b.name,money(b.amount),`Dec ${b.day}`)).join(''))
+        if (title === 'Accounts' || title === 'Investments') {
+          const rows = title === 'Accounts' ? accounts : accounts.slice(1,3)
+          return show(title, rows.map(([name,type,value]) => info(name,value,type)).join(''))
+        }
+        if (title === 'Categories') {
+          const categories = [...new Set(bills.map(b => b.category))]
+          return show('December by category', categories.map(category => {
+            const group = bills.filter(b => b.category === category)
+            const total = sum(group.filter(b => b.amount != null).map(b => b.amount))
+            return info(category, money(total), group.length === 1 ? '1 bill' : group.length + ' bills')
+          }).join('') + '<p class="muted">Only known prices count toward the totals.</p>')
+        }
+        setMenu(false)
+        $('page').classList.remove('show-detail')
+        clearSearch()
+      }
+    })
+    $('add').onclick = () => {
+      show('Add a monthly bill', `<form id="billForm">
+        <label>Bill name<input name="billName" required autofocus maxlength="100" inputmode="text" pattern=".*\\S.*"></label>
+        <label>Category<select name="category"><option>Software</option><option>Housing</option><option>Fun</option><option>Utilities</option></select></label>
+        <label>Due date in December<input type="number" name="day" min="1" max="31" required inputmode="numeric" placeholder="Day of month"></label>
+        <label>Price in USD (optional)<input type="number" name="amount" min="0" max="999999" step=".01" inputmode="decimal" placeholder="Not set"></label>
+        <small>New bills stay on this page until you reload it.</small>
+        <button class="action">Add bill</button>
+      </form>`)
+      $('billForm').onsubmit = event => {
+        event.preventDefault()
+        const fields = new FormData(event.currentTarget)
+        const added = {
+          id: 'new-' + bills.length, name: fields.get('billName').trim(), category: fields.get('category'),
+          day: Number(fields.get('day')), amount: fields.get('amount') ? Number(fields.get('amount')) : null, history: []
+        }
+        bills.push(added)
+        $('dialog').close()
+        summary()
+        clearSearch()
+        selectBill(added)
+        $('p4').querySelector('[aria-current]').scrollIntoView({block:'nearest'})
+      }
+    }
+    summary()
+    readAddress()
+  </script>
+</body>
+</html>

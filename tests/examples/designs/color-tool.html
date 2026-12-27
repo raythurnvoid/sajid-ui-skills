@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Colors: one palette for any UI</title>
+<meta name="description" content="Move two sliders and see a palette of 14 colors on a real page. Copy the code in OKLCH or HSL.">
+<meta name="theme-color" content="#e6e0ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='15' height='15' rx='4' fill='%23594483'/%3E%3Crect x='8' y='8' width='15' height='15' rx='4' fill='%2395a765'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@500&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+/* the gradient angle is a real angle, so CSS can animate it */
+@property --angle { syntax: "<angle>"; inherits: true; initial-value: 135deg; }
+
+:root {
+  /* the 14 colors. These are the start values, the script changes them */
+  --bg-dark: oklch(0.92 0.02 300);
+  --bg: oklch(0.96 0.02 300);
+  --bg-light: oklch(1 0 300);
+  --text: oklch(0.15 0.032 300);
+  --text-muted: oklch(0.4 0.032 300);
+  --highlight: oklch(1 0 300);
+  --border: oklch(0.6 0.032 300);
+  --border-muted: oklch(0.7 0.032 300);
+  --primary: oklch(0.44 0.104 300);
+  --secondary: oklch(0.44 0.104 120);
+  --danger: oklch(0.5 0.108 30);
+  --warning: oklch(0.5 0.104 100);
+  --success: oklch(0.5 0.108 160);
+  --info: oklch(0.5 0.108 260);
+
+  /* made from the 14 colors */
+  --on-primary: var(--bg-light);
+  --primary-hover: color-mix(in oklab, var(--primary) 92%, white);
+  --primary-edge: color-mix(in oklab, var(--primary) 65%, white);
+  --knob: var(--bg-light);
+  --sunken: color-mix(in oklab, var(--text) 7%, var(--bg-dark));
+  --outline: color-mix(in oklab, var(--text) 16%, transparent);
+  --border-card: 1px solid transparent;
+  --gradient: linear-gradient(0deg, var(--bg) 90%, var(--bg-light));
+
+  /* depth */
+  --shade-strong: color-mix(in oklab, var(--text) 17%, transparent);
+  --shade-soft: color-mix(in oklab, var(--text) 9%, transparent);
+  --shadow-s: 0 1px 2px var(--shade-strong), 0 2px 4px var(--shade-soft);
+  --shadow-m: 0 2px 4px var(--shade-strong), 0 4px 8px var(--shade-soft);
+  --shadow-l: 0 4px 6px var(--shade-strong), 0 16px 32px var(--shade-soft);
+  --shadow-in: inset 0 1px 3px var(--shade-strong), inset 0 -1px 1px color-mix(in oklab, var(--highlight) 60%, transparent);
+
+  /* type */
+  --font-display: "Red Hat Display", "Segoe UI", sans-serif;
+  --font-body: "Red Hat Text", "Segoe UI", sans-serif;
+  --font-code: "Red Hat Mono", Consolas, monospace;
+  --type-h1: 800 clamp(2.5rem, 1.8rem + 3vw, 3.5rem)/1.07em var(--font-display);
+  --type-h2: 700 1.125rem/1.4em var(--font-display);
+  --type-big: 400 1.125rem/1.6em var(--font-body);
+  --type-p: 400 1rem/1.5em var(--font-body);
+  --type-strong: 600 1rem/1.5em var(--font-body);
+  --type-small: 500 0.875rem/1.45em var(--font-body);
+  --type-code: 500 0.75rem/1.5em var(--font-code);
+
+  /* space */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-7: 2rem; --space-8: 2.5rem;
+  --gutter: var(--space-4);
+
+  --radius-l: 1.25rem; --radius-m: 1rem; --radius-s: 0.75rem;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --on-primary: var(--bg-dark);
+  --knob: var(--text);
+  --sunken: color-mix(in oklab, black 35%, var(--bg-dark));
+  --border-card: 1px solid var(--border-muted);
+  --shade-strong: oklch(0 0 0 / 0.5);
+  --shade-soft: oklch(0 0 0 / 0.3);
+  --shadow-in: inset 0 1px 3px var(--shade-strong), inset 0 -1px 1px color-mix(in oklab, var(--highlight) 35%, transparent);
+  color-scheme: dark;
+}
+
+/* reset and global styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+dialog { margin: auto; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: var(--type-p); color: var(--text-muted); background: var(--bg-dark); }
+h1 { font: var(--type-h1); letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+h2 { font: var(--type-h2); color: var(--text); }
+p { text-wrap: pretty; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* buttons */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5); border: var(--border-card); border-radius: var(--radius-s);
+  font: var(--type-strong); white-space: nowrap; transition: translate 0.2s var(--ease);
+}
+.button:active { translate: 0 1px; }
+.button-primary { background: var(--primary); color: var(--on-primary); border-color: transparent; box-shadow: inset 0 1px 0 var(--primary-edge), var(--shadow-m); }
+.button-secondary { background: var(--bg-light) border-box; color: var(--text); border-top-color: var(--highlight); box-shadow: var(--shadow-s); }
+.button-small { padding: var(--space-2) var(--space-4); font: var(--type-small); }
+.button-icon { display: grid; place-content: center; width: 2.5rem; height: 2.5rem; flex: none; background: none; border: 0; border-radius: var(--radius-s); color: var(--text-muted); }
+
+/* a choice of two: the box is pushed in, the active one is a raised pill */
+.switch { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-1); border-radius: 99px; background: var(--sunken); box-shadow: var(--shadow-in); }
+.switch::before { content: ""; position: absolute; z-index: -1; inset: var(--space-1) 50% var(--space-1) var(--space-1); border-radius: 99px; background: var(--bg-light); box-shadow: var(--shadow-s); transition: transform 0.3s var(--ease); }
+.switch:has(label:last-child input:checked)::before { transform: translateX(100%); }
+.switch label { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-2); height: 2.25rem; padding: 0 var(--space-4); border-radius: 99px; font: var(--type-small); font-weight: 600; }
+.switch label:has(:checked) { color: var(--text); }
+.switch label:has(:focus-visible) { outline: 3px solid var(--primary); outline-offset: 3px; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.switch .icon { width: 1rem; height: 1rem; }
+
+/* header */
+.header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: 4.5rem; }
+.logo { display: flex; align-items: center; gap: var(--space-2); font: var(--type-h2); color: var(--text); }
+.logo svg { width: 1.75rem; height: 1.75rem; }
+
+/* layout: one column first. The groups open up, so the sliders can stay in view on the whole page */
+.layout { display: flex; flex-direction: column; gap: var(--space-6); padding-block: var(--space-4) var(--space-8); }
+.side, .examples { display: contents; }
+.intro { display: grid; gap: var(--space-4); max-width: 38rem; }
+.intro p { font: var(--type-big); }
+.accent { color: var(--primary); }
+.actions { display: flex; gap: var(--space-3); }
+.actions .button { flex: 1; }
+
+/* sliders: the top layer of the page */
+.controls {
+  position: sticky; top: var(--space-3); z-index: 5;
+  display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-2);
+  background: var(--bg-light) border-box; border: var(--border-card); border-top-color: var(--highlight);
+  border-radius: var(--radius-l); box-shadow: var(--shadow-l);
+}
+.slider-text { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; font: var(--type-small); }
+.slider-text span:last-child { text-align: right; }
+.slider-now { font: var(--type-strong); color: var(--text); }
+.slider input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.5rem; background: none; border-radius: 99px; cursor: pointer; }
+.slider input::-webkit-slider-runnable-track { height: 1.25rem; border-radius: 99px; background: var(--track, var(--border-muted)); box-shadow: var(--shadow-in); }
+.slider input::-moz-range-track { height: 1.25rem; border-radius: 99px; background: var(--track, var(--border-muted)); box-shadow: var(--shadow-in); }
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 2rem; height: 2rem; margin-top: -0.375rem;
+  border: 0.3125rem solid var(--knob); border-radius: 50%; background: var(--primary); box-shadow: var(--shadow-m), 0 0 0 1px var(--outline);
+  cursor: grab; transition: scale 0.2s var(--ease);
+}
+.slider input::-moz-range-thumb {
+  box-sizing: border-box; width: 2rem; height: 2rem;
+  border: 0.3125rem solid var(--knob); border-radius: 50%; background: var(--primary); box-shadow: var(--shadow-m), 0 0 0 1px var(--outline);
+  cursor: grab; transition: scale 0.2s var(--ease);
+}
+.slider input:active::-webkit-slider-thumb { cursor: grabbing; scale: 1.1; }
+.slider input:active::-moz-range-thumb { cursor: grabbing; scale: 1.1; }
+
+/* tips */
+.tips { display: grid; gap: var(--space-4); }
+.tip {
+  display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); padding: var(--space-6);
+  background: var(--gradient) border-box; border: var(--border-card); border-top-color: var(--highlight);
+  border-radius: var(--radius-m); box-shadow: var(--shadow-s);
+}
+.tip-text { flex: 1 1 9rem; display: grid; gap: var(--space-1); align-content: start; }
+.tip-narrow { flex-flow: column nowrap; }
+.tip-narrow .tip-text { flex: none; }
+.tip-narrow .demo { margin-top: auto; }
+.tip-wide .demo { align-self: flex-end; }
+
+.contrast-demo { display: flex; gap: var(--space-7); }
+.sample { display: grid; justify-items: start; }
+.sample-letters { font: 800 3.5rem/1.1em var(--font-display); letter-spacing: -0.02em; }
+.sample-ratio { font: var(--type-strong); font-variant-numeric: tabular-nums; }
+.sample-name { font: var(--type-code); color: var(--text-muted); }
+.sample.is-text { color: var(--text); }
+
+.tip-gradient {
+  --angle: 135deg;
+  background: linear-gradient(var(--angle),
+    color-mix(in oklab, var(--primary) 42%, var(--bg)), var(--bg-light) 58%,
+    color-mix(in oklab, var(--secondary) 40%, var(--bg))) border-box;
+  transition: --angle 0.6s var(--overshoot);
+}
+.tip-gradient p { color: var(--text); }
+.tip-gradient .button { align-self: flex-start; }
+.turn-icon { width: 1rem; height: 1rem; rotate: var(--angle); }
+
+.light-demo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.light-demo span { display: grid; place-content: center; height: 4rem; border-radius: var(--radius-s); background: var(--border-muted); color: var(--text); font: var(--type-small); font-weight: 600; }
+.light-demo .is-lit { box-shadow: inset 0 2px 0 var(--highlight); }
+
+.shadow-demo { display: flex; gap: var(--space-4); }
+.shadow-demo span { display: grid; place-content: center; width: 4rem; height: 4rem; border-radius: var(--radius-s); background: var(--bg-light); font: var(--type-small); font-weight: 600; }
+.shadow-demo span:nth-child(1) { box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-s); }
+.shadow-demo span:nth-child(2) { box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-m); }
+.shadow-demo span:nth-child(3) { box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-l); }
+
+/* palette: 8 neutral colors, then 6 colors with a meaning */
+.palette { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
+.palette-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-4); }
+.palette-head p { font: var(--type-small); }
+.swatches { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.swatch { display: flex; align-items: center; gap: var(--space-3); width: 100%; background: none; border: 0; border-radius: var(--radius-s); text-align: left; }
+.swatch-color { width: 3rem; height: 3rem; flex: none; border-radius: var(--radius-s); background: var(--color); box-shadow: inset 0 0 0 1px var(--outline); transition: translate 0.2s var(--ease); }
+.swatch-name { font: var(--type-code); letter-spacing: -0.03em; color: var(--text-muted); }
+
+/* alerts: a list in the top layer. It does not block the sliders */
+.alerts {
+  position: fixed; inset: auto 0 0 auto; width: min(100%, 26rem); max-height: 100dvh; margin: 0; padding: var(--space-4);
+  gap: var(--space-3); overflow: auto; background: none; border: 0; color: inherit; pointer-events: none;
+}
+.alerts:popover-open { display: grid; }
+.alert {
+  display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4); pointer-events: auto;
+  background: color-mix(in oklab, var(--tone) 12%, var(--bg-light)); border: 1px solid color-mix(in oklab, var(--tone) 40%, var(--bg-light));
+  border-radius: var(--radius-m); box-shadow: var(--shadow-l);
+  transition: translate 0.4s var(--overshoot) var(--wait), opacity 0.3s var(--ease) var(--wait);
+}
+@starting-style {
+  .alerts:popover-open .alert { translate: 0 1rem; opacity: 0; }
+}
+.alert > .icon { width: 1.5rem; height: 1.5rem; color: var(--tone); }
+.alert-text { flex: 1; min-width: 0; }
+.alert-title { font: var(--type-strong); color: var(--text); }
+.alert-text p:last-child { font: var(--type-small); }
+.alert .button-icon { margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0; }
+
+/* code window */
+.code-window {
+  width: min(100% - 2rem, 54rem); max-width: none; max-height: none; overflow: hidden;
+  background: var(--bg); color: inherit; border: var(--border-card); border-top-color: var(--highlight);
+  border-radius: var(--radius-l); box-shadow: var(--shadow-l);
+  transition: translate 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+@starting-style {
+  .code-window[open] { translate: 0 1rem; opacity: 0; }
+}
+.code-window::backdrop { background: oklch(0.1 0 0 / 0.5); }
+.code-inner { display: flex; flex-direction: column; gap: var(--space-5); max-height: calc(100dvh - 2rem); padding: var(--space-5) var(--space-4); }
+.code-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.code-inner .switch { align-self: flex-start; }
+.code-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--space-4); min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.code-block { display: grid; gap: var(--space-2); min-width: 0; align-content: start; }
+.code-block h3 { font: var(--type-small); font-weight: 600; color: var(--text); }
+.code-block pre { padding: var(--space-3); overflow-x: auto; font: var(--type-code); line-height: 1.75em; background: var(--sunken); border-radius: var(--radius-s); box-shadow: var(--shadow-in); }
+.code-line { display: flex; align-items: center; gap: var(--space-1); white-space: pre; }
+.code-line i { width: 0.75rem; height: 0.75rem; flex: none; border-radius: 0.25rem; box-shadow: inset 0 0 0 1px var(--outline); }
+.code-name { color: var(--text); }
+.code-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); }
+.code-foot p { flex: 1 1 16rem; font: var(--type-small); }
+.code-foot code { font: var(--type-code); color: var(--text); }
+.code-foot .button { flex: 1 0 auto; min-width: 10rem; }
+
+/* mouse only */
+@media (hover: hover) {
+  .button-primary:hover { background: var(--primary-hover); }
+  .button-secondary:hover { background: var(--bg) border-box; }
+  .button-icon:hover { color: var(--text); background: color-mix(in oklab, var(--text) 8%, transparent); }
+  .swatch:hover .swatch-color { translate: 0 -3px; }
+  .swatch:hover .swatch-name { color: var(--text); }
+}
+
+/* tablet */
+@media (min-width: 40rem) {
+  :root { --gutter: var(--space-6); }
+  .controls { grid-template-columns: 1fr 1fr; gap: var(--space-7); padding: var(--space-4) var(--space-6) var(--space-2); }
+  .actions .button { flex: none; }
+  .tips { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tip-wide { grid-column: span 3; }
+  .tip-narrow { grid-column: span 2; }
+  .alerts { right: var(--space-2); }
+  .code-inner { padding: var(--space-6); }
+  .code-foot .button { flex: none; }
+}
+@media (min-width: 48rem) {
+  .swatches { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .swatches.is-main { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .swatch { display: grid; gap: 0.375rem; }
+  .swatch-color { width: 100%; }
+}
+
+/* desktop: sliders on the left, everything they change on the right */
+@media (min-width: 80rem) {
+  .layout { display: grid; grid-template-columns: 26.5rem minmax(0, 1fr); gap: 3.5rem; align-content: center; min-height: calc(100svh - 4.5rem); padding-block: var(--space-4) var(--space-7); }
+  .side { display: grid; gap: var(--space-6); align-self: start; position: sticky; top: var(--space-6); }
+  .intro { margin-bottom: var(--space-4); }
+  .examples { display: grid; gap: var(--space-6); align-content: start; }
+  .controls { position: static; grid-template-columns: 1fr; gap: var(--space-4); padding: var(--space-6) var(--space-6) var(--space-4); }
+  .actions { gap: var(--space-4); }
+  .actions .button { flex: 1; }
+  .alerts { inset: 3.75rem max(0.5rem, calc((100vw - 80rem) / 2 - 1rem)) auto auto; }
+}
+
+/* a phone on its side has no room for sliders that stay */
+@media (max-height: 30rem) {
+  .controls { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-danger" viewBox="0 0 24 24"><path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86ZM12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-success" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/></symbol>
+</svg>
+
+<div id="page">
+  <header class="header wrap">
+    <p class="logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="15" height="15" rx="4" fill="var(--primary)"/><rect x="8" y="8" width="15" height="15" rx="4" fill="var(--secondary)" stroke="var(--bg-dark)" stroke-width="2"/></svg>
+      UI Colors
+    </p>
+    <div class="switch" role="radiogroup" aria-label="Theme">
+      <label><input type="radio" name="theme" value="light" autocomplete="off" checked><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Light</label>
+      <label><input type="radio" name="theme" value="dark" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Dark</label>
+    </div>
+  </header>
+
+  <main class="layout wrap">
+    <div class="side">
+      <div class="intro">
+        <h1>The only <span class="accent">color palette</span> you need to build any UI.</h1>
+        <p>Move two sliders. This whole page takes the new colors, so you see them at work before you copy the code.</p>
+      </div>
+
+      <section id="p1" class="controls" aria-label="Change the colors of this page">
+        <div class="slider">
+          <div class="slider-text"><span>Neutral</span><b class="slider-now" id="vivid-now" aria-hidden="true">Soft</b><span>Vivid</span></div>
+          <input type="range" id="vivid" min="0" max="100" value="40" autocomplete="off" aria-label="From neutral to vivid">
+        </div>
+        <div class="slider">
+          <div class="slider-text"><span>Warm</span><b class="slider-now" id="hue-now" aria-hidden="true">Purple</b><span>Cool</span></div>
+          <input type="range" id="hue" min="-20" max="310" value="300" autocomplete="off" aria-label="From warm to cool">
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="button button-primary" id="show-code" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Show code</button>
+        <button type="button" class="button button-secondary" id="show-alerts" popovertarget="p4"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Show alerts</span></button>
+      </div>
+    </div>
+
+    <div class="examples">
+      <section id="p2" class="tips" aria-label="Four tips for your colors">
+        <article class="tip tip-wide">
+          <div class="tip-text">
+            <h2>Contrast</h2>
+            <p>Mix sharp headings with muted text.</p>
+          </div>
+          <div class="demo contrast-demo">
+            <div class="sample is-text"><span class="sample-letters" aria-hidden="true">Aa</span><span class="sample-ratio" id="ratio-text">17.6:1</span><span class="sample-name">text</span></div>
+            <div class="sample"><span class="sample-letters" aria-hidden="true">Aa</span><span class="sample-ratio" id="ratio-muted">8.3:1</span><span class="sample-name">text-muted</span></div>
+          </div>
+        </article>
+
+        <article class="tip tip-narrow tip-gradient" id="gradient">
+          <div class="tip-text">
+            <h2>Gradients</h2>
+            <p>Play with a gradient background.</p>
+          </div>
+          <button type="button" class="demo button button-secondary button-small" id="turn" aria-label="Turn the gradient"><svg class="icon turn-icon" aria-hidden="true"><use href="#i-arrow"/></svg>Turn</button>
+        </article>
+
+        <article class="tip tip-narrow">
+          <div class="tip-text">
+            <h2>Highlight</h2>
+            <p>Use a lighter edge to simulate light.</p>
+          </div>
+          <div class="demo light-demo"><span>Flat</span><span class="is-lit">Lit</span></div>
+        </article>
+
+        <article class="tip tip-wide">
+          <div class="tip-text">
+            <h2>Shadows</h2>
+            <p>Add depth, so important things come closer.</p>
+          </div>
+          <div class="demo shadow-demo" aria-hidden="true"><span>S</span><span>M</span><span>L</span></div>
+        </article>
+      </section>
+
+      <section id="p3" class="palette" aria-labelledby="palette-title">
+        <div class="palette-head">
+          <h2 id="palette-title">Palette</h2>
+          <p>Select a color to copy it.</p>
+        </div>
+        <ul class="swatches" aria-label="Neutral colors">
+          <li><button type="button" class="swatch" data-name="bg-dark" style="--color: var(--bg-dark)"><span class="swatch-color"></span><span class="swatch-name">bg-dark</span></button></li>
+          <li><button type="button" class="swatch" data-name="bg" style="--color: var(--bg)"><span class="swatch-color"></span><span class="swatch-name">bg</span></button></li>
+          <li><button type="button" class="swatch" data-name="bg-light" style="--color: var(--bg-light)"><span class="swatch-color"></span><span class="swatch-name">bg-light</span></button></li>
+          <li><button type="button" class="swatch" data-name="text" style="--color: var(--text)"><span class="swatch-color"></span><span class="swatch-name">text</span></button></li>
+          <li><button type="button" class="swatch" data-name="text-muted" style="--color: var(--text-muted)"><span class="swatch-color"></span><span class="swatch-name">text-muted</span></button></li>
+          <li><button type="button" class="swatch" data-name="highlight" style="--color: var(--highlight)"><span class="swatch-color"></span><span class="swatch-name">highlight</span></button></li>
+          <li><button type="button" class="swatch" data-name="border" style="--color: var(--border)"><span class="swatch-color"></span><span class="swatch-name">border</span></button></li>
+          <li><button type="button" class="swatch" data-name="border-muted" style="--color: var(--border-muted)"><span class="swatch-color"></span><span class="swatch-name">border-muted</span></button></li>
+        </ul>
+        <ul class="swatches is-main" aria-label="Main and alert colors">
+          <li><button type="button" class="swatch" data-name="primary" style="--color: var(--primary)"><span class="swatch-color"></span><span class="swatch-name">primary</span></button></li>
+          <li><button type="button" class="swatch" data-name="secondary" style="--color: var(--secondary)"><span class="swatch-color"></span><span class="swatch-name">secondary</span></button></li>
+          <li><button type="button" class="swatch" data-name="danger" style="--color: var(--danger)"><span class="swatch-color"></span><span class="swatch-name">danger</span></button></li>
+          <li><button type="button" class="swatch" data-name="warning" style="--color: var(--warning)"><span class="swatch-color"></span><span class="swatch-name">warning</span></button></li>
+          <li><button type="button" class="swatch" data-name="success" style="--color: var(--success)"><span class="swatch-color"></span><span class="swatch-name">success</span></button></li>
+          <li><button type="button" class="swatch" data-name="info" style="--color: var(--info)"><span class="swatch-color"></span><span class="swatch-name">info</span></button></li>
+        </ul>
+        <p class="sr-only" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <section id="p4" class="alerts" popover="manual" aria-label="Alerts">
+    <article class="alert" style="--tone: var(--danger); --wait: 0ms">
+      <svg class="icon" aria-hidden="true"><use href="#i-danger"/></svg>
+      <div class="alert-text"><p class="alert-title">Payment failed</p><p>Your account will be closed within 48 hours.</p></div>
+      <button type="button" class="button-icon" aria-label="Close alert: Payment failed"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </article>
+    <article class="alert" style="--tone: var(--warning); --wait: 60ms">
+      <svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>
+      <div class="alert-text"><p class="alert-title">Plan expiring soon</p><p>Your plan will end in 3 days.</p></div>
+      <button type="button" class="button-icon" aria-label="Close alert: Plan expiring soon"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </article>
+    <article class="alert" style="--tone: var(--success); --wait: 120ms">
+      <svg class="icon" aria-hidden="true"><use href="#i-success"/></svg>
+      <div class="alert-text"><p class="alert-title">Backup complete</p><p>Your photos were saved.</p></div>
+      <button type="button" class="button-icon" aria-label="Close alert: Backup complete"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </article>
+    <article class="alert" style="--tone: var(--info); --wait: 180ms">
+      <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+      <div class="alert-text"><p class="alert-title">Upgrade to Pro</p><p>Get 20% off now.</p></div>
+      <button type="button" class="button-icon" aria-label="Close alert: Upgrade to Pro"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </article>
+  </section>
+
+  <dialog id="p5" class="code-window" aria-labelledby="code-title">
+    <div class="code-inner">
+      <div class="code-head">
+        <div>
+          <h2 id="code-title">Your palette</h2>
+          <p>All 14 colors, for light and dark.</p>
+        </div>
+        <button type="button" class="button-icon" id="close-code" aria-label="Close window"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="switch" role="radiogroup" aria-label="Color format">
+        <label><input type="radio" name="format" value="oklch" autocomplete="off" checked>OKLCH</label>
+        <label><input type="radio" name="format" value="hsl" autocomplete="off">HSL</label>
+      </div>
+      <div class="code-blocks">
+        <div class="code-block"><h3>Light theme</h3><pre id="code-light"></pre></div>
+        <div class="code-block"><h3>Dark theme</h3><pre id="code-dark"></pre></div>
+      </div>
+      <div class="code-foot">
+        <p>For the dark theme, add the class <code>dark</code> to your html tag.</p>
+        <button type="button" class="button button-primary" id="copy-code"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy code</span></button>
+      </div>
+      <p class="sr-only" role="status"></p>
+    </div>
+  </dialog>
+</div>
+
+<script>
+const $ = (selector, parent = document) => parent.querySelector(selector);
+const root = document.documentElement;
+
+// Name, group, lightness in light mode, lightness in dark mode, own hue
+const COLORS = [
+  ["bg-dark", "back", 0.92, 0.14],
+  ["bg", "back", 0.96, 0.2],
+  ["bg-light", "back", 1, 0.26],
+  ["text", "line", 0.15, 0.96],
+  ["text-muted", "line", 0.4, 0.78],
+  ["highlight", "line", 1, 0.5],
+  ["border", "line", 0.6, 0.4],
+  ["border-muted", "line", 0.7, 0.32],
+  ["primary", "main", 0.4, 0.76],
+  ["secondary", "main", 0.4, 0.76],
+  ["danger", "alert", 0.5, 0.7, 30],
+  ["warning", "alert", 0.5, 0.7, 100],
+  ["success", "alert", 0.5, 0.7, 160],
+  ["info", "alert", 0.5, 0.7, 260],
+];
+
+// How strong each group is, from neutral (0) to vivid (1).
+// Alerts keep some color, because it has a meaning.
+const STRENGTH = {
+  back: (vivid) => 0.05 * vivid,
+  line: (vivid) => 0.08 * vivid,
+  main: (vivid) => 0.26 * vivid,
+  alert: (vivid) => 0.06 + 0.12 * vivid,
+};
+
+// OKLCH to red, green and blue (linear, 0 to 1)
+function toLinear([l, c, h]) {
+  const a = c * Math.cos((h * Math.PI) / 180);
+  const b = c * Math.sin((h * Math.PI) / 180);
+  const x = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const y = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const z = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z,
+    -1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z,
+    -0.0041960863 * x - 0.7034186147 * y + 1.707614701 * z,
+  ];
+}
+const limit = (number) => Math.min(1, Math.max(0, number));
+const canShow = (color) => toLinear(color).every((n) => n > -0.0005 && n < 1.0005);
+
+// Lower the chroma until a normal screen can show the color
+function makeColor(l, c, h) {
+  if (!canShow([l, c, h])) {
+    let low = 0, high = c;
+    for (let i = 0; i < 14; i++) {
+      const middle = (low + high) / 2;
+      if (canShow([l, middle, h])) low = middle; else high = middle;
+    }
+    c = low;
+  }
+  return [Number(l.toFixed(3)), Math.floor(c * 1000 + 0.000001) / 1000, (h + 360) % 360];
+}
+
+const toOklch = (color) => `oklch(${color.join(" ")})`;
+
+function toHsl(color) {
+  const [r, g, b] = toLinear(color).map((n) => {
+    n = limit(n);
+    return n <= 0.0031308 ? 12.92 * n : 1.055 * n ** (1 / 2.4) - 0.055;
+  });
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const difference = max - min, light = (max + min) / 2;
+  if (difference < 0.004) return `hsl(0 0% ${Math.round(light * 100)}%)`;
+  const saturation = limit(difference / (1 - Math.abs(2 * light - 1)));
+  const hue = max === r ? (g - b) / difference + 6 : max === g ? (b - r) / difference + 2 : (r - g) / difference + 4;
+  return `hsl(${Math.round(hue * 60) % 360} ${Math.round(saturation * 100)}% ${Math.round(light * 100)}%)`;
+}
+
+function contrast(one, two) {
+  const [light, dark] = [one, two].map((color) => {
+    const [r, g, b] = toLinear(color).map(limit);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }).sort((a, b) => b - a);
+  return `${((light + 0.05) / (dark + 0.05)).toFixed(1)}:1`;
+}
+
+function makePalette(theme, vivid, hue) {
+  const palette = {};
+  for (const [name, group, light, dark, ownHue] of COLORS) {
+    let l = theme === "light" ? light : dark;
+    if (group === "main" && theme === "light") l += 0.1 * vivid;   // a dark color looks dull, so a vivid one is lighter
+    const h = ownHue ?? (name === "secondary" ? hue + 180 : hue);
+    palette[name] = makeColor(l, STRENGTH[group](vivid), h);
+  }
+  return palette;
+}
+
+// Words for the sliders
+function vividWord(value) {
+  if (value === 0) return "Gray";
+  if (value <= 25) return "Tinted";
+  if (value <= 55) return "Soft";
+  return value <= 80 ? "Rich" : "Bold";
+}
+const HUES = [[12, "Pink"], [45, "Red"], [80, "Orange"], [115, "Yellow"], [165, "Green"], [205, "Teal"], [235, "Sky"], [280, "Blue"], [360, "Purple"]];
+const hueWord = (hue) => HUES.find(([end]) => hue < end)[1];
+
+// A slider track that shows what the slider does. The colors sit where the middle of the knob is.
+function makeTrack(steps, colorAt) {
+  const stops = Array.from({ length: steps + 1 }, (_, i) => {
+    const part = i / steps;
+    return `${toOklch(colorAt(part))} calc(1rem + (100% - 2rem) * ${part.toFixed(4)})`;
+  });
+  return `linear-gradient(to right, ${stops.join(", ")})`;
+}
+
+const vividInput = $("#vivid"), hueInput = $("#hue");
+const chosen = (name) => $(`input[name="${name}"]:checked`).value;
+let palettes = {};
+
+function render() {
+  const theme = chosen("theme");
+  const vivid = vividInput.value / 100;
+  const hue = Number(hueInput.value);
+  palettes = { light: makePalette("light", vivid, hue), dark: makePalette("dark", vivid, hue) };
+  const palette = palettes[theme];
+
+  root.dataset.theme = theme;
+  for (const name in palette) root.style.setProperty(`--${name}`, toOklch(palette[name]));
+  $('meta[name="theme-color"]').content = toHsl(palette["bg-dark"]);
+
+  vividInput.style.setProperty("--track", makeTrack(8, (part) => makeColor(0.66, STRENGTH.main(part), hue)));
+  hueInput.style.setProperty("--track", makeTrack(22, (part) => makeColor(0.7, STRENGTH.main(vivid), -20 + 330 * part)));
+
+  const vividText = vividWord(Number(vividInput.value));
+  const hueText = vivid === 0 ? "Gray has no hue" : hueWord(hue);
+  $("#vivid-now").textContent = vividText;
+  $("#hue-now").textContent = hueText;
+  vividInput.setAttribute("aria-valuetext", `${vividText}, ${vividInput.value} percent`);
+  hueInput.setAttribute("aria-valuetext", hueText);
+
+  $("#ratio-text").textContent = contrast(palette.text, palette.bg);
+  $("#ratio-muted").textContent = contrast(palette["text-muted"], palette.bg);
+}
+
+vividInput.addEventListener("input", render);
+hueInput.addEventListener("input", render);
+document.querySelectorAll('input[name="theme"]').forEach((input) => input.addEventListener("change", () => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && !calm) document.startViewTransition(render); else render();
+}));
+
+// Gradient tip
+let angle = 135;
+$("#turn").addEventListener("click", () => {
+  angle += 45;
+  $("#gradient").style.setProperty("--angle", `${angle}deg`);
+});
+
+// Copy
+const formats = { oklch: toOklch, hsl: toHsl };
+const codeOf = (name, theme) => formats[chosen("format")](palettes[theme][name]);
+
+async function copy(text, place) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // older browsers, or no permission
+    const before = document.activeElement;
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.cssText = "position:fixed;top:0;opacity:0";
+    place.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    before?.focus();
+    return done;
+  }
+}
+
+// Show the result in the label for a moment
+const timers = new Map();
+function flash(label, text) {
+  label.dataset.text ??= label.textContent;
+  label.textContent = text;
+  clearTimeout(timers.get(label));
+  timers.set(label, setTimeout(() => { label.textContent = label.dataset.text; }, 1500));
+}
+
+$("#p3").addEventListener("click", async (event) => {
+  const swatch = event.target.closest(".swatch");
+  if (!swatch) return;
+  const { name } = swatch.dataset;
+  const code = codeOf(name, chosen("theme"));
+  const done = await copy(code, $("#p3"));
+  flash($(".swatch-name", swatch), done ? "Copied" : "Not copied");
+  $("#p3 [role=status]").textContent = done ? `${name} copied: ${code}` : `${name} was not copied`;
+});
+
+// Alerts. The button opens and closes them without a script (popovertarget).
+const alerts = $("#p4"), alertsButton = $("#show-alerts");
+alerts.addEventListener("click", (event) => {
+  const close = event.target.closest("button");
+  if (!close) return;
+  close.closest(".alert").hidden = true;
+  const next = $(".alert:not([hidden]) button", alerts);
+  if (next) next.focus();
+  else { alerts.hidePopover(); alertsButton.focus(); }
+});
+alerts.addEventListener("toggle", (event) => {
+  const open = event.newState === "open";
+  $("span", alertsButton).textContent = open ? "Hide alerts" : "Show alerts";
+  if (!open) alerts.querySelectorAll(".alert").forEach((alert) => { alert.hidden = false; });
+});
+
+// Code window
+const codeWindow = $("#p5");
+function renderCode() {
+  for (const theme of ["light", "dark"]) {
+    const lines = COLORS.map(([name]) =>
+      `<span class="code-line"><i style="background:${toOklch(palettes[theme][name])}"></i><span><span class="code-name">--${name}</span>: ${codeOf(name, theme)};</span></span>`);
+    $(`#code-${theme}`).innerHTML = `<span class="code-line">${theme === "light" ? ":root" : ".dark"} {</span>${lines.join("")}<span class="code-line">}</span>`;
+  }
+}
+const codeText = () => [[":root", "light"], [".dark", "dark"]].map(([selector, theme]) =>
+  `${selector} {\n${COLORS.map(([name]) => `  --${name}: ${codeOf(name, theme)};`).join("\n")}\n}\n`).join("\n");
+
+$("#show-code").addEventListener("click", () => { renderCode(); codeWindow.showModal(); });
+$("#close-code").addEventListener("click", () => codeWindow.close());
+codeWindow.addEventListener("mousedown", (event) => { if (event.target === codeWindow) codeWindow.close(); });
+document.querySelectorAll('input[name="format"]').forEach((input) => input.addEventListener("change", renderCode));
+$("#copy-code").addEventListener("click", async () => {
+  const done = await copy(codeText(), codeWindow);
+  flash($("#copy-code span"), done ? "Copied" : "Not copied");
+  $("#p5 [role=status]").textContent = done ? "Code copied" : "The code was not copied";
+});
+
+render();
+</script>
+</body>
+</html>

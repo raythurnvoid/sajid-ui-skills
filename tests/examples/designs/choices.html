@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - Writing app</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2320242e'/%3E%3Cpath d='M4 5h8M4 8h8M4 11h5' stroke='%23f2c465' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* Grays with a little blue. Each layer is lighter than the one below it. */
+  --bg-dark: oklch(0.145 0.012 264);      /* page */
+  --bg: oklch(0.195 0.014 264);           /* panel */
+  --bg-light: oklch(0.245 0.016 264);     /* option on a panel */
+  --bg-hover: oklch(0.285 0.018 264);
+  --bg-selected: oklch(0.335 0.022 264);  /* chosen option */
+  --border: oklch(0.58 0.02 264);
+  --border-muted: oklch(0.3 0.016 264);
+  --text: oklch(0.96 0.006 264);
+  --text-muted: oklch(0.76 0.014 264);
+
+  /* Blue marks what is chosen or can be clicked. Yellow is the warm second color. */
+  --blue: oklch(0.74 0.13 255);
+  --blue-hover: oklch(0.84 0.09 255);
+  --blue-fill: oklch(0.54 0.15 258);
+  --yellow: oklch(0.85 0.13 82);
+  --two-colors: linear-gradient(135deg, var(--blue), var(--yellow));
+
+  /* The interface has one font. The second one is only for the text of the user. */
+  --ff: "Inter", system-ui, sans-serif;
+  --ff-document: "Source Serif 4", Georgia, serif;
+  --title: 700 1.5rem/1.2 var(--ff);
+  --h1: 700 1.125rem/1.4 var(--ff);
+  --h2: 600 1rem/1.4 var(--ff);
+  --p: 400 1rem/1.4 var(--ff);
+  --p2: 400 0.875rem/1.4 var(--ff);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-panel: 1.25rem;
+  --radius: 0.75rem;
+  --line: 2px;
+
+  --shadow-panel: inset 0 1px 0 #ffffff12;
+  --shadow-s: inset 0 1px 2px #ffffff30, 0 1px 2px #00000030, 0 2px 4px #00000015;
+
+  --transition: 0.3s ease-in-out;
+  --overshoot: 0.3s cubic-bezier(0.3, 0.8, 0.2, 1.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font: var(--p);
+  color: var(--text);
+  background: var(--bg-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+input { font: inherit; }
+
+a {
+  color: var(--blue);
+  text-underline-offset: 4px;
+  border-radius: var(--space-1);
+  transition: color var(--transition);
+}
+a:focus-visible { outline: var(--line) solid var(--text); outline-offset: var(--line); }
+
+::selection { background: var(--yellow); color: var(--bg-dark); }
+
+.icon {
+  display: block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-sprite { display: none; }
+
+/* Page */
+.page {
+  display: grid;
+  gap: var(--space-8);
+  width: min(70rem, 100% - 2rem);
+  margin: 0 auto;
+  padding: var(--space-8) 0;
+}
+.page-title { font: var(--title); }
+
+.panel {
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  box-shadow: var(--shadow-panel);
+}
+.panel-header { display: grid; gap: var(--space-1); margin-bottom: var(--space-6); }
+.panel-header h2 { font: var(--h1); }
+.panel-header p { font: var(--p2); color: var(--text-muted); text-wrap: pretty; }
+
+/* Everything the user can choose: a row, a card or a tile */
+.choice {
+  --fill: var(--bg-light);
+  position: relative;
+  border: var(--line) solid transparent;
+  border-radius: var(--radius);
+  background: var(--fill);
+  cursor: pointer;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice:has(:focus-visible) { outline: var(--line) solid var(--text); outline-offset: 3px; }
+
+.name { font: var(--h2); }
+.device, .px { font: var(--p2); color: var(--text-muted); transition: color var(--transition); }
+.px { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sample { font-family: var(--ff-document); font-size: var(--size); white-space: nowrap; }
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  color: var(--bg-dark);
+  background: var(--blue);
+  opacity: 0;
+  scale: 0.5;
+  transition: opacity var(--transition), scale var(--overshoot);
+}
+.check .icon { width: 0.75rem; height: 0.75rem; stroke-width: 2.5; }
+
+@media (hover: hover) {
+  a:hover { color: var(--blue-hover); }
+  .choice:hover { --fill: var(--bg-hover); }
+}
+
+.choice:has(:checked) .check { opacity: 1; scale: 1; }
+.choice:has(:checked) .device,
+.choice:has(:checked) .px { color: var(--text); }
+
+/* Font size in the side panel, with the text beside it */
+.editor { display: grid; grid-template-columns: 22rem 1fr; gap: var(--space-6); }
+
+.options { display: grid; gap: var(--space-2); }
+.option {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--space-3);
+}
+.option .sample { line-height: 1; text-align: center; color: var(--text-muted); transition: color var(--transition); }
+.option-text { display: grid; }
+
+/* An empty ring says: this row can be chosen */
+.option .check {
+  border: var(--line) solid var(--border);
+  color: transparent;
+  background: transparent;
+  opacity: 1;
+  scale: 1;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+.option:has(:checked) { --fill: var(--bg-selected); box-shadow: var(--shadow-s); }
+.option:has(:checked) .sample { color: var(--yellow); }
+.option:has(:checked) .check { border-color: var(--blue); color: var(--bg-dark); background: var(--blue); }
+
+.document {
+  --size: 18px;
+  min-width: 0;
+  padding: var(--space-6) var(--space-8);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-panel);
+}
+.document-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  font: var(--p2);
+  color: var(--text-muted);
+}
+.document-text {
+  max-width: 34em;
+  font-family: var(--ff-document);
+  font-size: var(--size);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.document-text h2 { margin-bottom: 0.5em; font-size: 1.5em; font-weight: 600; line-height: 1.2; color: var(--text); }
+.document-text p + p { margin-top: 0.75em; }
+
+/* Font size on a wide page */
+.size-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.size-card {
+  display: grid;
+  grid-template: "icon check" "sample sample" "name px" "device device" / 1fr auto;
+  align-items: center;
+  padding: var(--space-5);
+}
+.size-card > .icon { grid-area: icon; width: 1.75rem; height: 1.75rem; color: var(--text-muted); transition: color var(--transition); }
+.size-card .check { grid-area: check; }
+.size-card .sample { grid-area: sample; margin: var(--space-5) 0 var(--space-4); line-height: 2rem; }
+.size-card .name { grid-area: name; }
+.size-card .px { grid-area: px; }
+.size-card .device { grid-area: device; }
+
+.size-card:has(:checked) { --fill: var(--bg-selected); }
+.size-card:has(:checked) > .icon { color: var(--text); }
+
+/* Line in two colors: the first layer covers the inside, the second one shows at the border */
+.size-card:has(:checked),
+.tiles-border .tile:has(:checked) {
+  background: linear-gradient(var(--fill), var(--fill)) padding-box, var(--two-colors) border-box;
+}
+
+/* Guide for the team */
+.ways { display: grid; gap: var(--space-6); }
+.way { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: var(--space-8); }
+.way-text { display: grid; gap: var(--space-1); }
+.way-text h3 { font: var(--h2); }
+.way-text p { font: var(--p2); color: var(--text-muted); text-wrap: pretty; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.tile { height: 4.5rem; }
+.tile .check { position: absolute; top: var(--space-2); right: var(--space-2); }
+.tiles-fill .tile:has(:checked) { --fill: var(--blue-fill); box-shadow: var(--shadow-s); }
+
+/* Table */
+.texts { width: 100%; border-collapse: separate; border-spacing: 0; }
+.texts th, .texts td { padding: var(--space-3); text-align: left; }
+.texts th { font: var(--p2); font-weight: 500; color: var(--text-muted); background: var(--bg-light); padding-block: var(--space-2); }
+.texts th:first-child { width: 4rem; border-radius: var(--space-2) 0 0 var(--space-2); }
+.texts th:last-child { border-radius: 0 var(--space-2) var(--space-2) 0; }
+.texts th:nth-child(2) { width: 32%; }
+.texts th:nth-child(3), .texts th:nth-child(4) { width: 18%; }
+.texts td {
+  border-bottom: 1px solid var(--border-muted);
+  font: var(--p2);
+  color: var(--text-muted);
+  transition: background-color var(--transition);
+}
+.texts tbody tr:last-child td { border-bottom: 0; }
+.texts .number { padding-right: var(--space-5); text-align: right; font-variant-numeric: tabular-nums; }
+.texts .content { font: var(--h2); color: var(--text); overflow-wrap: anywhere; }
+.texts .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.status { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 500; white-space: nowrap; }
+.status-scheduled { color: var(--blue); }
+.status-posted { color: var(--text); }
+.status-draft { color: var(--text-muted); }
+.status-analysis { color: var(--yellow); }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--space-2);
+  background: var(--bg-light);
+}
+
+@media (hover: hover) {
+  .texts tbody tr:hover td { background: var(--bg-light); }
+}
+
+@media (max-width: 64rem) {
+  .size-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 45rem) {
+  .page { gap: var(--space-6); padding: var(--space-6) 0; }
+  .panel { padding: var(--space-5); }
+  .panel-header { margin-bottom: var(--space-5); }
+
+  .editor { grid-template-columns: 1fr; }
+  .document { padding: var(--space-5); }
+  .document-bar { margin-bottom: var(--space-4); }
+
+  /* Cards become flat rows, the text in its real size stays */
+  .size-cards { grid-template-columns: 1fr; gap: var(--space-3); }
+  .size-card {
+    grid-template: "icon sample sample check" "icon name device px" / auto auto 1fr auto;
+    column-gap: var(--space-3);
+    padding: var(--space-4);
+  }
+  .size-card .sample { margin: 0 0 var(--space-1); }
+  .size-card .check { justify-self: end; }
+
+  .way { grid-template-columns: 1fr; gap: var(--space-3); }
+  .ways { gap: var(--space-8); }
+  .tiles { gap: var(--space-3); }
+  .tile { height: 4rem; }
+
+  /* Each text gets two lines: title and status, then tag, category and date */
+  .texts, .texts tbody { display: block; }
+  .texts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .texts tr {
+    display: grid;
+    grid-template: "id content content status" ". tag category date" / 1rem auto 1fr auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--border-muted);
+  }
+  .texts tbody tr:first-child { padding-top: 0; }
+  .texts tbody tr:last-child { padding-bottom: 0; border-bottom: 0; }
+  .texts td, .texts .number { padding: 0; border: 0; }
+  .texts .number { grid-area: id; text-align: left; }
+  .texts .content { grid-area: content; }
+  .texts td:nth-child(3) { grid-area: status; }
+  .texts td:nth-child(4) { grid-area: tag; }
+  .texts .date { grid-area: date; text-align: right; }
+  .texts td:nth-child(6) { grid-area: category; }
+  .texts tbody tr:hover td { background: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<svg class="icon-sprite" aria-hidden="true">
+  <symbol id="icon-check" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></symbol>
+
+  <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="icon-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></symbol>
+  <symbol id="icon-desktop" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M12 16v4.5M8 20.5h8"/></symbol>
+  <symbol id="icon-wide" viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="13.5" rx="2"/><path d="M6.5 17.5 5 20.5M17.5 17.5l1.5 3M5.5 10.5V8H8M18.5 11v2.5H16"/></symbol>
+
+  <symbol id="icon-scheduled" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.75V8l2.25 1.5"/></symbol>
+  <symbol id="icon-posted" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="m5.5 8.25 1.75 1.75 3.25-3.75"/></symbol>
+  <symbol id="icon-draft" viewBox="0 0 16 16"><path d="m3 13 .75-3 7-7a1.1 1.1 0 0 1 1.5 0l.75.75a1.1 1.1 0 0 1 0 1.5l-7 7L3 13Z"/></symbol>
+  <symbol id="icon-analysis" viewBox="0 0 16 16"><path d="M3.5 13V9M8 13V3.5M12.5 13V6.5"/></symbol>
+
+  <symbol id="icon-text" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h6"/></symbol>
+  <symbol id="icon-image" viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="m3 11.5 3-3 2.25 2.25L10 9l3 2.75M10.25 6h.01"/></symbol>
+  <symbol id="icon-video" viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M6.75 6v4l3.25-2-3.25-2Z"/></symbol>
+</svg>
+
+<main class="page" id="page">
+  <h1 class="page-title">Settings</h1>
+
+  <div class="editor">
+    <section class="panel" id="p1">
+      <div class="panel-header">
+        <h2 id="panel-title">Font size</h2>
+        <p>How big your text looks while you write. <a href="#" aria-label="Learn more about font sizes">Learn more</a></p>
+      </div>
+      <div class="options" role="radiogroup" aria-labelledby="panel-title">
+        <label class="choice option" style="--size: 16px">
+          <input type="radio" name="size-panel" value="16">
+          <span class="sample" aria-hidden="true">Aa</span>
+          <span class="option-text"><span class="name">Small</span> <span class="device">Smartphones</span></span>
+          <span class="px">16 px</span>
+          <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        </label>
+        <label class="choice option" style="--size: 18px">
+          <input type="radio" name="size-panel" value="18" checked>
+          <span class="sample" aria-hidden="true">Aa</span>
+          <span class="option-text"><span class="name">Medium</span> <span class="device">Laptops</span></span>
+          <span class="px">18 px</span>
+          <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        </label>
+        <label class="choice option" style="--size: 20px">
+          <input type="radio" name="size-panel" value="20">
+          <span class="sample" aria-hidden="true">Aa</span>
+          <span class="option-text"><span class="name">Large</span> <span class="device">Desktops</span></span>
+          <span class="px">20 px</span>
+          <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        </label>
+        <label class="choice option" style="--size: 24px">
+          <input type="radio" name="size-panel" value="24">
+          <span class="sample" aria-hidden="true">Aa</span>
+          <span class="option-text"><span class="name">Extreme</span> <span class="device">4K screens</span></span>
+          <span class="px">24 px</span>
+          <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="document" aria-label="Preview of your text">
+      <div class="document-bar"><span>Preview</span> <output class="px">18 px</output></div>
+      <div class="document-text">
+        <h2>Is this a good size for you?</h2>
+        <p>Sit the way you always sit and read these lines. You should not lean forward, and your eyes should find the start of each new line without looking for it.</p>
+        <p>Are the letters hard to read? Go one size up. Do only a few words fit on a line? Go one size down.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" id="p2">
+    <div class="panel-header">
+      <h2 id="cards-title">Choose your font size</h2>
+      <p>Pick the one that fits your screen. You can change it at any time. <a href="#" aria-label="Learn more about font sizes">Learn more</a></p>
+    </div>
+    <div class="size-cards" role="radiogroup" aria-labelledby="cards-title">
+      <label class="choice size-card" style="--size: 16px">
+        <input type="radio" name="size-page" value="16">
+        <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>
+        <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        <span class="sample" aria-hidden="true">Once upon a time</span>
+        <span class="name">Small</span>
+        <span class="px">16 px</span>
+        <span class="device">Smartphones</span>
+      </label>
+      <label class="choice size-card" style="--size: 18px">
+        <input type="radio" name="size-page" value="18" checked>
+        <svg class="icon" aria-hidden="true"><use href="#icon-laptop"/></svg>
+        <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        <span class="sample" aria-hidden="true">Once upon a time</span>
+        <span class="name">Medium</span>
+        <span class="px">18 px</span>
+        <span class="device">Laptops</span>
+      </label>
+      <label class="choice size-card" style="--size: 20px">
+        <input type="radio" name="size-page" value="20">
+        <svg class="icon" aria-hidden="true"><use href="#icon-desktop"/></svg>
+        <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        <span class="sample" aria-hidden="true">Once upon a time</span>
+        <span class="name">Large</span>
+        <span class="px">20 px</span>
+        <span class="device">Desktops</span>
+      </label>
+      <label class="choice size-card" style="--size: 24px">
+        <input type="radio" name="size-page" value="24">
+        <svg class="icon" aria-hidden="true"><use href="#icon-wide"/></svg>
+        <span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+        <span class="sample" aria-hidden="true">Once upon a time</span>
+        <span class="name">Extreme</span>
+        <span class="px">24 px</span>
+        <span class="device">4K screens</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" id="p3">
+    <div class="panel-header">
+      <h2>How to mark the chosen item</h2>
+      <p>Three ways for a grid item that the user can choose. They also work together, like the border and the check mark on the font size cards. Click a tile to try it.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <div class="way-text">
+          <h3 id="way-border">Border</h3>
+          <p>A line in blue and yellow. The inside of the tile stays free, so it is good for pictures.</p>
+        </div>
+        <div class="tiles tiles-border" role="radiogroup" aria-labelledby="way-border">
+          <label class="choice tile"><input type="radio" name="way-border" aria-label="Tile 1" checked></label>
+          <label class="choice tile"><input type="radio" name="way-border" aria-label="Tile 2"></label>
+          <label class="choice tile"><input type="radio" name="way-border" aria-label="Tile 3"></label>
+        </div>
+      </div>
+      <div class="way">
+        <div class="way-text">
+          <h3 id="way-check">Check mark</h3>
+          <p>A blue badge in the corner. This is the clearest one, because it also works without color.</p>
+        </div>
+        <div class="tiles" role="radiogroup" aria-labelledby="way-check">
+          <label class="choice tile"><input type="radio" name="way-check" aria-label="Tile 1" checked><span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></label>
+          <label class="choice tile"><input type="radio" name="way-check" aria-label="Tile 2"><span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></label>
+          <label class="choice tile"><input type="radio" name="way-check" aria-label="Tile 3"><span class="check" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span></label>
+        </div>
+      </div>
+      <div class="way">
+        <div class="way-text">
+          <h3 id="way-fill">Blue fill</h3>
+          <p>The whole tile turns blue and much lighter than the others. Good for an icon or a short word.</p>
+        </div>
+        <div class="tiles tiles-fill" role="radiogroup" aria-labelledby="way-fill">
+          <label class="choice tile"><input type="radio" name="way-fill" aria-label="Tile 1" checked></label>
+          <label class="choice tile"><input type="radio" name="way-fill" aria-label="Tile 2"></label>
+          <label class="choice tile"><input type="radio" name="way-fill" aria-label="Tile 3"></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p4">
+    <div class="panel-header">
+      <h2 id="texts-title">All texts</h2>
+      <p>3 scheduled, 2 posted, 2 drafts, 1 in analysis</p>
+    </div>
+    <table class="texts" aria-labelledby="texts-title">
+      <thead>
+        <tr>
+          <th scope="col" class="number">ID</th>
+          <th scope="col">Content</th>
+          <th scope="col">Status</th>
+          <th scope="col">Tag</th>
+          <th scope="col">Date</th>
+          <th scope="col">Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="number">1</td>
+          <td class="content">A random title</td>
+          <td><span class="status status-scheduled"><svg class="icon" aria-hidden="true"><use href="#icon-scheduled"/></svg>Scheduled</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-text"/></svg>Text</span></td>
+          <td class="date">Sep 04</td>
+          <td>Guide</td>
+        </tr>
+        <tr>
+          <td class="number">2</td>
+          <td class="content">Another one</td>
+          <td><span class="status status-scheduled"><svg class="icon" aria-hidden="true"><use href="#icon-scheduled"/></svg>Scheduled</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg>Image</span></td>
+          <td class="date">Oct 09</td>
+          <td>Tips</td>
+        </tr>
+        <tr>
+          <td class="number">3</td>
+          <td class="content">A bit longer one</td>
+          <td><span class="status status-posted"><svg class="icon" aria-hidden="true"><use href="#icon-posted"/></svg>Posted</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-text"/></svg>Text</span></td>
+          <td class="date">Apr 04</td>
+          <td>Trends</td>
+        </tr>
+        <tr>
+          <td class="number">4</td>
+          <td class="content">I hope you are not</td>
+          <td><span class="status status-draft"><svg class="icon" aria-hidden="true"><use href="#icon-draft"/></svg>Draft</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-text"/></svg>Text</span></td>
+          <td class="date">Feb 04</td>
+          <td>Recap</td>
+        </tr>
+        <tr>
+          <td class="number">5</td>
+          <td class="content">Reading all this</td>
+          <td><span class="status status-scheduled"><svg class="icon" aria-hidden="true"><use href="#icon-scheduled"/></svg>Scheduled</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-video"/></svg>Video</span></td>
+          <td class="date">Sep 14</td>
+          <td>Comparison</td>
+        </tr>
+        <tr>
+          <td class="number">6</td>
+          <td class="content">Garbage, are you</td>
+          <td><span class="status status-draft"><svg class="icon" aria-hidden="true"><use href="#icon-draft"/></svg>Draft</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg>Image</span></td>
+          <td class="date">Mar 04</td>
+          <td>Tips</td>
+        </tr>
+        <tr>
+          <td class="number">7</td>
+          <td class="content">Please stop reading</td>
+          <td><span class="status status-posted"><svg class="icon" aria-hidden="true"><use href="#icon-posted"/></svg>Posted</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-text"/></svg>Text</span></td>
+          <td class="date">Dec 03</td>
+          <td>Insights</td>
+        </tr>
+        <tr>
+          <td class="number">8</td>
+          <td class="content">Trust me bro</td>
+          <td><span class="status status-analysis"><svg class="icon" aria-hidden="true"><use href="#icon-analysis"/></svg>Analysis</span></td>
+          <td><span class="tag"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg>Image</span></td>
+          <td class="date">Nov 25</td>
+          <td>Guide</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+// The side panel and the wide page change the same setting, so both always show the same size.
+const sizeInputs = document.querySelectorAll('[name="size-panel"], [name="size-page"]');
+const preview = document.querySelector(".document");
+const previewSize = preview.querySelector("output");
+
+function chooseSize(size) {
+  sizeInputs.forEach((input) => { input.checked = input.value === size; });
+  preview.style.setProperty("--size", `${size}px`);
+  previewSize.textContent = `${size} px`;
+}
+
+sizeInputs.forEach((input) => input.addEventListener("change", () => chooseSize(input.value)));
+
+// Some browsers keep the last choice after a reload
+chooseSize(document.querySelector('[name="size-panel"]:checked').value);
+</script>
+</body>
+</html>

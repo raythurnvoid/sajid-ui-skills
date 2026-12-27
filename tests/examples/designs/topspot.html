@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TopSpot — Customer data platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(0 0% 0%);
+      --bg: hsl(0 0% 5%);
+      --bg-light: hsl(0 0% 10%);
+      --selected: hsl(0 0% 15%);
+      --border-muted: hsl(0 0% 19%);
+      --border: hsl(0 0% 30%);
+      --text: hsl(0 0% 95%);
+      --text-muted: hsl(0 0% 70%);
+      --brand: 22 100%;
+      --accent: hsl(var(--brand) 59%);
+      --accent-hover: hsl(var(--brand) 69%);
+      --tint: hsl(var(--brand) 87%);
+      --glow: hsl(var(--brand) 50% / 24%);
+      --shade: hsl(0 0% 0% / 76%);
+      --shine: hsl(0 0% 100% / 20%);
+      --shadow: inset 0 1px 2px var(--shine), 0 1px 2px var(--shade), 0 2px 4px var(--shade);
+      --surface: linear-gradient(0deg, var(--bg) 88%, var(--bg-light));
+      --hairline: 1px solid var(--border-muted);
+      --font-heading: "Space Grotesk", "Segoe UI", sans-serif;
+      --font-body: "DM Sans", "Segoe UI", sans-serif;
+      --hero: 700 clamp(2.75rem, 5vw, 4.5rem)/1.04 var(--font-heading);
+      --title: 700 clamp(2rem, 3.35vw, 3rem)/1.12 var(--font-heading);
+      --heading: 700 1.5rem/1.25 var(--font-heading);
+      --lead: 400 1.125rem/1.65 var(--font-body);
+      --body: 400 1rem/1.6 var(--font-body);
+      --small: 500 .875rem/1.4 var(--font-body);
+      --tight: -.045em;
+      --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem;
+      --s5: 1.25rem; --s6: 1.5rem; --s7: 1.75rem; --s8: 2rem;
+      --s10: 2.5rem; --s15: 3.75rem; --s25: 6.25rem;
+      --section: var(--s25);
+      --gap: var(--s5);
+      --pad: var(--s6);
+      --card-radius: var(--s5);
+      --inside: max(var(--s3), calc(var(--card-radius) - var(--pad)));
+      --pill: 1.875rem;
+      --btn-pad: var(--s4) var(--s7);
+      --btn-small: var(--s3) var(--s5);
+      --motion: all .3s ease-in-out;
+    }
+    html { scroll-behavior: smooth; }
+    body { font: var(--body); color: var(--text-muted); background: var(--bg-dark); }
+    h1, h2, h3, strong, legend { color: var(--text); }
+    h1, h2, h3 { font: var(--heading); letter-spacing: var(--tight); text-wrap: balance; }
+    h1 { font: var(--hero); }
+    a { color: inherit; text-decoration: none; text-underline-offset: var(--s1); }
+    button, input { font: inherit; color: inherit; background: none; border: 0; }
+    button, a, label, input[type="checkbox"], input[type="radio"] { cursor: pointer; }
+    button, a, label, input { transition: var(--motion); }
+    :focus-visible { outline: 2px solid var(--text); outline-offset: var(--s1); }
+    [hidden] { display: none !important; }
+    svg { display: block; width: 100%; }
+    .icon { width: 1.125em; height: 1.125em; flex: none; }
+    .wrap { width: 90%; max-width: 80rem; margin-inline: auto; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s4); justify-content: space-between; }
+    .grid { display: grid; gap: var(--s10) var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column)), 1fr)); }
+    .card, demo-card { background: var(--surface); padding: var(--pad); border: var(--hairline); border-radius: var(--card-radius); min-width: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+      border: 1px solid var(--accent); border-radius: var(--pill); padding: var(--btn-pad);
+      background: var(--accent); color: var(--bg-dark); font: var(--body); font-weight: 700;
+      line-height: 1.4; max-width: 100%;
+    }
+    .btn.small, .ideas .btn, demo-card .btn { padding: var(--btn-small); }
+    .btn.secondary { background: var(--bg-dark); color: var(--accent); }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .play::before { content: ""; width: .75em; height: .875em; background: currentColor; clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
+
+    /* Navigation */
+    .mast { position: relative; z-index: 2; padding-block: var(--s5); border-bottom: var(--hairline); }
+    .brand { display: inline-flex; align-items: center; gap: var(--s2); color: var(--text); font: var(--heading); letter-spacing: var(--tight); }
+    .mark { width: 1.5em; height: 1.5em; color: var(--accent); }
+    nav { display: flex; align-items: center; gap: var(--s10); font-weight: 500; }
+    nav a { display: inline-flex; align-items: center; gap: var(--s2); }
+    nav a[aria-current] { color: var(--text); }
+    nav a[aria-current]::before { content: ""; width: var(--s2); height: var(--s2); background: var(--accent); border-radius: 50%; }
+    .menu { display: none; width: var(--s10); height: var(--s10); color: var(--text); }
+
+    /* The same intro in two sizes */
+    .hero { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s10); padding-block: var(--section); }
+    #p1 { overflow: clip; }
+    spot-intro { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; position: relative; }
+    .hero spot-intro { flex: 1 1 26rem; z-index: 1; }
+    .category { display: flex; align-items: center; gap: var(--s3); font: var(--small); margin-bottom: var(--s5); }
+    .category svg { width: var(--s5); color: var(--accent); }
+    h1, .ideas h2 { max-width: 13.5ch; }
+    spot-intro p { max-width: 28rem; margin-block: var(--s5) var(--s8); text-wrap: pretty; }
+    .hero p { font: var(--lead); }
+    spot-intro .actions { margin-top: auto; }
+    spot-intro:not(:defined) > .btn + .btn { margin-top: var(--s3); }
+    .ideas { --column: 26.25rem; }
+    .ideas spot-intro { border-top: var(--hairline); padding-block: var(--s10) var(--s4); padding-right: var(--s6); }
+    .ideas h2 { font: var(--title); width: calc(100% - var(--s25)); }
+    .ideas p { margin-block: var(--s4) var(--s6); max-width: 26rem; }
+    .glyph { color: var(--accent); width: clamp(4rem, 6vw, 5rem); position: absolute; top: var(--s10); right: var(--s6); }
+
+    /* Sample customer report */
+    .stage { position: relative; flex: 1.5 1 32rem; min-width: 0; isolation: isolate; }
+    .orbits {
+      position: absolute; z-index: -1; pointer-events: none; inset: -25% -20%; width: 140%; height: 150%;
+      background: radial-gradient(ellipse closest-side, var(--glow) 50%, transparent);
+    }
+    .dashboard {
+      position: relative; font: var(--small); font-variant-numeric: tabular-nums;
+      border: 1px solid var(--border); border-top-color: var(--text-muted);
+      background: linear-gradient(var(--bg-light), var(--bg) 30%); border-radius: var(--card-radius);
+      box-shadow: 0 2px 4px var(--shade), 0 16px 48px var(--shade);
+    }
+    .bar { padding: var(--s4) var(--pad); border-bottom: var(--hairline); }
+    .bar strong { display: flex; gap: var(--s2); align-items: center; font: var(--body); font-weight: 700; }
+    .bar .icon { color: var(--accent); }
+    .report { padding: var(--pad); }
+    .stats { gap: var(--s3); align-items: flex-end; }
+    .total { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s3); }
+    .total strong { font: var(--title); letter-spacing: var(--tight); }
+    .trend { display: flex; gap: var(--s1); align-items: center; flex-wrap: wrap; }
+    .trend b { color: var(--text); }
+    .legend { display: flex; gap: var(--s4); padding-bottom: var(--s2); }
+    .legend span { display: inline-flex; align-items: center; gap: var(--s2); }
+    .legend span::before { content: ""; width: var(--s2); height: var(--s2); border-radius: 50%; background: var(--accent); }
+    .legend span + span::before { box-sizing: border-box; border: 1px solid currentColor; background: none; }
+    .chart { display: flex; gap: var(--s3); margin-block: var(--s8) var(--s10); }
+    .ticks { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; line-height: 0; }
+    .plot { position: relative; display: flex; flex: 1; min-width: 0; height: 10rem; }
+    .lines { position: absolute; inset: 0; height: 100%; }
+    .lines path { vector-effect: non-scaling-stroke; }
+    .day { position: relative; flex: 1; min-width: 0; font: inherit; border-radius: var(--s1); }
+    .day span, .day::before, .day::after { position: absolute; left: 50%; transform: translateX(-50%); }
+    .day span { top: calc(100% + var(--s3)); }
+    .day[aria-pressed="true"] { color: var(--text); font-weight: 700; }
+    .day[aria-pressed="true"]::before {
+      content: ""; bottom: calc(var(--point) - var(--s2)); width: var(--s3); height: var(--s3);
+      background: var(--accent); border: 2px solid var(--bg-dark); border-radius: 50%; box-shadow: 0 0 0 var(--s1) var(--glow);
+    }
+    .day[aria-pressed="true"]::after {
+      content: attr(data-total); bottom: calc(var(--point) + var(--s3)); padding: var(--s1) var(--s2);
+      color: var(--bg-dark); background: var(--text); border-radius: var(--s2);
+    }
+    .channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: var(--s5); border-top: var(--hairline); }
+    .channels div + div { border-left: var(--hairline); padding-left: var(--pad); }
+    .channels dd { font: var(--heading); letter-spacing: var(--tight); margin-top: var(--s1); color: var(--text); }
+
+    /* Demos and profile */
+    .demos { --column: 20rem; margin-block: var(--section); }
+    demo-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); }
+    demo-card .btn { margin-top: auto; }
+    demo-card p { margin-bottom: var(--s2); }
+    .portrait { aspect-ratio: 2/1; background: var(--bg-light); border-radius: var(--inside); margin-bottom: var(--s2); }
+    .ink { fill: var(--bg-dark); }
+    .paper { fill: var(--text); }
+    .orange { fill: var(--accent); }
+    .peach { fill: var(--tint); }
+    .drawing { stroke: var(--bg-dark); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .shop {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gap); padding-bottom: var(--section);
+    }
+    .feature { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); }
+    .stamp {
+      display: grid; place-items: center; width: var(--s15); aspect-ratio: 1;
+      background: var(--accent); border-radius: 50%; color: var(--bg-dark);
+    }
+    .stamp svg { width: 68%; }
+    .feature p { margin-top: calc(-1 * var(--s2)); }
+    .profile { margin-top: auto; background: var(--bg-light); border-radius: var(--inside); }
+
+    /* Plan controls */
+    .plans { display: grid; align-content: space-between; gap: var(--s6); }
+    .field { display: flex; gap: var(--s3); align-items: center; min-height: var(--s10); color: var(--text); }
+    .search { flex: 1 1 15rem; min-width: 0; color: var(--text-muted); cursor: text; }
+    input[type="search"] { width: 100%; min-width: 0; color: var(--text); }
+    input[type="search"]::placeholder { color: var(--text-muted); }
+    input[type="search"]:focus { outline: 0; }
+    .search:focus-within { outline: 2px solid var(--accent); }
+    fieldset { border: 0; min-width: 0; }
+    legend { font-weight: 700; margin-bottom: var(--s3); }
+    .options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+    .search, .options .field { border-radius: var(--inside); padding: var(--s3) var(--s4); background: var(--bg-light); }
+    .options .field { color: var(--text-muted); justify-content: space-between; }
+    .options .field:has(:checked) { background: var(--selected); color: var(--text); box-shadow: var(--shadow); }
+    input:is([type="checkbox"], [type="radio"]) {
+      flex: none; appearance: none; display: grid; place-items: center; border: 1px solid var(--text-muted);
+      width: var(--s5); height: var(--s5); border-radius: var(--s1);
+    }
+    input[type="radio"] { border-radius: 50%; }
+    input:is([type="checkbox"], [type="radio"]):checked { border-color: var(--accent); background: var(--accent); }
+    input[type="checkbox"]:checked::before {
+      content: ""; width: var(--s2); height: var(--s3); border: solid var(--bg-dark); border-width: 0 2px 2px 0;
+      transform: translateY(-10%) rotate(45deg);
+    }
+    input[type="radio"]:checked::before { content: ""; background: var(--bg-dark); width: var(--s2); aspect-ratio: 1; border-radius: 50%; }
+    input[type="checkbox"][role="switch"] {
+      width: 2.75rem; height: var(--s6); border-radius: var(--pill); background: var(--border); border: none; position: relative;
+    }
+    input[type="checkbox"][role="switch"]::before {
+      content: ""; position: absolute; left: var(--s1); width: var(--s4); height: var(--s4); border-radius: 50%;
+      background: var(--text); border: none; transform: none; transition: var(--motion);
+    }
+    input[type="checkbox"][role="switch"]:checked { background: var(--accent); }
+    input[type="checkbox"][role="switch"]:checked::before { background: var(--bg-dark); transform: translateX(var(--s5)); }
+    .extras { justify-content: flex-start; gap: var(--s2) var(--s6); }
+    .buy { padding-top: var(--s5); border-top: var(--hairline); font: var(--small); }
+    .empty { overflow-wrap: anywhere; }
+    .empty button { text-decoration: underline; text-underline-offset: var(--s1); color: var(--accent); }
+    dialog { margin: auto; width: min(90%, 28rem); color: var(--text-muted); }
+    dialog::backdrop { background: var(--shade); }
+    dialog p { margin-block: var(--s4) var(--s6); overflow-wrap: anywhere; }
+    .sample .glyph { position: static; margin-top: var(--s5); }
+    .sample .portrait { margin-block: var(--s5) 0; }
+    .sample .profile { margin-top: var(--s5); }
+    .sample :is(.eyes, .bow, .peek) { transform-box: fill-box; transform-origin: center; transition: var(--motion); }
+    .sample[data-step="2"] .eyes { transform: scaleY(.1); }
+    .sample[data-step="2"] .bow { transform: translateY(6%) rotate(9deg); }
+    .sample[data-step="0"] .peek { transform: translateY(28%); }
+    .sample[data-step="1"] .peek { transform: translateY(-12%); }
+    progress { width: 100%; height: var(--s2); accent-color: var(--accent); margin-bottom: var(--s5); }
+
+    @media (hover: hover) {
+      nav a:hover, .menu:hover { color: var(--accent); }
+      .btn:hover:enabled, a.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .btn.secondary:hover:enabled, a.btn.secondary:hover { color: var(--bg-dark); background: var(--accent); border-color: var(--accent); }
+      .field:hover { color: var(--text); }
+      .options .field:hover, .search:hover { background: var(--selected); }
+      .empty button:hover { color: var(--accent-hover); }
+    }
+    @media (max-width: 67rem) {
+      .hero { gap: var(--s15); }
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero spot-intro { flex-basis: 100%; }
+      .hero p { max-width: 32rem; }
+      .stage { max-width: 42rem; margin-inline: auto; }
+      .orbits { height: 130%; top: -15%; }
+      .shop { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+      .ideas spot-intro { padding-right: 0; }
+      .glyph { right: 0; }
+    }
+    @media (max-width: 50rem) {
+      :root { --section: var(--s15); --pad: var(--s5); }
+      .menu { display: grid; place-items: center; }
+      .mast { padding-block: var(--s4); gap: var(--s2); }
+      .mast > .btn { margin-left: auto; }
+      .mast nav { display: none; }
+      .mast nav.open {
+        display: flex; position: absolute; right: 0; top: 100%; flex-direction: column;
+        align-items: flex-start; gap: var(--s5); padding: var(--s6);
+        background: var(--bg-light); border-radius: var(--inside); box-shadow: var(--shadow);
+      }
+      .shop { grid-template-columns: minmax(0, 1fr); gap: var(--s10); }
+      .feature { width: min(100%, 26rem); }
+      .ideas { gap: var(--s6); }
+      .ideas spot-intro { padding-top: var(--s8); }
+      .glyph { top: var(--s8); }
+      .ideas h2 { width: calc(100% - var(--s15) - var(--s4)); }
+    }
+    @media (max-width: 32rem) {
+      :root { --btn-pad: var(--s3) var(--s4); --btn-small: var(--btn-pad); --title: 700 2rem/1.12 var(--font-heading); }
+      .brand .mark { width: 1.25em; }
+      .mast .btn { padding: var(--s2) var(--s3); font: var(--small); }
+      .actions { gap: var(--s3); }
+      .hero { gap: var(--s10); }
+      .hero p { font: var(--body); }
+      .dashboard { --pad: var(--s4); }
+      .bar { gap: var(--s2); }
+      .bar strong { font: var(--small); font-weight: 700; }
+      .legend { padding-bottom: 0; }
+      .chart { gap: var(--s1); }
+      .plot { height: 8rem; }
+      .day span { font-size: .75rem; }
+      .channels div + div { padding-left: var(--s2); }
+      .options .field { padding-inline: var(--s3); }
+      .buy { gap: var(--s3); }
+      .buy p { flex: 1 1 8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --motion: none; }
+      html { scroll-behavior: auto; }
+      .btn:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;width:0" aria-hidden="true">
+    <defs>
+      <g id="sun" fill="currentColor">
+        <path id="ray" d="M22 16 21 3Q24 1 29 2L26 16Z"/>
+        <g id="quarter"><use href="#ray"/><use href="#ray" transform="rotate(30 24 24)"/><use href="#ray" transform="rotate(60 24 24)"/></g>
+        <use href="#quarter" transform="rotate(90 24 24)"/><use href="#quarter" transform="rotate(180 24 24)"/><use href="#quarter" transform="rotate(270 24 24)"/>
+      </g>
+      <path id="arrow" d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="spark" d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z"/>
+      <g id="whiskers" class="drawing">
+        <path d="M-44 0-75-5m30 12-29 5m118-12 31-5M45 7l29 5"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main id="page">
+    <section id="p1" aria-labelledby="headline">
+      <header class="mast wrap row">
+        <a class="brand" href="#p1"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#sun"/></svg>TopSpot</a>
+        <nav id="links" aria-label="Main">
+          <a href="#p1" aria-current="location">Overview</a>
+          <a href="#p2">Growth ideas</a>
+          <a href="#p3">Demos</a>
+        </nav>
+        <a class="btn small secondary" href="#p5">View plans
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow" transform="rotate(-45 12 12)"/></svg>
+        </a>
+        <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </header>
+
+      <div class="wrap hero">
+        <spot-intro>
+          <div class="category">
+            <svg viewBox="0 0 20 16" aria-hidden="true" fill="currentColor"><path d="M0 10h4v6H0zm7-5h4v11H7zm7-5h4v16h-4z"/></svg>
+            Customer data platform
+          </div>
+          <h1 id="headline">Grow faster with TopSpot</h1>
+          <p>Software that's powerful, not overpowering. Connect your data, teams, and customers on one platform that grows with your business.</p>
+          <button class="btn secondary play" id="tour" aria-controls="report">Watch demo</button>
+          <a class="btn" href="#p5">Get started <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </spot-intro>
+
+        <div class="stage">
+          <svg class="orbits" viewBox="0 0 880 680" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="var(--accent)" stop-opacity=".12"/>
+                <stop offset=".13" stop-color="var(--accent)"/>
+                <stop offset=".46" stop-color="var(--accent)" stop-opacity=".08"/>
+                <stop offset=".86" stop-color="var(--accent)"/>
+                <stop offset="1" stop-color="var(--accent)" stop-opacity=".08"/>
+              </linearGradient>
+              <ellipse id="orbit" rx="424" ry="206" fill="none" stroke="url(#wire)" stroke-width="1.25"/>
+              <g id="thread">
+                <use href="#orbit"/><use href="#orbit" transform="rotate(1)"/>
+                <use href="#orbit" transform="rotate(2)"/><use href="#orbit" transform="rotate(3)"/>
+              </g>
+              <g id="bundle">
+                <use href="#thread"/><use href="#thread" transform="rotate(4)"/>
+                <use href="#thread" transform="rotate(8)"/><use href="#thread" transform="rotate(12)"/>
+              </g>
+            </defs>
+            <g transform="translate(440 340) rotate(-40)">
+              <use href="#bundle"/><use href="#bundle" transform="rotate(16)"/>
+            </g>
+          </svg>
+
+          <figure class="dashboard" id="report" aria-labelledby="report-name">
+            <figcaption class="row bar">
+              <strong id="report-name">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                Customer overview
+              </strong>
+              <span>Sample data</span>
+            </figcaption>
+            <div class="report">
+              <div class="row stats">
+                <div>
+                  <span>New customers</span>
+                  <div class="total">
+                    <strong>1,260</strong>
+                    <span class="trend"><b>↗ 26%</b> vs last week</span>
+                  </div>
+                </div>
+                <div class="legend"><span>This week</span><span>Last week</span></div>
+              </div>
+              <div class="chart" role="group" aria-label="Daily new customers. Select a day to see its count.">
+                <div class="ticks" aria-hidden="true"><span>300</span><span>200</span><span>100</span><span>0</span></div>
+                <div class="plot">
+                  <svg class="lines" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true" fill="none">
+                    <defs>
+                      <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                        <stop stop-color="var(--accent)" stop-opacity=".46"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+                      </linearGradient>
+                      <path id="current" d="M50 210 C90 210 110 144 150 144 S210 168 250 168 S310 122 350 105 S410 69 450 69 S510 108 550 108 S610 36 650 36"/>
+                    </defs>
+                    <path d="M0 0H700 M0 100H700 M0 200H700 M0 300H700" stroke="var(--border-muted)"/>
+                    <path d="M50 210 C90 210 110 144 150 144 S210 168 250 168 S310 122 350 105 S410 69 450 69 S510 108 550 108 S610 36 650 36 V300H50Z" fill="url(#area)"/>
+                    <path d="M50 230 C90 230 110 206 150 190 S210 156 250 156 S310 180 350 180 S410 133 450 125 S510 110 550 110 S610 109 650 109" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 6"/>
+                    <use href="#current" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                  <button class="day" aria-pressed="false" style="--point:30%" data-total="90" aria-label="Monday, 90 new customers, 70 last week"><span>Mon</span></button>
+                  <button class="day" aria-pressed="false" style="--point:52%" data-total="156" aria-label="Tuesday, 156 new customers, 110 last week"><span>Tue</span></button>
+                  <button class="day" aria-pressed="false" style="--point:44%" data-total="132" aria-label="Wednesday, 132 new customers, 144 last week"><span>Wed</span></button>
+                  <button class="day" aria-pressed="false" style="--point:65%" data-total="195" aria-label="Thursday, 195 new customers, 120 last week"><span>Thu</span></button>
+                  <button class="day" aria-pressed="true" style="--point:77%" data-total="231" aria-label="Friday, 231 new customers, 175 last week"><span>Fri</span></button>
+                  <button class="day" aria-pressed="false" style="--point:64%" data-total="192" aria-label="Saturday, 192 new customers, 190 last week"><span>Sat</span></button>
+                  <button class="day" aria-pressed="false" style="--point:88%" data-total="264" aria-label="Sunday, 264 new customers, 191 last week"><span>Sun</span></button>
+                </div>
+              </div>
+              <dl class="channels">
+                <div><dt>Website</dt><dd>684</dd></div>
+                <div><dt>Referrals</dt><dd>352</dd></div>
+                <div><dt>In store</dt><dd>224</dd></div>
+              </dl>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap grid ideas" id="p2" aria-label="Growth ideas">
+      <spot-intro role="article" data-steps="Pick a weight you can lift comfortably.|Do one set and log the number of lifts.|Next time, try one more lift with the same weight.">
+        <h2>Grow stronger with exercise</h2>
+        <svg class="glyph" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(-38 40 40)">
+            <path d="M25 35H55V45H25Z M1 40H5 M75 40H79"/>
+            <rect x="14" y="16" width="11" height="48" rx="4"/><rect x="5" y="24" width="9" height="32" rx="4"/>
+            <rect x="55" y="16" width="11" height="48" rx="4"/><rect x="66" y="24" width="9" height="32" rx="4"/>
+          </g>
+          <path d="M10 15l4 4M21 7l1 7M4 27l6 1M63 61l5 4M57 67l1 6M69 52l6 1"/>
+        </svg>
+        <p>Start with a short workout you can repeat. Track your lifts to see what gets easier each week.</p>
+        <button class="btn secondary play">Watch demo</button>
+        <button class="btn">Just do it</button>
+      </spot-intro>
+      <spot-intro role="article" data-steps="Choose two bars of a song you like.|Put the video away and play them from memory.|Record a take and listen for the note you missed.">
+        <h2>Grow smarter with practice</h2>
+        <svg class="glyph" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M44 11a31 31 0 1 0 25 25M43 22a20 20 0 1 0 14 14M37 33a9 9 0 1 0 10 10M38 42 61 19M55 25V14L67 2v11h11L66 25Z"/>
+        </svg>
+        <p>Put the tutorial on pause. Play a few bars from memory and listen back to your own recording.</p>
+        <button class="btn secondary play">Watch less</button>
+        <button class="btn">Practice more</button>
+      </spot-intro>
+      <spot-intro role="article" data-steps="Set a reminder for the end of your day.|Move your phone away from the bed.|Dim the lights and leave the last message until morning.">
+        <h2>Grow calmer with sleep</h2>
+        <svg class="glyph" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M35 9a32 32 0 1 0 36 38A28 28 0 0 1 35 9Z"/>
+          <use href="#spark" transform="translate(55 22) scale(.8)"/>
+          <use href="#spark" transform="translate(72 7) scale(.35)" fill="currentColor"/>
+          <path d="M7 64c19 4 41-4 60-18M15 71c7 0 15-2 21-4"/>
+        </svg>
+        <p>Give the last half hour of your day a slower pace. Set a bedtime and leave your phone out of reach.</p>
+        <button class="btn secondary play">Show me how</button>
+        <button class="btn">Good night</button>
+      </spot-intro>
+      <spot-intro role="article" data-steps="Start with the size of your favourite pair.|Compare the sole height from heel to toe.|Try both shoes and check that your heels stay in place.">
+        <h2>Grow taller with shoes</h2>
+        <svg class="glyph" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(-12 40 40)">
+            <path d="M6 48V27q1-6 7-1c7 7 15 7 21-2l5-6 16 21 14 5q6 2 6 10v10H7Q3 64 3 60V49Zm0 1c24-3 31 11 69 3M43 26l-8 7m14 0-8 7M5 36q11 0 17 13M14 57v6m10-6v6m10-5v5"/>
+          </g>
+          <path d="M57 22V5m-6 6 6-6 6 6M71 28V16"/>
+        </svg>
+        <p>Try a little more height under your heels. Compare platform soles and find a pair that fits.</p>
+        <button class="btn secondary play">Watch demo</button>
+        <button class="btn">Buy them</button>
+      </spot-intro>
+    </section>
+
+    <template id="watch"><button class="btn secondary play">Watch demo</button></template>
+    <section class="wrap grid demos" id="p3" aria-label="Demos">
+      <demo-card role="article" data-steps="Ana places an order on your website.|She visits your shop and uses the same email address.|TopSpot shows both orders under Ana’s name.">
+        <h2>One customer profile</h2>
+        <p>See what a customer bought online and in your shop without switching between two lists.</p>
+      </demo-card>
+      <demo-card role="article" data-steps="Open the customer list.|Select people with two or more orders.|Save the group as Repeat buyers to use it again.">
+        <h2>Find repeat buyers</h2>
+        <p>Group people by how often they buy. See who came back for a second order this month.</p>
+      </demo-card>
+      <demo-card role="article" data-steps="Open Ana’s latest order.|Add a note about the replacement she needs.|Assign the follow-up to a teammate so Ana only has to ask once.">
+        <h2>Share a follow-up</h2>
+        <p>Leave a note on an order. Your teammate can see what the customer asked for before they reply.</p>
+      </demo-card>
+
+      <demo-card role="article" data-steps="A little orange tabby spots you.|She rests her chin on her paws.|She gives you a slow blink.">
+        <h2>The cute cat</h2>
+        <svg class="portrait" viewBox="0 0 320 160" role="img" aria-label="An orange tabby with shiny eyes resting on two paws">
+          <circle class="peach" cx="160" cy="115" r="95"/>
+          <g class="orange"><use href="#spark" x="48" y="57"/><use href="#spark" x="272" y="112"/><use href="#spark" transform="translate(66 34) scale(.5)"/></g>
+          <g transform="translate(160 94)">
+            <path class="orange" d="M-65-5Q-71-79-61-74Q-50-74-26-50Q0-56 26-50Q50-74 61-74Q71-79 65-5Q80 49 0 51Q-80 49-65-5Z"/>
+            <path class="peach" d="M-57-23-58-61-36-44ZM57-23 58-61 36-44Z"/>
+            <path class="ink" d="M-4-52Q0-9 4-52M-23-50Q-12-19-15-51M23-50Q12-19 15-51M-67 3l18 6-17 2M67 3 49 9l17 2"/>
+            <ellipse class="peach" rx="25" ry="15" cy="23"/>
+            <g class="eyes">
+              <g class="ink"><ellipse cx="-27" rx="12" ry="15"/><ellipse cx="27" rx="12" ry="15"/></g>
+              <g class="paper"><circle cx="-30" cy="-5" r="5"/><circle cx="24" cy="-5" r="5"/><circle cx="-22" cy="6" r="2"/><circle cx="32" cy="6" r="2"/></g>
+            </g>
+            <path class="ink" d="M-7 12Q0 10 7 12L0 19Z"/>
+            <path class="drawing" d="M0 17q-3 10-12 5M0 17q3 10 12 5"/>
+            <use href="#whiskers" y="19"/>
+            <path class="paper" d="M-66 66v-8a25 22 0 0 1 50 0v8M16 66v-8a25 22 0 0 1 50 0v8"/>
+            <path class="drawing" d="M-48 59v7m14-7v7m68-7v7m14-7v7"/>
+          </g>
+        </svg>
+      </demo-card>
+      <demo-card role="article" data-steps="The host greets the guests.|He straightens his bow tie.|He bows to welcome them in.">
+        <h2>The polite cat</h2>
+        <svg class="portrait" viewBox="0 0 320 160" role="img" aria-label="A black and white cat wearing an orange bow tie">
+          <path class="orange" d="M54 160V114a106 106 0 0 1 212 0v46Z"/>
+          <g class="paper"><use href="#spark" x="82" y="85"/><use href="#spark" transform="translate(229 45) scale(.65)"/></g>
+          <path class="ink" d="M94 160Q101 106 160 108Q219 106 226 160Z"/>
+          <path class="paper" d="M128 118H192L178 160H142Z"/>
+          <g class="bow">
+            <path class="ink" d="M104 79Q98 10 109 18L139 40Q160 34 181 40L211 18Q222 10 216 79Q230 126 160 126Q90 126 104 79Z"/>
+            <path class="peach" d="M110 57V31L129 46M210 57V31L191 46"/>
+            <path class="paper" d="M105 91Q144 105 160 53Q176 105 215 91Q210 126 160 126Q110 126 105 91Z"/>
+            <path d="M124 78q10 10 19 0m34 0q9 10 19 0" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ink" d="M153 93H167L160 100Z"/>
+            <path class="drawing" d="M150 103q10 9 20 0"/>
+            <use href="#whiskers" x="160" y="99"/>
+          </g>
+          <path class="orange" d="M160 134Q117 108 129 151L160 139L191 151Q203 108 160 134Z"/>
+          <circle class="ink" cx="160" cy="136" r="8"/><circle class="orange" cx="160" cy="136" r="5"/>
+        </svg>
+      </demo-card>
+      <demo-card role="article" data-steps="A paper bag rustles.|Two wide eyes peek over the edge.|The bag is empty. The cat takes one more look.">
+        <h2>The scared cat</h2>
+        <svg class="portrait" viewBox="0 0 320 160" role="img" aria-label="A fluffy white cat with startled eyes peeking over an orange box">
+          <circle class="orange" cx="160" cy="105" r="96"/>
+          <path class="peach" d="M200 17 167 84 190 82 149 143 163 86 137 87 155 9Q178 8 200 17Z"/>
+          <g class="peek">
+            <path class="paper" d="M102 143 88 122 98 123 82 96 95 99 89 78 98 79 82 39 134 59 141 44 153 53 160 38 171 56 184 45 188 60 238 39 222 79 231 78 225 99 238 96 222 123 232 122 218 143Z"/>
+            <path class="orange" d="M107 74 94 51 126 64M213 74 226 51 194 64"/>
+            <g class="drawing"><circle cx="134" cy="94" r="20"/><circle cx="186" cy="94" r="20"/></g>
+            <g class="ink"><circle cx="138" cy="97" r="8"/><circle cx="182" cy="97" r="8"/><ellipse cx="160" cy="125" rx="6" ry="9"/><path d="M155 108H165L160 113Z"/></g>
+            <use href="#whiskers" x="160" y="111"/>
+          </g>
+          <path d="M0 137H320V160H0Z" class="orange"/>
+          <path class="paper" d="M83 146a17 15 0 1 1 34 0ZM203 146a17 15 0 1 1 34 0Z"/>
+          <path fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" d="M63 60 45 49M58 76 34 74M257 60 275 49M262 76 286 74"/>
+        </svg>
+      </demo-card>
+    </section>
+
+    <div class="wrap shop">
+      <article id="p4" class="card feature">
+        <div class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sun"/></svg></div>
+        <h2>TopSpot for teams</h2>
+        <p>Share one customer list.<br>Keep notes next to every order.</p>
+        <svg class="profile" viewBox="0 0 336 180" role="img" aria-label="A customer profile connected to messages and orders">
+          <g fill="none" stroke="var(--border)" stroke-dasharray="3 5">
+            <ellipse cx="168" cy="90" rx="122" ry="64" transform="rotate(-16 168 90)"/>
+            <ellipse cx="168" cy="90" rx="122" ry="64" transform="rotate(16 168 90)"/>
+          </g>
+          <defs><clipPath id="frame"><circle cx="168" cy="90" r="64"/></clipPath></defs>
+          <g clip-path="url(#frame)">
+            <circle class="orange" cx="168" cy="90" r="64"/>
+            <path class="ink" d="M125 131Q112 105 130 72Q127 37 169 39Q211 40 207 83Q225 134 194 140Z"/>
+            <path class="paper" d="M111 168Q115 125 165 119Q218 117 225 168Z"/>
+            <path class="peach" d="M147 103Q130 109 131 92Q132 83 144 87Q146 65 170 56Q175 74 195 76Q200 107 181 114V126Q165 144 151 126L153 110Z"/>
+            <path class="drawing" d="M156 85h1m23 0h1m-13 3 2 7h-3m-6 7q8 6 16-1M153 110q6 7 17 6"/>
+            <circle class="orange" cx="139" cy="102" r="4"/>
+          </g>
+          <g class="paper">
+            <circle cx="58" cy="63" r="22"/><circle cx="279" cy="122" r="22"/>
+          </g>
+          <g class="drawing" style="stroke-width:2">
+            <rect x="47" y="55" width="22" height="16" rx="3"/><path d="M48 57 58 65 68 57"/>
+            <path d="M269 117H289L290 132H268ZM274 120v-4a5 5 0 1 1 10 0v4"/>
+          </g>
+          <g class="orange"><circle cx="86" cy="145" r="4"/><circle cx="243" cy="32" r="4"/></g>
+        </svg>
+      </article>
+
+      <section id="p5" class="card plans" aria-labelledby="plan-title">
+        <h2 id="plan-title">Choose a plan</h2>
+        <div class="row">
+          <label class="field search">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/>
+            </svg>
+            <input id="filter" type="search" inputmode="search" aria-label="Search plans" placeholder="Search plans" autocomplete="off">
+          </label>
+          <label class="field">Annual billing <input id="annual" type="checkbox" role="switch" aria-label="Annual billing"></label>
+        </div>
+        <fieldset>
+          <legend>Plan</legend>
+          <div class="grid options">
+            <label class="field">Solo <input type="radio" name="plan" value="Solo" aria-label="Solo"></label>
+            <label class="field">Team <input type="radio" name="plan" value="Team" aria-label="Team" checked></label>
+            <label class="field">Studio <input type="radio" name="plan" value="Studio" aria-label="Studio"></label>
+            <label class="field">Agency <input type="radio" name="plan" value="Agency" aria-label="Agency"></label>
+          </div>
+          <div class="empty" role="status" hidden>
+            <p></p><button id="clear">Clear search</button>
+          </div>
+        </fieldset>
+        <div class="row extras">
+          <label class="field"><input type="checkbox" value="Email reports" aria-label="Email reports" checked>Email reports</label>
+          <label class="field"><input type="checkbox" value="Order alerts" aria-label="Order alerts">Order alerts</label>
+        </div>
+        <div class="row buy">
+          <p>Preview only. You won’t be charged.</p>
+          <button class="btn small" id="buy">Buy now <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="card" id="preview" aria-labelledby="preview-title" aria-describedby="caption">
+      <h2 id="preview-title"></h2>
+      <div class="sample"></div>
+      <p id="caption" aria-live="polite"></p>
+      <progress aria-label="Demo progress" max="3" value="1"></progress>
+      <form method="dialog" class="row">
+        <button class="btn secondary small">Close</button>
+        <button class="btn small" type="button" id="next">Next</button>
+      </form>
+    </dialog>
+  </main>
+  <script>
+    const menu = document.querySelector('.menu');
+    const links = document.querySelector('nav');
+    function showMenu(open) {
+      links.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', open);
+    }
+    menu.onclick = () => showMenu(!links.classList.contains('open'));
+    document.querySelector('.mast').addEventListener('click', event => {
+      if (event.target.closest('a')) showMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && links.classList.contains('open')) {
+        showMenu(false);
+        menu.focus();
+      }
+    });
+
+    // The chart can play through the week or show one chosen day.
+    const tour = document.querySelector('#tour');
+    const days = [...document.querySelectorAll('.day')];
+    let playback;
+    function selectDay(day) {
+      days.forEach(item => item.setAttribute('aria-pressed', item === day));
+    }
+    function stopTour() {
+      clearInterval(playback);
+      playback = null;
+      tour.textContent = 'Watch demo';
+    }
+    for (const day of days) {
+      day.title = day.getAttribute('aria-label');
+      day.onclick = day.onfocus = () => {
+        stopTour();
+        selectDay(day);
+      };
+      day.onpointerenter = event => {
+        if (event.pointerType === 'mouse' && !playback) selectDay(day);
+      };
+    }
+    tour.onclick = () => {
+      if (playback) return stopTour();
+      document.querySelector('#report').scrollIntoView({ block: 'nearest' });
+      let index = 0;
+      selectDay(days[index]);
+      tour.textContent = 'Stop demo';
+      playback = setInterval(() => {
+        selectDay(days[++index]);
+        if (index === days.length - 1) stopTour();
+      }, 1100);
+    };
+
+    // Keep the text and artwork in HTML. Group each intro's actions the same way.
+    customElements.define('spot-intro', class extends HTMLElement {
+      connectedCallback() {
+        const buttons = this.querySelectorAll(':scope > .btn');
+        if (!buttons.length) return;
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        actions.append(...buttons);
+        this.append(actions);
+      }
+    });
+
+    // Each card supplies a heading, its text or picture, and its demo steps.
+    customElements.define('demo-card', class extends HTMLElement {
+      connectedCallback() {
+        if (!this.querySelector('button')) this.append(document.querySelector('#watch').content.cloneNode(true));
+      }
+    });
+    const preview = document.querySelector('#preview');
+    const title = preview.querySelector('h2');
+    const sample = preview.querySelector('.sample');
+    const caption = preview.querySelector('p');
+    const progress = preview.querySelector('progress');
+    const next = preview.querySelector('#next');
+    let timer;
+    preview.onclose = () => clearInterval(timer);
+
+    document.querySelectorAll('[data-steps]').forEach(section => {
+      const steps = section.dataset.steps.split('|');
+      section.querySelectorAll('button').forEach(button => {
+        button.onclick = () => {
+          title.textContent = section.querySelector('h2').textContent;
+          const picture = section.querySelector('svg') || document.querySelector('.profile');
+          sample.replaceChildren(picture.cloneNode(true));
+          sample.querySelector('defs')?.remove();
+          progress.hidden = next.hidden = false;
+          let step = 0;
+          function showStep() {
+            caption.textContent = steps[step];
+            progress.value = step + 1;
+            sample.dataset.step = step;
+            next.textContent = step === steps.length - 1 ? 'Replay' : 'Next';
+            if (step === steps.length - 1) clearInterval(timer);
+          }
+          showStep();
+          preview.showModal();
+          next.onclick = () => {
+            clearInterval(timer);
+            step = (step + 1) % steps.length;
+            showStep();
+          };
+          if (button.classList.contains('play') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            timer = setInterval(() => {
+              step++;
+              showStep();
+            }, 3200);
+          }
+        };
+      });
+    });
+
+    const filter = document.querySelector('#filter');
+    const choices = [...document.querySelectorAll('[name="plan"]')];
+    const empty = document.querySelector('.empty');
+    const buy = document.querySelector('#buy');
+    function filterPlans() {
+      const query = filter.value.trim().toLowerCase();
+      for (const option of choices) option.parentElement.hidden = !option.value.toLowerCase().includes(query);
+      const matches = choices.filter(option => !option.parentElement.hidden);
+      buy.disabled = matches.length === 0;
+      empty.hidden = !buy.disabled;
+      if (buy.disabled) {
+        empty.querySelector('p').textContent = 'No plans match “' + filter.value.trim() + '”.';
+      } else if (!matches.some(option => option.checked)) {
+        matches[0].checked = true;
+      }
+    }
+    filter.oninput = filterPlans;
+    document.querySelector('#clear').onclick = () => {
+      filter.value = '';
+      filterPlans();
+      filter.focus();
+    };
+    buy.onclick = () => {
+      const plan = choices.find(option => option.checked).value;
+      const billing = document.querySelector('#annual').checked ? 'annual' : 'monthly';
+      const extras = [...document.querySelectorAll('.extras input:checked')].map(input => input.value);
+      title.textContent = plan + ' plan';
+      sample.replaceChildren();
+      progress.hidden = next.hidden = true;
+      caption.textContent = 'You chose ' + billing + ' billing. ' +
+        (extras.length ? extras.join(' and ') + ' included. ' : 'No extras selected. ') +
+        'This is a preview. No order was placed.';
+      preview.showModal();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtime</title>
+<meta name="description" content="Playtime, a site for videos.">
+<meta name="theme-color" content="hsl(0, 0%, 9%)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5A9.5 9.5 0 1 1 2.5 12' fill='none' stroke='hsl(36 45%25 70%25)' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M9.5 7.5v9l7-4.5z' fill='hsl(36 45%25 70%25)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+/* ---------- Variables ---------- */
+:root {
+  color-scheme: dark;
+
+  /* Pure grays, so the page adds no tint next to the colorful pictures. Lighter means closer. */
+  --bg-dark: hsl(0 0% 4%);        /* page */
+  --bg: hsl(0 0% 9%);             /* top bar, side menu */
+  --bg-light: hsl(0 0% 14%);      /* search, topics, panels */
+  --bg-lighter: hsl(0 0% 20%);    /* current page, hover */
+  --picture: hsl(0 0% 24%);       /* gray boxes, until the real pictures are here */
+  --text: hsl(0 0% 95%);
+  --text-muted: hsl(0 0% 70%);
+  --accent: hsl(36 45% 70%);      /* only the logo and "new" dots */
+
+  --ff: "Inter", system-ui, sans-serif;
+  --h1: 700 1.125rem/1.4em var(--ff);        /* site name */
+  --h2: 600 1rem/1.4em var(--ff);            /* video titles */
+  --p: 400 1rem/1.4em var(--ff);
+  --p2: 400 0.875rem/1.4em var(--ff);        /* channel, views, time */
+  --p2-strong: 500 0.875rem/1.4em var(--ff); /* menu, topics */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-s: 0.5rem;             /* controls */
+  --radius-m: 0.75rem;            /* video pictures */
+  --radius-l: 1rem;               /* panels */
+
+  --shadow-s: inset 0 1px 0 hsl(0 0% 100% / 0.08), 0 1px 2px hsl(0 0% 0% / 0.4);
+  --shadow-l: inset 0 1px 0 hsl(0 0% 100% / 0.1), 0 4px 8px hsl(0 0% 0% / 0.5), 0 12px 32px hsl(0 0% 0% / 0.5);
+
+  --header-height: 4rem;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Global ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font: var(--p); color: var(--text-muted); background: var(--bg-dark); }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.only-readers {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link {
+  position: fixed; top: var(--space-3); left: var(--space-3); z-index: 20;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-s);
+  font: var(--p2-strong); color: var(--bg-dark); background: var(--text);
+}
+.skip-link:not(:focus) { transform: translateY(-200%); }
+
+.icon {
+  display: block; width: 1.5rem; height: 1.5rem;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* People and channels are round. Everything else has soft corners. */
+.avatar { display: block; width: 2.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--picture); }
+.avatar-small { width: 1.5rem; }
+
+.icon-button {
+  position: relative; display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: var(--radius-s);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.button {
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-s);
+  font: var(--p2-strong); color: var(--bg-dark); background: var(--text);
+}
+
+/* ---------- Top bar ---------- */
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  height: var(--header-height); padding: 0 var(--space-4);
+  background: var(--bg);
+}
+.header-left, .header-right { flex: 1 1 0; display: flex; align-items: center; gap: var(--space-2); }
+.header-right { justify-content: flex-end; }
+.header-middle { flex: 0 1 34rem; display: flex; align-items: center; gap: var(--space-2); }
+
+.logo {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1); border-radius: var(--radius-s);
+  font: var(--h1); color: var(--text);
+}
+.logo svg { display: block; width: 1.75rem; height: 1.75rem; }
+
+.search-field {
+  flex: 1; min-width: 0; display: flex; align-items: center;
+  border-radius: var(--radius-s); background: var(--bg-light); box-shadow: var(--shadow-s);
+}
+.search-field input {
+  flex: 1; min-width: 0; height: 2.5rem; padding: 0 0 0 var(--space-4);
+  font: var(--p); color: var(--text); outline: none;
+}
+.search-field input::placeholder { color: var(--text-muted); opacity: 1; }
+.search-field:has(input:focus-visible) { outline: 2px solid var(--text); }
+.search-open, .search-close { display: none; }      /* only for phones */
+
+.new-dot {
+  position: absolute; top: 0.5rem; right: 0.5rem; width: 0.5rem; height: 0.5rem;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg);
+}
+.user-picture {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  font: var(--p2-strong); color: var(--text); background: var(--picture);
+}
+
+/* Small panels below the bell and the user */
+.panel {
+  position: fixed; inset: calc(var(--header-height) + var(--space-2)) var(--space-4) auto auto;
+  width: min(20rem, calc(100vw - 2rem)); padding: var(--space-2);
+  border: 0; border-radius: var(--radius-l);
+  font: var(--p2); color: var(--text-muted); background: var(--bg-light); box-shadow: var(--shadow-l);
+}
+.panel-heading { padding: var(--space-2) var(--space-2) var(--space-3); }
+.panel h2 { font: var(--h2); color: var(--text); }
+.panel-link {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-2); border-radius: var(--radius-s);
+  transition: color var(--transition), background-color var(--transition);
+}
+.panel-link .avatar { flex: 0 0 auto; }
+.panel-link strong { font: var(--p2-strong); color: var(--text); }
+
+/* ---------- Side menu and main part ---------- */
+.page-body { display: flex; }
+
+.side-menu {
+  position: sticky; top: var(--header-height); align-self: flex-start; z-index: 5;
+  flex: 0 0 15rem; height: calc(100vh - var(--header-height)); height: calc(100dvh - var(--header-height));
+  padding: var(--space-3) var(--space-3) var(--space-6);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--bg-lighter) transparent;
+  background: var(--bg);
+}
+[data-menu="closed"] .side-menu { display: none; }
+
+.menu-group + .menu-group { margin-top: var(--space-6); }
+.menu-group h2 { padding: 0 var(--space-3); margin-bottom: var(--space-2); font: var(--p2-strong); font-weight: 600; color: var(--text); }
+.menu-group ul { display: grid; gap: var(--space-1); }
+.menu-link {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-s);
+  font: var(--p2-strong);
+  transition: color var(--transition), background-color var(--transition);
+}
+.menu-link > :first-child { flex: 0 0 auto; }
+.menu-link span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.menu-link:focus-visible { outline-offset: -2px; }  /* the menu scrolls and would cut the line */
+.menu-link[aria-current] { font-weight: 600; color: var(--text); background: var(--bg-lighter); box-shadow: var(--shadow-s); }
+.menu-link[aria-current] .icon { fill: currentColor; }
+
+.menu-cover { display: none; }
+
+.main { flex: 1; min-width: 0; padding: var(--space-6); container-type: inline-size; }
+.main-inner { max-width: 100rem; margin: 0 auto; }
+
+/* ---------- Topics ---------- */
+.topics { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6); }
+.topic {
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-s); white-space: nowrap;
+  font: var(--p2-strong); background: var(--bg-light);
+  transition: color var(--transition), background-color var(--transition);
+}
+.topic[aria-pressed="true"] { color: var(--bg-dark); background: var(--text); }
+
+/* ---------- Videos ---------- */
+/* Six videos: 1, 2 or 3 columns, so no row is half empty */
+.videos { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr); gap: var(--space-8) var(--space-4); }
+@container (min-width: 38rem) { .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 56rem) { .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.video-card { position: relative; isolation: isolate; display: grid; align-content: start; gap: var(--space-3); }
+.video-card::before {                       /* soft field behind the card on hover */
+  content: ""; position: absolute; inset: calc(-1 * var(--space-2)); z-index: -1;
+  border-radius: calc(var(--radius-m) + var(--space-2)); background: var(--bg);
+  opacity: 0; transition: opacity var(--transition);
+}
+.video-picture { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-m); background: var(--picture); }
+.video-length {
+  position: absolute; right: var(--space-2); bottom: var(--space-2);
+  padding: 0 var(--space-2); border-radius: calc(var(--radius-m) - var(--space-2));
+  font: var(--p2-strong); font-variant-numeric: tabular-nums;
+  color: var(--text); background: hsl(0 0% 0% / 0.8);       /* readable on bright and dark pictures */
+}
+.video-info { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--space-3); }
+.video-title {
+  margin-bottom: var(--space-1); font: var(--h2); color: var(--text); text-wrap: pretty;
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.video-title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-m); }  /* the link covers the card */
+.video-title a:focus-visible { outline: none; }
+.video-title a:focus-visible::after { outline: 2px solid var(--text); outline-offset: 4px; }
+.video-meta { font: var(--p2); overflow-wrap: anywhere; }
+.video-channel { position: relative; z-index: 1; text-underline-offset: 4px; transition: color var(--transition); }
+
+.no-videos { max-width: 26rem; margin: 0 auto; padding: 4rem 0; text-align: center; }
+.no-videos h2 { font: var(--h1); color: var(--text); overflow-wrap: anywhere; }
+.no-videos p { margin: var(--space-2) 0 var(--space-6); }
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .icon-button:hover { color: var(--text); background: var(--bg-light); }
+  .search-field .icon-button:hover { background: var(--bg-lighter); }
+  .menu-link:not([aria-current]):hover { color: var(--text); background: var(--bg-light); }
+  .panel-link:hover { color: var(--text); background: var(--bg-lighter); }
+  .topic:not([aria-pressed="true"]):hover { color: var(--text); background: var(--bg-lighter); }
+  .video-card:hover::before { opacity: 1; }
+  .video-channel:hover { color: var(--text); text-decoration: underline; }
+}
+
+/* ---------- Small laptops, tablets, phones: the menu lies over the page ---------- */
+@media (max-width: 64rem) {
+  .side-menu, [data-menu="closed"] .side-menu {
+    display: block; position: fixed; left: 0; width: 17rem; max-width: 85vw;
+    visibility: hidden; transform: translateX(-100%);
+    transition: transform var(--transition), visibility var(--transition);
+  }
+  [data-menu="open"] .side-menu { visibility: visible; transform: none; }
+  [data-menu="open"] .menu-cover { display: block; position: fixed; inset: 0; z-index: 4; background: hsl(0 0% 0% / 0.6); }
+  body:has([data-menu="open"]) { overflow: hidden; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 40rem) {
+  .top-bar { gap: var(--space-2); padding: 0 var(--space-2); }
+  .header-left { flex: 1 1 auto; }
+  .header-right { flex: 0 0 auto; gap: 0; }
+
+  /* The search opens over the whole top bar */
+  .search-open, .search-close { display: grid; }
+  .search-close { flex: 0 0 auto; }
+  .header-middle { display: none; }
+  .top-bar.is-searching .header-middle {
+    display: flex; position: absolute; inset: 0; z-index: 1;
+    padding: 0 var(--space-4) 0 var(--space-2); background: var(--bg);
+  }
+
+  .main { padding: var(--space-4) var(--space-4) var(--space-8); }
+
+  /* One row to swipe. The faded edge shows that there is more. */
+  .topics {
+    flex-wrap: nowrap; gap: var(--space-2);
+    margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-4)) var(--space-3);
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth;
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);
+  }
+  .topics::-webkit-scrollbar { display: none; }
+  .topics::after { content: ""; flex: 0 0 2.5rem; }   /* room, so the last topic is not faded */
+  .topic { flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+<!-- Icons, drawn once and used by name -->
+<svg hidden aria-hidden="true">
+  <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></symbol>
+  <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="icon-shorts" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="3"/><path fill="currentColor" stroke="none" d="M10.25 8.75v6.5l5-3.25z"/></symbol>
+  <symbol id="icon-subscriptions" viewBox="0 0 24 24"><path d="M7 4h10M5 7.5h14"/><rect x="3" y="11" width="18" height="10" rx="2.5"/><path fill="currentColor" stroke="none" d="M10.25 13.25v5.5l4.5-2.75z"/></symbol>
+  <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="icon-channel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 16.5c.7-1.7 2.4-2.5 4.5-2.5s3.8.8 4.5 2.5"/></symbol>
+  <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></symbol>
+  <symbol id="icon-playlists" viewBox="0 0 24 24"><path d="M4 6h16M4 11h9M4 16h7"/><path fill="currentColor" stroke="none" d="M15 12.5v7.5l6-3.75z"/></symbol>
+  <symbol id="icon-later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="icon-liked" viewBox="0 0 24 24"><path d="M7.5 10.5 11 3.5a2.4 2.4 0 0 1 2.4 2.9L12.7 10h5.6a2 2 0 0 1 1.95 2.45l-1.4 6A2 2 0 0 1 16.9 20H5.5A1.5 1.5 0 0 1 4 18.5V12a1.5 1.5 0 0 1 1.5-1.5zM7.5 10.5V20"/></symbol>
+</svg>
+
+<a class="skip-link" href="#videos">Skip to the videos</a>
+
+<div id="page">
+  <header class="top-bar">
+    <div class="header-left">
+      <button type="button" class="icon-button menu-button" aria-label="Menu" aria-controls="p1" aria-expanded="true">
+        <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+      <a class="logo" href="#home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5A9.5 9.5 0 1 1 2.5 12" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M9.5 7.5v9l7-4.5z" fill="var(--text)"/>
+        </svg>
+        Playtime
+      </a>
+    </div>
+
+    <form class="header-middle" role="search">
+      <button type="button" class="icon-button search-close" aria-label="Close search">
+        <svg class="icon" aria-hidden="true"><use href="#icon-back"/></svg>
+      </button>
+      <div class="search-field">
+        <input type="search" enterkeyhint="search" autocomplete="off" placeholder="Search videos or channels" aria-label="Search videos or channels">
+        <button type="submit" class="icon-button" aria-label="Search">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="header-right">
+      <button type="button" class="icon-button search-open" aria-label="Open search">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+      </button>
+      <button type="button" class="icon-button bell-button" popovertarget="notifications" aria-label="Notifications, 2 new">
+        <svg class="icon" aria-hidden="true"><use href="#icon-bell"/></svg>
+        <span class="new-dot"></span>
+      </button>
+      <button type="button" class="icon-button" popovertarget="account" aria-label="Your account">
+        <span class="user-picture" aria-hidden="true">S</span>
+      </button>
+    </div>
+
+    <div id="notifications" class="panel" popover role="group" aria-label="Notifications">
+      <div class="panel-heading"><h2>Notifications</h2></div>
+      <ul>
+        <li><a class="panel-link" href="#video-5">
+          <span class="avatar"></span>
+          <span><strong>Lena Codes</strong> uploaded “I read the docs for one day”<br>1 day ago</span>
+        </a></li>
+        <li><a class="panel-link" href="#video-6">
+          <span class="avatar"></span>
+          <span><strong>Daily Bug</strong> uploaded “The last tutorial you will ever start”<br>3 days ago</span>
+        </a></li>
+      </ul>
+    </div>
+
+    <div id="account" class="panel" popover role="group" aria-label="Your account">
+      <div class="panel-heading"><h2>Sam Rivers</h2><p>@samwatches</p></div>
+      <ul>
+        <li><a class="panel-link" href="#settings">Settings</a></li>
+        <li><a class="panel-link" href="#sign-out">Sign out</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <nav id="p1" class="side-menu" aria-label="Main menu">
+      <div class="menu-group">
+        <ul>
+          <li><a class="menu-link" href="#home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Home</span></a></li>
+          <li><a class="menu-link" href="#shorts"><svg class="icon" aria-hidden="true"><use href="#icon-shorts"/></svg><span>Shorts</span></a></li>
+          <li><a class="menu-link" href="#subscriptions"><svg class="icon" aria-hidden="true"><use href="#icon-subscriptions"/></svg><span>Subscriptions</span></a></li>
+          <li><a class="menu-link" href="#music"><svg class="icon" aria-hidden="true"><use href="#icon-music"/></svg><span>Music</span></a></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h2>You</h2>
+        <ul>
+          <li><a class="menu-link" href="#your-channel"><svg class="icon" aria-hidden="true"><use href="#icon-channel"/></svg><span>Your channel</span></a></li>
+          <li><a class="menu-link" href="#history"><svg class="icon" aria-hidden="true"><use href="#icon-history"/></svg><span>History</span></a></li>
+          <li><a class="menu-link" href="#playlists"><svg class="icon" aria-hidden="true"><use href="#icon-playlists"/></svg><span>Playlists</span></a></li>
+          <li><a class="menu-link" href="#watch-later"><svg class="icon" aria-hidden="true"><use href="#icon-later"/></svg><span>Watch later</span></a></li>
+          <li><a class="menu-link" href="#liked-videos"><svg class="icon" aria-hidden="true"><use href="#icon-liked"/></svg><span>Liked videos</span></a></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h2>Subscriptions</h2>
+        <ul>
+          <li><a class="menu-link" href="#lena-codes"><span class="avatar avatar-small"></span><span>Lena Codes</span></a></li>
+          <li><a class="menu-link" href="#pixel-farm"><span class="avatar avatar-small"></span><span>Pixel Farm</span></a></li>
+          <li><a class="menu-link" href="#kai-draws"><span class="avatar avatar-small"></span><span>Kai Draws</span></a></li>
+          <li><a class="menu-link" href="#daily-bug"><span class="avatar avatar-small"></span><span>Daily Bug</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="menu-cover"></div>
+
+    <main class="main">
+      <div class="main-inner">
+        <h1 class="only-readers">Videos for you</h1>
+
+        <div id="p2" class="topics" role="group" aria-label="Filter the videos by topic">
+          <button type="button" class="topic" aria-pressed="true">All</button>
+          <button type="button" class="topic" aria-pressed="false">Music</button>
+          <button type="button" class="topic" aria-pressed="false">Gaming</button>
+          <button type="button" class="topic" aria-pressed="false">Satire</button>
+          <button type="button" class="topic" aria-pressed="false">Science</button>
+          <button type="button" class="topic" aria-pressed="false">Programming</button>
+          <button type="button" class="topic" aria-pressed="false">Design</button>
+          <button type="button" class="topic" aria-pressed="false">Podcasts</button>
+          <button type="button" class="topic" aria-pressed="false">Cooking</button>
+          <button type="button" class="topic" aria-pressed="false">News</button>
+          <button type="button" class="topic" aria-pressed="false">Live</button>
+          <button type="button" class="topic" aria-pressed="false">Recently uploaded</button>
+        </div>
+
+        <p class="only-readers video-count" role="status"></p>
+
+        <!-- Later, put <img src="…" alt=""> into .video-picture and .avatar. The boxes already have their size. -->
+        <div id="videos" class="videos" tabindex="-1">
+          <article id="p3" class="video-card" data-topics="Satire, Recently uploaded">
+            <div class="video-picture"><span class="video-length"><span class="only-readers">Length </span>12:47</span></div>
+            <div class="video-info">
+              <span class="avatar"></span>
+              <div>
+                <h2 class="video-title"><a href="#video-1">I did a stupid thing for views</a></h2>
+                <p class="video-meta"><a class="video-channel" href="#mr-popular">Mr. Popular</a></p>
+                <p class="video-meta">60M views · 20 hours ago</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card" data-topics="Satire, News, Recently uploaded">
+            <div class="video-picture"><span class="video-length"><span class="only-readers">Length </span>21:03</span></div>
+            <div class="video-info">
+              <span class="avatar"></span>
+              <div>
+                <h2 class="video-title"><a href="#video-2">I did a stupid thing for views, and now I am being cancelled everywhere</a></h2>
+                <p class="video-meta"><a class="video-channel" href="#mr-popular">Mr. Popular</a></p>
+                <p class="video-meta">41M views · 6 hours ago</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card" data-topics="Satire, Podcasts">
+            <div class="video-picture"><span class="video-length"><span class="only-readers">Length </span>8:12</span></div>
+            <div class="video-info">
+              <span class="avatar"></span>
+              <div>
+                <h2 class="video-title"><a href="#video-3">Why my cat pays rent</a></h2>
+                <p class="video-meta"><a class="video-channel" href="#tiny-landlord">Tiny Landlord</a></p>
+                <p class="video-meta">3.4M views · 2 days ago</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card" data-topics="Cooking, Science">
+            <div class="video-picture"><span class="video-length"><span class="only-readers">Length </span>14:30</span></div>
+            <div class="video-info">
+              <span class="avatar"></span>
+              <div>
+                <h2 class="video-title"><a href="#video-4">Ten ways to boil water</a></h2>
+                <p class="video-meta"><a class="video-channel" href="#plain-kitchen">Plain Kitchen</a></p>
+                <p class="video-meta">812K views · 5 days ago</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card" data-topics="Programming, Recently uploaded">
+            <div class="video-picture"><span class="video-length"><span class="only-readers">Length </span>17:55</span></div>
+            <div class="video-info">
+              <span class="avatar"></span>
+              <div>
+                <h2 class="video-title"><a href="#video-5">I read the docs for one day</a></h2>
+                <p class="video-meta"><a class="video-channel" href="#lena-codes">Lena Codes</a></p>
+                <p class="video-meta">268K views · 1 day ago</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card" data-topics="Programming, Design">
+            <div class="video-picture"><span class="video-length"><span class="only-readers">Length </span>1:42:08</span></div>
+            <div class="video-info">
+              <span class="avatar"></span>
+              <div>
+                <h2 class="video-title"><a href="#video-6">The last tutorial you will ever start</a></h2>
+                <p class="video-meta"><a class="video-channel" href="#daily-bug">Daily Bug</a></p>
+                <p class="video-meta">1.1M views · 3 days ago</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="no-videos" hidden>
+          <h2></h2>
+          <p></p>
+          <button type="button" class="button"></button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const find = (selector) => document.querySelector(selector);
+
+/* ---------- Side menu ---------- */
+const page = find("#page");
+const main = find(".main");
+const menuButton = find(".menu-button");
+const smallScreen = matchMedia("(max-width: 64rem)");   // the same width as in the CSS
+
+function setMenu(open) {
+  page.dataset.menu = open ? "open" : "closed";
+  menuButton.setAttribute("aria-expanded", open);
+  main.inert = open && smallScreen.matches;             // the menu lies over the videos
+}
+setMenu(!smallScreen.matches);
+smallScreen.addEventListener("change", () => setMenu(!smallScreen.matches));
+menuButton.addEventListener("click", () => setMenu(page.dataset.menu === "closed"));
+find(".menu-cover").addEventListener("click", () => setMenu(false));
+find("#p1").addEventListener("click", (event) => {
+  if (smallScreen.matches && event.target.closest("a")) setMenu(false);
+});
+
+/* ---------- Topics and search ---------- */
+const topBar = find(".top-bar");
+const searchInput = find(".search-field input");
+const topics = document.querySelectorAll(".topic");
+const cards = document.querySelectorAll(".video-card");
+const noVideos = find(".no-videos");
+let chosenTopic = "All";
+
+function showVideos() {
+  const search = searchInput.value.trim();
+  let count = 0;
+
+  cards.forEach((card) => {
+    const text = card.querySelector(".video-title").textContent + " " + card.querySelector(".video-channel").textContent;
+    const inTopic = chosenTopic === "All" || card.dataset.topics.split(", ").includes(chosenTopic);
+    card.hidden = !inTopic || !text.toLowerCase().includes(search.toLowerCase());
+    if (!card.hidden) count++;
+  });
+  topics.forEach((topic) => topic.setAttribute("aria-pressed", topic.textContent === chosenTopic));
+
+  const topicName = chosenTopic.toLowerCase();
+  noVideos.hidden = count > 0;
+  if (search) {
+    noVideos.querySelector("h2").textContent = `No videos match “${search}”`;
+    noVideos.querySelector("p").textContent = chosenTopic === "All"
+      ? "Check the spelling, or try a shorter word."
+      : `You are searching only in ${topicName}. The other topics may have it.`;
+  } else {
+    noVideos.querySelector("h2").textContent = `No ${topicName} videos yet`;
+    noVideos.querySelector("p").textContent = "New videos on this topic will show up here.";
+  }
+  noVideos.querySelector("button").textContent = chosenTopic === "All" ? "Clear search" : "Show all videos";
+  find(".video-count").textContent = count === 0 ? "No videos" : count === 1 ? "1 video" : `${count} videos`;
+}
+
+function chooseTopic(name) {
+  chosenTopic = name;
+  showVideos();
+}
+
+topics.forEach((topic) => topic.addEventListener("click", () => {
+  chooseTopic(topic.textContent);
+  topic.scrollIntoView({ inline: "center", block: "nearest" });
+}));
+searchInput.addEventListener("input", showVideos);
+find(".header-middle").addEventListener("submit", (event) => {
+  event.preventDefault();             // the videos are already filtered
+  searchInput.blur();                 // closes the keyboard on a phone
+});
+noVideos.querySelector("button").addEventListener("click", () => {
+  searchInput.value = "";
+  chooseTopic("All");
+  topics[0].focus();                  // the clicked button is gone now
+});
+
+/* ---------- Search on a phone ---------- */
+function closeSearch() {
+  topBar.classList.remove("is-searching");
+  searchInput.value = "";             // no hidden filter stays active
+  showVideos();
+  find(".search-open").focus();
+}
+find(".search-open").addEventListener("click", () => {
+  topBar.classList.add("is-searching");
+  setMenu(!smallScreen.matches);
+  searchInput.focus();
+});
+find(".search-close").addEventListener("click", closeSearch);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (topBar.classList.contains("is-searching")) {
+    closeSearch();
+  } else if (smallScreen.matches && page.dataset.menu === "open") {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+
+/* ---------- Notifications: seen after the first look ---------- */
+find("#notifications").addEventListener("toggle", (event) => {
+  if (event.newState !== "open") return;
+  find(".new-dot").hidden = true;
+  find(".bell-button").setAttribute("aria-label", "Notifications");
+});
+</script>
+</body>
+</html>

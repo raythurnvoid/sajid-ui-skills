@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring</title>
+<meta name="description" content="See which monthly bills are paid and what is left to pay.">
+<meta name="theme-color" content="#08080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c194f7' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M12 4a8 8 0 1 0 8 8'/%3E%3Cpath d='M17.7 6.3h.01'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 1. Variables */
+:root {
+  color-scheme: dark;
+
+  /* Layers: one hue, only the lightness goes up. Lighter means closer. */
+  --bg-dark: hsl(234 24% 4%);      /* page */
+  --bg: hsl(234 18% 8%);           /* cards, side menu */
+  --bg-hover: hsl(234 16% 10.5%);  /* row under the mouse */
+  --bg-light: hsl(234 15% 13.5%);  /* selected, buttons, fields */
+  --bg-top: hsl(234 14% 19%);      /* icon tiles, button hover */
+  --line: hsl(234 14% 15%);
+  --border: hsl(234 12% 32%);
+
+  --text: hsl(230 25% 95%);
+  --text-muted: hsl(230 11% 69%);
+
+  /* Blue is the main action. Purple means paid. */
+  --primary: hsl(217 95% 68%);
+  --primary-hover: hsl(217 95% 77%);
+  --on-primary: hsl(222 60% 8%);
+  --second: hsl(267 85% 77%);
+  --second-deep: hsl(267 62% 64%);
+  --second-dim: hsl(262 20% 44%);
+  --danger: hsl(9 80% 74%);
+
+  --ff: "Figtree", system-ui, sans-serif;
+  --type-hero: 700 2.5rem/1.1 var(--ff);
+  --type-title: 700 1.25rem/1.3 var(--ff);
+  --type-strong: 600 1rem/1.4 var(--ff);
+  --type-body: 500 1rem/1.4 var(--ff);
+  --type-small: 500 0.875rem/1.4 var(--ff);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem;
+
+  --radius: 0.625rem;       /* controls */
+  --radius-card: 1rem;
+
+  --shadow-s: inset 0 1px 1px #ffffff14, 0 1px 2px #00000060, 0 2px 4px #00000030;
+  --shadow-m: inset 0 1px 1px #ffffff1f, 0 2px 4px #00000060, 0 6px 12px #00000040;
+  --shadow-l: inset 0 1px 1px #ffffff26, 0 8px 16px #00000080, 0 24px 48px #00000080;
+
+  --transition: all 0.2s ease-in-out;
+  --slide: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. Global */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font: var(--type-body); color: var(--text-muted); background: var(--bg-dark); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+h1, h2 { color: var(--text); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.icon {
+  width: 1.25rem; height: 1.25rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* 3. Shared parts */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 2.5rem; padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius); font: var(--type-strong); white-space: nowrap; transition: var(--transition);
+}
+.button-primary { background: var(--primary); color: var(--on-primary); box-shadow: inset 0 1px 1px #ffffff60, 0 1px 2px #00000060; }
+.button-secondary { background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-s); }
+.button-quiet { color: var(--text-muted); }
+
+.icon-button {
+  display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
+  border-radius: var(--radius); color: var(--text-muted); transition: var(--transition);
+}
+
+.tile {
+  display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
+  border-radius: var(--radius); background: var(--bg-top); color: var(--text); box-shadow: var(--shadow-s);
+}
+
+.dot { display: inline-block; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--second-dim); }
+.dot-paid { background: var(--second); }
+
+.status { display: inline-flex; align-items: center; gap: 0.375rem; font: var(--type-small); color: var(--text); }
+.status .icon { width: 1rem; height: 1rem; color: var(--text-muted); }
+.status.is-paid { color: var(--text-muted); }
+.status.is-paid .icon { color: var(--second); }
+
+.empty { display: grid; justify-items: start; gap: var(--space-2); }
+.empty h2 { font: var(--type-title); overflow-wrap: anywhere; }
+.empty p { text-wrap: pretty; }
+.empty .button { margin-top: var(--space-3); }
+.link { color: var(--text); font: var(--type-strong); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 4. Page: menu, list, details */
+.page { display: grid; grid-template-columns: 15rem minmax(0, 1fr) clamp(20rem, 25vw, 24rem); min-height: 100dvh; }
+.side-menu, .detail { position: sticky; top: 0; align-self: start; height: 100dvh; overflow-y: auto; }
+
+/* Side menu */
+.side-menu { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5) var(--space-3); background: var(--bg); }
+.side-top { display: flex; align-items: center; justify-content: space-between; min-height: 2.5rem; padding-left: var(--space-3); }
+.logo { width: 1.75rem; height: 1.75rem; color: var(--second); }
+.side-group { display: grid; gap: var(--space-1); }
+.side-group + .side-group { margin-top: var(--space-4); }
+.side-label { padding: 0 var(--space-3) var(--space-1); font: var(--type-small); color: var(--text-muted); }
+.side-link {
+  display: flex; align-items: center; gap: var(--space-3); min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius); transition: var(--transition);
+}
+.side-link[aria-current] { background: var(--bg-light); color: var(--text); font: var(--type-strong); box-shadow: var(--shadow-s); }
+.side-account { min-height: 2.25rem; font: var(--type-small); }
+.side-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.side-amount { margin-left: auto; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Middle */
+.middle { container: middle / inline-size; padding: 0 var(--space-8) var(--space-8); }
+.middle > * { max-width: 60rem; margin-inline: auto; }
+
+.top-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5) 0; background: var(--bg-dark); }
+.top-bar h1 { margin-right: auto; font: var(--type-title); }
+.search { position: relative; flex: 0 1 18rem; min-width: 0; }
+.search > .icon { position: absolute; left: var(--space-3); top: 50%; translate: 0 -50%; pointer-events: none; }
+.search input {
+  width: 100%; height: 2.5rem; padding: 0 2.5rem; border: 0; border-radius: var(--radius);
+  background: var(--bg); color: var(--text); box-shadow: var(--shadow-s); appearance: none; transition: var(--transition);
+}
+.search input::placeholder { color: var(--text-muted); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search kbd, .search .icon-button { position: absolute; right: var(--space-1); top: 50%; translate: 0 -50%; }
+.search kbd {
+  right: var(--space-2); display: grid; place-items: center; width: 1.5rem; height: 1.5rem;
+  border-radius: 0.375rem; background: var(--bg-light); font: var(--type-small); pointer-events: none;
+}
+.search .icon-button { width: 2rem; height: 2rem; border-radius: 0.375rem; }
+.search input:placeholder-shown ~ .icon-button, .search input:not(:placeholder-shown) ~ kbd, .search input:focus ~ kbd { display: none; }
+
+/* Sums */
+.sums {
+  display: flex; align-items: center; gap: var(--space-8); padding: var(--space-6);
+  border-radius: var(--radius-card); background: linear-gradient(0deg, var(--bg) 30%, var(--bg-light)); box-shadow: var(--shadow-m);
+}
+.sums-label { display: flex; align-items: center; gap: var(--space-2); font: var(--type-body); color: var(--text-muted); }
+.sums-left { flex: 1 1 0; min-width: 0; }
+.sums-left .sums-value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); margin: var(--space-1) 0 var(--space-2); }
+.sums-value strong { font: var(--type-hero); color: var(--text); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sums-note { font: var(--type-small); overflow-wrap: anywhere; }
+.sums-paid { padding-left: var(--space-8); border-left: 1px solid var(--bg-top); }
+.sums-paid .sums-value { margin: var(--space-2) 0; }
+.sums-paid .sums-value strong { font: var(--type-title); letter-spacing: 0; }
+.ring { position: relative; flex: none; width: 7.5rem; aspect-ratio: 1; }
+.ring svg { display: block; width: 100%; height: 100%; }
+.ring circle { fill: none; stroke-width: 11; stroke-linecap: round; transition: stroke-dasharray 0.6s ease-in-out, stroke-dashoffset 0.6s ease-in-out, opacity 0.3s; }
+.ring-text { position: absolute; inset: 0; display: grid; align-content: center; text-align: center; font: var(--type-small); }
+.ring-text strong { font: var(--type-title); color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* List of the month */
+.month { margin-top: var(--space-8); }
+.month-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.month-top h2 { font: var(--type-strong); }
+.month-top p { font: var(--type-small); }
+.month-box { overflow: hidden; border-radius: var(--radius-card); background: var(--bg); box-shadow: var(--shadow-s); }
+.month-box:focus { outline: none; }
+.month-box li + li { border-top: 1px solid var(--line); }
+.month-box .empty { padding: var(--space-8) var(--space-6); }
+
+.bill {
+  display: grid; align-items: center; column-gap: var(--space-4); width: 100%; min-height: 3.75rem;
+  grid-template-columns: 3.5rem 2.5rem minmax(0, 1fr) 6rem 5.5rem minmax(5.5rem, auto) 1rem;
+  padding: var(--space-2) var(--space-5); text-align: left; transition: var(--transition);
+}
+.bill:focus-visible { outline-offset: -3px; border-radius: var(--radius-card); }
+.bill-date, .bill-group { font: var(--type-small); }
+.bill-name {
+  color: var(--text); font: var(--type-strong); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.bill-amount { color: var(--text); font: var(--type-strong); text-align: right; font-variant-numeric: tabular-nums; }
+.bill > .icon { width: 1rem; height: 1rem; color: var(--border); transition: var(--transition); }
+.bill .bill-date { color: var(--text); }
+
+/* Paid bills step back, so the open ones are read first */
+.bill.is-paid .bill-date, .bill.is-paid .bill-name, .bill.is-paid .bill-amount { color: var(--text-muted); }
+.bill.is-paid .bill-name, .bill.is-paid .bill-amount { font: var(--type-body); font-variant-numeric: tabular-nums; }
+.bill.is-paid .tile { background: var(--bg-light); color: var(--text-muted); }
+
+.bill[aria-current="true"] { background: var(--bg-light); }
+.bill[aria-current="true"] .bill-name, .bill[aria-current="true"] .bill-amount, .bill[aria-current="true"] > .icon { color: var(--text); }
+.bill[aria-current="true"] .tile { background: var(--bg-top); color: var(--text); }
+.bill.is-new { animation: new-bill 1.6s ease-in-out; }
+@keyframes new-bill { 0%, 60% { background: var(--bg-top); } }
+
+/* Details */
+.detail { padding: var(--space-5) var(--space-6) var(--space-6); border-left: 1px solid var(--line); transition: background 0.2s ease-in-out; }
+.detail.is-open { background: var(--bg); }
+.detail > .empty { align-content: center; min-height: 100%; max-width: 17rem; margin-inline: auto; }
+.empty-picture { width: 14rem; height: auto; margin-bottom: var(--space-4); }
+
+.detail-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-4); }
+.detail-top .tile { width: 3.5rem; height: 3.5rem; border-radius: var(--radius-card); }
+.detail-top .tile .icon { width: 1.75rem; height: 1.75rem; }
+.detail h2 { font: var(--type-title); overflow-wrap: anywhere; }
+.detail-amount { margin: var(--space-6) 0 var(--space-2); font: var(--type-hero); color: var(--text); letter-spacing: -0.02em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.facts { margin: var(--space-6) 0; border-top: 1px solid var(--line); }
+.fact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.fact dd { color: var(--text); font: var(--type-strong); font-variant-numeric: tabular-nums; }
+.share { flex: 1 0 100%; height: 0.5rem; border-radius: 99px; background: var(--bg-dark); box-shadow: inset 0 1px 2px #00000080, inset 0 -1px 1px #ffffff14; }
+.share span { display: block; height: 100%; min-width: 0.5rem; border-radius: inherit; background: var(--text-muted); }
+.detail-actions { display: flex; gap: var(--space-2); }
+.detail-actions .button-secondary { flex: 1; }
+
+/* Add a bill */
+.add { width: min(28rem, 100% - 2rem); max-height: calc(100dvh - 2rem); margin: auto; border: 0; border-radius: var(--radius-card); background: var(--bg); color: var(--text-muted); box-shadow: var(--shadow-l); }
+.add::backdrop { background: hsl(234 24% 2% / 0.75); }
+.add form { display: grid; gap: var(--space-6); padding: var(--space-6); }
+.add-top { display: flex; align-items: center; justify-content: space-between; }
+.add-top h2 { font: var(--type-title); }
+.add-top .icon-button { margin: calc(var(--space-2) * -1); }
+.add-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
+.field { display: grid; gap: var(--space-2); min-width: 0; }
+.field-wide { grid-column: 1 / -1; }
+.field label { font: var(--type-small); color: var(--text); }
+.field input, .field select {
+  width: 100%; height: 2.75rem; padding: 0 var(--space-4); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-light); color: var(--text); appearance: none; transition: var(--transition);
+}
+.field select {
+  padding-right: 2.5rem; background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9acb9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E");
+}
+.money { position: relative; }
+.money span { position: absolute; left: var(--space-4); top: 50%; translate: 0 -50%; }
+.money input { padding-left: 1.75rem; }
+.field [aria-invalid="true"] { border-color: var(--danger); }
+.field-error { display: flex; gap: var(--space-1); font: var(--type-small); color: var(--danger); }
+.field-error .icon { width: 1.125rem; height: 1.125rem; }
+.check { display: flex; align-items: center; gap: var(--space-3); min-height: 1.5rem; color: var(--text); cursor: pointer; }
+.check input { width: 1.25rem; height: 1.25rem; flex: none; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--bg-light) center / 1rem no-repeat; appearance: none; cursor: pointer; }
+.check input:checked {
+  border-color: var(--second); background-color: var(--second);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308080d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 5 5L19 7'/%3E%3C/svg%3E");
+}
+.add-actions { display: flex; justify-content: flex-end; gap: var(--space-4); }
+
+/* Message at the bottom */
+.toast {
+  position: fixed; left: 50%; bottom: var(--space-6); z-index: 7; display: flex; align-items: center; gap: var(--space-4);
+  width: max-content; max-width: calc(100% - 2rem); min-height: 3rem; padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius); background: var(--bg-top); color: var(--text); box-shadow: var(--shadow-l); overflow-wrap: anywhere;
+  opacity: 0; visibility: hidden; transform: translate(-50%, 0.5rem);
+  transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+}
+.toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+
+.backdrop { position: fixed; inset: 0; z-index: 5; background: hsl(234 24% 2% / 0.75); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.only-phone { display: none; }
+
+/* 5. Mouse only */
+@media (hover: hover) {
+  .button-primary:hover { background: var(--primary-hover); }
+  .button-secondary:hover { background: var(--bg-top); }
+  .button-quiet:hover, .icon-button:hover { background: var(--bg-light); color: var(--text); }
+  .side-link:not([aria-current]):hover { background: var(--bg-hover); color: var(--text); }
+  .search input:hover { background: var(--bg-hover); }
+  .bill:not([aria-current="true"]):hover { background: var(--bg-hover); }
+  .bill:hover > .icon, .bill:hover .bill-name { color: var(--text); }
+}
+@media (hover: none) { .search kbd { display: none; } }
+
+/* 6. Narrow middle column: rows in two lines, sums in two rows */
+@container middle (max-width: 43.99rem) {
+  .bill {
+    grid-template: "tile name name amount" auto "tile date group status" auto / 2.5rem auto minmax(0, 1fr) auto;
+    column-gap: var(--space-3); row-gap: 0.125rem; min-height: 4rem; padding: var(--space-3) var(--space-4);
+  }
+  .bill .tile { grid-area: tile; }
+  .bill-name { grid-area: name; }
+  .bill-amount { grid-area: amount; }
+  .bill-date { grid-area: date; }
+  .bill-group { grid-area: group; }
+  .bill .status { grid-area: status; justify-self: end; }
+  .bill > .icon { display: none; }
+}
+@container middle (max-width: 35.99rem) {
+  .sums { flex-wrap: wrap; gap: var(--space-4); padding: var(--space-5); }
+  .ring { order: 1; width: 6.5rem; }
+  .sums-paid { order: 2; flex: 1 0 100%; display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-4) 0 0; border-left: 0; border-top: 1px solid var(--bg-top); }
+  .sums-paid .sums-value { margin: 0; }
+  .sums-paid .sums-value strong { font: var(--type-strong); }
+  .sums-paid .sums-note { margin-left: auto; }
+}
+
+/* 7. Tablet: details slide in from the right, over the page */
+@media (max-width: 69.99rem) {
+  .page { grid-template-columns: 15rem minmax(0, 1fr); }
+  .detail {
+    position: fixed; inset: 0 0 0 auto; z-index: 6; width: 24rem; border-left: 0; background: var(--bg); box-shadow: var(--shadow-l);
+    transform: translateX(100%); visibility: hidden; transition: transform var(--slide), visibility 0s 0.3s;
+  }
+  .detail.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+  .has-layer { overflow: hidden; }
+  .has-layer .backdrop { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+
+/* 8. Phone: the menu slides in from the left, the details come from the bottom */
+@media (max-width: 47.99rem) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .only-phone { display: grid; }
+  .side-menu {
+    position: fixed; inset: 0 auto 0 0; z-index: 6; width: min(18rem, 85vw); box-shadow: var(--shadow-l);
+    transform: translateX(-100%); visibility: hidden; transition: transform var(--slide), visibility 0s 0.3s;
+  }
+  .side-menu.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+  .side-link { min-height: 2.75rem; }
+
+  .middle { padding: 0 var(--space-4) var(--space-6); }
+  .top-bar { position: static; flex-wrap: wrap; gap: var(--space-3) var(--space-2); padding: var(--space-3) 0 var(--space-4); }
+  .top-bar .button, .top-bar .search input { min-height: 2.75rem; }
+  .icon-button { width: 2.75rem; height: 2.75rem; }
+  .top-bar > .icon-button { margin-left: calc(var(--space-3) * -1); }
+  .search { order: 1; flex: 1 0 100%; }
+  .month { margin-top: var(--space-6); }
+
+  .detail {
+    inset: auto 0 0; width: auto; height: auto; max-height: 88dvh; border-radius: 1.25rem 1.25rem 0 0;
+    transform: translateY(100%);
+  }
+  .detail-actions .button { min-height: 2.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-transactions" viewBox="0 0 24 24"><path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5"/></symbol>
+  <symbol id="i-accounts" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M15 14.5h2.5"/></symbol>
+  <symbol id="i-investments" viewBox="0 0 24 24"><path d="M3.5 17 9 11.5l4 4 7.5-8M15 7.5h5.5V13"/></symbol>
+  <symbol id="i-categories" viewBox="0 0 24 24"><path d="M12.6 3.5H5A1.5 1.5 0 0 0 3.5 5v7.6a1.5 1.5 0 0 0 .44 1.06l6.9 6.9a1.5 1.5 0 0 0 2.12 0l7.6-7.6a1.5 1.5 0 0 0 0-2.12l-6.9-6.9a1.5 1.5 0 0 0-1.06-.44zM8 8h.01"/></symbol>
+  <symbol id="i-recurring" viewBox="0 0 24 24"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5M8 15l-3 3 3 3"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5 12 4l8.5 5.5zM6 13v3.5M10 13v3.5M14 13v3.5M18 13v3.5M3.5 20h17"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20v-9M12 13c0-4-3-6-7.5-6 0 4 3 6 7.5 6zM12 11c0-4 3-6.5 7.5-6.5 0 4-3 6.5-7.5 6.5z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3.5 2.5 5 6 5 10l-2 3H9l-2-3c0-4 1.5-7.5 5-10zM12 9.5h.01M7 12.5l-3 3.5 4.5 0M17 12.5l3 3.5-4.5 0M12 18.5V21"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 5 2.5 9.5 12 14l9.5-4.5zM6.5 11.5V16c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2v-4.5M21.5 9.5V15"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5h.01"/></symbol>
+  <symbol id="i-paid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.3 3.1 3.1 6-6.3" style="stroke: var(--bg-dark); stroke-width: 2.5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75" style="stroke-width: 2.25"/></symbol>
+
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9.5 20v-6h5v6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.8 4.9 3.1 7.7 8.5 8.5-5.4.8-7.7 3.6-8.5 8.5-.8-4.9-3.1-7.7-8.5-8.5 5.4-.8 7.7-3.6 8.5-8.5z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11h-6.5z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 11.2a3.92 3.92 0 0 1-.5 7.8z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.6 5.3 3.6 8.5s-1.1 6-3.6 8.5c-2.5-2.5-3.6-5.3-3.6-8.5s1.1-6 3.6-8.5z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.5 9.7H8M3.5 14.3H8M16 9.7h4.5M16 14.3h4.5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9.5 8.5h5M9.5 12.5h5"/></symbol>
+</svg>
+
+<div id="page" class="page">
+
+  <aside id="p1" class="side-menu" aria-label="Menu">
+    <div class="side-top">
+      <svg class="icon logo" viewBox="0 0 24 24" role="img" aria-label="Recurring" style="stroke-width: 3.5"><path d="M12 4a8 8 0 1 0 8 8M17.7 6.3h.01"/></svg>
+      <button type="button" class="icon-button only-phone" data-action="closeMenu" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Pages">
+      <ul class="side-group">
+        <li><a class="side-link" href="#dashboard" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="side-name">Dashboard</span></a></li>
+        <li><a class="side-link" href="#transactions" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-transactions"/></svg><span class="side-name">Transactions</span></a></li>
+        <li><a class="side-link" href="#accounts" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-accounts"/></svg><span class="side-name">Accounts</span></a></li>
+        <li><a class="side-link" href="#investments" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-investments"/></svg><span class="side-name">Investments</span></a></li>
+        <li><a class="side-link" href="#categories" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-categories"/></svg><span class="side-name">Categories</span></a></li>
+        <li><a class="side-link" href="#recurring" data-action="closeMenu" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-recurring"/></svg><span class="side-name">Recurring</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="accounts-label">
+      <p id="accounts-label" class="side-label">Account balances</p>
+      <ul class="side-group">
+        <li><a class="side-link side-account" href="#oak-checking" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg><span class="side-name">Oak Checking</span> <span class="side-amount">$4,179</span></a></li>
+        <li><a class="side-link side-account" href="#roth-ira" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span class="side-name">Roth IRA</span> <span class="side-amount">$13,566</span></a></li>
+        <li><a class="side-link side-account" href="#meme-stocks" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg><span class="side-name">Meme Stocks</span> <span class="side-amount">$69</span></a></li>
+        <li><a class="side-link side-account" href="#student-loan" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span class="side-name">Student Loan</span> <span class="side-amount">$27,450</span></a></li>
+        <li><a class="side-link side-account" href="#cash" data-action="notBuilt"><svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg><span class="side-name">Cash</span> <span class="side-amount">$288</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="middle">
+    <header id="p2" class="top-bar">
+      <button type="button" class="icon-button only-phone" data-action="openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="p1"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <h1>Recurring</h1>
+      <div class="search" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search bills" aria-label="Search bills" autocomplete="off" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="icon-button" data-action="clearSearch" aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <button type="button" class="button button-primary" data-action="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add bill</button>
+    </header>
+
+    <section id="p3" class="sums" aria-label="Sums for December">
+      <div class="sums-left">
+        <h2 class="sums-label"><span class="dot"></span>Left to pay</h2>
+        <p class="sums-value"><strong id="sum-left">$342</strong> <span id="sum-total">of $1,791 in December</span></p>
+        <p class="sums-note" id="sum-next">3 bills. Next is Cloud Free Tier on Dec 15.</p>
+      </div>
+      <div class="sums-paid">
+        <h2 class="sums-label"><span class="dot dot-paid"></span>Paid</h2>
+        <p class="sums-value"><strong id="sum-paid">$1,449</strong></p>
+        <p class="sums-note" id="sum-count">4 of 7 bills</p>
+      </div>
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <!-- The ring is turned by 90 degrees, so the light end of this gradient is at the top -->
+            <linearGradient id="ring-color" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" style="stop-color: var(--second)"/>
+              <stop offset="1" style="stop-color: var(--second-deep)"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-90 60 60)">
+            <circle id="ring-left" cx="60" cy="60" r="53" pathLength="100" style="stroke: var(--second-dim)"/>
+            <circle id="ring-paid" cx="60" cy="60" r="53" pathLength="100" stroke="url(#ring-color)"/>
+          </g>
+        </svg>
+        <p class="ring-text"><strong id="ring-percent">81%</strong> paid</p>
+      </div>
+    </section>
+
+    <section id="p4" class="month" aria-labelledby="month-name">
+      <div class="month-top">
+        <h2 id="month-name">December</h2>
+        <p id="month-count" role="status">7 bills</p>
+      </div>
+      <div id="month-box" class="month-box" tabindex="-1"></div>
+    </section>
+  </main>
+
+  <aside id="p5" class="detail" aria-label="Bill details"></aside>
+
+  <div class="backdrop" data-action="closeLayer"></div>
+
+  <dialog id="add" class="add" aria-labelledby="add-title" closedby="any">
+    <form id="add-form" novalidate>
+      <div class="add-top">
+        <h2 id="add-title">Add a bill</h2>
+        <button type="button" class="icon-button" data-action="closeAdd" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="add-fields">
+        <div class="field field-wide">
+          <label for="add-bill">Name</label>
+          <input id="add-bill" name="bill" type="text" maxlength="80" autocomplete="off" aria-describedby="add-bill-error" autofocus>
+          <p class="field-error" id="add-bill-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <div class="field">
+          <label for="add-amount">Amount per month</label>
+          <div class="money"><span aria-hidden="true">$</span><input id="add-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" aria-describedby="add-amount-error"></div>
+          <p class="field-error" id="add-amount-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <div class="field">
+          <label for="add-day">Day of the month</label>
+          <input id="add-day" name="day" type="text" inputmode="numeric" autocomplete="off" aria-describedby="add-day-error">
+          <p class="field-error" id="add-day-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <div class="field field-wide">
+          <label for="add-category">Category</label>
+          <select id="add-category" name="category">
+            <option>Housing</option>
+            <option>Software</option>
+            <option>Fun</option>
+            <option>Utilities</option>
+            <option selected>Other</option>
+          </select>
+        </div>
+        <label class="check field-wide"><input name="paid" type="checkbox"> Already paid in December</label>
+      </div>
+      <div class="add-actions">
+        <button type="button" class="button button-secondary" data-action="closeAdd">Cancel</button>
+        <button type="submit" class="button button-primary">Add bill</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast">
+    <p id="toast-text" role="status"></p>
+    <button type="button" class="link" id="toast-undo" data-action="undo" hidden>Undo</button>
+  </div>
+</div>
+
+<script>
+// Data. Always sorted by day.
+let bills = [
+  { id: 1, day: 1, name: "Rent Payment", category: "Housing", amount: 1350, paid: true, icon: "house" },
+  { id: 2, day: 3, name: "Claude Pro", category: "Software", amount: 20, paid: true, icon: "spark" },
+  { id: 3, day: 5, name: "Music Premium", category: "Fun", amount: 11.99, paid: true, icon: "music" },
+  { id: 4, day: 9, name: "Electricity Bill", category: "Utilities", amount: 67, paid: true, icon: "bolt" },
+  { id: 5, day: 15, name: "Cloud Free Tier", category: "Software", amount: 312.48, paid: false, icon: "cloud" },
+  { id: 6, day: 20, name: "nextbigidea.dev Renewal", category: "Software", amount: 12, paid: false, icon: "globe" },
+  { id: 7, day: 28, name: "Films Standard", category: "Fun", amount: 17.99, paid: false, icon: "film" },
+];
+const categoryIcons = { Housing: "house", Software: "globe", Fun: "film", Utilities: "bolt", Other: "receipt" };
+
+let openId = null;      // the bill in the third column
+let menuOpen = false;   // only used on a phone
+let newId = null;       // the bill that was added last
+let undo = null;
+
+const byId = (id) => document.getElementById(id);
+const menu = byId("p1"), middle = document.querySelector(".middle"), detail = byId("p5"), monthBox = byId("month-box");
+const search = byId("search"), addDialog = byId("add"), addForm = byId("add-form"), toast = byId("toast");
+const overPage = matchMedia("(max-width: 69.99rem)");   // details lie over the page
+const phone = matchMedia("(max-width: 47.99rem)");      // the menu does too
+
+// Text helpers
+const formats = {
+  exact: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }),
+  whole: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }),
+  huge: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }),
+};
+const money = (value, kind = "exact") => formats[value >= 1e6 ? "huge" : kind].format(value);
+const countBills = (count) => (count === 1 ? "1 bill" : `${count} bills`);
+const escape = (text) => text.replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt(0)};`);
+const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const sum = (list) => list.reduce((total, bill) => total + bill.amount, 0);
+const nextBill = () => bills.find((bill) => !bill.paid);
+const sortBills = () => bills.sort((a, b) => a.day - b.day);
+
+function statusOf(bill, nextText) {
+  if (bill.paid) return `<span class="status is-paid">${icon("paid")}Paid</span>`;
+  return `<span class="status">${icon("open")}${bill === nextBill() ? nextText : "To pay"}</span>`;
+}
+
+// Sums and ring
+function drawArc(circle, start, size) {
+  // 5% is left out, so the round ends do not touch
+  const full = size > 99.9;
+  circle.style.strokeDasharray = full ? "100 100" : `${Math.max(size - 5, 0.1)} 100`;
+  circle.style.strokeDashoffset = full ? 0 : -(start + 2.5);
+  circle.style.opacity = size > 0 ? 1 : 0;
+}
+
+function renderSums() {
+  const paid = bills.filter((bill) => bill.paid);
+  const open = bills.filter((bill) => !bill.paid);
+  const total = sum(bills), next = nextBill();
+  const share = total ? (sum(paid) / total) * 100 : 0;
+
+  byId("sum-left").textContent = money(sum(open), "whole");
+  byId("sum-total").textContent = `of ${money(total, "whole")} in December`;
+  byId("sum-paid").textContent = money(sum(paid), "whole");
+  byId("sum-count").textContent = `${paid.length} of ${countBills(bills.length)}`;
+  byId("ring-percent").textContent = `${Math.round(share)}%`;
+  if (next) byId("sum-next").textContent = `${countBills(open.length)}. Next is ${next.name} on Dec ${next.day}.`;
+  else byId("sum-next").textContent = bills.length ? "All paid for December." : "No bills in December yet.";
+
+  drawArc(byId("ring-paid"), 0, share);
+  drawArc(byId("ring-left"), share, 100 - share);
+}
+
+// List
+function matches(bill, query) {
+  return `${bill.name} ${bill.category} dec ${bill.day} ${money(bill.amount)}`.toLowerCase().includes(query);
+}
+
+function renderList() {
+  const typed = search.value.trim();
+  const found = bills.filter((bill) => matches(bill, typed.toLowerCase()));
+  byId("month-count").textContent = typed ? `${found.length ? countBills(found.length) : "No bills"} found` : countBills(bills.length);
+
+  if (!bills.length) {
+    monthBox.innerHTML = `<div class="empty"><h2>No bills yet</h2><p>Bills that you pay every month go here. Start with the first one.</p>
+      <button type="button" class="button button-secondary" data-action="add">Add your first bill</button></div>`;
+    return;
+  }
+  if (!found.length) {
+    const word = closestWord(typed.toLowerCase());
+    const help = word
+      ? `Did you mean <button type="button" class="link" data-action="searchFor" data-word="${escape(word)}">${escape(word)}</button>?`
+      : "Try a name, a category like Software, or a date like Dec 15.";
+    monthBox.innerHTML = `<div class="empty"><h2>No bills match “${escape(typed)}”</h2><p>${help}</p>
+      <button type="button" class="button button-secondary" data-action="clearSearch">Clear search</button></div>`;
+    return;
+  }
+  monthBox.innerHTML = `<ul>${found.map((bill) => `
+    <li><button type="button" class="bill ${bill.paid ? "is-paid" : ""} ${bill.id === newId ? "is-new" : ""}" data-action="open" data-id="${bill.id}" aria-current="${bill.id === openId}">
+      <span class="bill-date">Dec ${bill.day}</span>
+      <span class="tile">${icon(bill.icon)}</span>
+      <span class="bill-name">${escape(bill.name)}</span>
+      <span class="bill-group">${escape(bill.category)}</span>
+      ${statusOf(bill, "Next")}
+      <span class="bill-amount">${money(bill.amount)}</span>
+      ${icon("chevron")}
+    </button></li>`).join("")}</ul>`;
+  newId = null;   // the new row lights up only once
+}
+
+// The word in the list that is closest to a typing mistake
+function closestWord(query) {
+  let best = null, bestSteps = query.length > 4 ? 3 : 2;
+  for (const word of bills.flatMap((bill) => [...bill.name.split(" "), bill.category])) {
+    const text = word.toLowerCase();
+    const steps = Math.min(countEdits(query, text), countEdits(query, text.slice(0, query.length)));
+    if (steps < bestSteps) { best = word; bestSteps = steps; }
+  }
+  return best;
+}
+
+// How many letters must change to turn a into b
+function countEdits(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    row = next;
+  }
+  return row[b.length];
+}
+
+// Details
+function renderDetail() {
+  const bill = bills.find((one) => one.id === openId);
+  if (!bill) {
+    // While the panel slides away it keeps its text
+    if (overPage.matches && detail.innerHTML) return;
+    detail.innerHTML = `<div class="empty">
+      <svg class="empty-picture" viewBox="0 0 224 132" aria-hidden="true">
+        <g style="fill: var(--bg)"><rect width="224" height="36" rx="10"/><rect y="96" width="224" height="36" rx="10"/></g>
+        <rect y="48" width="224" height="36" rx="10" style="fill: var(--bg-light)"/>
+        <g style="fill: var(--bg-light)"><rect x="8" y="8" width="20" height="20" rx="6"/><rect x="40" y="14" width="72" height="8" rx="4"/><rect x="180" y="14" width="32" height="8" rx="4"/><rect x="8" y="104" width="20" height="20" rx="6"/><rect x="40" y="110" width="56" height="8" rx="4"/><rect x="188" y="110" width="24" height="8" rx="4"/></g>
+        <g style="fill: var(--border)"><rect x="8" y="56" width="20" height="20" rx="6"/><rect x="40" y="62" width="88" height="8" rx="4"/><rect x="176" y="62" width="36" height="8" rx="4"/></g>
+        <path d="M142 66v21l5.6-5.2 3.6 8.2 4.2-1.8-3.6-8 7.6-.6z" style="fill: var(--text); stroke: var(--bg-dark); stroke-width: 2; stroke-linejoin: round"/>
+      </svg>
+      <h2>No bill open</h2>
+      <p>Pick a bill from the list to see its cost for a year and its share of December.</p>
+      ${nextBill() ? `<button type="button" class="button button-secondary" data-action="openNext">Open next bill</button>` : ""}
+    </div>`;
+    return;
+  }
+  const share = (bill.amount / sum(bills)) * 100;
+  detail.innerHTML = `
+    <div class="detail-top">
+      <span class="tile">${icon(bill.icon)}</span>
+      <button type="button" class="icon-button" data-action="closeDetail" aria-label="Close details">${icon("close")}</button>
+    </div>
+    <h2>${escape(bill.name)}</h2>
+    <p>${escape(bill.category)}, every month</p>
+    <p class="detail-amount">${money(bill.amount)}</p>
+    ${statusOf(bill, "Next to pay")}
+    <dl class="facts">
+      <div class="fact"><dt>Date</dt><dd>Dec ${bill.day}</dd></div>
+      <div class="fact"><dt>12 months at this price</dt><dd>${money(bill.amount * 12)}</dd></div>
+      <div class="fact"><dt>Share of December</dt><dd>${share < 1 ? "Under 1%" : `${Math.round(share)}%`}</dd>
+        <dd class="share" aria-hidden="true"><span style="width: ${share}%"></span></dd></div>
+    </dl>
+    <div class="detail-actions">
+      <button type="button" class="button button-secondary" data-action="togglePaid">${bill.paid ? "Mark as not paid" : "Mark as paid"}</button>
+      <button type="button" class="button button-quiet" data-action="remove">Remove</button>
+    </div>`;
+}
+
+// Which part lies over the page, and what can be used behind it
+function updateLayers() {
+  const detailOver = overPage.matches && openId !== null;
+  const menuOver = phone.matches && menuOpen;
+  menu.classList.toggle("is-open", menuOpen);
+  detail.classList.toggle("is-open", openId !== null);
+  menu.inert = phone.matches ? !menuOpen : detailOver;
+  detail.inert = menuOver || (overPage.matches && openId === null);
+  middle.inert = detailOver || menuOver;
+  document.body.classList.toggle("has-layer", detailOver || menuOver);
+  document.querySelector("[data-action=openMenu]").setAttribute("aria-expanded", menuOver);
+}
+
+function render() {
+  renderSums();
+  renderList();
+  renderDetail();
+  updateLayers();
+}
+
+const rowOf = (id) => monthBox.querySelector(`[data-id="${id}"]`);
+
+function openBill(id) {
+  rowOf(openId)?.setAttribute("aria-current", "false");
+  openId = id;
+  rowOf(id)?.setAttribute("aria-current", "true");
+  renderDetail();
+  detail.scrollTop = 0;
+  updateLayers();
+  if (overPage.matches) detail.querySelector("[data-action=closeDetail]").focus();
+}
+
+function closeDetail() {
+  const row = rowOf(openId);
+  row?.setAttribute("aria-current", "false");
+  openId = null;
+  renderDetail();
+  updateLayers();
+  (row ?? monthBox).focus();   // not the search field, it opens the keyboard on a phone
+}
+
+function closeMenu() {
+  if (!menuOpen) return;
+  menuOpen = false;
+  updateLayers();
+  document.querySelector("[data-action=openMenu]").focus();
+}
+
+let toastTimer;
+function showToast(text, onUndo = null) {
+  byId("toast-text").textContent = text;
+  byId("toast-undo").hidden = !onUndo;
+  undo = onUndo;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 6000);
+}
+function hideToast() { toast.classList.remove("is-visible"); }
+
+function setSearch(text) {
+  search.value = text;
+  renderList();
+  search.focus();
+}
+
+// Clicks: each button names its action
+const actions = {
+  open: (button) => openBill(Number(button.dataset.id)),
+  openNext: () => openBill(nextBill().id),
+  closeDetail,
+  closeMenu: (button, event) => { event.preventDefault(); closeMenu(); },
+  closeLayer: () => (menuOpen ? closeMenu() : closeDetail()),
+  openMenu: () => { menuOpen = true; updateLayers(); menu.querySelector("[data-action=closeMenu]").focus(); },
+  add: () => addDialog.showModal(),
+  closeAdd: () => addDialog.close(),
+  clearSearch: () => setSearch(""),
+  searchFor: (button) => setSearch(button.dataset.word),
+  notBuilt: (link, event) => {
+    event.preventDefault();
+    closeMenu();
+    showToast(`${link.querySelector(".side-name").textContent} is not built yet.`);
+  },
+  togglePaid: () => {
+    const bill = bills.find((one) => one.id === openId);
+    bill.paid = !bill.paid;
+    render();
+    detail.querySelector("[data-action=togglePaid]").focus();
+  },
+  remove: () => {
+    const bill = bills.find((one) => one.id === openId);
+    closeDetail();
+    bills = bills.filter((one) => one !== bill);
+    render();
+    monthBox.focus({ preventScroll: true });
+    showToast(`${bill.name} removed.`, () => { bills.push(bill); sortBills(); });
+  },
+  undo: () => { undo?.(); undo = null; hideToast(); render(); },
+};
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-action]");
+  if (target) actions[target.dataset.action](target, event);
+});
+
+search.addEventListener("input", renderList);
+
+document.addEventListener("keydown", (event) => {
+  if (addDialog.open) return;
+  if (event.key === "/" && !middle.inert && !event.target.matches("input, select")) {
+    event.preventDefault();
+    search.focus();
+  }
+  if (event.key === "Escape") {
+    if (event.target === search && search.value) return setSearch("");
+    if (menuOpen) closeMenu();
+    else if (openId !== null) closeDetail();
+  }
+});
+
+// Form. "12,50" and "1,350.00" are both read right.
+const readAmount = (text) => Number(text.replace(/[$\s]/g, "").replace(/,(\d{1,2})$/, ".$1").replace(/,/g, ""));
+const checks = {
+  bill: (text) => (text.trim() ? "" : "Enter a name"),
+  amount: (text) => (readAmount(text) >= 0.01 ? "" : "Enter an amount above $0"),
+  day: (text) => (/^\d{1,2}$/.test(text.trim()) && Number(text) >= 1 && Number(text) <= 31 ? "" : "Enter a day from 1 to 31"),
+};
+const fields = Object.keys(checks).map((name) => addForm.elements[name]);
+
+function checkField(field) {
+  const message = checks[field.name](field.value);
+  const error = byId(`${field.id}-error`);
+  error.querySelector("span").textContent = message;
+  error.hidden = !message;
+  field.setAttribute("aria-invalid", Boolean(message));
+  return !message;
+}
+for (const field of fields) {
+  field.addEventListener("blur", () => { if (field.value) checkField(field); });
+  field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") checkField(field); });
+}
+
+addForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const wrong = fields.filter((field) => !checkField(field));
+  if (wrong.length) return wrong[0].focus();
+
+  const { bill: name, amount, day, category, paid } = addForm.elements;
+  const bill = {
+    id: Date.now(), day: Number(day.value), name: name.value.trim(), category: category.value,
+    amount: readAmount(amount.value), paid: paid.checked, icon: categoryIcons[category.value],
+  };
+  bills.push(bill);
+  sortBills();
+  newId = bill.id;
+  search.value = "";
+  addForm.reset();
+  addDialog.close();
+  render();
+  rowOf(bill.id).scrollIntoView({ block: "nearest" });
+  showToast(`${bill.name} added on Dec ${bill.day}.`, () => {
+    bills = bills.filter((one) => one !== bill);
+    if (openId === bill.id) openId = null;
+  });
+});
+
+// The screen got wider or narrower
+for (const query of [overPage, phone]) {
+  query.addEventListener("change", () => {
+    if (!phone.matches) menuOpen = false;
+    if (openId === null) detail.innerHTML = "";
+    renderDetail();
+    updateLayers();
+  });
+}
+
+render();
+</script>
+</body>
+</html>

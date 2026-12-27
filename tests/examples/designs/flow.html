@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project, lessons, navigation and setup</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --base: hsl(222 20% 7%);
+      --surface: hsl(222 16% 13%);
+      --lift: hsl(222 14% 20%);
+      --line: hsl(222 12% 27%);
+      --text: hsl(222 24% 96%);
+      --muted: hsl(222 12% 69%);
+      --yellow: hsl(44 100% 63%);
+      --gold: hsl(39 99% 54%);
+      --cream: hsl(43 100% 92%);
+      --blue: hsl(218 98% 56%);
+      --sky: hsl(215 100% 74%);
+      --ice: hsl(216 95% 94%);
+      --ink: hsl(222 38% 13%);
+      --paper: hsl(0 0% 100%);
+      --danger: hsl(355 95% 73%);
+      --signal: hsl(356 82% 52%);
+      --ff: "DM Sans", "Segoe UI", sans-serif;
+      --small: 500 .875rem/1.4 var(--ff);
+      --body: 500 1rem/1.4 var(--ff);
+      --label: 700 1rem/1.4 var(--ff);
+      --heading: 700 1.25rem/1.3 var(--ff);
+      --title: 700 1.5rem/1.25 var(--ff);
+      --number: 700 2rem/1.1 var(--ff);
+      --one: .25rem;
+      --two: .5rem;
+      --three: .75rem;
+      --four: 1rem;
+      --five: 1.25rem;
+      --six: 1.5rem;
+      --eight: 2rem;
+      --ten: 2.5rem;
+      --pad: var(--eight);
+      --width: 64rem;
+      --radius: 1.25rem;
+      --round: .75rem;
+      --low: inset 0 1px 1px hsl(0 0% 100% / .12), 0 1px 2px hsl(220 40% 4% / .18), 0 2px 6px hsl(220 40% 4% / .1);
+      --high: inset 0 1px 1px hsl(0 0% 100% / .14), 0 3px 6px hsl(220 40% 3% / .22), 0 16px 36px hsl(220 40% 3% / .28);
+      --transition: .3s ease-in-out;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: var(--body); color: var(--text); background: var(--base); }
+    h1, h2 { font: var(--title); letter-spacing: -.035em; }
+    ol { list-style: none; }
+    svg { display: block; }
+    .icon {
+      width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    button, input { font: inherit; color: inherit; cursor: pointer; }
+    button {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--two);
+      min-height: 2.75rem; padding: var(--two) var(--four);
+      border: 0; border-radius: var(--round); background: var(--lift); box-shadow: var(--low);
+      font: var(--label); transition: filter var(--transition), box-shadow var(--transition), translate var(--transition);
+    }
+    button:active { translate: 0 1px; }
+    .primary { color: var(--ink); background: var(--yellow); }
+    .close { width: 2.75rem; padding: 0; color: var(--muted); box-shadow: none; background: transparent; }
+    :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .stage { display: grid; place-items: center; padding: var(--eight) var(--pad); }
+    .wrap { width: min(100%, var(--width)); margin-inline: auto; min-width: 0; }
+    .panel { background: var(--surface); box-shadow: var(--high); border-radius: var(--radius); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: var(--four); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* Project */
+    #p1 {
+      min-height: 16.5rem;
+      background: radial-gradient(ellipse at center, transparent 22%, var(--base) 96%),
+                  radial-gradient(var(--line) .8px, transparent 1px) 0 0 / 1rem 1rem;
+    }
+    .project { padding: var(--six) var(--ten); }
+    .step-count { font: var(--small); color: var(--muted); white-space: nowrap; }
+    .step-count b { color: var(--text); }
+    .milestones {
+      --cell: 5rem;
+      --node: 3rem;
+      position: relative; display: flex; justify-content: space-between; margin-top: var(--eight);
+    }
+    .milestones::before {
+      content: ""; position: absolute; inset-inline: calc(var(--cell) / 2);
+      top: calc(var(--node) / 2 - 1px); height: 3px;
+      background: linear-gradient(to right, var(--yellow) 50%, var(--line) 50%);
+      box-shadow: 0 1px hsl(0 0% 100% / .06), 0 -1px 2px hsl(0 0% 0% / .3);
+    }
+    .milestones li {
+      position: relative; width: var(--cell); display: grid; justify-items: center;
+      gap: var(--three); color: var(--muted); font: var(--body);
+    }
+    .node {
+      display: grid; place-items: center; position: relative; width: var(--node); aspect-ratio: 1;
+      border-radius: 50%; background: var(--lift); box-shadow: 0 0 0 var(--two) var(--surface), var(--low);
+    }
+    .node > .icon:not(.tick) { width: 50%; height: 50%; stroke-width: 1.8; }
+    .done .node { color: var(--text); }
+    .tick {
+      position: absolute; right: -5%; bottom: -3%; width: 40%; height: 40%;
+      padding: 4%; border-radius: 50%; color: var(--ink); background: var(--yellow);
+      stroke-width: 3; box-shadow: 0 0 0 2px var(--surface);
+    }
+    .milestones [aria-current] { color: var(--yellow); font-weight: 700; }
+    [aria-current] .node {
+      color: var(--ink); background: var(--yellow);
+      box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px hsl(44 100% 63% / .38),
+                  0 0 0 10px var(--surface), 0 0 28px hsl(44 100% 63% / .2);
+    }
+
+    /* Lesson pairs */
+    #p2 {
+      --text: var(--ink); --surface: var(--paper); --muted: hsl(222 18% 40%);
+      --mist: hsl(220 23% 94%);
+      color-scheme: light; min-height: 18.75rem; color: var(--text); background: var(--mist);
+    }
+    .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ten); }
+    .topics h2 { font: var(--heading); margin-bottom: var(--four); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--three); }
+    .lesson {
+      display: block; padding: 0; overflow: hidden; text-align: left; background: var(--surface);
+      border-radius: var(--four);
+      box-shadow: 0 1px 2px hsl(222 38% 13% / .11), 0 4px 12px hsl(222 38% 13% / .05);
+    }
+    .art { width: 100%; height: 7rem; background: var(--ice); }
+    .warm { background: var(--cream); }
+    .lesson .row { padding: var(--four); gap: var(--two); }
+    .lesson .icon { color: var(--muted); width: 1rem; height: 1rem; }
+
+    /* Navigation */
+    .navigation {
+      position: relative; isolation: isolate; overflow: hidden; background: hsl(218 21% 15%);
+      --street: hsl(219 14% 24%); --road: hsl(219 13% 32%); --water: hsl(211 47% 22%);
+      --park: hsl(182 20% 18%); --casing: hsl(221 27% 12%);
+      --route: hsl(211 100% 62%); --route-edge: hsl(219 95% 39%);
+      font-variant-numeric: tabular-nums;
+    }
+    .city { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .district { transform: translateX(88px); }
+    .roads { fill: none; stroke: var(--road); stroke-linecap: round; stroke-linejoin: round; }
+    .street-names {
+      font: var(--small); letter-spacing: .04em; fill: var(--muted);
+      stroke: var(--casing); stroke-width: 3; paint-order: stroke; opacity: .8;
+    }
+    .road-ui { background: hsl(222 26% 10%); }
+    #p3, #p4 { min-height: 15.5rem; padding: var(--ten) var(--pad); }
+    #p3 { align-items: start; }
+    .sign {
+      display: flex; align-items: center; gap: var(--six); width: fit-content;
+      padding: var(--six) var(--eight); background: hsl(219 75% 34%);
+      box-shadow: var(--high), 0 0 0 1px hsl(215 100% 80% / .2);
+    }
+    .maneuver { width: 4rem; height: 4.5rem; flex: none; stroke-width: 8; }
+    .sign h2 { font: var(--number); letter-spacing: -.035em; }
+    .sign p { margin-top: var(--one); font: var(--title); color: var(--yellow); }
+    #p4 { align-items: end; }
+    .dashboard { display: flex; gap: var(--four); }
+    .speeds, .trip, .stats, .trip-actions { display: flex; align-items: center; }
+    .speeds { padding: var(--five) var(--six); gap: var(--five); }
+    .limit {
+      display: grid; place-items: center; width: 4rem; aspect-ratio: 1; border-radius: 50%;
+      background: var(--paper); color: var(--base); border: .4rem solid var(--signal);
+      box-shadow: 0 0 0 2px var(--paper); font: 800 1.75rem/1 var(--ff); letter-spacing: -.06em;
+    }
+    .speed { text-align: center; }
+    .speed b { display: block; font: var(--number); }
+    .speed span, .stats dt { color: var(--muted); font: var(--small); }
+    .trip { flex: 1; padding: var(--five) var(--six); gap: var(--six); justify-content: space-between; }
+    .stats { flex: 1; gap: var(--four); justify-content: space-around; }
+    .stats div { display: flex; flex-direction: column-reverse; gap: var(--one); }
+    .stats dd { font: var(--title); line-height: 2.25rem; white-space: nowrap; letter-spacing: -.035em; }
+    .stats .time-left { font: var(--number); line-height: 2.25rem; color: var(--yellow); }
+    .trip-actions { gap: var(--three); }
+    .trip-actions button { min-height: 3.25rem; }
+    .end { background: hsl(355 36% 22%); color: var(--danger); }
+    .ended .guidance { visibility: hidden; }
+    .resume { padding: var(--five) var(--six); }
+    dialog {
+      margin: auto; padding: var(--six); width: min(26rem, 90vw);
+      color: var(--text); border: 0;
+    }
+    dialog::backdrop { background: hsl(220 35% 4% / .66); }
+    dialog .row { margin-bottom: var(--four); }
+    dialog p { color: var(--muted); line-height: 1.6; }
+    .way { width: 100%; justify-content: space-between; margin-top: var(--two); min-height: 3.5rem; }
+    .way span { font: var(--small); }
+    .way[aria-pressed="true"] { color: var(--ink); background: var(--yellow); }
+
+    /* Desktop setup */
+    #p5 {
+      min-height: 27.5rem;
+      background: radial-gradient(ellipse at 50% 120%, hsl(221 60% 19%), transparent 75%), var(--base);
+    }
+    .window { width: min(100%, 46rem); overflow: hidden; }
+    .titlebar { padding: var(--one) var(--two) var(--one) var(--five); border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: var(--two); font: var(--small); font-weight: 700; }
+    .brand svg { width: 1.75rem; height: 1.75rem; }
+    .setup { display: grid; grid-template-columns: 14rem minmax(0, 1fr); }
+    .rail { position: relative; isolation: isolate; background: hsl(223 33% 11%); padding: var(--eight); }
+    .planet { width: 100%; position: absolute; bottom: 0; left: 0; z-index: -1; }
+    .rail ol { display: grid; gap: var(--five); }
+    .rail li { position: relative; display: flex; gap: var(--three); align-items: center; color: var(--muted); }
+    .rail li:not(:last-child)::after {
+      content: ""; position: absolute; top: 100%; left: calc(.875rem - 1px);
+      width: 2px; height: var(--five); background: var(--line);
+    }
+    .rail li[aria-current] { color: var(--text); font-weight: 700; }
+    .step {
+      width: 1.75rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+      background: var(--lift); color: var(--muted); font: var(--small); font-weight: 700;
+    }
+    [aria-current] .step { background: var(--yellow); color: var(--ink); }
+    .complete .step { background: hsl(218 58% 23%); color: var(--sky); }
+    .step .icon { width: 1rem; height: 1rem; stroke-width: 3; display: none; }
+    .complete .step .icon { display: block; }
+    .complete .step span { display: none; }
+    .setup-body { display: flex; flex-direction: column; min-height: 18rem; padding: var(--eight); }
+    .setup-body h2 { margin-bottom: var(--five); }
+    .setup-body p { color: var(--muted); }
+    .setting { gap: var(--two); min-height: 3rem; }
+    .setting + .setting { border-top: 1px solid var(--line); }
+    label.setting { cursor: pointer; }
+    .setting input { width: 1.25rem; height: 1.25rem; accent-color: var(--yellow); }
+    .setting strong { color: var(--text); }
+    .actions { margin-top: auto; padding-top: var(--six); display: flex; justify-content: flex-end; gap: var(--four); }
+    .actions button { min-width: 6rem; }
+    .launch { padding: var(--six); }
+
+    @media (hover: hover) {
+      button:hover { filter: brightness(1.15); }
+      .close:hover { color: var(--text); background: var(--lift); }
+      .lesson:hover { translate: 0 -.25rem; filter: none; box-shadow: 0 8px 18px hsl(222 38% 13% / .14); }
+      .setting:hover input { outline: 2px solid var(--muted); outline-offset: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: 0s; }
+      .lesson:hover, button:active { translate: none; }
+    }
+    @media (max-width: 60rem) {
+      .topics { gap: var(--six); }
+      .pair { grid-template-columns: minmax(0, 1fr); }
+      .trip { flex-direction: column; align-items: stretch; gap: var(--four); }
+      .trip-actions button { flex: 1; }
+      .speeds { flex-direction: column; justify-content: center; gap: var(--three); }
+      #p4 { min-height: 23.5rem; padding-top: var(--six); }
+    }
+    @media (max-width: 46rem) {
+      :root { --pad: var(--four); }
+      .project { padding: var(--six) var(--four); }
+      .milestones { --cell: 20%; --node: 2.25rem; }
+      .milestones li { font: var(--small); }
+      .topics { grid-template-columns: minmax(0, 1fr); gap: var(--eight); }
+      .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topics h2 { margin-bottom: var(--three); }
+      .district { transform: none; }
+      #p3, #p4 { padding-block: var(--five); }
+      #p3 { min-height: 16rem; }
+      .sign { width: 100%; padding: var(--five); gap: var(--four); }
+      .maneuver { width: 3rem; height: 3.5rem; }
+      .sign h2 { font: var(--title); }
+      .sign p { font: var(--heading); }
+      #p4 { min-height: 21rem; }
+      .dashboard { flex-direction: column; gap: var(--three); }
+      .speeds { flex-direction: row; align-self: flex-start; padding: var(--three) var(--four); border-radius: var(--four); }
+      .limit { width: 3rem; border-width: .3125rem; font: var(--heading); font-weight: 800; }
+      .speed b { font: var(--title); }
+      .trip { padding: var(--four); }
+      .stats { justify-content: space-between; }
+      .stats dd { font: var(--heading); line-height: 2rem; }
+      .stats .time-left { font: var(--title); line-height: 2rem; }
+      .trip-actions button { font: var(--small); white-space: nowrap; padding-inline: var(--two); min-height: 2.75rem; }
+      .setup { grid-template-columns: minmax(0, 1fr); }
+      .rail { padding: var(--four); }
+      .rail ol { display: flex; justify-content: space-between; gap: var(--two); }
+      .rail li { font: var(--small); gap: var(--two); }
+      .rail li:not(:last-child)::after, .planet { display: none; }
+      .setup-body { padding: var(--six) var(--five); min-height: 16rem; }
+    }
+    @media (max-width: 32rem) {
+      #p1 { min-height: 13.5rem; }
+      h1 { font: 700 1.125rem/1.3 var(--ff); }
+      .step-count, .milestones li { font: 500 .75rem/1.4 var(--ff); }
+      .milestones { --node: 2rem; }
+      .rail li { flex-direction: column; }
+      .actions button { flex: 1; min-width: 0; }
+      .setting { font: var(--small); }
+    }
+    @media (max-width: 22rem) {
+      .project header, .trip-actions { flex-direction: column; align-items: stretch; }
+      .milestones { display: grid; gap: var(--four); }
+      .milestones::before { display: none; }
+      .milestones li { display: flex; width: 100%; font: var(--small); }
+      .lesson .row { padding: var(--three); }
+      .stats { gap: var(--two); }
+      .stats dd, .stats .time-left { font: var(--label); }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="check" d="m5 12 4.5 4.5L19 7"/>
+      <path id="cross" d="m6 6 12 12M6 18 18 6"/>
+      <path id="more" d="M5 19 19 5M6 5h13v13"/>
+      <g id="orbit">
+        <circle cx="16" cy="16" r="11" fill="var(--yellow)"/>
+        <ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-34 16 16)" stroke="var(--sky)" stroke-width="2.6" fill="none"/>
+        <path d="M6.5 21.5a11 11 0 0 1 19-11Z" fill="var(--yellow)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main id="page">
+    <section id="p1" class="stage" aria-labelledby="project-title">
+      <div class="wrap panel project">
+        <header class="row">
+          <h1 id="project-title">Building a website</h1>
+          <p class="step-count">Step <b>3</b> of 5</p>
+        </header>
+        <ol class="milestones" aria-label="Project progress">
+          <li class="done">
+            <span class="node">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 21V4m0 1c5-5 9 4 15-1v10c-6 5-10-4-15 1"/>
+              </svg>
+              <svg class="icon tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>
+            </span>
+            Objective<span class="sr"> complete</span>
+          </li>
+          <li class="done">
+            <span class="node">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
+              </svg>
+              <svg class="icon tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>
+            </span>
+            Research<span class="sr"> complete</span>
+          </li>
+          <li aria-current="step">
+            <span class="node">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 21 3-13 8-2 4 4-2 8-13 3Zm10-16 3-3 6 6-3 3zM3 21l6-6"/>
+                <circle cx="10.5" cy="13.5" r="2"/>
+              </svg>
+            </span>
+            Design
+          </li>
+          <li>
+            <span class="node">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
+            </span>
+            Code
+          </li>
+          <li>
+            <span class="node">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 12c3-6 8-10 15-10 0 7-4 12-10 15Zm1-2H4l-2 4 6 1m6 1v4l-4 2-1-6m-4 1c-2 0-3 2-3 5 3 0 5-1 5-3"/>
+                <circle cx="15.5" cy="8.5" r="2"/>
+              </svg>
+            </span>
+            Deploy
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="p2" class="stage" aria-label="Design lessons">
+      <div class="wrap topics">
+        <div>
+          <h2>Basics</h2>
+          <div class="pair">
+            <button class="lesson" data-tip="Use one accent for the main action. Check that you can still tell which option is selected in black and white.">
+              <svg class="art warm" viewBox="0 0 144 112" aria-hidden="true">
+                <g transform="translate(48 85)" stroke="var(--paper)" stroke-width="2.5" stroke-linejoin="round">
+                  <g transform="rotate(74)">
+                    <rect x="-13" y="-62" width="26" height="75" rx="5" fill="var(--ink)"/>
+                    <path d="M-12-39h24v22h-24Z" fill="var(--muted)" stroke="none"/>
+                  </g>
+                  <g transform="rotate(43)">
+                    <rect x="-13" y="-67" width="26" height="80" rx="5" fill="var(--blue)"/>
+                    <path d="M-12-44h24v23h-24Z" fill="var(--sky)" stroke="none"/>
+                  </g>
+                  <g transform="rotate(9)">
+                    <rect x="-13" y="-67" width="26" height="80" rx="5" fill="var(--gold)"/>
+                    <path d="M-12-44h24v23h-24Z" fill="var(--yellow)" stroke="none"/>
+                    <path d="M-12-21h24V8q0 4-4 4H-8q-4 0-4-4Z" fill="var(--paper)" stroke="none"/>
+                    <circle r="3.5" fill="var(--ink)" stroke="none"/>
+                  </g>
+                </g>
+              </svg>
+              <span class="row">Colors<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></span>
+            </button>
+            <button class="lesson" data-tip="Set the body text first. Make a heading easier to spot with weight before you increase the size.">
+              <svg class="art" viewBox="0 0 144 112" aria-hidden="true">
+                <g stroke="var(--sky)"><path d="M15 31h114M15 79h114M25 19v74m94-74v74"/><path d="M15 45h114" stroke-dasharray="4 3"/></g>
+                <text x="72" y="79" text-anchor="middle" fill="var(--ink)" font-size="70" font-family="Georgia, serif" font-weight="700" letter-spacing="-5">Aa</text>
+                <path d="M22 28h6v6h-6zM116 76h6v6h-6z" stroke="var(--blue)" stroke-width="1.5" fill="var(--paper)"/>
+              </svg>
+              <span class="row">Type<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h2>Layout</h2>
+          <div class="pair">
+            <button class="lesson" data-tip="Keep each heading and its cards in one group. When the screen gets narrower, move the whole group to the next row.">
+              <svg class="art" viewBox="0 0 144 112" aria-hidden="true">
+                <g transform="translate(32 21)" fill="var(--blue)">
+                  <rect width="50" height="42" rx="5"/>
+                  <rect x="55" width="25" height="42" rx="5" fill="var(--sky)"/>
+                  <rect y="47" width="25" height="23" rx="5" fill="var(--yellow)"/>
+                  <rect x="30" y="47" width="50" height="23" rx="5"/>
+                </g>
+              </svg>
+              <span class="row">Grid<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></span>
+            </button>
+            <button class="lesson" data-tip="Keep related items close. Try an 8 px gap between a heading and its description, then 24 px before the next group.">
+              <svg class="art warm" viewBox="0 0 144 112" aria-hidden="true">
+                <g fill="var(--yellow)">
+                  <rect x="19" y="29" width="30" height="54" rx="5"/><rect x="95" y="29" width="30" height="54" rx="5"/>
+                </g>
+                <path d="M49 18v76M95 18v76" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M56 56h32m-25-7-7 7 7 7m18-14 7 7-7 7" fill="none" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+              </svg>
+              <span class="row">Space<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h2>Motion</h2>
+          <div class="pair">
+            <button class="lesson" data-tip="Lighten a button when the pointer rests on it. Keep its label visible on touch screens and show a clear focus ring for keyboards.">
+              <svg class="art warm" viewBox="0 0 144 112" aria-hidden="true">
+                <rect x="26" y="36" width="87" height="40" rx="12" fill="var(--gold)"/>
+                <rect x="26" y="31" width="87" height="40" rx="12" fill="var(--yellow)"/>
+                <path d="M43 51h24" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+                <path d="m77 50 34 21-15 3-8 15Z" fill="var(--ink)" stroke="var(--paper)" stroke-linejoin="round" stroke-width="3"/>
+                <path d="M91 21l2-7m8 10 5-6m3 12 7-2" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span class="row">Hover<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></span>
+            </button>
+            <button class="lesson" data-tip="Show a little of the next item to signal more content below. Keep the main action within reach as the page scrolls.">
+              <svg class="art" viewBox="0 0 144 112" aria-hidden="true">
+                <rect x="37" y="16" width="62" height="82" rx="8" fill="var(--sky)"/>
+                <rect x="33" y="13" width="62" height="82" rx="8" fill="var(--paper)"/>
+                <rect x="41" y="21" width="46" height="25" rx="4" fill="var(--blue)"/>
+                <path d="M43 54h29m-29 8h42" stroke="var(--sky)" stroke-width="4" stroke-linecap="round"/>
+                <rect x="41" y="71" width="46" height="16" rx="3" fill="var(--ice)"/>
+                <circle cx="97" cy="70" r="21" fill="var(--yellow)"/>
+                <path d="M97 60v20m-8-8 8 8 8-8" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <span class="row">Scroll<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#more"/></svg></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <dialog class="panel" id="lesson-view" aria-labelledby="lesson-title">
+        <div class="row">
+          <h2 id="lesson-title"></h2>
+          <form method="dialog"><button class="close" aria-label="Close lesson"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg></button></form>
+        </div>
+        <p></p>
+      </dialog>
+    </section>
+
+    <div class="navigation" id="navigation">
+      <svg class="city" viewBox="0 0 1600 496" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="blocks" width="211" height="148" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+            <path d="M0 0H211V148H0Z" fill="none" stroke="var(--street)" stroke-width="12"/>
+            <path d="M75 0v148m68-148v73H0m75 34h136" fill="none" stroke="var(--street)" stroke-width="4"/>
+          </pattern>
+          <pattern id="east-blocks" width="158" height="104" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+            <path d="M0 0H158V104H0Z" fill="none" stroke="var(--street)" stroke-width="12"/>
+            <path d="M0 50h99q10 0 10 10v44M54 50V0" fill="none" stroke="var(--street)" stroke-width="4"/>
+          </pattern>
+          <path id="park-road" d="M-200 499 511 253Q578 227 625 202L742 154"/>
+          <path id="station-road" d="M857 128Q947 106 992 76Q1030 50 1084 66L1630 281"/>
+          <path id="river" d="M1230-130C1134 20 1318 95 1205 200S1063 294 1086 432Q1109 570 956 643"/>
+          <path id="flyover" d="M800 700V-200"/>
+          <path id="park-turn" d="M800 700V279C800 240 742 218 742 154L625 202Q578 227 511 253L-200 499"/>
+          <path id="station-turn" d="M800 700V279C800 240 741 218 741 141A59 59 0 0 1 800 82Q842 82 857 128Q947 106 992 76Q1030 50 1084 66L1630 281"/>
+          <use id="path-choice" href="#flyover"/>
+          <radialGradient id="marker-glow">
+            <stop stop-color="var(--route)" stop-opacity=".65"/>
+            <stop offset="1" stop-color="var(--route)" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="district">
+          <path d="M-200-200H800V800H-200Z" fill="url(#blocks)"/>
+          <path d="M800-200h1100V800H800Z" fill="url(#east-blocks)"/>
+          <g fill="var(--park)">
+            <path d="M525 485 492 375 582 342 610 281 690 258 743 351 702 450Z"/>
+            <path d="M936-45 917 12 958 37 927 83 822 118V-45Z"/>
+            <path d="M1202 252 1376 325 1335 438 1143 379 1140 317Z"/>
+            <path d="M125 300 267 249 319 382 164 431Z"/>
+          </g>
+          <g class="roads">
+            <use href="#river" stroke="var(--park)" stroke-width="88"/>
+            <use href="#river" stroke="var(--water)" stroke-width="64"/>
+            <path d="M284-10 349 182Q362 216 395 214L601 142Q645 124 659 154L759 393M192 187 551 60 625 202 677 361M-200 217 439-12M704-120 758 25M523 690 426 394Q414 364 428 323L450 274M897 292 973 324 1053 124M1125-70 1020 217 1272 319 1396 11M1347 198 1272 380 1559 497" stroke-width="7"/>
+            <path d="M256 573 345 394Q363 360 391 350L681 250M566 238 449-71M1508 345 1164 209Q1118 187 1099 204L993 277Q926 335 877 324L687 279" stroke-width="9"/>
+            <path d="M-50 183 261 78Q299 64 338 78L519 126Q550 136 579 130L766 65M924-50 891 77Q877 108 912 148L1110 333Q1142 361 1181 375L1480 507" stroke-width="10"/>
+            <path d="M-58 491 253 455Q372 443 475 384L580 309Q602 296 640 299L1016 361Q1055 372 1091 344L1187 267Q1231 226 1270 241L1690 415" stroke="var(--casing)" stroke-width="20"/>
+            <path d="M-58 491 253 455Q372 443 475 384L580 309Q602 296 640 299L1016 361Q1055 372 1091 344L1187 267Q1231 226 1270 241L1690 415" stroke-width="14"/>
+            <g stroke-width="18">
+              <use href="#park-road"/><use href="#station-road"/>
+              <path d="M800 279C800 240 741 218 741 141Q741 99 775 45L800-30M800 279C800 240 859 218 859 141Q859 99 825 45L800-30"/>
+              <circle cx="800" cy="141" r="59" stroke-width="24"/>
+            </g>
+            <circle cx="800" cy="141" r="59" stroke="var(--muted)" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="7 7"/>
+            <use href="#flyover" stroke="var(--casing)" stroke-width="43"/>
+            <use href="#flyover" stroke-width="35"/>
+            <use href="#flyover" stroke="var(--muted)" stroke-width="1" stroke-dasharray="8 8"/>
+          </g>
+          <g class="street-names">
+            <text x="533" y="249" transform="rotate(-25 533 249)">Park Road</text>
+            <text x="1075" y="69" transform="rotate(22 1075 69)">Station Road</text>
+            <text x="378" y="199" transform="rotate(-19 378 199)">West Street</text>
+            <text x="938" y="182" transform="rotate(43 938 182)">Mill Lane</text>
+            <text x="215" y="337" transform="rotate(-19 215 337)" text-anchor="middle">Westfield Park</text>
+            <text x="1165" y="239" transform="rotate(-36 1165 239)" text-anchor="middle">River Lea</text>
+            <text x="1448" y="321" transform="rotate(22 1448 321)">Grove Road</text>
+          </g>
+          <g class="guidance">
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <use href="#path-choice" stroke="var(--casing)" stroke-width="22"/>
+              <use href="#path-choice" stroke="var(--route-edge)" stroke-width="18"/>
+              <use href="#path-choice" stroke="var(--route)" stroke-width="12"/>
+              <path id="straight-marks" d="m796 78 4-5 4 5m-8 103 4-5 4 5" stroke="var(--paper)" stroke-width="3"/>
+            </g>
+            <circle cx="800" cy="281" r="65" fill="url(#marker-glow)"/>
+            <path d="m800 255 22 51-22-9-22 9Z" fill="var(--blue)" stroke="var(--paper)" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+
+      <section id="p3" class="stage" aria-label="Next direction">
+        <div class="wrap guidance">
+          <div class="panel sign" aria-live="polite">
+            <svg class="icon maneuver" viewBox="0 0 64 72" role="img" aria-label="Go straight">
+              <path d="M32 63V9M10 31 32 9l22 22"/>
+            </svg>
+            <div>
+              <h2 id="direction">Take the flyover</h2>
+              <p>in 0.2 mi</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="p4" class="stage" aria-label="Trip information">
+        <div class="wrap">
+          <div class="dashboard">
+            <div class="panel speeds road-ui">
+              <div class="limit"><span class="sr">Speed limit </span>50<span class="sr"> mph</span></div>
+              <div class="speed"><span class="sr">Current speed </span><b>41</b><span>mph</span></div>
+            </div>
+            <div class="panel trip road-ui">
+              <dl class="stats" aria-live="polite">
+                <div><dt>Time left</dt><dd class="time-left">31 min</dd></div>
+                <div><dt>Distance</dt><dd>17 mi</dd></div>
+                <div><dt>Arrival</dt><dd>18:07</dd></div>
+              </dl>
+              <div class="trip-actions">
+                <button id="routes" aria-haspopup="dialog">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4m-4 4 4-4 4 4M7 18c0-6 10-5 10-11V3m-4 4 4-4 4 4"/></svg>
+                  Other routes
+                </button>
+                <button class="end" id="end">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg>
+                  End trip
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="row resume road-ui panel" hidden>
+            <h2>Trip ended</h2>
+            <button class="primary" id="resume">Resume trip</button>
+          </div>
+          <dialog id="route-list" class="panel" aria-labelledby="route-title">
+            <form method="dialog">
+              <div class="row">
+                <h2 id="route-title">Choose a route</h2>
+                <button class="close" value="close" aria-label="Close routes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg></button>
+              </div>
+              <button value="flyover" class="way" aria-pressed="true">Flyover<span>31 min · 17 mi</span></button>
+              <button value="park-turn" class="way" aria-pressed="false">Park Road<span>35 min · 18 mi</span></button>
+              <button value="station-turn" class="way" aria-pressed="false">Station Road<span>38 min · 19 mi</span></button>
+            </form>
+          </dialog>
+        </div>
+      </section>
+    </div>
+
+    <section id="p5" class="stage" aria-label="Desktop installer">
+      <div class="window panel" id="installer">
+        <header class="titlebar row">
+          <div class="brand">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#orbit"/></svg>
+            Orbit Setup
+          </div>
+          <button class="close" id="exit" aria-label="Close installer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg>
+          </button>
+        </header>
+        <div class="setup">
+          <div class="rail">
+            <ol aria-label="Setup progress">
+              <li class="complete">
+                <span class="step"><span>1</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span>
+                Welcome
+              </li>
+              <li aria-current="step">
+                <span class="step"><span>2</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span>
+                Options
+              </li>
+              <li>
+                <span class="step"><span>3</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg></span>
+                Install
+              </li>
+            </ol>
+            <svg class="planet" viewBox="0 0 224 126" aria-hidden="true">
+              <defs>
+                <linearGradient id="world" x2="0.35" y2="1">
+                  <stop stop-color="var(--sky)"/><stop offset=".35" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--ink)"/>
+                </linearGradient>
+              </defs>
+              <g fill="var(--sky)">
+                <circle cx="24" cy="51" r="1.5"/><circle cx="127" cy="43" r="1.5"/>
+                <circle cx="192" cy="77" r="2"/><circle cx="197" cy="19" r="1"/>
+                <path d="m71 20 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+              </g>
+              <circle cx="153" cy="24" r="7" fill="var(--yellow)"/>
+              <g transform="rotate(-24 85 120)">
+                <circle cx="85" cy="120" r="67" fill="url(#world)"/>
+                <path d="M22 96Q90 135 147 94M19 110Q77 155 150 113" stroke="var(--ice)" stroke-width="9" opacity=".14" fill="none"/>
+                <path d="M21 98C-92 111 1 152 125 141S233 105 149 98" fill="none" stroke="var(--sky)" stroke-width="4"/>
+                <path d="M20 92C-100 110-2 158 126 146S241 101 150 92" fill="none" stroke="var(--sky)" opacity=".6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="setup-body">
+            <div aria-live="polite">
+              <div class="pane" hidden>
+                <h2>Welcome to Orbit</h2>
+                <p>Keep notes and tasks together on your desktop. Choose how you want to open Orbit in the next step.</p>
+              </div>
+              <div class="pane">
+                <h2>Setup options</h2>
+                <label class="row setting">Add a desktop shortcut<input id="shortcut" aria-label="Add a desktop shortcut" type="checkbox" checked></label>
+                <label class="row setting">Open Orbit at startup<input id="startup" aria-label="Open Orbit at startup" type="checkbox"></label>
+              </div>
+              <div class="pane" hidden>
+                <h2>Ready to install Orbit</h2>
+                <p class="row setting">Desktop shortcut<strong id="shortcut-value"></strong></p>
+                <p class="row setting">Open at startup<strong id="startup-value"></strong></p>
+              </div>
+              <div class="pane" hidden>
+                <h2>Setup complete</h2>
+                <p>This demo leaves your computer unchanged.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="back">Back</button>
+              <button id="next" class="primary">
+                <span>Next</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="launch" id="launch" hidden>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><use href="#orbit"/></svg>
+        Open Orbit Setup
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const lessonView = document.querySelector('#lesson-view');
+    for (const card of document.querySelectorAll('.lesson')) {
+      card.addEventListener('click', () => {
+        lessonView.querySelector('h2').textContent = card.querySelector('.row').textContent;
+        lessonView.querySelector('p').textContent = card.dataset.tip;
+        lessonView.showModal();
+      });
+    }
+
+    const navigation = document.querySelector('#navigation');
+    const routes = document.querySelector('#route-list');
+    const directions = {
+      flyover: ['Take the flyover', 'Go straight', 'M32 63V9M10 31 32 9l22 22', '18:07'],
+      'park-turn': ['Take Park Road', 'Turn left', 'M52 63V37Q52 25 40 25H9M27 7 9 25l18 18', '18:11'],
+      'station-turn': ['Take Station Road', 'Turn right', 'M12 63V37Q12 25 24 25H55M37 7l18 18-18 18', '18:14']
+    };
+    document.querySelector('#routes').addEventListener('click', () => routes.showModal());
+    for (const way of routes.querySelectorAll('.way')) {
+      way.addEventListener('click', () => {
+        const [title, turn, arrow, arrival] = directions[way.value];
+        const [minutes, miles] = way.querySelector('span').textContent.split(' · ');
+        routes.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+        way.setAttribute('aria-pressed', 'true');
+        document.querySelector('#direction').textContent = title;
+        document.querySelector('.maneuver').setAttribute('aria-label', turn);
+        document.querySelector('.maneuver path').setAttribute('d', arrow);
+        document.querySelector('#path-choice').setAttribute('href', '#' + way.value);
+        document.querySelector('#straight-marks').style.display = way.value === 'flyover' ? '' : 'none';
+        const stats = document.querySelectorAll('.stats dd');
+        stats[0].textContent = minutes;
+        stats[1].textContent = miles;
+        stats[2].textContent = arrival;
+      });
+    }
+    function setTripEnded(ended) {
+      navigation.classList.toggle('ended', ended);
+      document.querySelector('.dashboard').hidden = ended;
+      document.querySelector('.resume').hidden = !ended;
+      document.querySelector(ended ? '#resume' : '#end').focus();
+    }
+    document.querySelector('#end').addEventListener('click', () => setTripEnded(true));
+    document.querySelector('#resume').addEventListener('click', () => setTripEnded(false));
+
+    const installer = document.querySelector('#installer');
+    const launch = document.querySelector('#launch');
+    const back = document.querySelector('#back');
+    const next = document.querySelector('#next');
+    let step = 1;
+
+    function showStep(index) {
+      step = index;
+      installer.querySelectorAll('.pane').forEach((page, i) => page.hidden = i !== index);
+      installer.querySelectorAll('li').forEach((item, i) => {
+        item.classList.toggle('complete', i < index);
+        if (i === index) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+      });
+      if (index === 2) {
+        for (const option of installer.querySelectorAll('input')) {
+          document.getElementById(option.id + '-value').textContent = option.checked ? 'On' : 'Off';
+        }
+      }
+      back.hidden = index === 0 || index === 3;
+      next.querySelector('span').textContent = ['Next', 'Next', 'Install', 'Finish'][index];
+      next.querySelector('svg').style.display = index < 2 ? '' : 'none';
+      if (index === 1) document.querySelector('#shortcut').focus();
+      else next.focus();
+    }
+
+    function closeInstaller() {
+      installer.hidden = true;
+      launch.hidden = false;
+      launch.focus();
+    }
+
+    document.querySelector('#exit').addEventListener('click', closeInstaller);
+    back.addEventListener('click', () => showStep(step - 1));
+    next.addEventListener('click', () => step === 3 ? closeInstaller() : showStep(step + 1));
+    launch.addEventListener('click', () => {
+      launch.hidden = true;
+      installer.hidden = false;
+      showStep(0);
+    });
+  </script>
+</body>
+</html>

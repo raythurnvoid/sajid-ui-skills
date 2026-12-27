@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Up next · Bookings and deliveries</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(225 15% 6%);
+      --text: hsl(225 22% 95%);
+      --font: "DM Sans", "Segoe UI", sans-serif;
+      --page-title: 600 1.5rem/1.4 var(--font);
+      --title: 700 1.125rem/1.4 var(--font);
+      --body: 500 1rem/1.4 var(--font);
+      --detail: 500 .875rem/1.4 var(--font);
+      --badge: 700 .75rem/1.4 var(--font);
+      --xs: .25rem;
+      --sm: .5rem;
+      --md: .75rem;
+      --lg: 1rem;
+      --xl: 1.5rem;
+      --xxl: 2rem;
+      --card-pad: var(--xl);
+      --radius: 1.25rem;
+      --shadow: inset 0 1px 1px hsl(0 0% 100% / .12),
+                0 2px 4px hsl(0 0% 0% / .2),
+                0 8px 20px hsl(0 0% 0% / .12);
+    }
+
+    body {
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding: var(--xxl);
+      background: var(--bg-dark);
+      color: var(--text);
+      font: var(--body);
+    }
+
+    main { width: 100%; max-width: 75rem; margin-inline: auto; min-width: 0; }
+    h1 { font: var(--page-title); letter-spacing: -.035em; margin-bottom: var(--xl); }
+    h2, .appointment-time { font: var(--title); letter-spacing: -.025em; }
+    time { white-space: nowrap; }
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(20.5rem, 100%), 1fr));
+      gap: var(--xxl) var(--card-pad);
+    }
+
+    .card {
+      --hue: 217;
+      --bg: hsl(var(--hue) 22% 11%);
+      --bg-light: hsl(var(--hue) 26% 16%);
+      --text-muted: hsl(var(--hue) 18% 71%);
+      --accent: hsl(var(--hue) 90% 80%);
+      --tint: hsl(var(--hue) 80% 75% / .13);
+      --line: hsl(var(--hue) 45% 80% / .15);
+      display: flex;
+      flex-direction: column;
+      gap: var(--xl);
+      min-width: 0;
+      padding: var(--card-pad);
+      overflow-wrap: anywhere;
+      border-radius: var(--radius);
+      background: linear-gradient(var(--bg-light), var(--bg));
+      box-shadow: var(--shadow);
+    }
+
+    .delivery { --hue: 160; --accent: hsl(var(--hue) 66% 72%); }
+    .yoga { --hue: 252; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sm); }
+    .split { justify-content: space-between; }
+    .subtitle, footer { font: var(--detail); color: var(--text-muted); }
+    .subtitle { margin-top: var(--xs); }
+    .when { text-align: right; }
+    .middle { min-height: 3.25rem; }
+    .middle svg { color: var(--accent); }
+    .card footer {
+      display: flex;
+      align-items: center;
+      gap: var(--md);
+      margin-top: auto;
+      padding-top: var(--lg);
+      min-height: 3.125rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .icon-box {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: var(--xxl);
+      aspect-ratio: 1;
+      border-radius: var(--sm);
+      color: var(--accent);
+      background: var(--tint);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sm);
+      padding: var(--xs) var(--md);
+      border-radius: 99rem;
+      font: var(--badge);
+    }
+
+    .delivery header { align-items: flex-start; }
+    .status { background: var(--tint); color: var(--accent); }
+    .status::before {
+      content: "";
+      width: .5em;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .route { display: grid; align-content: center; gap: var(--sm); list-style: none; }
+    .route li { position: relative; padding-left: var(--xl); }
+    .route li::before {
+      content: "";
+      position: absolute;
+      left: var(--xs);
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--sm);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 var(--xs) var(--tint);
+    }
+    .route li:first-child { font: var(--detail); color: var(--text-muted); }
+    .route li:first-child::before {
+      background: none;
+      border: 1.5px solid currentColor;
+      box-shadow: none;
+    }
+    .route li:first-child::after {
+      content: "";
+      position: absolute;
+      left: var(--xs);
+      top: calc(50% + var(--xs));
+      height: 100%;
+      width: 1px;
+      background: currentColor;
+      opacity: .5;
+    }
+
+    .yoga header, .class-time { gap: var(--md); }
+    .yoga .icon-box { width: 2.75rem; border-radius: var(--md); }
+    .yoga svg { width: 1.75rem; height: 1.75rem; }
+    .class-time { color: var(--accent); font-weight: 600; }
+    .spot { background: var(--accent); color: var(--bg); letter-spacing: .05em; }
+
+    @media (max-width: 45rem) {
+      :root { --card-pad: 1.25rem; }
+      body { padding: var(--xl) var(--lg); }
+      h1 { margin-bottom: var(--lg); }
+      .cards { row-gap: var(--card-pad); }
+      .card { gap: var(--lg); }
+      .status { padding-inline: var(--sm); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Up next</h1>
+    <div class="cards">
+      <article class="card" aria-label="Doctor appointment">
+        <header class="row split">
+          <div>
+            <h2>Dr. Moreau</h2>
+            <p class="subtitle">Cardiology</p>
+          </div>
+          <div class="when">
+            <time class="appointment-time" datetime="15:30">3:30 PM</time>
+            <p class="subtitle">Room 304</p>
+          </div>
+        </header>
+        <div class="middle row split">
+          <p class="row">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5.3-8 12-8 12s-8-6.7-8-12a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.8"/>
+            </svg>
+            City Clinic
+          </p>
+          <p class="row">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="3"/>
+              <path d="M7.5 3v4M16.5 3v4M3 10h18M7 14h2M12 14h1M7 17h1"/>
+            </svg>
+            <time datetime="07-25">July 25</time>
+          </p>
+        </div>
+        <footer>
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12h5l3-8 4 16 3-8h5"/>
+            </svg>
+          </span>
+          Bring previous ECG reports
+        </footer>
+      </article>
+
+      <article class="card delivery" aria-label="Package delivery">
+        <header class="row split">
+          <div>
+            <h2>Trail running shoes</h2>
+            <p class="subtitle">Order #3972467</p>
+          </div>
+          <span class="pill status">Out for delivery</span>
+        </header>
+        <ol class="middle route">
+          <li>From Ohio warehouse</li>
+          <li>Expected by <time datetime="20:00">8:00 PM</time></li>
+        </ol>
+        <footer>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="5" cy="16.5" r="3.75"/>
+            <circle cx="19" cy="16.5" r="3.75"/>
+            <path d="M5 16.5 9 9h7l-4.5 7.5H5Zm6.5 0-3.5-10M6 6.5h4M19 16.5 15 4h3.5"/>
+          </svg>
+          Johnny is delivering by bike
+        </footer>
+      </article>
+
+      <article class="card yoga" aria-label="Yoga class">
+        <header class="row">
+          <span class="icon-box">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M14 22C7 17 9 10 14 4c5 6 7 13 0 18Z"/>
+              <path d="M9.5 12C7.2 10.1 4.7 9 2 9c0 7.8 4.4 13 12 13s12-5.2 12-13c-2.7 0-5.2 1.1-7.5 3"/>
+            </svg>
+          </span>
+          <div>
+            <h2>Yoga Flow</h2>
+            <p class="subtitle">With Priya · Studio B</p>
+          </div>
+        </header>
+        <div class="middle row class-time">
+          <span class="pill spot">SPOT 12</span>
+          <p><time datetime="07-29">July 29</time> · <time datetime="07:00">7:00 AM</time></p>
+        </div>
+        <footer>
+          <p>Cancel before <time datetime="21:00">9:00 PM</time> on <time datetime="07-27">July 27</time>.</p>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

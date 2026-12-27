@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buttons with character</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='4' width='16' height='8' rx='3' fill='%23ffc53d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* The angle must be a registered property, or the gradient line cannot turn smoothly */
+@property --turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Neutrals: one hue, only the lightness makes the layers */
+  --bg-dark: hsl(225 20% 6%);      /* page */
+  --bg: hsl(225 18% 11%);          /* card */
+  --bg-light: hsl(225 16% 17%);    /* dark buttons */
+  --text: hsl(225 20% 95%);
+  --text-muted: hsl(225 10% 70%);
+  --on-brand: hsl(225 40% 8%);     /* text on a filled button */
+
+  /* Brand */
+  --yellow: hsl(42 100% 62%);
+  --yellow-light: hsl(42 100% 74%);
+  --yellow-deep: hsl(35 85% 38%);
+  --blue: hsl(214 100% 64%);
+  --blue-light: hsl(214 100% 72%);
+  --blue-glow: hsl(214 100% 64% / 0.5);
+  --blue-glow-strong: hsl(214 100% 64% / 0.85);
+  /* Yellow and blue mix to a muddy gray. A pale step in the middle keeps it clean. */
+  --brand-middle: hsl(205 50% 88%);
+  --brand-stops: var(--yellow), var(--brand-middle), var(--blue);
+
+  /* Text styles: weight, size / line height, font */
+  --font: "Lexend", system-ui, sans-serif;
+  --type-h1: 700 2.25rem/1.2 var(--font);
+  --type-title: 700 1.5rem/1.2 var(--font);
+  --type-h2: 700 1rem/1.5 var(--font);
+  --type-body: 400 1rem/1.6 var(--font);
+  --type-small: 400 0.875rem/1.5 var(--font);
+  --type-button: 600 1rem/1.5 var(--font);
+  --type-word: 700 5.5rem/1 var(--font);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+  --space-8: 5rem;
+
+  --button-pad: 0.75rem 1.25rem;
+  --button-radius: 0.5rem;
+  --card-radius: 1rem;
+  --line: 2px;
+
+  --transition: all 0.3s ease-in-out;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: var(--type-body); color: var(--text-muted); background: var(--bg-dark); }
+h1, h2 { color: var(--text); text-wrap: balance; }
+h1 { font: var(--type-h1); }
+h2 { font: var(--type-h2); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 0.375rem; }
+
+/* ---------- Page ---------- */
+.page {
+  display: grid;
+  align-content: center;
+  gap: var(--space-6);
+  min-height: 100vh;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-7);
+}
+.page-header { display: grid; gap: var(--space-2); }
+
+.layout { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: var(--space-8); }
+.parts { display: grid; align-content: space-between; gap: var(--space-6); }
+
+.part { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-5); align-items: center; }
+.part-label { display: grid; gap: var(--space-1); }
+.part-label p { font: var(--type-small); }
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* ---------- Button: all kinds share this ---------- */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--button-pad);
+  border: var(--line) solid transparent;
+  border-radius: var(--button-radius);
+  font: var(--type-button);
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--bg-light);
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Line in both brand colors: layer 1 covers the inside, layer 2 shows at the border */
+.button-line {
+  background:
+    linear-gradient(var(--bg-light), var(--bg-light)) padding-box,
+    linear-gradient(var(--turn), var(--brand-stops)) border-box;
+}
+
+/* ---------- Card ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--bg);
+}
+.card-photo { display: block; flex: 1 0 auto; width: 100%; aspect-ratio: 6 / 5; }
+.card-body { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-4); }
+.card-text { display: grid; gap: var(--space-2); }
+.card-text h2 { font: var(--type-title); }
+.card .button { --line: 1px; }
+
+/* ---------- Outline that gets filled from the bottom ---------- */
+/* --hide is the part of the fill that you cannot see. On a touch screen
+   a tap keeps :hover until the next tap, so the shape stays filled. */
+.fill { --hide: 100%; }
+.fill:is(:hover, :focus-visible, :active) { --hide: 0%; }
+
+.fill-button { isolation: isolate; border-color: var(--yellow); color: var(--yellow); background: transparent; }
+.fill-button::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--line) * -1);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--yellow);
+  clip-path: inset(var(--hide) 0 0 0);
+  transition: var(--transition);
+}
+.fill-button:is(:hover, :focus-visible, :active) { color: var(--on-brand); }
+
+.shapes { display: flex; align-items: center; gap: var(--space-4); }
+
+.fill-icon {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border: 0;
+  border-radius: var(--button-radius);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fill-icon svg { display: block; width: 100%; height: 100%; }
+.fill-icon .inside { fill: var(--yellow); clip-path: inset(var(--hide) 0 0 0); transition: var(--transition); }
+.fill-icon .outline { fill: none; stroke: var(--yellow); stroke-width: 2; }
+
+/* The letters have the page color and lie on top of their stroke,
+   so only the outer half of the stroke is visible. */
+.fill-word {
+  position: relative;
+  width: fit-content;
+  font: var(--type-word);
+  color: var(--bg-dark);
+  -webkit-text-stroke: calc(var(--line) * 2) var(--yellow);
+  paint-order: stroke fill;
+  cursor: default;
+}
+.fill-word::after {
+  content: attr(data-word);
+  content: attr(data-word) / "";   /* screen readers read the word one time */
+  position: absolute;
+  inset: 0;
+  color: var(--yellow);
+  clip-path: inset(var(--hide) 0 0 0);
+  transition: var(--transition);
+}
+
+/* ---------- Moody: glow ---------- */
+.moody {
+  border-color: var(--blue);
+  background: var(--bg);
+  box-shadow: 0 0 1rem var(--blue-glow), inset 0 0 0.75rem var(--blue-glow);
+}
+.moody-filled { color: var(--on-brand); border-color: transparent; background: var(--blue); box-shadow: 0 0 1rem var(--blue-glow); }
+
+/* ---------- Dashing: both brand colors ---------- */
+.dashing-filled {
+  color: var(--on-brand);
+  background: linear-gradient(90deg, var(--brand-stops), var(--brand-middle), var(--yellow)) 0 0 / 200% 100% border-box;
+  animation: gradient-move 6s linear infinite;
+}
+@keyframes gradient-move {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}
+
+/* ---------- Crispy: a key with a hard lower edge ---------- */
+.crispy {
+  --edge: 0.25rem;
+  border-color: var(--yellow-deep);
+  box-shadow: 0 var(--edge) 0 var(--yellow-deep);
+}
+.crispy-filled { color: var(--on-brand); border-color: var(--yellow-light) var(--yellow) var(--yellow); background: var(--yellow); }
+/* The key moves up and down. This area keeps the pointer on it. */
+.crispy::after { content: ""; position: absolute; inset: -0.5rem 0; }
+
+/* ---------- Mouse ---------- */
+@media (hover: hover) {
+  .button-line:hover { --turn: 270deg; }
+  .dashing:hover { scale: 1.05; }
+  .moody:hover { box-shadow: 0 0 1.5rem var(--blue-glow-strong), inset 0 0 1rem var(--blue-glow); }
+  .moody-filled:hover { background: var(--blue-light); box-shadow: 0 0 1.5rem var(--blue-glow-strong); }
+  .crispy:hover { --edge: 0.375rem; translate: 0 -0.125rem; }
+}
+
+/* ---------- Press: mouse and touch ---------- */
+.button:active { scale: 0.97; }
+.button-line:active { --turn: 270deg; }
+.moody:active { box-shadow: 0 0 1.5rem var(--blue-glow-strong), inset 0 0 1rem var(--blue-glow); }
+.moody-filled:active { box-shadow: 0 0 1.5rem var(--blue-glow-strong); }
+.crispy:active { --edge: 0rem; translate: 0 0.25rem; scale: 1; transition-duration: 0.08s; }
+
+/* ---------- Tablet: the card lies above the other parts, photo beside the text ---------- */
+@media (max-width: 70rem) {
+  .page { padding: var(--space-6) var(--space-5); }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+  .card { flex-direction: row; }
+  .card-photo { flex: 0 0 45%; width: 45%; }
+  .card-body { flex: 1; align-content: center; padding: var(--space-5); }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 45rem) {
+  .page { padding: var(--space-5) var(--space-3) var(--space-7); gap: var(--space-5); }
+  .card { flex-direction: column; }
+  .card-photo { flex: none; width: 100%; }
+  .card-body { padding: var(--space-4); }
+  .parts { gap: var(--space-7); }
+  .part { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="page-header">
+    <h1>Buttons with character</h1>
+    <p>Point at each one, then press it.</p>
+  </header>
+
+  <div class="layout">
+    <article class="card" id="p1">
+      <svg class="card-photo" viewBox="0 0 480 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait of a ginger cat with half closed eyes and a small polite smile">
+        <defs>
+          <linearGradient id="cat-wall" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="hsl(214 45% 46%)"/>
+            <stop offset="1" stop-color="hsl(224 45% 16%)"/>
+          </linearGradient>
+          <linearGradient id="cat-fur" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="hsl(40 90% 76%)"/>
+            <stop offset="0.5" stop-color="hsl(33 76% 61%)"/>
+            <stop offset="1" stop-color="hsl(25 58% 43%)"/>
+          </linearGradient>
+          <linearGradient id="cat-shade">
+            <stop offset="0" stop-color="hsl(45 100% 90%)" stop-opacity="0.3"/>
+            <stop offset="0.45" stop-color="hsl(45 100% 90%)" stop-opacity="0"/>
+            <stop offset="1" stop-color="hsl(230 50% 15%)" stop-opacity="0.35"/>
+          </linearGradient>
+          <radialGradient id="cat-iris" cx="0.5" cy="0.6" r="0.6">
+            <stop offset="0" stop-color="hsl(198 85% 82%)"/>
+            <stop offset="1" stop-color="hsl(212 70% 50%)"/>
+          </radialGradient>
+          <radialGradient id="cat-vignette" r="0.75">
+            <stop offset="0.55" stop-color="hsl(225 50% 5%)" stop-opacity="0"/>
+            <stop offset="1" stop-color="hsl(225 50% 5%)" stop-opacity="0.6"/>
+          </radialGradient>
+
+          <filter id="cat-far" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="cat-soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+          <!-- Moves the edges a little, so they look like fur -->
+          <filter id="cat-fuzzy" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.12 0.2" numOctaves="3" seed="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <!-- Fine grain of a photo -->
+          <filter id="cat-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7"/>
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.5 0 0 0 -0.18"/>
+          </filter>
+
+          <path id="cat-head" d="M240 84C285 84 322 98 338 132C352 162 352 200 334 228C314 258 278 272 240 272C202 272 166 258 146 228C128 200 128 162 142 132C158 98 195 84 240 84Z"/>
+          <path id="cat-eye-shape" d="M170 173C185 167 209 167 224 175C223 191 211 199 197 199C182 199 171 190 170 173Z"/>
+          <clipPath id="cat-eye-clip"><use href="#cat-eye-shape"/></clipPath>
+
+          <!-- Left half of the cat. The right half is the same, turned around. -->
+          <g id="cat-behind">
+            <path d="M144 206L116 218L144 224L122 240L154 242L142 258L178 254Z" fill="hsl(30 68% 55%)"/>
+            <path d="M144 152C134 108 134 66 147 38C176 50 206 74 224 100Z" fill="url(#cat-fur)"/>
+            <path d="M158 122C151 96 151 76 157 62C174 71 190 84 200 98Z" fill="hsl(12 52% 62%)"/>
+            <path d="M160 124C162 106 168 94 178 84C178 98 184 108 194 112Z" fill="hsl(38 80% 80%)"/>
+          </g>
+          <g id="cat-marks">
+            <g fill="none" stroke="hsl(24 62% 42%)" stroke-width="7" stroke-linecap="round" opacity="0.75">
+              <path d="M219 94C221 106 225 114 229 126"/>
+              <path d="M197 100C200 110 206 118 212 126"/>
+              <path d="M136 172C148 174 154 177 160 182"/>
+              <path d="M136 192C148 194 156 197 164 203"/>
+              <path d="M142 214C152 214 160 216 168 220"/>
+            </g>
+          </g>
+          <g id="cat-eye">
+            <use href="#cat-eye-shape" fill="url(#cat-iris)"/>
+            <g clip-path="url(#cat-eye-clip)">
+              <ellipse cx="198" cy="183" rx="8.5" ry="14" fill="hsl(225 45% 8%)"/>
+              <rect x="164" y="162" width="66" height="14" fill="hsl(225 45% 8%)" opacity="0.35"/>
+            </g>
+            <use href="#cat-eye-shape" fill="none" stroke="hsl(20 45% 18%)" stroke-width="2.5"/>
+            <path d="M166 175C183 165 211 165 228 178" fill="none" stroke="hsl(20 45% 14%)" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M174 160C187 154 208 155 220 163" fill="none" stroke="hsl(24 62% 38%)" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          </g>
+          <g id="cat-whiskers">
+            <g fill="none" stroke="hsl(40 70% 95%)" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+              <path d="M198 211C168 198 138 189 104 188"/>
+              <path d="M195 218C160 211 130 209 92 213"/>
+              <path d="M197 225C162 226 132 231 100 243"/>
+            </g>
+            <g fill="hsl(24 40% 45%)">
+              <circle cx="206" cy="213" r="1.7"/><circle cx="214" cy="218" r="1.7"/><circle cx="203" cy="220" r="1.7"/>
+            </g>
+          </g>
+        </defs>
+
+        <!-- Room, out of focus -->
+        <rect width="480" height="400" fill="url(#cat-wall)"/>
+        <g filter="url(#cat-far)">
+          <rect x="352" y="24" width="96" height="150" rx="6" fill="hsl(208 75% 72%)" opacity="0.5"/>
+          <circle cx="70" cy="92" r="52" fill="hsl(42 100% 70%)" opacity="0.85"/>
+          <circle cx="70" cy="92" r="24" fill="hsl(46 100% 88%)"/>
+          <rect x="-40" y="290" width="560" height="140" fill="hsl(222 40% 22%)"/>
+        </g>
+
+        <g transform="translate(0 36)">
+          <g filter="url(#cat-fuzzy)">
+            <path d="M92 384C98 300 156 250 240 250C324 250 382 300 388 384Z" fill="url(#cat-fur)"/>
+            <path d="M186 262L196 306L206 288L216 334L228 304L240 350L252 304L264 334L274 288L284 306L294 262Z" fill="hsl(38 70% 93%)"/>
+            <ellipse cx="240" cy="272" rx="92" ry="20" fill="hsl(24 55% 20%)" opacity="0.4" filter="url(#cat-soft)"/>
+            <use href="#cat-behind"/>
+            <use href="#cat-behind" transform="matrix(-1 0 0 1 480 0)"/>
+            <use href="#cat-head" fill="url(#cat-fur)"/>
+            <use href="#cat-marks"/>
+            <use href="#cat-marks" transform="matrix(-1 0 0 1 480 0)"/>
+            <path d="M240 92V124" fill="none" stroke="hsl(24 62% 42%)" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+            <g fill="hsl(38 70% 94%)" filter="url(#cat-soft)">
+              <path d="M240 134C249 156 258 184 264 208H216C222 184 231 156 240 134Z"/>
+              <ellipse cx="211" cy="222" rx="35" ry="26"/>
+              <ellipse cx="269" cy="222" rx="35" ry="26"/>
+              <ellipse cx="240" cy="246" rx="28" ry="18"/>
+            </g>
+            <use href="#cat-head" fill="url(#cat-shade)"/>
+          </g>
+
+          <use href="#cat-eye"/>
+          <use href="#cat-eye" transform="matrix(-1 0 0 1 480 0)"/>
+          <g fill="hsl(0 0% 100%)">
+            <circle cx="190" cy="180" r="4"/><circle cx="275" cy="180" r="4"/>
+          </g>
+
+          <path d="M227 202C232 198 248 198 253 202C253 210 246 215 240 218C234 215 227 210 227 202Z" fill="hsl(8 58% 64%)"/>
+          <path d="M232 202.5C236 200.5 242 200.5 245 202" fill="none" stroke="hsl(8 80% 84%)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M240 218V228M199 224C205 236 228 237 240 228C252 237 275 236 281 224" fill="none" stroke="hsl(20 45% 22%)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <use href="#cat-whiskers"/>
+          <use href="#cat-whiskers" transform="matrix(-1 0 0 1 480 0)"/>
+        </g>
+
+        <rect width="480" height="400" fill="url(#cat-vignette)"/>
+        <rect width="480" height="400" filter="url(#cat-grain)"/>
+      </svg>
+
+      <div class="card-body">
+        <div class="card-text">
+          <h2 id="polite-cat">The Polite Cat</h2>
+          <p>My face when someone expects me to be excited about something that I'm not excited about.</p>
+        </div>
+        <a class="button button-line" href="#polite-cat" aria-describedby="polite-cat">Learn more</a>
+      </div>
+    </article>
+
+    <div class="parts">
+      <section class="part" id="p2" aria-labelledby="outline-title">
+        <div class="part-label">
+          <h2 id="outline-title">Outline</h2>
+          <p>Only a line, until you point at it.</p>
+        </div>
+        <div class="samples">
+          <button type="button" class="button fill fill-button">Fill on hover</button>
+          <div class="shapes">
+            <button type="button" class="fill fill-icon" aria-label="Play">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path class="inside" d="M14 13.2C14 9.3 18.2 6.9 21.5 8.9L53.6 27.7C56.9 29.6 56.9 34.4 53.6 36.3L21.5 55.1C18.2 57.1 14 54.7 14 50.8Z"/>
+                <path class="outline" d="M14 13.2C14 9.3 18.2 6.9 21.5 8.9L53.6 27.7C56.9 29.6 56.9 34.4 53.6 36.3L21.5 55.1C18.2 57.1 14 54.7 14 50.8Z"/>
+              </svg>
+            </button>
+            <p class="fill fill-word" data-word="Fill">Fill</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" id="p3" aria-labelledby="moody-title">
+        <div class="part-label">
+          <h2 id="moody-title">Moody</h2>
+          <p>The glow grows when you point at it.</p>
+        </div>
+        <div class="samples">
+          <button type="button" class="button moody">Moody button</button>
+          <button type="button" class="button moody moody-filled">Moody button</button>
+        </div>
+      </section>
+
+      <section class="part" id="p4" aria-labelledby="dashing-title">
+        <div class="part-label">
+          <h2 id="dashing-title">Dashing</h2>
+          <p>Both brand colors, on the edge or as a moving fill.</p>
+        </div>
+        <div class="samples">
+          <button type="button" class="button button-line dashing">😎 Dashing button</button>
+          <button type="button" class="button dashing dashing-filled">😎 Dashing button</button>
+        </div>
+      </section>
+
+      <section class="part" id="p5" aria-labelledby="crispy-title">
+        <div class="part-label">
+          <h2 id="crispy-title">Crispy</h2>
+          <p>Goes down like a real key when you press it.</p>
+        </div>
+        <div class="samples">
+          <button type="button" class="button crispy">Crispy button</button>
+          <button type="button" class="button crispy crispy-filled">Crispy button</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

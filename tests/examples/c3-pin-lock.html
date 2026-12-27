@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked note</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+
+    /* Grays with a little warmth. Lighter means closer. */
+    --bg-dark: oklch(0.15 0.006 60);
+    --bg: oklch(0.22 0.008 60);
+    --bg-light: oklch(0.31 0.01 60);
+    --border: oklch(0.5 0.01 60);
+    --text: oklch(0.95 0.008 80);
+    --text-muted: oklch(0.76 0.01 70);
+
+    /* Red is only for wrong, green is only for right. */
+    --danger: oklch(0.73 0.17 25);
+    --danger-dark: oklch(0.28 0.08 25);
+    --success: oklch(0.84 0.18 152);
+    --success-dark: oklch(0.32 0.07 155);
+
+    /* The surface behind the lock. */
+    --cobalt: oklch(0.5 0.22 264);
+    --turquoise: oklch(0.79 0.13 190);
+    --coral: oklch(0.69 0.2 22);
+    --orange: oklch(0.77 0.17 60);
+    --yellow: oklch(0.91 0.16 98);
+    --ink: oklch(0.22 0.04 60);
+
+    --ff: "Bricolage Grotesque", system-ui, sans-serif;
+    --h1: 700 1.25rem/1.4 var(--ff);
+    --p: 400 1rem/1.4 var(--ff);
+    --digit: 600 1.75rem/1 var(--ff);
+
+    --radius: 1.5rem;
+    --pad: 2rem;
+
+    --shadow-s: inset 0 1px 1px oklch(1 0 0 / 0.16), 0 1px 2px oklch(0 0 0 / 0.4), 0 2px 6px oklch(0 0 0 / 0.25);
+    --sunken: inset 0 2px 4px oklch(0 0 0 / 0.45);
+
+    --quick: 0.15s ease-out;
+    --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 1.5rem 1rem;
+    display: grid;
+    grid-template: 1fr auto 1fr / minmax(0, 25rem);
+    justify-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    overflow-x: hidden;
+    background: var(--bg-dark);
+    color: var(--text-muted);
+    font: var(--p);
+  }
+
+  h1, h2, p { margin: 0; }
+  button, input { font: inherit; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .demo { align-self: end; }
+  .demo strong { color: var(--text); letter-spacing: 0.08em; user-select: all; }
+
+  /* ---------- Card ---------- */
+
+  .stage { position: relative; width: 100%; isolation: isolate; }
+
+  /* Light that falls on the page when the doors open. */
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    z-index: -1;
+    border-radius: 50%;
+    background: conic-gradient(var(--coral), var(--orange), var(--turquoise), var(--cobalt), var(--coral));
+    filter: blur(4rem);
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  .card {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: 0 0.5rem 1rem oklch(0 0 0 / 0.3), 0 1.5rem 3rem oklch(0 0 0 / 0.35);
+  }
+
+  /* ---------- Behind the lock ---------- */
+
+  .surface {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    background: var(--cobalt);
+    visibility: hidden;
+    transition: visibility 0s 0.5s; /* stays until the doors are closed again */
+  }
+  .surface svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .surface h2 {
+    position: relative;
+    color: var(--ink);
+    font: 800 max(2rem, 10.5cqi)/1 var(--ff);
+    letter-spacing: -0.03em;
+    outline: none;
+  }
+
+  /* ---------- Doors ---------- */
+
+  .doors::before, .doors::after {
+    --groove: oklch(0.13 0.006 60);
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background:
+      linear-gradient(var(--groove), transparent 18%, transparent 84%, var(--groove)) var(--edge) / 1px 100% no-repeat,
+      linear-gradient(0deg, var(--bg) 55%, oklch(0.26 0.009 60));
+    box-shadow: inset 0 1px 1px oklch(1 0 0 / 0.16);
+    transition: transform 0.45s ease-in-out;
+  }
+  .doors::before { --side: -1; --edge: right; left: 0; border-radius: var(--radius) 0 0 var(--radius); }
+  .doors::after { --side: 1; --edge: left; right: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+
+  /* ---------- Front ---------- */
+
+  .front {
+    position: absolute;
+    inset: 0;
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease-in-out 0.4s; /* comes back when the doors are closed */
+  }
+  .front::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, var(--text), transparent);
+    opacity: 0.12;
+    transform: translateX(-160%) skewX(-20deg);
+    pointer-events: none;
+  }
+
+  .lock {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: var(--bg-light);
+    box-shadow: var(--shadow-s);
+    color: var(--text);
+    transition: color 0.3s ease-in-out, box-shadow 0.4s ease-in-out;
+  }
+  .lock-ring {
+    fill: none;
+    stroke: var(--success);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .lock-shackle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.5;
+    transform-origin: 43.5px 34px;
+    transition: transform 0.3s ease-in-out;
+  }
+  .lock-body { fill: currentColor; }
+  .lock-hole { fill: var(--bg-light); }
+
+  h1 { margin-top: 1.25rem; font: var(--h1); color: var(--text); text-align: center; }
+
+  .slots {
+    position: relative;
+    width: 100%;
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 4rem));
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  /* One real field lies over the four boxes. So paste, Backspace and the phone keyboard just work. */
+  .pin {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: text;
+  }
+
+  .slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 4.5rem;
+    border: 1px solid var(--border);
+    border-radius: max(0.75rem, calc(var(--radius) - var(--pad)));
+    background: var(--bg-dark);
+    box-shadow: var(--sunken);
+    color: transparent;
+    font: var(--digit);
+    transition: background-color var(--quick), border-color var(--quick), box-shadow var(--quick);
+  }
+
+  /* The next digit goes here: the only raised box. */
+  .slot.is-next { background: var(--bg-light); border-color: var(--text-muted); box-shadow: var(--shadow-s); }
+  .pin:focus ~ .slot.is-next { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--shadow-s); }
+  .pin:focus ~ .slot.is-next::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2px;
+    height: 1.75rem;
+    border-radius: 1px;
+    background: var(--text);
+    animation: blink 1.1s step-end infinite;
+  }
+
+  .slot.is-filled::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--text);
+    transition: background-color var(--quick);
+    animation: dot-in 0.25s var(--overshoot) backwards;
+  }
+  /* The newest digit is readable for a moment, then it becomes a dot. */
+  .slot.is-new { animation: peek 0.8s linear; }
+  .slot.is-new::after { animation-delay: 0.8s; }
+
+  .help { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 1.4em; }
+  .help svg { display: none; flex: none; width: 1.125rem; height: 1.125rem; }
+
+  .again {
+    align-self: start;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--bg);
+    box-shadow: var(--shadow-s);
+    color: var(--text);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .again:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  /* ---------- Wrong PIN ---------- */
+
+  .slots.is-wrong { animation: shake 0.2s ease-in-out 2; }
+  .slots.is-wrong .slot { border-color: var(--danger); background: var(--danger-dark); box-shadow: 0 0 0 1px var(--danger); }
+  .slots.is-wrong .slot::after { background: var(--danger); }
+  .help.is-error { color: var(--danger); font-weight: 600; }
+  .help.is-error svg { display: block; }
+
+  /* ---------- Right PIN: each step waits for the one before ---------- */
+
+  /* 0s: the boxes turn green, left to right, and a shine runs over the card */
+  .is-open .slot {
+    border-color: var(--success);
+    background: var(--success-dark);
+    box-shadow: 0 0 0 1px var(--success);
+    transition-delay: calc(var(--i) * 0.06s);
+    animation: pop 0.35s ease-in-out calc(var(--i) * 0.06s);
+  }
+  .is-open .slot::after { background: var(--success); transition-delay: calc(var(--i) * 0.06s); }
+  .is-open .front::before { animation: shine 0.75s ease-in-out; }
+
+  /* 0.15s: a ring runs around the lock, the lock opens, then it glows */
+  .is-open .lock-ring { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s ease-in-out 0.15s; }
+  .is-open .lock { color: var(--success); box-shadow: var(--shadow-s), 0 0 1.75rem oklch(0.84 0.18 152 / 0.45); transition-delay: 0.3s, 0.5s; }
+  .is-open .lock-shackle { transform: translateY(-3px) rotate(22deg); transition: transform 0.45s var(--overshoot) 0.35s; }
+
+  /* 0.85s: the front goes away */
+  .is-open .front { opacity: 0; transition: opacity 0.2s ease-in-out 0.85s; }
+
+  /* 1s: the doors open a crack, stop for a moment, then slide away */
+  .is-open .surface { visibility: visible; transition-delay: 1s; }
+  .is-open .doors::before, .is-open .doors::after {
+    transform: translateX(calc(var(--side) * 101%));
+    transition: none;
+    animation: door-open 0.95s 1s backwards;
+  }
+  .is-open .stage::before { opacity: 0.4; transition: opacity 0.8s ease-in-out 1.3s; }
+
+  /* 1.25s: the colors grow from the middle, the text lands last */
+  .is-open .ring { animation: grow 0.8s var(--overshoot) calc(1.25s + var(--i) * 0.07s) backwards; }
+  .is-open .surface h2 { animation: land 0.5s var(--overshoot) 1.55s backwards; }
+  .is-open .again {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease-in-out 2.05s, visibility 0s 2.05s, background-color 0.3s ease-in-out;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes peek { 0%, 90% { color: var(--text); } 100% { color: transparent; } }
+  @keyframes dot-in { from { transform: scale(0); } }
+  @keyframes pop { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
+  @keyframes shine { to { transform: translateX(220%) skewX(-20deg); } }
+  @keyframes shake {
+    0%, 100% { translate: 0; }
+    25%, 75% { translate: -4px; }
+    50% { translate: 4px; }
+  }
+  @keyframes door-open {
+    0% { transform: translateX(0); animation-timing-function: ease-out; }
+    16% { transform: translateX(calc(var(--side) * 2%)); }
+    30% { transform: translateX(calc(var(--side) * 2%)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+    100% { transform: translateX(calc(var(--side) * 101%)); }
+  }
+  @keyframes grow { from { transform: scale(0.45) rotate(-30deg); } }
+  @keyframes land { from { transform: scale(0.6); opacity: 0; } }
+
+  @media (hover: hover) {
+    .again:hover { background: var(--bg-light); }
+  }
+
+  /* Less motion: no shake, no slide. The card only fades to the surface. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+    .is-open .doors::before, .is-open .doors::after { transform: none; animation: none; }
+    .is-open .doors, .is-open .front { opacity: 0; transition: opacity 0.4s ease-in-out 0.4s !important; }
+  }
+</style>
+</head>
+<body>
+
+<p class="demo">Demo PIN: <strong>2025</strong></p>
+
+<main class="stage">
+  <div class="card">
+
+    <section class="surface">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g transform="translate(200 200)">
+          <path class="ring" style="--i: 0" fill="var(--turquoise)" d="M240 0C247 46 239 119 210 152C181 186 111 196 66 203C20 210 -19 205 -63 195C-108 186 -170 177 -199 145C-229 112 -244 46 -240 0C-237 -46 -206 -92 -178 -129C-150 -167 -115 -211 -73 -226C-32 -241 31 -236 71 -219C111 -201 139 -158 168 -122C196 -85 233 -46 240 0Z" />
+          <path class="ring" style="--i: 1" fill="var(--coral)" d="M203 0C209 37 195 96 170 124C145 152 92 159 54 167C17 175 -19 178 -55 170C-91 162 -140 146 -162 118C-184 89 -189 38 -188 0C-186 -38 -173 -78 -152 -111C-132 -143 -98 -184 -63 -195C-29 -205 23 -190 57 -174C90 -158 112 -128 136 -99C161 -70 198 -37 203 0Z" />
+          <path class="ring" style="--i: 2" fill="var(--orange)" d="M164 0C167 30 152 73 132 96C112 119 75 130 45 139C15 147 -19 153 -47 146C-76 138 -110 116 -127 92C-143 68 -146 31 -146 0C-146 -31 -143 -66 -128 -93C-112 -119 -80 -152 -52 -159C-23 -167 17 -151 45 -138C72 -125 93 -105 113 -82C133 -59 161 -30 164 0Z" />
+          <path class="ring" style="--i: 3" fill="var(--yellow)" d="M127 0C128 24 115 54 100 73C85 92 60 106 37 114C14 122 -16 126 -39 119C-61 112 -85 91 -98 71C-111 51 -115 24 -116 0C-117 -24 -115 -54 -102 -74C-89 -95 -63 -117 -40 -123C-17 -129 14 -120 36 -111C58 -102 79 -87 94 -69C110 -50 126 -24 127 0Z" />
+        </g>
+      </svg>
+      <h2 tabindex="-1">Unlocked</h2>
+    </section>
+
+    <div class="doors"></div>
+
+    <form class="front" novalidate>
+      <svg class="lock" viewBox="0 0 72 72" aria-hidden="true">
+        <circle class="lock-ring" cx="36" cy="36" r="34.75" pathLength="1" transform="rotate(-90 36 36)" />
+        <path class="lock-shackle" d="M28.5 38V29a7.5 7.5 0 0 1 15 0V38" />
+        <rect class="lock-body" x="24" y="34" width="24" height="18" rx="4" />
+        <path class="lock-hole" d="M36 39.5a2.25 2.25 0 0 1 1 4.27V47h-2v-3.23a2.25 2.25 0 0 1 1-4.27Z" />
+      </svg>
+
+      <h1>This note is locked</h1>
+
+      <div class="slots">
+        <label class="sr-only" for="pin">PIN with 4 digits</label>
+        <input class="pin" id="pin" type="text" inputmode="numeric" autocomplete="off" aria-describedby="help" autofocus>
+        <span class="slot is-next" style="--i: 0" aria-hidden="true"></span>
+        <span class="slot" style="--i: 1" aria-hidden="true"></span>
+        <span class="slot" style="--i: 2" aria-hidden="true"></span>
+        <span class="slot" style="--i: 3" aria-hidden="true"></span>
+      </div>
+
+      <p class="help" id="help" role="status">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.5" />
+          <path d="M9 5.25v4.25M9 12.6v.01" />
+        </svg>
+        <span class="help-text">Type the 4 digits of your PIN.</span>
+      </p>
+    </form>
+
+  </div>
+</main>
+
+<button class="again" type="button">Lock again</button>
+
+<script>
+  // Demo only. In a real app the server checks the PIN, and the note is not in the page before that.
+  const PIN = "2025";
+  const HELP = "Type the 4 digits of your PIN.";
+
+  const front = document.querySelector(".front");
+  const input = document.querySelector(".pin");
+  const slotRow = document.querySelector(".slots");
+  const slots = [...document.querySelectorAll(".slot")];
+  const help = document.querySelector(".help");
+  const helpText = document.querySelector(".help-text");
+  const unlockedTitle = document.querySelector(".surface h2");
+  const again = document.querySelector(".again");
+
+  let typed = "";
+  let clearTimer;
+
+  function draw(digits, showNewest = false) {
+    slots.forEach((slot, i) => {
+      slot.textContent = digits[i] ?? "";
+      slot.classList.toggle("is-filled", i < digits.length);
+      slot.classList.toggle("is-next", i === digits.length);
+      slot.classList.toggle("is-new", showNewest && i === digits.length - 1);
+    });
+  }
+
+  function say(text, isError = false) {
+    helpText.textContent = text;
+    help.classList.toggle("is-error", isError);
+  }
+
+  function enter(digits) {
+    const grew = digits.length > typed.length;
+    clearTimeout(clearTimer);
+    slotRow.classList.remove("is-wrong");
+    input.removeAttribute("aria-invalid");
+    typed = digits;
+    input.value = digits;
+    draw(digits, grew && digits.length < PIN.length);
+    say(HELP);
+
+    if (digits.length < PIN.length) return;
+    if (digits === PIN) unlock();
+    else reject();
+  }
+
+  function reject() {
+    // The field is empty at once, so the next key already starts a new try.
+    typed = "";
+    input.value = "";
+    input.setAttribute("aria-invalid", "true");
+    say("Wrong PIN. Try again.", true);
+    void slotRow.offsetWidth; // starts the shake again after a second wrong PIN
+    slotRow.classList.add("is-wrong");
+    clearTimer = setTimeout(() => {
+      slotRow.classList.remove("is-wrong");
+      draw("");
+    }, 700);
+  }
+
+  function unlock() {
+    say("Right PIN.");
+    input.blur(); // closes the keyboard on a phone
+    front.inert = true;
+    document.body.classList.add("is-open");
+  }
+
+  input.addEventListener("input", () => {
+    const hasOther = /\D/.test(input.value);
+    enter(input.value.replace(/\D/g, "").slice(0, PIN.length));
+    const waiting = typed.length < PIN.length && !input.hasAttribute("aria-invalid");
+    if (hasOther && waiting) say("Use digits only.");
+  });
+
+  // On the whole page, so paste also works when the field has no focus.
+  document.addEventListener("paste", (event) => {
+    if (front.inert) return;
+    event.preventDefault();
+    const digits = event.clipboardData.getData("text").replace(/\D/g, "");
+    input.focus();
+    if (!digits) say("Use digits only.");
+    else if (digits.length > PIN.length) say("Too long. The PIN has 4 digits.", true);
+    else enter(digits.length === PIN.length ? digits : (typed + digits).slice(0, PIN.length));
+  });
+
+  // Typing works without a click into the field.
+  document.addEventListener("keydown", (event) => {
+    if (!front.inert && (/^\d$/.test(event.key) || event.key === "Backspace")) input.focus();
+  });
+
+  // The cursor is always after the last digit, like the boxes show it.
+  input.addEventListener("keydown", (event) => {
+    if (/^Arrow|^Home$|^End$/.test(event.key)) event.preventDefault();
+  });
+  for (const type of ["focus", "click"]) {
+    input.addEventListener(type, () => requestAnimationFrame(() => {
+      if (document.activeElement === input) input.setSelectionRange(PIN.length, PIN.length);
+    }));
+  }
+  front.addEventListener("click", () => input.focus());
+
+  front.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const missing = PIN.length - typed.length;
+    if (typed) say(missing === 1 ? "1 more digit to go." : `${missing} more digits to go.`);
+  });
+
+  unlockedTitle.addEventListener("animationend", () => unlockedTitle.focus({ preventScroll: true }));
+
+  again.addEventListener("click", () => {
+    document.body.classList.remove("is-open");
+    front.inert = false;
+    enter("");
+    input.focus();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue, Nov 2026 - Acme Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+
+    /* Three layers: page, card, raised */
+    --bg-dark: hsl(210 10% 8%);
+    --bg: hsl(210 10% 13%);
+    --bg-light: hsl(210 10% 20%);
+    --bg-hover: hsl(210 10% 26%);
+    --border: hsl(210 10% 22%);
+    --highlight: hsl(210 10% 36%);
+
+    --text: hsl(210 20% 95%);
+    --text-muted: hsl(210 10% 70%);
+
+    /* Color has two jobs: the data and the good news */
+    --data: hsl(212 100% 74%);
+    --data-dim: hsl(212 35% 46%);
+    --good: hsl(150 60% 66%);
+    --good-bg: hsl(150 40% 16%);
+
+    --ff: "Manrope", system-ui, sans-serif;
+    --font-amount: 700 3.5rem/1 var(--ff);
+    --font-strong: 600 1rem/1.4 var(--ff);
+    --font-small: 500 0.875rem/1.4 var(--ff);
+    --font-tiny: 500 0.75rem/1.4 var(--ff);
+
+    --radius-card: 1rem;
+    --radius-control: 0.5rem;
+    --transition: 0.2s ease-in-out;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, p, dl, dd, figure { margin: 0; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 1rem;
+    display: grid;
+    place-items: center;
+    background: var(--bg-dark);
+    color: var(--text-muted);
+    font: var(--font-small);
+  }
+
+  .card {
+    width: 100%;
+    max-width: 38rem;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    background: linear-gradient(0deg, var(--bg) 60%, hsl(210 10% 16%));
+    border: 1px solid var(--border);
+    border-top-color: var(--highlight);
+    border-radius: var(--radius-card);
+    box-shadow: 0 2px 4px #00000040, 0 1rem 2rem #00000040;
+  }
+
+  /* Headline: the answer */
+  .headline { display: grid; gap: 1.25rem; }
+  .card-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .card-header h1 { font: var(--font-strong); color: var(--text); }
+  .card-header h1 span { font-weight: 500; color: var(--text-muted); }
+  .result { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .amount { font: var(--font-amount); letter-spacing: -0.03em; color: var(--text); }
+  .card-header > *, .amount { text-box: trim-both cap alphabetic; }
+
+  .change { display: flex; align-items: center; gap: 0.5rem; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+    border-radius: 99px;
+    background: var(--good-bg);
+    color: var(--good);
+    font: var(--font-strong);
+  }
+
+  .icon { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Chart: --max is above the best week, so its label has room */
+  .chart { --max: 17; position: relative; height: 10rem; margin-top: 0.5rem; }
+  .tick {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(var(--at) / var(--max) * 100%);
+    height: 0;
+    display: flex;
+    align-items: center;
+    font: var(--font-tiny);
+  }
+  .tick span { width: 2.5rem; flex: none; }
+  .tick::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .plot {
+    position: relative;
+    height: 100%;
+    margin-left: 2.5rem;
+    display: flex;
+    gap: 0.5rem;
+    border-radius: 0.25rem;
+    touch-action: pan-y;
+  }
+  .week {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .bar {
+    width: 100%;
+    flex: none;
+    height: calc(var(--value) / var(--max) * 100%);
+    border-radius: 0.25rem 0.25rem 0 0;
+    background: var(--data-dim);
+    transition: background-color var(--transition);
+  }
+  .week-label {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    visibility: hidden;
+  }
+  .week-label b { font-weight: 600; color: var(--text); }
+  /* Labels near the edges stay inside the chart */
+  .week:nth-child(-n + 3) .week-label { left: 0; transform: none; }
+  .week:nth-last-child(-n + 3) .week-label { left: auto; right: 0; transform: none; }
+
+  .week.is-active .week-label { visibility: visible; }
+  .week.is-active .bar { background: var(--data); }
+  /* Thin line from the label down to its bar */
+  .week.is-active::before { content: ""; flex: 1; width: 1px; margin-top: 1.5rem; background: var(--highlight); }
+
+  /* Other numbers: one layer lower, so they stay behind the revenue */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-control);
+    background: var(--bg-dark);
+    box-shadow: inset 0 1px 2px #00000060, inset 0 -1px 0 #ffffff10;
+  }
+  .stats dd { font: var(--font-strong); color: var(--text); overflow-wrap: anywhere; }
+  .stats abbr { text-decoration: none; cursor: help; }
+
+  .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--highlight);
+    border-radius: var(--radius-control);
+    background: var(--bg-light);
+    color: var(--text);
+    font: var(--font-small);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transition);
+  }
+  .button .icon { transition: transform var(--transition); }
+
+  :focus-visible { outline: 2px solid var(--data); outline-offset: 4px; }
+
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (hover: hover) {
+    .button:hover { background: var(--bg-hover); }
+    .button:hover .icon { transform: translateX(0.25rem); }
+  }
+
+  @media (max-width: 30rem) {
+    :root { --font-amount: 700 3rem/1 var(--ff); }
+    .card { padding: 1.25rem; }
+    .plot { gap: 0.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <section class="headline">
+      <header class="card-header">
+        <h1>Revenue <span>Nov 2026</span></h1>
+        <p>Acme Analytics</p>
+      </header>
+      <div class="result">
+        <p class="amount">$48,250</p>
+        <p class="change">
+          <span class="badge">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>
+            <span class="visually-hidden">Up</span>
+            12.4%
+          </span>
+          vs last month
+        </p>
+      </div>
+    </section>
+
+    <figure>
+      <figcaption id="chart-title">Revenue per week, last 12 weeks</figcaption>
+      <div class="chart">
+        <div aria-hidden="true">
+          <div class="tick" style="--at: 10"><span>$10k</span></div>
+          <div class="tick" style="--at: 5"><span>$5k</span></div>
+          <div class="tick" style="--at: 0"><span>$0</span></div>
+        </div>
+        <!-- One tab stop. Arrow keys, mouse and touch pick a week. -->
+        <div class="plot" role="slider" tabindex="0" aria-labelledby="chart-title" aria-valuemin="1" aria-valuemax="12"></div>
+      </div>
+    </figure>
+
+    <dl class="stats">
+      <div>
+        <dt><abbr title="Monthly recurring revenue">MRR</abbr></dt>
+        <dd>$4,100</dd>
+      </div>
+      <div>
+        <dt><abbr title="Share of customers who left">Churn</abbr></dt>
+        <dd>1.2%</dd>
+      </div>
+      <div>
+        <dt><abbr title="Lifetime value of one customer">LTV</abbr></dt>
+        <dd>$980</dd>
+      </div>
+    </dl>
+
+    <footer class="card-footer">
+      <p>Updated 2 hours ago</p>
+      <a class="button" href="#report">
+        View report
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" /></svg>
+      </a>
+    </footer>
+  </main>
+
+<script>
+  // Thousand dollars per week, oldest first
+  const weeks = [7.1, 7.9, 7.5, 9.0, 9.4, 8.6, 10.3, 11.2, 10.8, 12.3, 13.4, 14.6];
+  const last = weeks.length - 1;
+  const plot = document.querySelector(".plot");
+
+  const money = (value) => `$${value.toFixed(1)}k`;
+
+  function weekName(index) {
+    const weeksBack = last - index;
+    if (weeksBack === 0) return "Latest week";
+    return weeksBack === 1 ? "1 week earlier" : `${weeksBack} weeks earlier`;
+  }
+
+  plot.innerHTML = weeks.map((value, index) => `
+    <div class="week" style="--value: ${value}">
+      <p class="week-label">${weekName(index)} <b>${money(value)}</b></p>
+      <div class="bar"></div>
+    </div>`).join("");
+
+  let active = last;
+
+  function showWeek(index) {
+    plot.children[active].classList.remove("is-active");
+    active = Math.min(Math.max(index, 0), last);
+    plot.children[active].classList.add("is-active");
+    plot.setAttribute("aria-valuenow", active + 1);
+    plot.setAttribute("aria-valuetext", `${weekName(active)}, ${money(weeks[active])}`);
+  }
+
+  function showWeekAtPointer(event) {
+    const box = plot.getBoundingClientRect();
+    showWeek(Math.floor((event.clientX - box.left) / box.width * weeks.length));
+  }
+
+  plot.addEventListener("pointerdown", showWeekAtPointer);
+  plot.addEventListener("pointermove", showWeekAtPointer);
+  // After a tap the week stays, so the finger does not hide the number
+  plot.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") showWeek(last);
+  });
+  plot.addEventListener("blur", () => showWeek(last));
+
+  plot.addEventListener("keydown", (event) => {
+    const target = {
+      ArrowLeft: active - 1,
+      ArrowDown: active - 1,
+      ArrowRight: active + 1,
+      ArrowUp: active + 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    showWeek(target);
+  });
+
+  showWeek(last);
+</script>
+</body>
+</html>

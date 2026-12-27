@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Milo builds websites</title>
+<meta name="description" content="Milo designs and builds websites by hand. See the services, the three steps and four fun projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ffc629'/%3E%3Cpath d='M13.4 4 6.4 12.6h5L10.4 20l7.4-9.4h-5z' fill='%231c34b0'/%3E%3C/svg%3E">
+<script>
+  // Set the saved theme before the first paint
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+  } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* ---------- Variables ---------- */
+@property --edge { syntax: "<percentage>"; inherits: true; initial-value: 62%; }
+
+:root {
+  color-scheme: light dark;
+
+  /* neutrals, all with a little blue */
+  --bg-dark: light-dark(oklch(0.94 0.01 262), oklch(0.17 0.03 265));
+  --bg: light-dark(oklch(0.975 0.006 262), oklch(0.225 0.037 265));
+  --bg-light: light-dark(oklch(1 0 262), oklch(0.29 0.045 265));
+  --text: light-dark(oklch(0.22 0.06 265), oklch(0.95 0.01 265));
+  --text-muted: light-dark(oklch(0.44 0.04 265), oklch(0.77 0.025 265));
+  --border: light-dark(oklch(0.86 0.018 262), oklch(0.36 0.045 265));
+
+  /* the two brand colors change places in the dark */
+  --field: light-dark(oklch(0.85 0.17 85), oklch(0.42 0.17 263));
+  --on-field: light-dark(oklch(0.38 0.19 264), oklch(0.86 0.16 87));
+  --accent: light-dark(oklch(0.46 0.2 263), oklch(0.86 0.155 87));
+  --control: light-dark(oklch(0.62 0.035 262), oklch(0.6 0.045 265));
+  --step: light-dark(oklch(0.905 0.045 262), oklch(0.27 0.08 264));
+
+  /* the unfinished half of the first screen */
+  --draft: light-dark(oklch(0.55 0.17 263), oklch(0.68 0.14 262));
+  --guide: light-dark(oklch(0.84 0.04 262), oklch(0.31 0.07 263));
+
+  /* small pictures in the tiles */
+  --pic-line: light-dark(oklch(0.46 0.2 263), oklch(0.74 0.12 262));
+  --pic-mute: light-dark(oklch(0.85 0.025 262), oklch(0.42 0.05 265));
+  --pic-spark: light-dark(oklch(0.85 0.17 85), oklch(0.84 0.16 86));
+  --pic-ink: oklch(0.22 0.06 265);
+
+  /* project pictures: the same inks in both themes */
+  --p-yellow: oklch(0.85 0.17 85);
+  --p-amber: oklch(0.79 0.165 78);
+  --p-cream: oklch(0.96 0.045 90);
+  --p-white: oklch(0.99 0.004 262);
+  --p-sky: oklch(0.86 0.07 264);
+  --p-sky-deep: oklch(0.74 0.12 264);
+  --p-blue: oklch(0.52 0.21 264);
+  --p-blue-deep: oklch(0.38 0.18 265);
+  --p-night: oklch(0.29 0.105 268);
+  --p-ink: oklch(0.2 0.07 268);
+
+  /* depth: light comes from above */
+  --shadow-s:
+    inset 0 1px 0 light-dark(#ffffff, #ffffff14),
+    0 1px 2px light-dark(#0c1a4a24, #00000066),
+    0 3px 8px light-dark(#0c1a4a12, #00000033);
+  --shadow-m:
+    inset 0 1px 0 light-dark(#ffffff66, #ffffff26),
+    0 3px 6px light-dark(#0c1a4a2b, #00000073),
+    0 10px 24px light-dark(#0c1a4a1c, #00000040);
+  --shadow-in:
+    inset 0 1px 3px light-dark(#0c1a4a30, #00000080),
+    inset 0 -1px 0 light-dark(#ffffff, #ffffff12);
+
+  /* type */
+  --font-display: "Gabarito", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --type-hero: 900 clamp(3.75rem, min(18.5vw, 28svh), 22rem)/0.86 var(--font-display);
+  --type-end: 900 clamp(3.25rem, 9vw, 8rem)/0.95 var(--font-display);
+  --type-h2: 800 clamp(2.25rem, 5vw, 3.75rem)/1.05 var(--font-display);
+  --type-h3: 700 1.625rem/1.2 var(--font-display);
+  --type-tile: 700 1.1875rem/1.25 var(--font-display);
+  --type-body: 400 1rem/1.5 var(--font-body);
+  --type-small: 500 0.9375rem/1.45 var(--font-body);
+
+  /* space */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem;
+  --s-5: 1.25rem; --s-6: 1.5rem; --s-7: 2rem;    --s-8: 4rem;
+  --s-section: clamp(5rem, 10vw, 9rem);
+  --gutter: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 76rem) / 2));
+
+  --radius: 1.25rem;
+  --radius-in: 0.625rem;
+  --smooth: cubic-bezier(0.6, 0, 0.2, 1);
+  --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ---------- Global ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  position: relative;
+  font: var(--type-body);
+  color: var(--text);
+  background: var(--bg-dark);
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+svg { display: block; }
+h2 { font: var(--type-h2); letter-spacing: -0.015em; text-wrap: balance; }
+h3 { font: var(--type-tile); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.section { padding: var(--s-section) var(--gutter) 0; }
+.section > h2 { max-width: 13em; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.bolt { fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Top bar ---------- */
+.top-bar {
+  position: absolute; inset: 0 0 auto; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 5.5rem; padding-inline: var(--gutter);
+}
+.brand {
+  display: flex; align-items: center; gap: var(--s-2);
+  font: 800 1.75rem/1 var(--font-display); text-decoration: none;
+}
+.brand .bolt { width: 2rem; height: 2rem; color: var(--on-field); }
+
+.theme { position: relative; display: block; width: 4.75rem; height: 2.75rem; color: var(--text-muted); cursor: pointer; }
+.theme input {
+  appearance: none; display: block; width: 100%; height: 100%; border-radius: 99px;
+  background: var(--bg-light); box-shadow: var(--shadow-in); cursor: pointer;
+}
+.theme input::before {
+  content: ""; position: absolute; top: 0.25rem; left: 0.25rem; width: 2.25rem; height: 2.25rem;
+  border-radius: 50%; background: var(--field); box-shadow: var(--shadow-s);
+  transition: transform 0.35s var(--overshoot);
+}
+.theme input:checked::before { transform: translateX(2rem); }
+.theme .icon { position: absolute; top: 0.75rem; pointer-events: none; }
+.theme .sun { left: 0.75rem; }
+.theme .moon { right: 0.75rem; }
+.theme input:not(:checked) ~ .sun, .theme input:checked ~ .moon { color: var(--on-field); }
+
+/* ---------- First screen: a draft on the right, the finished work on the left ---------- */
+.hero {
+  --kick: clamp(4.5rem, 10vw, 10rem);
+  display: grid; min-height: max(100svh, 32rem); overflow: hidden; overflow: clip;
+  animation: build 1.4s var(--smooth);
+}
+@keyframes build { from { --edge: -30%; } }
+.hero-layer {
+  grid-area: 1 / 1; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem var(--gutter) var(--s-7);
+  font: var(--type-hero); letter-spacing: -0.02em;
+}
+.hero-line { display: block; white-space: nowrap; }
+.hero-draft {
+  isolation: isolate; background: var(--bg-dark);
+  color: var(--bg-dark); -webkit-text-stroke: max(2.5px, 0.014em) var(--draft); paint-order: stroke fill;
+}
+/* zero wide box from the baseline to the x-height: its lines always fit the font */
+.hero-guide { position: relative; display: inline-block; width: 0; height: 1ex; vertical-align: baseline; }
+.hero-guide::before {
+  content: ""; position: absolute; z-index: -1; inset-block: 0; left: -100vw; width: 250vw;
+  border-block: 1px solid var(--guide);
+}
+.hero-built {
+  background: var(--field); color: var(--on-field);
+  /* the right edge is the edge of a lightning bolt */
+  clip-path: polygon(
+    0 0,
+    calc(var(--edge) + var(--kick)) 0,
+    calc(var(--edge) - 0.4 * var(--kick)) 57%,
+    calc(var(--edge) + 0.5 * var(--kick)) 50%,
+    calc(var(--edge) - var(--kick)) 100%,
+    0 100%
+  );
+}
+.hero-built .hero-line::before { content: attr(data-word); }
+
+/* the theme change uses the same edge */
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: bolt-wipe 0.6s var(--smooth); }
+@keyframes bolt-wipe {
+  from { clip-path: polygon(-70% 0, -5% 0, -25% 57%, -12% 50%, -35% 100%, -70% 100%); }
+  to { clip-path: polygon(-70% 0, 140% 0, 120% 57%, 133% 50%, 110% 100%, -70% 100%); }
+}
+
+/* ---------- Tiles ---------- */
+.tiles {
+  display: grid; gap: var(--s-4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(14rem, auto);
+  grid-template-areas:
+    "fit      fit    ux    market"
+    "layout   mark   mark  features"
+    "custom   mark   mark  speed"
+    "research design code  code";
+}
+.tile {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: var(--s-5); border-radius: var(--radius);
+  background: var(--bg); box-shadow: var(--shadow-s);
+}
+.tile p { margin-top: var(--s-1); font: var(--type-small); color: var(--text-muted); text-wrap: pretty; }
+.tile-ux { grid-area: ux; }
+.tile-market { grid-area: market; }
+.tile-features { grid-area: features; }
+.tile-layout { grid-area: layout; }
+.tile-speed { grid-area: speed; }
+.tile-fit { grid-area: fit; }
+.tile-custom { grid-area: custom; }
+.tile-mark { grid-area: mark; }
+.tile-research { grid-area: research; }
+.tile-design { grid-area: design; }
+.tile-code { grid-area: code; }
+
+.tile-split { flex-direction: row; gap: var(--s-6); }
+.tile-words { flex: 1 1 12rem; min-width: 0; display: flex; flex-direction: column; }
+.tile-side { flex: 1.6 1 16rem; min-width: 0; }
+
+.tile-step { background: var(--step); }
+.step-number { display: block; font: var(--type-small); color: var(--text-muted); }
+
+/* small pictures */
+.pic { flex: none; width: 100%; height: auto; margin-top: auto; padding-top: var(--s-3); box-sizing: content-box; overflow: visible; }
+.pic-page { width: auto; height: 5.5rem; align-self: flex-start; }
+.pic-line { fill: none; stroke: var(--pic-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pic-thin { fill: none; stroke: var(--pic-mute); stroke-width: 2; stroke-linecap: round; }
+.pic-mute { fill: var(--pic-mute); }
+.pic-spark { fill: var(--pic-spark); }
+.pic-paper { fill: var(--bg-light); }
+.pic-text { fill: var(--text); }
+.pic-ink { color: var(--pic-ink); }
+
+.straight { stroke-dasharray: 1; }
+.swap-a, .swap-b { transition: transform 0.5s var(--overshoot); }
+.shape { fill: transparent; transition: fill 0.3s ease-in-out; }
+
+/* features: the switches change the small page */
+.demo { display: flex; gap: var(--s-4); margin-top: auto; padding-top: var(--s-3); }
+.demo-switches { display: grid; flex: none; align-content: space-between; }
+.demo-switches label { display: flex; align-items: center; gap: var(--s-2); min-height: 1.75rem; font: var(--type-small); cursor: pointer; }
+.toggle {
+  appearance: none; position: relative; flex: none; width: 2.25rem; height: 1.25rem; border-radius: 99px;
+  background: var(--control); cursor: pointer; transition: background-color 0.3s ease-in-out;
+}
+.toggle::before {
+  content: ""; position: absolute; top: 0.1875rem; left: 0.1875rem; width: 0.875rem; height: 0.875rem;
+  border-radius: 50%; background: var(--bg-light); transition: transform 0.3s var(--overshoot);
+}
+.toggle:checked { background: var(--accent); }
+.toggle:checked::before { transform: translateX(1rem); }
+.demo-page {
+  position: relative; flex: 1; min-width: 0; min-height: 5.25rem;
+  border-radius: var(--radius-in); background: var(--bg-light); box-shadow: var(--shadow-s);
+}
+.demo-page span { position: absolute; border-radius: 99px; transition: opacity 0.3s ease-in-out, transform 0.3s var(--overshoot); }
+.demo-line { left: 0.625rem; height: 0.3125rem; background: var(--pic-mute); }
+.demo-line:nth-child(1) { top: 2rem; width: 62%; }
+.demo-line:nth-child(2) { top: 2.625rem; width: 44%; }
+.demo-search { top: 0.625rem; left: 0.625rem; right: 0.625rem; height: 0.75rem; border: 2px solid var(--pic-line); }
+.demo-booking { bottom: 0.625rem; left: 0.625rem; width: 2.5rem; height: 1rem; background: var(--pic-spark); }
+.demo-page .demo-chat { right: 0.625rem; bottom: 0.625rem; width: 1.375rem; height: 1.375rem; background: var(--pic-line); border-bottom-right-radius: 0.125rem; }
+.demo-search, .demo-booking, .demo-chat { opacity: 0; transform: scale(0.6); }
+.demo:has(.has-search:checked) .demo-search,
+.demo:has(.has-booking:checked) .demo-booking,
+.demo:has(.has-chat:checked) .demo-chat { opacity: 1; transform: none; }
+
+.tile .figure { margin-top: auto; font: 800 3.25rem/1 var(--font-display); letter-spacing: -0.02em; color: var(--accent); }
+
+/* responsive layouts: a small page in a frame that gets narrow */
+.fit-control { margin-top: auto; padding-top: var(--s-3); }
+.fit-control output { font: var(--type-tile); color: var(--accent); }
+.range { appearance: none; display: block; width: 100%; height: 1.75rem; background: transparent; cursor: ew-resize; }
+.range::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 99px; background: var(--control); }
+.range::-moz-range-track { height: 0.5rem; border-radius: 99px; background: var(--control); }
+.range::-webkit-slider-thumb {
+  appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.625rem; border-radius: 50%;
+  border: 0.25rem solid var(--bg-light); background: var(--accent); box-shadow: var(--shadow-s);
+}
+.range::-moz-range-thumb {
+  width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  border: 0.25rem solid var(--bg-light); background: var(--accent); box-shadow: var(--shadow-s);
+}
+.stage {
+  display: flex; justify-content: center; min-height: 11.5rem; padding: var(--s-2);
+  border-radius: var(--radius-in); background: var(--bg-dark); box-shadow: var(--shadow-in);
+}
+.screen {
+  container-type: inline-size; width: calc(5.5rem + (100% - 5.5rem) * var(--size, 1));
+  border-radius: 0.5rem; background: var(--bg-light); box-shadow: var(--shadow-s); overflow: hidden;
+}
+.screen-page {
+  --screen-name: Phone;
+  display: grid; gap: 0.5rem; height: 100%; padding: 0.625rem;
+  grid-template: "nav" 0.375rem "pic" 1.7fr "words" 1.3fr "a" 1fr "b" 1fr / 1fr;
+}
+.screen-page b { border-radius: 0.25rem; background: var(--pic-mute); }
+.screen-page .s-nav { grid-area: nav; width: 1.75rem; border-radius: 99px; background: var(--pic-line); }
+.screen-page .s-pic { grid-area: pic; background: var(--pic-spark); }
+.screen-page .s-words {
+  grid-area: words; border-radius: 0;
+  background:
+    linear-gradient(var(--text) 0 0) 0 0 / 85% 0.5rem no-repeat,
+    linear-gradient(var(--text) 0 0) 0 0.75rem / 60% 0.5rem no-repeat,
+    linear-gradient(var(--pic-mute) 0 0) 0 2rem / 70% 0.3125rem no-repeat,
+    linear-gradient(var(--pic-line) 0 0) 0 3rem / 2.5rem 0.875rem no-repeat;   /* only the wide layout has room for the last two */
+}
+.screen-page .s-a { grid-area: a; }
+.screen-page .s-b { grid-area: b; }
+.screen-page .s-c { display: none; }
+@container (min-width: 9rem) {
+  .screen-page { --screen-name: Tablet; grid-template: "nav nav" 0.375rem "pic pic" 1.6fr "words words" 1.4rem "a b" 1fr / 1fr 1fr; }
+}
+@container (min-width: 14rem) {
+  .screen-page { --screen-name: Desktop; grid-template: "nav nav nav" 0.375rem "words words pic" 1.7fr "a b c" 1fr / 1fr 1fr 1fr; }
+  .screen-page .s-c { grid-area: c; display: block; }
+}
+
+/* the mark in the middle */
+.tile-mark {
+  display: grid; place-items: center; padding: 0; overflow: hidden;
+  background: var(--field); color: var(--on-field); box-shadow: var(--shadow-m);
+}
+.tile-mark svg { width: 17rem; height: 17rem; overflow: visible; }
+.ring { fill: none; stroke-linejoin: round; stroke: color-mix(in oklab, var(--field), white var(--glow)); }
+.is-charged .ring { animation: charge 0.7s ease-in-out var(--wait) both; }
+@keyframes charge { 0%, 100% { opacity: 1; } 35% { opacity: 0; } }
+
+/* ---------- Projects ---------- */
+.projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-8) var(--s-7); }
+.project { position: relative; grid-column: span 5; }
+.project:first-child, .project:last-child { grid-column: span 7; }
+.project-picture {
+  height: clamp(16rem, 32vw, 27rem); margin-bottom: var(--s-5);
+  border-radius: var(--radius); box-shadow: var(--shadow-m); overflow: hidden;
+}
+.project-picture > svg { width: 100%; height: 100%; }
+.project h3 { font: var(--type-h3); }
+.project p { margin-top: var(--s-1); color: var(--text-muted); }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin-top: var(--s-2); }
+.link {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 2.75rem;
+  font-weight: 700; color: var(--accent);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: transparent;
+  transition: text-decoration-color 0.3s ease-in-out;
+}
+.link:hover { text-decoration-color: currentColor; }
+.link-site::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* the whole project opens the website */
+.link-video { position: relative; z-index: 1; font-weight: 500; color: var(--text); }
+
+.shackle, .falling, .rider, .plane { transition: transform 0.6s var(--overshoot); }
+.shackle { transform-origin: 410px 200px; }
+.fall-lines { transition: opacity 0.3s ease-in-out; }
+.paper { filter: drop-shadow(5px 6px 0 oklch(0.4 0.12 264 / 0.22)); }
+.code-text { font: 600 17px var(--font-mono); }
+
+/* ---------- End of the page ---------- */
+.end {
+  margin-top: var(--s-section); padding: clamp(4rem, 8vw, 7rem) var(--gutter) clamp(3rem, 5vw, 4rem);
+  background: var(--field); color: var(--text);
+}
+.end-greeting { font: var(--type-end); letter-spacing: -0.02em; color: var(--on-field); }
+.end-greeting span { white-space: nowrap; }
+.end-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.end-links { display: flex; gap: var(--s-3); list-style: none; }
+.end-links a {
+  display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 1rem;
+  background: var(--bg-light); box-shadow: var(--shadow-m); transition: transform 0.3s ease-in-out;
+}
+.end-links .icon { width: 1.625rem; height: 1.625rem; }
+.end-year { font-weight: 600; }
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10;
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem;
+  background: var(--text); color: var(--bg-dark); box-shadow: var(--shadow-m);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .end-links a:hover, .to-top:hover { transform: translateY(-0.25rem); }
+  .tile-ux:hover .straight { animation: draw 0.8s var(--smooth); }
+  .tile-layout:hover .swap-a { transform: translateX(80px); }
+  .tile-layout:hover .swap-b { transform: translateX(-190px); }
+  .tile-custom:hover .shape { fill: var(--pic-spark); }
+  .project:hover .shackle { transform: translateY(-10px) rotate(10deg); }
+  .project:hover .falling { transform: translateY(132px); }
+  .project:hover .fall-lines { opacity: 0; }
+  .project:hover .rider { transform: translateX(26px); }
+  .project:hover .plane { transform: translate(34px, -16px) rotate(-6deg); }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 70rem) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto;
+    grid-template-areas:
+      "fit fit" "ux market" "layout features" "custom speed"
+      "mark mark" "research design" "code code";
+  }
+  .tile { min-height: 14rem; }
+  .tile-mark { min-height: 22rem; }
+}
+@media (max-width: 44rem) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "ux" "market" "features" "layout" "speed" "fit" "custom" "mark" "research" "design" "code";
+  }
+  .tile { min-height: 0; }
+  .tile-mark { min-height: 18rem; }
+  .tile-mark svg { width: 11rem; height: 11rem; }
+  .tile-split { flex-direction: column; gap: var(--s-5); }
+  .tile-words, .tile-side { flex: none; width: 100%; }
+  .figure { padding-top: var(--s-5); }
+  .top-bar { height: 5rem; }
+  .projects { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .project, .project:first-child, .project:last-child { grid-column: auto; }
+  .to-top { right: 1rem; bottom: 1rem; }
+}
+
+/* ---------- Less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body id="page">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <path id="bolt-shape" d="M14 1.5 3.5 14H11L9.5 22.5 20.5 9.5H13z"/>
+    <symbol id="bolt" viewBox="0 0 24 24"><use href="#bolt-shape"/></symbol>
+    <g id="coin">
+      <path d="M-54 0v18a54 16 0 0 0 108 0V0z" fill="var(--coin-side)" stroke="var(--coin-top)" stroke-width="2"/>
+      <ellipse rx="54" ry="16" fill="var(--coin-top)"/>
+      <ellipse rx="38" ry="10" fill="none" stroke="var(--coin-side)" stroke-width="3"/>
+    </g>
+    <symbol id="icon-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  </defs>
+</svg>
+
+<header id="p1" class="top-bar">
+  <a class="brand" href="#page">
+    <svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg>
+    Milo
+  </a>
+  <label class="theme">
+    <input id="theme" type="checkbox" role="switch" aria-label="Dark mode">
+    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </label>
+</header>
+
+<main>
+  <section id="p2" class="hero">
+    <h1 class="hero-layer hero-draft">
+      <span class="hero-line"><i class="hero-guide"></i>Building</span>
+      <span class="hero-line"><i class="hero-guide"></i>amazing</span>
+      <span class="hero-line"><i class="hero-guide"></i>websites</span>
+    </h1>
+    <div class="hero-layer hero-built" aria-hidden="true">
+      <span class="hero-line" data-word="Building"></span>
+      <span class="hero-line" data-word="amazing"></span>
+      <span class="hero-line" data-word="websites"></span>
+    </div>
+  </section>
+
+  <section id="p3" class="section">
+    <h2>Seven things I do. Three steps to get there.</h2>
+    <div class="tiles">
+
+      <article class="tile tile-ux">
+        <h3>User experience</h3>
+        <p>People get where they want to go. No detours.</p>
+        <svg class="pic" viewBox="0 0 252 72" aria-hidden="true">
+          <path class="pic-thin" stroke-dasharray="2 7" d="M12 36C30-8 62-4 66 30s-34 46-22 22 58-62 84-30-6 60-22 38 40-66 66-42-2 62 26 50 26-26 28-32"/>
+          <path class="pic-line straight" pathLength="1" d="M12 36H222"/>
+          <circle cx="12" cy="36" r="7" fill="var(--pic-line)"/>
+          <circle class="pic-spark" cx="234" cy="36" r="17"/>
+          <svg class="bolt pic-ink" x="224" y="26" width="20" height="20"><use href="#bolt"/></svg>
+        </svg>
+      </article>
+
+      <article class="tile tile-market">
+        <h3>Market research</h3>
+        <p>I look at your visitors and competitors before I draw.</p>
+        <svg class="pic" viewBox="0 0 252 72" aria-hidden="true">
+          <g id="other-site">
+            <rect class="pic-paper" x="1" y="9" width="43" height="60" rx="6" stroke="var(--pic-mute)" stroke-width="2"/>
+            <path class="pic-mute" d="M8 17h29v18H8zM8 42h22v5H8zM8 52h16v5H8z"/>
+          </g>
+          <use href="#other-site" x="51.5"/>
+          <use href="#other-site" x="103"/>
+          <rect class="pic-spark" x="154" y="0" width="47" height="70" rx="8"/>
+          <svg class="bolt pic-ink" x="163" y="20" width="29" height="29"><use href="#bolt"/></svg>
+          <use href="#other-site" x="207"/>
+        </svg>
+      </article>
+
+      <article class="tile tile-features">
+        <h3>Features and functionality</h3>
+        <p>Only the parts your visitors will use.</p>
+        <div class="demo">
+          <div class="demo-switches">
+            <label><input class="toggle has-search" type="checkbox" checked>Search</label>
+            <label><input class="toggle has-booking" type="checkbox" checked>Booking</label>
+            <label><input class="toggle has-chat" type="checkbox">Chat</label>
+          </div>
+          <div class="demo-page" aria-hidden="true">
+            <span class="demo-line"></span><span class="demo-line"></span>
+            <span class="demo-search"></span><span class="demo-booking"></span><span class="demo-chat"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile tile-layout">
+        <h3>Layout and content</h3>
+        <p>Your words come first. The layout follows them.</p>
+        <svg class="pic" viewBox="0 0 252 72" aria-hidden="true">
+          <g class="swap-a">
+            <text class="pic-text" x="-2" y="58" style="font: 800 66px var(--font-display)">Aa</text>
+            <rect class="pic-mute" x="90" y="12" width="80" height="9" rx="4.5"/>
+            <rect class="pic-mute" x="90" y="31" width="66" height="9" rx="4.5"/>
+            <rect class="pic-mute" x="90" y="50" width="44" height="9" rx="4.5"/>
+          </g>
+          <g class="swap-b">
+            <rect class="pic-spark" x="190" y="4" width="62" height="64" rx="10"/>
+            <path d="M190 54l18-20 14 14 10-9 20 19v0a10 10 0 0 1-10 10h-42a10 10 0 0 1-10-10z" fill="var(--pic-line)"/>
+          </g>
+        </svg>
+      </article>
+
+      <article class="tile tile-speed">
+        <h3>Super fast speed</h3>
+        <p id="speed-text">Libraries this page has to load:</p>
+        <p class="figure" id="speed-figure">0</p>
+      </article>
+
+      <article class="tile tile-split tile-fit">
+        <div class="tile-words">
+          <h3>Responsive layouts</h3>
+          <p>One site that fits every screen. Drag it and see.</p>
+          <div class="fit-control">
+            <output id="screen-name" for="screen-size">Desktop</output>
+            <input id="screen-size" class="range" type="range" min="0" max="100" value="100" aria-label="Width of the small screen">
+          </div>
+        </div>
+        <div class="tile-side stage" aria-hidden="true">
+          <div class="screen">
+            <div class="screen-page">
+              <b class="s-nav"></b><b class="s-pic"></b><b class="s-words"></b><b class="s-a"></b><b class="s-b"></b><b class="s-c"></b>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile tile-custom">
+        <h3>Custom built</h3>
+        <p>No template. I draw and code every part for you.</p>
+        <svg class="pic" viewBox="0 0 252 84" aria-hidden="true">
+          <path class="pic-thin" d="M0 8h252M0 78h252"/>
+          <path class="pic-line shape" d="M66 8 30 50H56L51 78 88 35H62z"/>
+          <g class="pic-paper" stroke="var(--pic-line)" stroke-width="2">
+            <path d="M62.5 4.5h7v7h-7zM26.5 46.5h7v7h-7zM52.5 46.5h7v7h-7zM47.5 74.5h7v7h-7zM84.5 31.5h7v7h-7zM58.5 31.5h7v7h-7z"/>
+          </g>
+          <g fill="var(--text-muted)" style="font: 500 12px var(--font-mono)">
+            <text x="116" y="30">clip-path: polygon(</text>
+            <text x="116" y="48"> 62% 0, 0 60%,</text>
+            <text x="116" y="66"> 45% 60%, 36% 100%</text>
+          </g>
+        </svg>
+      </article>
+
+      <div class="tile tile-mark">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Milo's mark, a lightning bolt">
+          <use class="ring" href="#bolt-shape" stroke-width="27" style="--glow: 9%; --wait: 0.36s"/>
+          <use class="ring" href="#bolt-shape" stroke-width="18" style="--glow: 20%; --wait: 0.24s"/>
+          <use class="ring" href="#bolt-shape" stroke-width="10.5" style="--glow: 34%; --wait: 0.12s"/>
+          <use class="ring" href="#bolt-shape" stroke-width="4.5" style="--glow: 52%; --wait: 0s"/>
+          <use class="bolt" href="#bolt-shape"/>
+        </svg>
+      </div>
+
+      <article class="tile tile-step tile-research">
+        <h3><span class="step-number">Step 1</span>Research</h3>
+        <p>Who visits, and what do they come for?</p>
+        <svg class="pic pic-page" viewBox="0 0 320 184" aria-hidden="true">
+          <rect class="pic-paper" width="260" height="184" rx="16"/>
+          <rect class="pic-spark" x="56" y="74" width="184" height="36" rx="8"/>
+          <g fill="var(--pic-line)"><circle cx="34" cy="42" r="11"/><circle cx="34" cy="92" r="11"/><circle cx="34" cy="142" r="11"/></g>
+          <rect class="pic-mute" x="64" y="35" width="150" height="14" rx="7"/>
+          <rect x="64" y="85" width="160" height="14" rx="7" fill="var(--pic-ink)"/>
+          <rect class="pic-mute" x="64" y="135" width="110" height="14" rx="7"/>
+          <path d="M280 158l32 24" fill="none" stroke="var(--pic-line)" stroke-width="16" stroke-linecap="round"/>
+          <circle class="pic-paper" cx="254" cy="138" r="32" stroke="var(--pic-line)" stroke-width="9"/>
+        </svg>
+      </article>
+
+      <article class="tile tile-step tile-design">
+        <h3><span class="step-number">Step 2</span>Design</h3>
+        <p>The full page as a drawing, with your real words.</p>
+        <svg class="pic pic-page" viewBox="0 0 320 184" aria-hidden="true">
+          <rect class="pic-paper" width="320" height="184" rx="16"/>
+          <g fill="none" stroke="var(--pic-line)" stroke-width="4" stroke-linejoin="round">
+            <path d="M0 30h320"/>
+            <rect x="20" y="50" width="128" height="16" rx="4"/>
+            <rect x="20" y="78" width="94" height="16" rx="4"/>
+            <rect x="20" y="136" width="66" height="26" rx="8"/>
+            <rect x="174" y="50" width="126" height="112" rx="10"/>
+            <path d="M176 52l122 108M298 52 176 160"/>
+          </g>
+          <path d="M20 112h110" stroke="var(--pic-mute)" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </article>
+
+      <article class="tile tile-step tile-split tile-code">
+        <div class="tile-words">
+          <h3><span class="step-number">Step 3</span>Development</h3>
+          <p>The drawing becomes a fast site, ready to go online.</p>
+        </div>
+        <svg class="tile-side" viewBox="0 0 320 184" aria-hidden="true">
+          <rect class="pic-paper" width="320" height="184" rx="10"/>
+          <svg class="bolt" x="18" y="9" width="14" height="14" color="var(--pic-line)"><use href="#bolt"/></svg>
+          <path class="pic-mute" d="M206 13h26v6h-26zM240 13h26v6h-26zM274 13h26v6h-26z"/>
+          <path d="M0 30h320" stroke="var(--border)"/>
+          <g class="pic-text"><rect x="20" y="50" width="128" height="16" rx="4"/><rect x="20" y="74" width="94" height="16" rx="4"/></g>
+          <rect class="pic-mute" x="20" y="104" width="118" height="6" rx="3"/>
+          <rect class="pic-mute" x="20" y="116" width="96" height="6" rx="3"/>
+          <rect x="20" y="138" width="66" height="24" rx="8" fill="var(--pic-line)"/>
+          <rect class="pic-spark" x="174" y="50" width="126" height="112" rx="10"/>
+          <svg class="bolt pic-ink" x="209" y="78" width="56" height="56"><use href="#bolt"/></svg>
+        </svg>
+      </article>
+    </div>
+  </section>
+
+  <section id="p4" class="section">
+    <h2>Fun projects</h2>
+    <!-- The example.com addresses are placeholders. Put the real links here. -->
+    <div class="projects">
+
+      <article class="project">
+        <div class="project-picture">
+          <svg viewBox="0 0 696 432" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An open padlock with curly brackets on it, between lines of CSS">
+            <rect width="696" height="432" fill="var(--p-blue)"/>
+            <g fill="var(--p-blue-deep)">
+              <rect x="74" y="84" width="236" height="58" rx="14"/>
+              <rect x="50" y="194" width="236" height="58" rx="14"/>
+              <rect x="92" y="304" width="220" height="58" rx="14"/>
+              <rect x="400" y="124" width="222" height="58" rx="14"/>
+              <rect x="410" y="232" width="240" height="58" rx="14"/>
+              <rect x="390" y="338" width="214" height="58" rx="14"/>
+            </g>
+            <g class="code-text" fill="var(--p-sky)">
+              <text x="94" y="119">margin: <tspan fill="var(--p-yellow)">auto</tspan>;</text>
+              <text x="70" y="229">display: <tspan fill="var(--p-yellow)">grid</tspan>;</text>
+              <text x="112" y="339">gap: <tspan fill="var(--p-yellow)">1rem</tspan>;</text>
+              <text x="484" y="159">color: <tspan fill="var(--p-yellow)">gold</tspan>;</text>
+              <text x="484" y="267">scale: <tspan fill="var(--p-yellow)">1.05</tspan>;</text>
+              <text x="484" y="373">inset: <tspan fill="var(--p-yellow)">0</tspan>;</text>
+            </g>
+            <g class="shackle"><path d="M286 160V122a62 62 0 0 1 124 0V222" fill="none" stroke="var(--p-cream)" stroke-width="30"/></g>
+            <rect x="233" y="204" width="230" height="180" rx="34" fill="var(--p-ink)" opacity=".4"/>
+            <rect x="233" y="192" width="230" height="180" rx="34" fill="var(--p-yellow)"/>
+            <path d="M233 306v32a34 34 0 0 0 34 34h162a34 34 0 0 0 34-34v-32z" fill="var(--p-amber)"/>
+            <text x="348" y="310" text-anchor="middle" fill="var(--p-ink)" style="font: 700 88px var(--font-mono)">{}</text>
+          </svg>
+        </div>
+        <h3>Unlock the power of CSS</h3>
+        <p>A handy tool for developers.</p>
+        <div class="project-links">
+          <a class="link link-site" href="https://example.com/unlock-css"><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg>Visit website<span class="hidden-text"> of Unlock the power of CSS</span></a>
+          <a class="link link-video" href="https://example.com/unlock-css/video"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Watch video<span class="hidden-text"> of Unlock the power of CSS</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-picture">
+          <svg viewBox="0 0 488 432" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three stacks of coins, one more coin falls on the lowest stack">
+            <rect width="488" height="432" fill="var(--p-yellow)"/>
+            <path d="M0 312h488v120H0z" fill="var(--p-amber)"/>
+            <g fill="var(--p-ink)" opacity=".18"><ellipse cx="124" cy="362" rx="68" ry="16"/><ellipse cx="250" cy="362" rx="68" ry="16"/><ellipse cx="376" cy="362" rx="68" ry="16"/></g>
+            <g style="--coin-top: var(--p-blue); --coin-side: var(--p-blue-deep)">
+              <use href="#coin" x="118" y="336"/><use href="#coin" x="122" y="318"/><use href="#coin" x="116" y="300"/><use href="#coin" x="120" y="282"/><use href="#coin" x="117" y="264"/>
+            </g>
+            <g style="--coin-top: var(--p-white); --coin-side: var(--p-sky-deep)">
+              <use href="#coin" x="244" y="336"/><use href="#coin" x="241" y="318"/><use href="#coin" x="245" y="300"/>
+              <g class="falling"><use href="#coin" x="244" y="150"/></g>
+            </g>
+            <path class="fall-lines" d="M214 72v38M244 54v50M274 72v38" fill="none" stroke="var(--p-white)" stroke-width="7" stroke-linecap="round"/>
+            <g style="--coin-top: var(--p-blue-deep); --coin-side: var(--p-ink)">
+              <use href="#coin" x="370" y="336"/><use href="#coin" x="374" y="318"/><use href="#coin" x="369" y="300"/><use href="#coin" x="372" y="282"/><use href="#coin" x="367" y="264"/><use href="#coin" x="371" y="246"/><use href="#coin" x="368" y="228"/><use href="#coin" x="373" y="210"/><use href="#coin" x="370" y="192"/>
+            </g>
+            <text x="370" y="142" text-anchor="middle" fill="var(--p-blue-deep)" style="font: 900 52px var(--font-display)">+10</text>
+          </svg>
+        </div>
+        <h3>Stacks</h3>
+        <p>A game that turns money into cash.</p>
+        <div class="project-links">
+          <a class="link link-site" href="https://example.com/stacks"><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg>Visit website<span class="hidden-text"> of Stacks</span></a>
+          <a class="link link-video" href="https://example.com/stacks/video"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Watch video<span class="hidden-text"> of Stacks</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-picture">
+          <svg viewBox="0 0 488 432" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A courier on a bike rides through a rainy city at night">
+            <defs>
+              <linearGradient id="beam"><stop stop-color="var(--p-yellow)" stop-opacity=".85"/><stop offset="1" stop-color="var(--p-yellow)" stop-opacity=".05"/></linearGradient>
+            </defs>
+            <rect width="488" height="432" fill="var(--p-night)"/>
+            <circle cx="352" cy="118" r="62" fill="var(--p-cream)"/>
+            <path d="M0 432V176h62v-44h58v70h44v-88h72v120h52v-66h66v96h48v-64h86v232z" fill="var(--p-ink)"/>
+            <path d="M18 200h11v15H18zM40 232h11v15H40zM76 154h11v15H76zM98 186h11v15H98zM326 192h11v15h-11zM420 226h11v15h-11zM450 226h11v15h-11zM450 262h11v15h-11z" fill="var(--p-yellow)"/>
+            <path d="M0 350h488v82H0z" fill="var(--p-blue-deep)"/>
+            <path d="M30 394h60M130 394h60M230 394h60M330 394h60M430 394h60" stroke="var(--p-sky-deep)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M44 62l-10 28M128 58l-10 28M226 66l-10 28M446 50l-10 28M474 142l-10 28M30 126l-10 28M250 40l-10 28M432 152l-10 28M144 158l-10 28M404 284l-10 28M66 290l-10 28" stroke="var(--p-sky)" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            <g class="rider" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M302 225 500 184V350H372L302 233z" fill="url(#beam)"/>
+              <path d="M34 246h66M58 274h38M20 304h78" stroke="var(--p-sky)" stroke-width="4" opacity=".6"/>
+              <path d="M210 230 256 248 238 294h14" stroke="var(--p-blue)" stroke-width="17"/>
+              <g stroke="var(--p-sky)" stroke-width="5"><circle cx="170" cy="308" r="40"/><circle cx="300" cy="308" r="40"/></g>
+              <path d="M170 268v80M135 288l70 40M135 328l70-40M300 268v80M265 288l70 40M265 328l70-40" stroke="var(--p-sky)" stroke-width="1.5" opacity=".6"/>
+              <path d="M170 308 222 312 282 248H207L170 308M222 312 203 236M300 308 279 224 296 218" stroke="var(--p-white)" stroke-width="6"/>
+              <path d="M190 236h28" stroke="var(--p-white)" stroke-width="9"/>
+              <path d="M212 222 252 170" stroke="var(--p-blue)" stroke-width="36"/>
+              <g transform="rotate(36 187 160)">
+                <rect x="150" y="122" width="74" height="78" rx="11" fill="var(--p-yellow)"/>
+                <path d="M150 146h74" stroke="var(--p-amber)" stroke-width="5"/>
+                <svg class="bolt" x="172" y="156" width="32" height="32" color="var(--p-ink)"><use href="#bolt"/></svg>
+              </g>
+              <path d="M212 230 250 266 226 326h18" stroke="var(--p-sky-deep)" stroke-width="17"/>
+              <path d="M254 172 270 204 294 216" stroke="var(--p-sky-deep)" stroke-width="13"/>
+              <circle cx="275" cy="138" r="17" fill="var(--p-cream)"/>
+              <path d="M252 137a22 22 0 0 1 44 0h10" fill="var(--p-yellow)" stroke="var(--p-yellow)" stroke-width="5"/>
+              <circle cx="302" cy="229" r="6" fill="var(--p-yellow)"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Night Courier</h3>
+        <p>A page for a film.</p>
+        <div class="project-links">
+          <a class="link link-site" href="https://example.com/night-courier"><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg>Visit website<span class="hidden-text"> of Night Courier</span></a>
+          <a class="link link-video" href="https://example.com/night-courier/video"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Watch video<span class="hidden-text"> of Night Courier</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-picture">
+          <svg viewBox="0 0 696 432" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A small town with an office, made of paper, an envelope and a pencil">
+            <rect width="696" height="432" fill="var(--p-sky)"/>
+            <path d="M0 300c120-46 210-40 330-16s230 22 366-20v168H0z" fill="var(--p-sky-deep)" opacity=".55"/>
+            <path d="M0 348h696v84H0z" fill="var(--p-blue)"/>
+            <path d="M40 390h70M170 390h70M300 390h70M430 390h70M560 390h70" stroke="var(--p-white)" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- sticky note as the sun -->
+            <g class="paper" transform="rotate(7 566 94)"><path d="M530 58h72v52l-20 20h-52z" fill="var(--p-yellow)"/><path d="M602 110h-20v20z" fill="var(--p-amber)"/></g>
+
+            <!-- paper plane -->
+            <path d="M92 150c44 34 92 8 78-24s-54-12-34 18 84 18 140-32" fill="none" stroke="var(--p-white)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+            <g class="plane" style="transform-origin: 340px 100px"><path d="M296 98 392 60 346 138 328 112z" fill="var(--p-white)"/><path d="M328 112 392 60 336 122z" fill="var(--p-sky-deep)"/></g>
+
+            <!-- stack of paper -->
+            <g class="paper"><path d="M74 338h60v10H74zM78 318h60v10H78zM74 298h60v10H74z" fill="var(--p-white)"/><path d="M76 328h60v10H76zM72 308h60v10H72z" fill="var(--p-cream)"/></g>
+
+            <!-- sheet with lines as a tower -->
+            <g class="paper"><path d="M150 176h64l22 22v150h-86z" fill="var(--p-cream)"/><path d="M214 176v22h22z" fill="var(--p-amber)"/></g>
+            <path d="M174 216h50M174 236h50M174 256h50M174 276h50M174 296h50" stroke="var(--p-sky-deep)" stroke-width="4"/>
+            <path d="M164 176v172" stroke="var(--p-amber)" stroke-width="3"/>
+            <path d="M182 314h22v34h-22z" fill="var(--p-blue)"/>
+
+            <!-- the office -->
+            <g class="paper"><path d="M254 196h188l28 28v124H254z" fill="var(--p-white)"/><path d="M442 196v28h28z" fill="var(--p-sky-deep)"/></g>
+            <path d="M254 196h188l22 22H254z" fill="var(--p-blue)"/>
+            <path d="M272 236h28v26h-28zM312 236h28v26h-28zM384 236h28v26h-28zM424 236h28v26h-28zM272 282h28v26h-28zM312 282h28v26h-28zM424 282h28v26h-28z" fill="var(--p-sky-deep)"/>
+            <path d="M384 282h28v26h-28z" fill="var(--p-yellow)"/>
+            <path d="M348 298h28v50h-28z" fill="var(--p-blue-deep)"/>
+
+            <!-- pencil as a church tower -->
+            <g class="paper"><path d="M488 178h36v170h-36z" fill="var(--p-yellow)"/><path d="M488 178 506 128 524 178z" fill="var(--p-cream)"/></g>
+            <path d="M512 178h12v170h-12z" fill="var(--p-amber)"/>
+            <path d="M500.5 143 506 128 511.5 143z" fill="var(--p-ink)"/>
+
+            <!-- envelope as a house -->
+            <g class="paper"><path d="M542 266h84v82h-84z" fill="var(--p-white)"/><path d="M538 266 584 222 630 266z" fill="var(--p-cream)"/></g>
+            <path d="M542 268 584 306 626 268M542 348 572 296M626 348 596 296" fill="none" stroke="var(--p-sky-deep)" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Paper Town</h3>
+        <p>A tribute to an office comedy.</p>
+        <div class="project-links">
+          <a class="link link-site" href="https://example.com/paper-town"><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg>Visit website<span class="hidden-text"> of Paper Town</span></a>
+          <a class="link link-video" href="https://example.com/paper-town/video"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Watch video<span class="hidden-text"> of Paper Town</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="p5" class="end">
+  <p class="end-greeting">Happy <span>weekend 😎</span></p>
+  <div class="end-row">
+    <!-- Placeholders too -->
+    <ul class="end-links">
+      <li><a href="https://example.com/videos" aria-label="Video channel" title="Video channel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a></li>
+      <li><a href="https://example.com/code" aria-label="Code page" title="Code page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7 2.5 12l5 5M16.5 7l5 5-5 5M13.5 4.500l-3 15"/></svg></a></li>
+      <li><a href="https://example.com/messages" aria-label="Short messages" title="Short messages"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.500a8 8 0 0 1-8 8c-1.3 0-2.5-.3-3.6-.8L4 20l1.3-4.700a8 8 0 1 1 15.2-3.800z"/><path d="M9 10h7M9 13.500h4"/></svg></a></li>
+      <li><a href="mailto:milo@example.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6.500L20.5 7"/></svg></a></li>
+    </ul>
+    <p class="end-year" id="year">2026</p>
+  </div>
+</footer>
+
+<a id="p6" class="to-top" href="#page" aria-label="Back to top">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</a>
+
+<script>
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Theme: follow the system until the visitor uses the switch
+const root = document.documentElement;
+const themeSwitch = document.querySelector("#theme");
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+function showTheme() {
+  themeSwitch.checked = root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches;
+}
+function saveTheme(theme) {
+  root.dataset.theme = theme;
+  try { localStorage.setItem("theme", theme); } catch {}
+}
+showTheme();
+systemDark.addEventListener("change", showTheme);
+themeSwitch.addEventListener("change", () => {
+  const theme = themeSwitch.checked ? "dark" : "light";
+  if (!document.startViewTransition || calm.matches) return saveTheme(theme);
+  document.startViewTransition(() => saveTheme(theme));
+});
+
+// First screen: the bolt edge follows the mouse, and scrolling finishes the build
+const hero = document.querySelector(".hero");
+const rest = 62;
+let edge = rest, mouse = null, frame = 0;
+function goal() {
+  const start = mouse ?? rest;
+  const scrolled = Math.min(1, scrollY / (hero.offsetHeight * 0.7));
+  return start + (130 - start) * scrolled;
+}
+function move() {
+  edge += (goal() - edge) * 0.12;
+  hero.style.setProperty("--edge", `${edge}%`);
+  frame = Math.abs(goal() - edge) > 0.05 ? requestAnimationFrame(move) : 0;
+}
+function wake() {
+  if (!frame && !calm.matches) frame = requestAnimationFrame(move);
+}
+Promise.allSettled(hero.getAnimations().map((animation) => animation.finished)).then(() => {
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    mouse = (event.clientX / hero.clientWidth) * 100;
+    wake();
+  });
+  hero.addEventListener("pointerleave", () => { mouse = null; wake(); });
+  addEventListener("scroll", wake, { passive: true });
+  wake();
+});
+
+// Responsive layouts: the name comes from the CSS, so it always fits the layout
+const size = document.querySelector("#screen-size");
+const screenBox = document.querySelector(".screen");
+function fitScreen() {
+  screenBox.style.setProperty("--size", size.value / 100);
+  const name = getComputedStyle(screenBox.firstElementChild).getPropertyValue("--screen-name").trim();
+  document.querySelector("#screen-name").textContent = name;
+  size.setAttribute("aria-valuetext", name);
+}
+size.addEventListener("input", fitScreen);
+fitScreen();
+
+// Speed: the real time of this visit
+addEventListener("load", () => {
+  const ready = performance.getEntriesByType("navigation")[0]?.domContentLoadedEventEnd;
+  if (!ready) return;
+  document.querySelector("#speed-text").textContent = "This page was ready for you in";
+  document.querySelector("#speed-figure").textContent =
+    ready < 1000 ? `${Math.round(ready)} ms` : `${(ready / 1000).toFixed(1)} s`;
+});
+
+// The mark lights up one time when it comes into view
+const mark = document.querySelector(".tile-mark");
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  mark.classList.add("is-charged");
+  observer.disconnect();
+}, { threshold: 0.5 }).observe(mark);
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

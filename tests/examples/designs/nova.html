@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Nova</title>
+<meta name="description" content="Posts about how we build and run Nova.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='2.5' fill='white'/%3E%3Ccircle cx='12' cy='12' r='6.5'/%3E%3Ccircle cx='12' cy='12' r='10.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* ---------- Variables ---------- */
+:root {
+  color-scheme: dark;
+
+  /* Night sky grays: one hue, only the lightness changes */
+  --bg-dark: oklch(0.15 0.012 265);    /* page */
+  --bg: oklch(0.2 0.014 265);          /* pictures */
+  --bg-hover: oklch(0.225 0.016 265);
+  --bg-light: oklch(0.28 0.018 265);   /* phone menu, link hover */
+  --border: oklch(0.29 0.016 265);
+  --text: oklch(0.95 0.005 265);
+  --text-muted: oklch(0.75 0.014 265);
+
+  /* Lines and faces of the drawings */
+  --line: oklch(0.68 0.02 265);
+  --line-soft: oklch(0.44 0.02 265);
+  --face-top: oklch(0.29 0.018 265);
+  --face-left: oklch(0.245 0.016 265);
+  --face-right: oklch(0.215 0.014 265);
+
+  /* Star light: the main button, and the joke in each picture */
+  --accent: oklch(0.86 0.13 88);
+  --accent-hover: oklch(0.91 0.11 88);
+
+  /* States */
+  --success: oklch(0.8 0.11 155);
+  --danger: oklch(0.74 0.14 25);
+
+  /* Type */
+  --font: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --type-lead: 600 clamp(1.75rem, 1rem + 1.7vw, 3rem)/1.1 var(--font);
+  --type-large: 600 clamp(1.5rem, 0.9rem + 0.95vw, 2rem)/1.2 var(--font);
+  --type-title: 600 1.25rem/1.25 var(--font);
+  --type-body: 400 1rem/1.5 var(--font);
+  --type-small: 400 0.875rem/1.5 var(--font);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+
+  --gutter: var(--space-4);
+  --page-width: 100rem;
+  --radius: 0.5rem;
+  --transition: all 0.3s ease-in-out;
+}
+
+/* ---------- Global ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: var(--type-body); color: var(--text-muted); background: var(--bg-dark); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.container { width: calc(100% - 2 * var(--gutter)); max-width: var(--page-width); margin-inline: auto; }
+
+/* ---------- Top bar ---------- */
+.top-bar { position: sticky; top: 0; z-index: 10; background: var(--bg-dark); border-bottom: 1px solid var(--border); }
+.top-bar-row { position: relative; display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-3); }
+
+.logo { display: flex; align-items: center; gap: var(--space-2); margin-right: var(--space-6); border-radius: var(--radius); color: var(--text); font: var(--type-title); }
+.logo svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.25; }
+.logo .core { fill: currentColor; }
+
+.menu { flex: 1; display: flex; align-items: center; gap: var(--space-1); }
+.menu a { white-space: nowrap; padding: var(--space-2) var(--space-3); border-radius: var(--radius); transition: var(--transition); }
+.menu .log-in { margin-left: auto; color: var(--text); }
+
+.button { padding: var(--space-2) var(--space-4); border-radius: var(--radius); font-weight: 600; white-space: nowrap; transition: var(--transition); }
+.button-primary { background: var(--accent); color: var(--bg-dark); }
+
+.menu-icon { display: none; }
+
+/* ---------- Posts ---------- */
+main { padding-block: var(--space-6) var(--space-7); }
+h1 { font: var(--type-large); letter-spacing: -0.02em; color: var(--text); margin-bottom: var(--space-5); }
+
+.posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+
+.post { position: relative; display: flex; flex-direction: column; gap: var(--space-4); }
+.post-topic { font: var(--type-small); margin-bottom: var(--space-1); }
+.post-title { font: var(--type-title); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.post-title a { text-decoration: underline 1px transparent; text-underline-offset: 0.15em; transition: var(--transition); }
+.post-title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* the link covers the post */
+.post-title a:focus-visible { outline: none; }
+.post-title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: var(--space-2); }
+.post-summary { margin-top: var(--space-2); text-wrap: pretty; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: var(--space-2); font: var(--type-small); }
+.post-author { color: var(--text); font-weight: 500; }
+
+/* The first post is the most important one */
+.post-lead { gap: var(--space-5); }
+.post-lead .post-topic { margin-bottom: var(--space-2); }
+.post-lead .post-title { font: var(--type-lead); letter-spacing: -0.025em; }
+.post-lead .post-summary { font-size: 1.25rem; line-height: 1.6; margin-top: var(--space-3); }
+.post-lead .post-meta { margin-top: var(--space-4); }
+
+.post-second .post-title { font: var(--type-large); letter-spacing: -0.02em; }
+
+/* ---------- Pictures ---------- */
+.picture {
+  position: relative; width: 100%; container-type: inline-size; overflow: hidden;
+  border-radius: var(--radius); background: var(--bg);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07);   /* light from above */
+  transition: var(--transition);
+}
+.post-second .picture { aspect-ratio: 620 / 280; }
+.post-small .picture { aspect-ratio: 20 / 9; }
+
+.drawing { display: block; width: 100%; fill: none; stroke: var(--line); stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round; }
+.drawing :is(path, line, circle, ellipse, rect) { vector-effect: non-scaling-stroke; }   /* thin lines stay thin at every size */
+.picture > .drawing.fill-picture { position: absolute; inset: 0; height: 100%; }
+.drawing text { stroke: none; fill: var(--text-muted); font-family: var(--font-mono); font-size: 12px; }
+
+.drawing .soft { stroke: var(--line-soft); }
+.drawing .strong { stroke: var(--text); }
+.drawing .joke { stroke: var(--accent); }
+.drawing .joke-text { fill: var(--accent); }
+.drawing .strong-text { fill: var(--text); }
+.drawing .top { fill: var(--face-top); }
+.drawing .left { fill: var(--face-left); }
+.drawing .right { fill: var(--face-right); }
+.drawing .ground { fill: var(--bg-dark); stroke: var(--line-soft); }
+.drawing .cover { fill: var(--bg); }
+.drawing .light-on { fill: var(--success); stroke: none; }
+.drawing .dots { fill: var(--line-soft); stroke: none; }
+.drawing .dashed { stroke-dasharray: 5 5; }
+.drawing .traffic { stroke: var(--text); stroke-width: 2px; stroke-dasharray: 8 14; }
+.drawing .draw { vector-effect: none; stroke-width: 2px; }
+
+/* Three data centers. The dashed lines are the borders of the time zones */
+.regions { display: flex; flex-direction: column; }
+.regions .drawing { flex: none; height: auto; margin-block: auto; }
+.regions::before, .regions::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% / 3); border-left: 1px dashed var(--border); }
+.regions::after { left: calc(200% / 3); }
+.region-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); }
+.region { padding: var(--space-4) var(--space-3); }
+.region-head { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--space-2); }
+.region-name { color: var(--text); font-weight: 600; }
+.region-time { font: var(--type-small); line-height: 1.5rem; font-variant-numeric: tabular-nums; }
+.region-state { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); font: var(--type-small); font-weight: 500; }
+.region-state svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.is-up { color: var(--success); }
+.is-down { color: var(--danger); }
+
+/* The chart */
+.chart text { font-size: 15px; }
+@container (max-width: 28rem) {
+  .chart text { font-size: 23px; }
+  .chart .draw { stroke-width: 3.5px; }
+}
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .menu a:hover { color: var(--text); background: var(--bg-light); }
+  .button-primary:hover { background: var(--accent-hover); }
+
+  .post:hover .picture { background: var(--bg-hover); }
+  .post:hover .post-title a { text-decoration-color: currentColor; }
+  .post:hover .traffic { animation: flow 0.8s linear infinite; }
+  .post:hover .smoke path { animation: drift 2s ease-out infinite; }
+  .post:hover .smoke path:nth-child(2) { animation-delay: 0.3s; }
+  .post:hover .smoke path:nth-child(3) { animation-delay: 0.6s; }
+  .post:hover .draw { animation: draw 1s cubic-bezier(0.6, 0, 0.2, 1); }
+  .post:hover .caret { animation: blink 1s steps(1) infinite; }
+}
+@keyframes flow { to { stroke-dashoffset: -22px; } }
+@keyframes drift { to { transform: translateY(-20px); opacity: 0; } }
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Widths ---------- */
+
+/* Phone: the links go behind a menu icon */
+@media (max-width: 44.99rem) {
+  .logo { margin-right: auto; }
+  .button { padding-block: 0.625rem; }
+  .menu-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: calc(-1 * var(--space-2)); border-radius: var(--radius); color: var(--text); }
+  .menu-icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  .menu-icon .icon-close, .menu-icon[aria-expanded="true"] .icon-open { display: none; }
+  .menu-icon[aria-expanded="true"] .icon-close { display: block; }
+
+  .menu { display: none; }
+  .menu.is-open {
+    display: flex; flex-direction: column; align-items: stretch; padding: var(--space-2);
+    position: absolute; top: calc(100% + var(--space-2)); left: 0; right: 0;
+    background: var(--bg-light); border-radius: var(--radius); color: var(--text);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 8px 24px oklch(0 0 0 / 0.5);
+  }
+  .menu a { padding: var(--space-3); }
+  .menu .log-in { margin-left: 0; }
+}
+
+/* Tablet and small laptop: first post, second post beside its picture, then two small ones */
+@media (min-width: 45rem) {
+  :root { --gutter: var(--space-6); }
+  .region { padding-inline: var(--space-5); }
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-5); }
+  .post-lead, .post-second { grid-column: span 2; }
+  .post-second { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: center; }
+}
+
+/* Wide: the first post on the left, the other three beside it, all on one screen */
+@media (min-width: 76rem) {
+  .posts { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-7) var(--space-8); }
+  .post-lead { grid-column: 1; grid-row: 1 / span 3; }
+  .post-lead .picture { flex: 1 0 auto; }
+  .post-second { grid-column: 2; display: flex; align-items: stretch; gap: var(--space-4); }
+  .post-small { grid-column: 2; display: grid; grid-template-columns: clamp(13rem, 12.5vw, 15rem) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .post-small .picture { aspect-ratio: 3 / 2; }
+}
+</style>
+</head>
+<body>
+<div id="page">
+
+  <header id="p1" class="top-bar">
+    <div class="container top-bar-row">
+      <a class="logo" href="#home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="core" cx="12" cy="12" r="2.25"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10.75"/></svg>
+        Nova
+      </a>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="#product">Product</a>
+        <a href="#docs">Docs</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#pricing">Pricing</a>
+        <a class="log-in" href="#log-in">Log in</a>
+      </nav>
+      <a class="button button-primary" href="#sign-up">Sign up</a>
+      <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Blog</h1>
+
+    <div class="posts">
+
+      <article id="p2" class="post post-lead">
+        <div class="picture regions">
+          <svg class="drawing" viewBox="0 0 944 490" role="img" aria-label="Line drawing of three data centers. Virginia and Frankfurt are connected and have green lights. Singapore smokes, and its cable is not plugged in.">
+            <g><circle cx="48" cy="54" r="24"/><path class="soft" d="M48 34V37M48 71V74M28 54H31M65 54H68"/><path class="strong" d="M38.1 53L48 54L63.2 49.1"/><circle cx="363" cy="54" r="24"/><path class="soft" d="M363 34V37M363 71V74M343 54H346M380 54H383"/><path class="strong" d="M372.9 55L363 54L378.2 49.1"/><circle cx="677" cy="54" r="24"/><path class="soft" d="M677 34V37M677 71V74M657 54H660M694 54H697"/><path class="strong" d="M668.9 48.1L677 54L692.2 49.1"/></g>
+            <g><path class="ground" d="M148 442L290 360L165.3 288L23.3 370Z"/><path class="left" d="M148 420L61.4 370L61.4 250L148 300Z"/><path class="right" d="M148 420L251.9 360L251.9 240L148 300Z"/><path class="top" d="M148 300L251.9 240L165.3 190L61.4 250Z"/><path class="soft" d="M139.3 387L118.6 375M139.3 371L118.6 359M139.3 355L118.6 343M139.3 339L118.6 327M139.3 323L118.6 311M115.1 373L94.3 361M115.1 357L94.3 345M115.1 341L94.3 329M115.1 325L94.3 313M115.1 309L94.3 297M90.8 359L70.1 347M90.8 343L70.1 331M90.8 327L70.1 315M90.8 311L70.1 299M90.8 295L70.1 283M158.4 374L205.2 347M158.4 362L205.2 335M158.4 350L205.2 323M158.4 338L205.2 311M158.4 326L205.2 299M158.4 314L205.2 287"/><path d="M139.3 403L118.6 391L118.6 295L139.3 307ZM115.1 389L94.3 377L94.3 281L115.1 293ZM90.8 375L70.1 363L70.1 267L90.8 279ZM217.3 380L239.8 367L239.8 309L217.3 322Z"/><circle class="light-on" cx="123.8" cy="306" r="3"/><circle class="light-on" cx="99.5" cy="292" r="3"/><circle class="light-on" cx="75.3" cy="278" r="3"/><ellipse cx="132.4" cy="259" rx="25.7" ry="14.8"/><ellipse class="soft" cx="132.4" cy="259" rx="7.7" ry="4.5"/><path class="soft" d="M139.8 260.3L157 263.4M134.1 263.3L138.1 273.5M126.8 262L113.5 269.1M125 257.7L107.8 254.6M130.7 254.7L126.7 244.5M138.1 256L151.3 248.9"/><ellipse cx="179.2" cy="232" rx="25.7" ry="14.8"/><ellipse class="soft" cx="179.2" cy="232" rx="7.7" ry="4.5"/><path class="soft" d="M186.5 233.3L203.7 236.4M180.9 236.3L184.9 246.5M173.5 235L160.3 242.1M171.8 230.7L154.6 227.6M177.5 227.7L173.5 217.5M184.8 229L198 221.9"/></g>
+            <g><path class="ground" d="M472 442L593.2 372L472 302L350.8 372Z"/><path class="left" d="M472 420L388.9 372L388.9 142L472 190Z"/><path class="right" d="M472 420L555.1 372L555.1 142L472 190Z"/><path class="top" d="M472 190L555.1 142L472 94L388.9 142Z"/><path class="soft" d="M463.3 392L433.9 375M427 371L397.5 354M482.4 400L544.7 364M482.4 391L544.7 355M482.4 382L544.7 346M463.3 346L433.9 329M427 325L397.5 308M482.4 354L544.7 318M482.4 345L544.7 309M482.4 336L544.7 300M463.3 300L433.9 283M427 279L397.5 262M482.4 308L544.7 272M482.4 299L544.7 263M482.4 290L544.7 254M463.3 254L433.9 237M427 233L397.5 216M482.4 262L544.7 226M482.4 253L544.7 217M482.4 244L544.7 208M463.3 208L433.9 191M427 187L397.5 170M482.4 216L544.7 180M482.4 207L544.7 171M482.4 198L544.7 162M472 180L537.8 142L472 104L406.2 142Z"/><path d="M388.9 326L472 374L555.1 326M388.9 280L472 328L555.1 280M388.9 234L472 282L555.1 234M388.9 188L472 236L555.1 188M463.3 405L433.9 388L433.9 362L463.3 379ZM427 384L397.5 367L397.5 341L427 358ZM463.3 359L433.9 342L433.9 316L463.3 333ZM427 338L397.5 321L397.5 295L427 312ZM463.3 313L433.9 296L433.9 270L463.3 287ZM427 292L397.5 275L397.5 249L427 266ZM463.3 267L433.9 250L433.9 224L463.3 241ZM427 246L397.5 229L397.5 203L427 220ZM463.3 221L433.9 204L433.9 178L463.3 195ZM427 200L397.5 183L397.5 157L427 174Z"/><circle class="light-on" cx="404.5" cy="351.5" r="3"/><circle class="light-on" cx="404.5" cy="305.5" r="3"/><circle class="light-on" cx="404.5" cy="259.5" r="3"/><circle class="light-on" cx="404.5" cy="213.5" r="3"/><circle class="light-on" cx="404.5" cy="167.5" r="3"/><path d="M472 142V82M460 114H484M465 100H479"/><path class="soft" d="M463 73A12.7 12.7 0 0 0 463 91M481 73A12.7 12.7 0 0 1 481 91M456 66A22.6 22.6 0 0 0 456 98M488 66A22.6 22.6 0 0 1 488 98"/></g>
+            <g><path class="ground" d="M796 442L920.7 370L778.7 288L654 360Z"/><path class="left" d="M796 420L692.1 360L692.1 220L796 280Z"/><path class="right" d="M796 420L882.6 370L882.6 230L796 280Z"/><path class="top" d="M796 280L882.6 230L778.7 170L692.1 220Z"/><path class="soft" d="M787.3 383L763.1 369M787.3 363L763.1 349M787.3 343L763.1 329M787.3 323L763.1 309M787.3 303L763.1 289M756.2 365L731.9 351M756.2 345L731.9 331M756.2 325L731.9 311M756.2 305L731.9 291M756.2 285L731.9 271M725 347L700.7 333M725 327L700.7 313M725 307L700.7 293M725 287L700.7 273M725 267L700.7 253M806.4 362L839.3 343M806.4 350L839.3 331M806.4 338L839.3 319M806.4 326L839.3 307M806.4 314L839.3 295M806.4 302L839.3 283M806.4 290L839.3 271"/><path d="M787.3 403L763.1 389L763.1 273L787.3 287ZM756.2 385L731.9 371L731.9 255L756.2 269ZM725 367L700.7 353L700.7 237L725 251ZM849.7 389L872.2 376L872.2 314L849.7 327Z"/><circle class="soft" cx="769.2" cy="284.5" r="3"/><circle class="soft" cx="738" cy="266.5" r="3"/><circle class="soft" cx="706.8" cy="248.5" r="3"/><ellipse cx="763.1" cy="211" rx="25.7" ry="14.8"/><ellipse class="soft" cx="763.1" cy="211" rx="7.7" ry="4.5"/><path class="soft" d="M770.5 212.3L787.7 215.4M764.8 215.3L768.8 225.5M757.4 214L744.2 221.1M755.7 209.7L738.5 206.6M761.4 206.7L757.4 196.5M768.8 208L782 200.9"/><ellipse cx="811.6" cy="239" rx="25.7" ry="14.8"/><ellipse class="soft" cx="811.6" cy="239" rx="7.7" ry="4.5"/><path class="soft" d="M819 240.3L836.2 243.4M813.3 243.3L817.3 253.5M805.9 242L792.7 249.1M804.2 237.7L787 234.6M809.9 234.7L805.9 224.5M817.2 236L830.5 228.9"/><g class="smoke"><path class="joke" d="M797.6 231c-13 -10 -13 -18 0 -28c13 -10 13 -18 0 -28c-13 -10 -13 -18 0 -28"/><path class="joke" d="M813.6 227c-13 -10 -13 -18 0 -28c13 -10 13 -18 0 -28c-13 -10 -13 -18 0 -28c13 -10 13 -18 0 -28c-13 -10 -13 -18 0 -28"/><path class="joke" d="M829.6 231c-13 -10 -13 -18 0 -28c13 -10 13 -18 0 -28c-13 -10 -13 -18 0 -28c13 -10 13 -18 0 -28"/></g></g>
+            <g><path d="M246.7 343C286 352 262 452 326 452S372 378 397.5 357"/><path class="traffic" d="M246.7 343C286 352 262 452 326 452S372 378 397.5 357"/><path class="joke" d="M546.5 357C590 384 536 452 578 452M578 443H596V461H578ZM596 447.5H607M596 456.5H607"/><path class="joke" d="M652 443H670V461H652ZM652 447.5H658M652 456.5H658M670 452C716 452 676 384 695.5 342"/></g>
+          </svg>
+          <ul class="region-list" aria-label="Data centers">
+            <li class="region">
+              <p class="region-head"><span class="region-name">Virginia</span> <span class="region-time">21:12</span></p>
+              <p class="region-state is-up"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8.25 7.25 10.5 11 6"/></svg>Up</p>
+            </li>
+            <li class="region">
+              <p class="region-head"><span class="region-name">Frankfurt</span> <span class="region-time">03:12</span></p>
+              <p class="region-state is-up"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8.25 7.25 10.5 11 6"/></svg>Up</p>
+            </li>
+            <li class="region">
+              <p class="region-head"><span class="region-name">Singapore</span> <span class="region-time">10:12</span></p>
+              <p class="region-state is-down"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>Down</p>
+            </li>
+          </ul>
+        </div>
+        <div class="post-text">
+          <p class="post-topic">Craft</p>
+          <h2 class="post-title"><a href="#multi-region">How we built multi-region support for Nova</a></h2>
+          <p class="post-summary">We moved Nova to three regions. Now it goes down in three time zones.</p>
+          <p class="post-meta"><span class="post-author">Maya and Theo</span> <time datetime="11-04">Nov 4</time> <span>8 min read</span></p>
+        </div>
+      </article>
+
+      <article id="p3" class="post post-second">
+        <div class="picture">
+          <svg class="drawing fill-picture chart" viewBox="0 0 620 280" role="img" aria-label="Chart of users over months. The pitch deck line goes up and never stops. The real line has a peak at the launch, falls when the first user arrives, and stays flat.">
+            <path class="soft dashed" d="M56 182H588M56 132H588M56 82H588"/>
+            <path d="M56 24V232H588M51 30 56 24 61 30M582 227 588 232 582 237M132 232V238M208 232V238M284 232V238M360 232V238M436 232V238M512 232V238"/>
+            <path class="dashed strong" d="M56 212C260 208 380 160 440 32"/>
+            <path class="strong" d="M429.9 40.2L440 32L440.2 45"/>
+            <path class="joke draw" pathLength="1" d="M56 214C63.3 212.7 84.3 213 100 206C115.7 199 133.3 183.7 150 172C166.7 160.3 184.3 135 200 136C215.7 137 229.3 163.7 244 178C258.7 192.3 273.7 216 288 222C302.3 228 316 214.2 330 214C344 213.8 357.7 221.5 372 221C386.3 220.5 401 211.7 416 211C431 210.3 446 217.8 462 217C478 216.2 494.3 207.5 512 206C529.7 204.5 558.7 207.7 568 208"/>
+            <g class="joke"><circle class="cover" cx="200" cy="136" r="4.5"/><circle class="cover" cx="288" cy="222" r="4.5"/></g>
+            <text x="68" y="38">Users</text>
+            <text x="588" y="261" text-anchor="end">Months</text>
+            <text class="strong-text" x="458" y="46">Pitch deck</text>
+            <text x="200" y="119" text-anchor="middle">Launch</text>
+            <text x="304" y="197">First user</text>
+            <text class="joke-text" x="588" y="190" text-anchor="end">Real life</text>
+          </svg>
+        </div>
+        <div class="post-text">
+          <p class="post-topic">Practices for product building</p>
+          <h2 class="post-title"><a href="#startup-mvp">Rethinking the startup MVP: What if it just worked</a></h2>
+          <p class="post-meta"><span class="post-author">Priya</span> <time datetime="10-29">Oct 29</time> <span>12 min read</span></p>
+        </div>
+      </article>
+
+      <article id="p4" class="post post-small">
+        <div class="picture">
+          <svg class="drawing fill-picture" viewBox="0 0 240 160" role="img" aria-label="A curve with two handles in a design app. The zoom is at 69 percent.">
+            <rect class="left" x="20" y="18" width="200" height="124" rx="6"/>
+            <path class="soft" d="M20 40H220M46 40V142"/>
+            <text x="30" y="33">reset-1</text>
+            <text x="210" y="33" text-anchor="end">69%</text>
+            <path d="M29 51 38 55 34 57 32 61ZM29 78 31 71 35 74ZM33 72.5 38 67M29 88H38V97H29Z"/>
+            <circle cx="33.5" cy="110" r="4.5"/>
+            <path d="M29 122H38M33.5 122V131"/>
+            <g class="dots"><circle cx="60" cy="56" r="0.8"/><circle cx="79" cy="56" r="0.8"/><circle cx="98" cy="56" r="0.8"/><circle cx="117" cy="56" r="0.8"/><circle cx="136" cy="56" r="0.8"/><circle cx="155" cy="56" r="0.8"/><circle cx="174" cy="56" r="0.8"/><circle cx="193" cy="56" r="0.8"/><circle cx="212" cy="56" r="0.8"/><circle cx="60" cy="75" r="0.8"/><circle cx="79" cy="75" r="0.8"/><circle cx="98" cy="75" r="0.8"/><circle cx="117" cy="75" r="0.8"/><circle cx="136" cy="75" r="0.8"/><circle cx="155" cy="75" r="0.8"/><circle cx="174" cy="75" r="0.8"/><circle cx="193" cy="75" r="0.8"/><circle cx="212" cy="75" r="0.8"/><circle cx="60" cy="94" r="0.8"/><circle cx="79" cy="94" r="0.8"/><circle cx="98" cy="94" r="0.8"/><circle cx="117" cy="94" r="0.8"/><circle cx="136" cy="94" r="0.8"/><circle cx="155" cy="94" r="0.8"/><circle cx="174" cy="94" r="0.8"/><circle cx="193" cy="94" r="0.8"/><circle cx="212" cy="94" r="0.8"/><circle cx="60" cy="113" r="0.8"/><circle cx="79" cy="113" r="0.8"/><circle cx="98" cy="113" r="0.8"/><circle cx="117" cy="113" r="0.8"/><circle cx="136" cy="113" r="0.8"/><circle cx="155" cy="113" r="0.8"/><circle cx="174" cy="113" r="0.8"/><circle cx="193" cy="113" r="0.8"/><circle cx="212" cy="113" r="0.8"/><circle cx="60" cy="132" r="0.8"/><circle cx="79" cy="132" r="0.8"/><circle cx="98" cy="132" r="0.8"/><circle cx="117" cy="132" r="0.8"/><circle cx="136" cy="132" r="0.8"/><circle cx="155" cy="132" r="0.8"/><circle cx="174" cy="132" r="0.8"/><circle cx="193" cy="132" r="0.8"/><circle cx="212" cy="132" r="0.8"/></g>
+            <path d="M68 122 106 60M202 66 164 130"/>
+            <path class="joke draw" pathLength="1" d="M68 122C106 60 164 130 202 66"/>
+            <g class="joke"><rect class="cover" x="64.5" y="118.5" width="7" height="7"/><rect class="cover" x="198.5" y="62.5" width="7" height="7"/></g>
+            <circle class="cover" cx="164" cy="130" r="3.5"/><circle class="cover" cx="106" cy="60" r="3.5"/>
+            <path class="cover strong" d="M109 63 121 68 115.5 70.5 113 76Z"/>
+          </svg>
+        </div>
+        <div class="post-text">
+          <p class="post-topic">Craft</p>
+          <h2 class="post-title"><a href="#design-reset">A design reset (part 1 of 69)</a></h2>
+          <p class="post-meta"><span class="post-author">Sam</span> <time datetime="10-21">Oct 21</time> <span>6 min read</span></p>
+        </div>
+      </article>
+
+      <article id="p5" class="post post-small">
+        <div class="picture">
+          <svg class="drawing fill-picture" viewBox="0 0 240 160" role="img" aria-label="A small code window. The function invert has a comment: used at work, 0 times.">
+            <rect class="left" x="20" y="18" width="200" height="124" rx="6"/>
+            <path class="soft" d="M20 40H220"/>
+            <circle cx="33" cy="29" r="3"/><circle cx="44" cy="29" r="3"/><circle cx="55" cy="29" r="3"/>
+            <text x="210" y="33" text-anchor="end">interview.js</text>
+            <text class="strong-text" x="32" y="63">function invert(tree) {</text>
+            <text class="joke-text" x="46" y="83">// used at work: 0</text>
+            <text class="strong-text" x="46" y="103">return tree</text>
+            <text class="strong-text" x="32" y="123">}</text>
+            <path class="caret strong" d="M130 92V106"/>
+          </svg>
+        </div>
+        <div class="post-text">
+          <p class="post-topic">Company building</p>
+          <h2 class="post-title"><a href="#binary-tree">Why we stopped asking people to invert a binary tree</a></h2>
+          <p class="post-summary">Nobody here has inverted one at work. We checked.</p>
+          <p class="post-meta"><span class="post-author">The hiring team</span> <time datetime="10-14">Oct 14</time> <span>5 min read</span></p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+  const menuIcon = document.querySelector(".menu-icon");
+  const menu = document.querySelector("#menu");
+
+  function setMenu(open) {
+    menuIcon.setAttribute("aria-expanded", open);
+    menu.classList.toggle("is-open", open);
+  }
+
+  menuIcon.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+  document.addEventListener("click", (event) => {
+    // A click on a link or outside the top bar closes the menu
+    if (event.target.closest("#menu a") || !event.target.closest(".top-bar")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.classList.contains("is-open")) return;
+    setMenu(false);
+    menuIcon.focus();
+  });
+</script>
+</body>
+</html>

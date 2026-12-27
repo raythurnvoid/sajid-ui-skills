@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model settings</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(225 7% 5%);
+      --bg: hsl(225 5% 10%);
+      --bg-light: hsl(225 4% 15%);
+      --raised: hsl(225 4% 20%);
+      --border: hsl(225 4% 32%);
+      --line: hsl(225 4% 19%);
+      --text: hsl(225 6% 95%);
+      --text-muted: hsl(225 5% 70%);
+      --accent: hsl(51 100% 58%);
+      --accent-hover: hsl(51 100% 68%);
+      --ink: hsl(51 25% 7%);
+      --success: hsl(146 37% 65%);
+      --danger: hsl(9 65% 76%);
+      --dim: hsl(225 7% 2% / .72);
+      --shadow-s: inset 0 1px 1px hsl(0 0% 100% / .11),
+                  0 1px 2px hsl(0 0% 0% / .23), 0 2px 4px hsl(0 0% 0% / .1);
+      --shadow-m: inset 0 1px 1px hsl(0 0% 100% / .16),
+                  0 2px 4px hsl(0 0% 0% / .24), 0 4px 8px hsl(0 0% 0% / .12);
+      --inset: inset 0 1px 3px hsl(0 0% 0% / .45), inset 0 -1px 1px hsl(0 0% 100% / .15);
+      --ff: "DM Sans", "Segoe UI", sans-serif;
+      --heading: 700 1.25rem/1.4 var(--ff);
+      --name: 600 1rem/1.4 var(--ff);
+      --body: 400 1rem/1.4 var(--ff);
+      --small: 400 .875rem/1.4 var(--ff);
+      --button: 600 .875rem/1.4 var(--ff);
+      --s1: .25rem;
+      --s2: .5rem;
+      --s3: .75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+      --gutter: var(--s8);
+      --pad: var(--s6);
+      --field: 9rem;
+      --control: 2.75rem;
+      --radius: 1rem;
+      --inner: .75rem;
+      --corner: .5rem;
+      --round: 99rem;
+      --transition: all .3s ease-in-out;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: var(--body); color: var(--text); background: var(--bg-dark); }
+    button, select, input { color: inherit; font: inherit; border: 0; min-width: 0; }
+    button, select, input:is([type=checkbox], [type=radio], [type=range]), label[for] { cursor: pointer; }
+    button, .field, .model, .switch, .switch::before, [type=radio], .model-icon { transition: var(--transition); }
+    :focus-visible, .model:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: var(--s1); }
+    svg { display: block; width: var(--s5); height: var(--s5); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    h1, h2 { font: var(--heading); letter-spacing: -.025em; }
+    strong { font: var(--name); letter-spacing: -.015em; }
+    p, small { display: block; color: var(--text-muted); font: var(--small); }
+    button {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+      min-height: var(--control); padding: var(--s2) var(--s4); font: var(--button);
+      background: var(--bg-light); border-radius: var(--corner); box-shadow: var(--shadow-s);
+    }
+    button svg { width: var(--s4); height: var(--s4); stroke-width: 2.1; }
+    button:active { transform: translateY(1px); }
+    .primary { background: var(--accent); color: var(--ink); box-shadow: var(--shadow-m); }
+    .actions { display: flex; justify-content: flex-end; gap: var(--s4); flex-wrap: wrap; }
+
+    #page {
+      width: min(67.5rem, 100% - 2 * var(--gutter)); margin-inline: auto;
+      display: grid; align-content: center; min-height: 100svh; padding-block: var(--gutter);
+    }
+    .settings { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: var(--gutter); }
+    .panel, dialog {
+      background: var(--bg); padding: var(--pad); border-radius: var(--radius);
+      box-shadow: var(--shadow-s); color: var(--text); min-width: 0;
+    }
+    .panel { display: flex; flex-direction: column; gap: var(--s6); }
+    header { display: grid; gap: var(--s2); }
+    #p1 { grid-row: span 2; }
+    .options {
+      flex: 1; display: flex; flex-direction: column; gap: var(--s4); justify-content: space-between;
+      padding-block: var(--s6); border-block: 1px solid var(--line);
+    }
+    .setting { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: var(--control); }
+    .field {
+      width: var(--field); height: var(--control); border-radius: var(--corner);
+      box-shadow: var(--shadow-s); background: var(--bg-light); font-variant-numeric: tabular-nums;
+    }
+    .dropdown { position: relative; }
+    .dropdown svg {
+      pointer-events: none; position: absolute; right: var(--s3); top: 50%;
+      transform: translateY(-50%); color: var(--text-muted); width: var(--s4);
+    }
+    select { appearance: none; padding: var(--s2) var(--s8) var(--s2) var(--s4); }
+    input[type=number] { appearance: textfield; }
+    input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; }
+    .stepper { display: flex; align-items: center; padding-right: var(--s1); }
+    .stepper input { flex: 1; width: 0; height: 100%; background: transparent; padding-left: var(--s4); border-radius: var(--corner); }
+    .stepper button {
+      min-height: var(--s8); width: var(--s8); padding: 0; color: var(--text-muted);
+      background: transparent; box-shadow: none;
+    }
+    .switch {
+      appearance: none; display: grid; align-items: center; padding: var(--s1);
+      width: var(--control); height: var(--s6); border-radius: var(--round);
+      background: var(--border); box-shadow: var(--inset);
+    }
+    .switch::before {
+      content: ""; width: var(--s4); height: var(--s4); border-radius: 50%;
+      background: var(--text); box-shadow: var(--shadow-s);
+    }
+    .switch:checked { background: var(--accent); }
+    .switch:checked::before { transform: translateX(var(--s5)); background: var(--ink); }
+    .slider { display: flex; align-items: center; gap: var(--s4); width: min(13.5rem, 65%); }
+    .slider .field { width: 4rem; text-align: center; }
+    [type=range] {
+      flex: 1; width: 0; height: var(--control); appearance: none; background: transparent;
+      --track: linear-gradient(to right, var(--accent) var(--fill, 53%), var(--border) var(--fill, 53%));
+    }
+    [type=range]::-webkit-slider-runnable-track { height: .375rem; background: var(--track); border-radius: var(--round); box-shadow: var(--inset); }
+    [type=range]::-moz-range-track { height: .375rem; background: var(--track); border-radius: var(--round); box-shadow: var(--inset); }
+    [type=range]::-webkit-slider-thumb {
+      appearance: none; margin-top: -.375rem; width: 1.125rem; height: 1.125rem;
+      border-radius: 50%; background: var(--accent); box-shadow: var(--shadow-m);
+    }
+    [type=range]::-moz-range-thumb { width: 1.125rem; height: 1.125rem; border: 0; border-radius: 50%; background: var(--accent); box-shadow: var(--shadow-m); }
+
+    .models { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+    .model {
+      cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-content: space-between;
+      padding: var(--s4); row-gap: var(--s4); min-height: 9rem; border-radius: var(--inner);
+      background: var(--bg-light);
+    }
+    .model-icon { width: var(--s8); height: var(--s8); stroke-width: 1.6; color: var(--text-muted); }
+    .model-copy { grid-column: 1 / -1; display: grid; gap: var(--s1); }
+    .model-copy small { max-width: 15ch; text-wrap: balance; }
+    .model input {
+      appearance: none; display: grid; place-items: center; width: var(--s5); height: var(--s5);
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 50%; outline: none;
+    }
+    .model input:checked { background: var(--accent); border-color: var(--accent); }
+    .model input:checked::before {
+      content: ""; width: .625rem; height: .375rem; border: solid var(--ink);
+      border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg);
+    }
+    .model:has(:checked) { background: var(--raised); box-shadow: var(--shadow-s); }
+    .model:has(:checked) .model-icon { color: var(--accent); }
+    .model:has(:checked) small { color: var(--text); }
+
+    .connections { flex: 1; display: grid; gap: var(--s4); }
+    .connection {
+      display: flex; align-items: center; gap: var(--s4); min-height: 4rem;
+      padding: var(--s2) var(--s4); border-radius: var(--inner); background: var(--bg-light);
+    }
+    .service-icon { width: 1.75rem; height: 1.75rem; stroke: none; fill: currentColor; }
+    .connection small { display: flex; align-items: center; gap: var(--s2); }
+    .connection small::before {
+      content: ""; width: var(--s2); height: var(--s2); background: var(--success);
+      border-radius: 50%; border: 1px solid transparent;
+    }
+    .connection[data-connected=false] small::before { background: transparent; border-color: var(--text-muted); }
+    .connection button { margin-left: auto; min-height: 2.25rem; background: var(--raised); }
+    .connection[data-connected=true] button { width: 2.25rem; padding: 0; }
+    .connection[data-connected=true] button::before {
+      content: ""; width: var(--s1); height: var(--s1); border-radius: 50%;
+      background: currentColor; box-shadow: -.375rem 0, .375rem 0;
+    }
+    .connection[data-connected=false] button::before { content: "+"; font: var(--name); line-height: 1; }
+    dialog { margin: auto; width: min(22rem, 100% - var(--s8)); border: 0; box-shadow: var(--shadow-m); }
+    dialog::backdrop { background: var(--dim); }
+    dialog .actions { margin-top: var(--s6); }
+    #disconnect { color: var(--danger); }
+    #notice {
+      position: fixed; bottom: var(--s6); left: 50%; transform: translateX(-50%);
+      width: max-content; max-width: 90%; pointer-events: none; background: var(--raised);
+      font: var(--button); padding: var(--s3) var(--s4); border-radius: var(--inner); box-shadow: var(--shadow-m);
+    }
+    #notice:empty { padding: 0; }
+
+    @media (hover: hover) {
+      button:hover, .field:hover { background-color: var(--raised); }
+      .primary:hover { background: var(--accent-hover); }
+      .connection button:hover, .stepper button:hover { color: var(--text); background: var(--border); }
+      .model:not(:has(:checked)):hover { background: var(--line); }
+      .model:hover .model-icon { color: var(--text); }
+      .switch:checked:hover { background: var(--accent-hover); }
+    }
+    @media (max-width: 65rem) {
+      #page { max-width: 40rem; }
+      .settings { grid-template-columns: minmax(0, 1fr); }
+      #p1 { grid-row: auto; }
+    }
+    @media (max-width: 38rem) {
+      :root { --gutter: var(--s4); --pad: var(--s5); --field: 7.25rem; }
+      .models { grid-template-columns: minmax(0, 1fr); }
+      .model { min-height: 0; align-items: center; grid-template-columns: auto 1fr auto; gap: var(--s4); }
+      .model-copy { grid-column: 2; grid-row: 1; min-width: 0; }
+      .model-copy small { max-width: none; }
+      .model input { grid-column: 3; }
+      .connection { gap: var(--s3); padding-inline: var(--s3); }
+      .connection button { min-height: var(--control); }
+      .connection[data-connected=true] button { width: var(--control); }
+      .setting label { font: var(--small); }
+      select, .stepper input { padding-left: var(--s3); }
+      .slider { gap: var(--s3); }
+      .settings .actions svg { display: none; }
+      .settings .actions button { flex: 1 1 auto; }
+    }
+    @media (max-width: 22rem) {
+      :root { --pad: var(--s4); --gutter: var(--s3); }
+      .connection[data-connected=false] button::before { display: none; }
+      .connection { gap: var(--s2); }
+      .settings .actions { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { :root { --transition: none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+  </svg>
+  <main id="page" aria-label="Model settings">
+    <form class="settings" autocomplete="off">
+      <section id="p1" class="panel" aria-labelledby="tuning-title">
+        <header>
+          <h1 id="tuning-title">Fine tune Model</h1>
+          <p>No need to read all this filler text</p>
+        </header>
+        <div class="options">
+          <div class="setting">
+            <label for="scope">The first dropdown</label>
+            <div class="dropdown">
+              <select id="scope" name="scope" class="field" aria-label="The first dropdown">
+                <option>All</option><option>Some</option><option>None</option>
+              </select>
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="amount">Input field also necessary</label>
+            <div class="field stepper">
+              <input id="amount" name="amount" type="number" inputmode="numeric" value="67" aria-label="Input field also necessary" required>
+              <button type="button" id="decrease" aria-label="Decrease number">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
+              </button>
+              <button type="button" id="increase" aria-label="Increase number">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="mode">Another dropdown</label>
+            <div class="dropdown">
+              <select id="mode" name="mode" class="field" aria-label="Another dropdown">
+                <option>Strict</option><option>Normal</option><option>Relaxed</option>
+              </select>
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="again">Once more</label>
+            <div class="dropdown">
+              <select id="again" name="again" class="field" aria-label="Once more">
+                <option>Yes</option><option>No</option>
+              </select>
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="toggle">Every UI needs a toggle</label>
+            <input id="toggle" name="toggle" type="checkbox" class="switch" role="switch" aria-label="Every UI needs a toggle" checked>
+          </div>
+          <div class="setting">
+            <label for="slider">And a Slider</label>
+            <div class="slider">
+              <input id="slider" type="range" min="0" max="100" value="53" aria-label="And a Slider">
+              <input id="level" name="level" class="field" type="number" inputmode="numeric" min="0" max="100" value="53" required aria-label="Slider value">
+            </div>
+          </div>
+          <div class="setting">
+            <label for="game">The last dropdown</label>
+            <div class="dropdown">
+              <select id="game" name="game" class="field" aria-label="The last dropdown">
+                <option>GTA VI</option><option>GTA V</option><option>GTA IV</option>
+              </select>
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.6 9a9 9 0 1 1 .8 8"/></svg>
+            Reset defaults
+          </button>
+          <button type="submit" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+            Apply changes
+          </button>
+        </div>
+      </section>
+
+      <section id="p2" class="panel" aria-labelledby="model-title">
+        <header>
+          <h2 id="model-title">Model</h2>
+          <p>Please pick a Model best suited for your needs, and stop reading all this filler text.</p>
+        </header>
+        <div class="models" role="radiogroup" aria-labelledby="model-title">
+          <label class="model">
+            <svg class="model-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3C12 6 8 7 4.5 7.5V15c0 6 4.3 11 11.5 14 7.2-3 11.5-8 11.5-14V7.5C24 7 20 6 16 3Z" fill="currentColor" fill-opacity=".12"/>
+              <path d="m10.5 15.8 3.7 3.7 7.6-8" stroke-width="2.2"/>
+            </svg>
+            <input type="radio" name="model" value="safe" aria-label="Safe &amp; Stable" checked>
+            <span class="model-copy"><strong>Safe &amp; Stable</strong><small>Imagine some text here</small></span>
+          </label>
+          <label class="model">
+            <svg class="model-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="m19.5 2-15 16h10L12 30l15.5-17h-10Z" fill="currentColor" fill-opacity=".12"/>
+              <path d="M3 10h4M2 14h1.5M25 21h4m-7 4h4"/>
+            </svg>
+            <input type="radio" name="model" value="fast" aria-label="Fastest">
+            <span class="model-copy"><strong>Fastest</strong><small>Some more text here</small></span>
+          </label>
+          <label class="model">
+            <svg class="model-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M10 3h12M12 3v9L4 25a2.6 2.6 0 0 0 2.3 4h19.4a2.6 2.6 0 0 0 2.3-4l-8-13V3"/>
+              <path d="M8 19q4-2 8 0t8 0l4 6a2.6 2.6 0 0 1-2.3 4H6.3A2.6 2.6 0 0 1 4 25Z" fill="currentColor" fill-opacity=".12"/>
+              <path d="M12 24h.1M17 15h.1M19 23h.1" stroke-width="2.4"/>
+            </svg>
+            <input type="radio" name="model" value="experimental" aria-label="Experimental">
+            <span class="model-copy"><strong>Experimental</strong><small>And some here as well</small></span>
+          </label>
+        </div>
+      </section>
+
+      <section id="p3" class="panel" aria-labelledby="connections-title">
+        <header>
+          <h2 id="connections-title">Connections</h2>
+          <p>Connect other apps and services to unlock more.</p>
+        </header>
+        <div class="connections">
+          <div class="connection" data-connected="true">
+            <svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M11 3h10l10 17h-9.9Z"/>
+              <path d="M11 3 1 20l5 8.5 10-17Z" opacity=".7"/>
+              <path d="M11 20h20l-5 8.5H6Z" opacity=".85"/>
+            </svg>
+            <div><strong>Drive</strong><small>Connected</small></div>
+            <button type="button" aria-haspopup="dialog" aria-label="More options for Drive"></button>
+          </div>
+          <div class="connection" data-connected="true">
+            <svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="1.5" y="5" width="29" height="22" rx="4" opacity=".75"/>
+              <path d="M5.5 5h21a4 4 0 0 1 3.9 3.2L17.6 18a2.8 2.8 0 0 1-3.2 0L1.6 8.2A4 4 0 0 1 5.5 5Z" stroke="var(--bg-light)" stroke-width="1.6"/>
+            </svg>
+            <div><strong>Email</strong><small>Connected</small></div>
+            <button type="button" aria-haspopup="dialog" aria-label="More options for Email"></button>
+          </div>
+          <div class="connection" data-connected="false">
+            <svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 1a15 15 0 0 0-4.8 29.2c.8.2 1-.3 1-.7v-2.8c-4.3 1-5.3-1.9-5.3-1.9-.7-1.8-1.8-2.3-1.8-2.3-1.4-1 .1-1 .1-1 1.6.1 2.5 1.6 2.5 1.6 1.4 2.4 3.6 1.7 4.5 1.3.2-1 .6-1.7 1.1-2.1-3.5-.4-7.1-1.7-7.1-7.6 0-1.7.6-3 1.6-4.1-.2-.4-.7-2 .2-4.2 0 0 1.3-.4 4.3 1.6a15 15 0 0 1 7.8 0c3-2 4.3-1.6 4.3-1.6.9 2.2.4 3.8.2 4.2 1 1.1 1.6 2.4 1.6 4.1 0 5.9-3.6 7.2-7.1 7.6.6.5 1.1 1.5 1.1 2.9v4.3c0 .4.2.9 1 .7A15 15 0 0 0 16 1Z"/>
+            </svg>
+            <div><strong>GitHub</strong><small>Disconnected</small></div>
+            <button type="button" aria-label="Connect GitHub">Connect</button>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <dialog aria-labelledby="options-title">
+      <header>
+        <h2 id="options-title"></h2>
+        <p>Connected</p>
+      </header>
+      <div class="actions">
+        <button type="button" id="close" autofocus>Close</button>
+        <button type="button" id="disconnect">Disconnect</button>
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </main>
+  <script>
+    const form = document.querySelector('.settings');
+    const fields = form.elements;
+    const slider = document.querySelector('#slider');
+    const rows = [...document.querySelectorAll('.connection')];
+    const defaults = rows.map(row => row.dataset.connected === 'true');
+    const dialog = document.querySelector('dialog');
+    const notice = document.querySelector('#notice');
+    const key = 'model-settings:' + location.pathname;
+    let activeRow;
+    let timer;
+
+    function announce(message) {
+      clearTimeout(timer);
+      notice.textContent = message;
+      timer = setTimeout(() => notice.textContent = '', 3000);
+    }
+
+    function syncSlider() {
+      slider.value = fields.level.value;
+      slider.style.setProperty('--fill', slider.value + '%');
+    }
+
+    slider.addEventListener('input', () => {
+      fields.level.value = slider.value;
+      syncSlider();
+    });
+    fields.level.addEventListener('input', () => {
+      if (fields.level.validity.valid) syncSlider();
+    });
+    fields.level.addEventListener('change', () => {
+      if (fields.level.value !== '') syncSlider();
+      fields.level.value = slider.value;
+    });
+    document.querySelector('#decrease').onclick = () => fields.amount.stepDown();
+    document.querySelector('#increase').onclick = () => fields.amount.stepUp();
+
+    function setConnected(row, connected) {
+      const button = row.querySelector('button');
+      const name = row.querySelector('strong').textContent;
+      row.dataset.connected = connected;
+      row.querySelector('small').textContent = connected ? 'Connected' : 'Disconnected';
+      button.textContent = connected ? '' : 'Connect';
+      button.setAttribute('aria-label', (connected ? 'More options for ' : 'Connect ') + name);
+      if (connected) button.setAttribute('aria-haspopup', 'dialog');
+      else button.removeAttribute('aria-haspopup');
+    }
+
+    for (const row of rows) {
+      row.querySelector('button').onclick = () => {
+        if (row.dataset.connected === 'false') {
+          setConnected(row, true);
+          return;
+        }
+        activeRow = row;
+        document.querySelector('#options-title').textContent = row.querySelector('strong').textContent;
+        dialog.showModal();
+      };
+    }
+    document.querySelector('#close').onclick = () => dialog.close();
+    document.querySelector('#disconnect').onclick = () => {
+      dialog.close();
+      setConnected(activeRow, false);
+    };
+
+    form.addEventListener('reset', () => {
+      rows.forEach((row, i) => setConnected(row, defaults[i]));
+      requestAnimationFrame(syncSlider);
+      announce('Defaults restored');
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(form));
+      values.toggle = fields.toggle.checked;
+      const connected = rows.map(row => row.dataset.connected === 'true');
+      try {
+        localStorage.setItem(key, JSON.stringify({ values, connected }));
+        announce('Settings saved');
+      } catch {
+        announce('Could not save. Allow browser storage and try again.');
+      }
+    });
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (saved) {
+        for (const [name, value] of Object.entries(saved.values)) {
+          if (name === 'toggle') fields.toggle.checked = value;
+          else fields[name].value = value;
+        }
+        rows.forEach((row, i) => setConnected(row, saved.connected[i]));
+        syncSlider();
+      }
+    } catch {
+      announce('Could not read saved settings. Using defaults.');
+    }
+  </script>
+</body>
+</html>

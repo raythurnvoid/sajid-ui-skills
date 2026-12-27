@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almost... we build websites</title>
+<meta name="description" content="Almost... is a small web agency. We build websites that load in under a minute, sometimes even faster.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23331a0f'/%3E%3Cg fill='%23f96f1f'%3E%3Ccircle cx='8' cy='20' r='3'/%3E%3Ccircle cx='16' cy='20' r='3'/%3E%3Ccircle cx='24' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* page, from dark to light */
+  --bg-dark: hsl(26 88% 88%);
+  --bg: hsl(28 90% 93%);
+  --bg-light: hsl(32 100% 98%);
+  --line: hsl(25 70% 80%);
+  --text: hsl(18 55% 13%);
+  --text-muted: hsl(18 35% 28%);
+
+  /* the one accent */
+  --accent: hsl(22 95% 55%);
+  --accent-hover: hsl(22 95% 64%);
+
+  /* on the dark brown parts */
+  --on-dark: hsl(32 100% 96%);
+  --on-dark-muted: hsl(26 60% 80%);
+
+  /* only for the drawings */
+  --tint: hsl(26 95% 72%);
+  --wall: hsl(25 82% 79%);
+  --brown: hsl(18 45% 34%);
+  --skin-a: hsl(20 62% 70%);
+  --skin-b: hsl(18 45% 42%);
+  --skin-c: hsl(22 52% 56%);
+
+  --font-heading: "Caprasimo", "Cooper Black", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --type-h1: 400 clamp(2.75rem, 7vw, 5.5rem)/1.05 var(--font-heading);
+  --type-h2: 400 clamp(2.125rem, 4.2vw, 3.25rem)/1.15 var(--font-heading);
+  --type-h3: 400 2rem/1.2 var(--font-heading);
+  --type-big: 400 1.25rem/1.6 var(--font-body);
+  --type-body: 400 1rem/1.6 var(--font-body);
+  --type-ui: 600 1.0625rem/1.5 var(--font-body);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.25rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 5rem;
+  --section: var(--space-7);
+
+  --button-pad: 0.875rem 1.75rem;
+  --button-pad-small: 0.5rem 1.25rem;
+  --radius-button: 2rem;
+  --radius-panel: 1.5rem;
+
+  --transition: all 0.3s ease-in-out;
+  --overshoot: cubic-bezier(0.3, 0.8, 0.2, 1.3);
+}
+
+/* ---------- Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-padding-top: 5.125rem; -webkit-text-size-adjust: 100%; }
+body { font: var(--type-body); color: var(--text); background: var(--bg-dark); }
+h1 { font: var(--type-h1); }
+h2 { font: var(--type-h2); }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+address { font-style: normal; }
+svg { display: block; width: 100%; height: auto; }
+dialog { margin: auto; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: var(--space-1); }
+
+.container { width: 90%; max-width: 75rem; margin-inline: auto; }
+.section { padding-block: var(--section); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-7); }
+.row.reverse { flex-direction: row-reverse; }
+.row > .copy { flex: 1 1 18.75rem; min-width: min(18.75rem, 100%); }
+.row > .scene { flex: 1.3 1 18.75rem; min-width: min(18.75rem, 100%); }
+
+.copy p { font: var(--type-big); color: var(--text-muted); max-width: 32rem; margin-top: var(--space-4); }
+.copy .button { margin-top: var(--space-6); }
+.copy .result { font: var(--type-body); min-height: 1.6em; margin-top: var(--space-3); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block; padding: var(--button-pad); border: 2px solid var(--accent); border-radius: var(--radius-button);
+  font: var(--type-ui); text-align: center; color: var(--text); transition: var(--transition);
+}
+.button:focus-visible { border-radius: var(--radius-button); }
+.button.small { padding: var(--button-pad-small); }
+.button-primary { background: var(--accent); }
+.button-secondary { background: var(--bg-dark); }
+.button:active { scale: 0.97; }
+
+/* ---------- Header ---------- */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg-dark); border-bottom: 2px solid var(--line); }
+.header-inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 5rem; }
+.logo { font: var(--type-h3); }
+.logo span { color: var(--accent); }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.menu-link { position: relative; padding-block: var(--space-2); font: var(--type-ui); }
+.menu-link::after {
+  content: ""; position: absolute; left: 0; bottom: var(--space-1); width: 100%; height: 0.1875rem; border-radius: 1rem;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: var(--transition);
+}
+.menu-button { display: none; width: 3rem; height: 3rem; margin-right: calc(-1 * var(--space-2)); place-items: center; }
+.menu-button svg { width: 2rem; height: 2rem; }
+.menu-button path { transition: var(--transition); }
+.menu-button .line-top { transform-origin: 16px 8px; }
+.menu-button .line-bottom { transform-origin: 16px 24px; }
+.menu-button[aria-expanded="true"] .line-top { transform: translateY(8px) rotate(45deg); }
+.menu-button[aria-expanded="true"] .line-middle { opacity: 0; }
+.menu-button[aria-expanded="true"] .line-bottom { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------- First section ---------- */
+.hero { padding-top: var(--space-6); }
+
+/* ---------- Drawings ---------- */
+.scene { position: relative; }
+.f-ink { fill: var(--text); }
+.f-accent { fill: var(--accent); }
+.f-tint { fill: var(--tint); }
+.f-wall { fill: var(--wall); }
+.f-page { fill: var(--bg-dark); }
+.f-soft { fill: var(--bg); }
+.f-cream { fill: var(--bg-light); }
+.f-brown { fill: var(--brown); }
+.f-skin-a { fill: var(--skin-a); }
+.f-skin-b { fill: var(--skin-b); }
+.f-skin-c { fill: var(--skin-c); }
+.s-ink { stroke: var(--text); }
+.s-accent { stroke: var(--accent); }
+.s-tint { stroke: var(--tint); }
+.s-cream { stroke: var(--bg-light); }
+.s-brown { stroke: var(--brown); }
+.s-skin-a { stroke: var(--skin-a); }
+.s-skin-b { stroke: var(--skin-b); }
+.s-skin-c { stroke: var(--skin-c); }
+.stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.leg { stroke-width: 26px; }
+.sleeve { stroke-width: 22px; }
+.arm { stroke-width: 17px; }
+.thin { stroke-width: 3px; }
+.mid { stroke-width: 7px; }
+.t-body { font-family: var(--font-body); font-weight: 600; }
+.t-strong { font-family: var(--font-body); font-weight: 700; }
+.t-heading { font-family: var(--font-heading); }
+
+/* the website that loads */
+.reload {
+  display: none; position: absolute; left: 69.67%; top: 29.04%; width: 2.75rem; height: 2.75rem; translate: -50% -50%;
+  border-radius: 50%; color: var(--bg-light); transition: var(--transition);
+}
+.reload:focus-visible { border-radius: 50%; outline-offset: -3px; }
+.js .reload { display: block; }
+.site-bar { transition: transform 0.1s linear; }
+.site-part { transition: opacity 0.3s ease-in-out, transform 0.3s var(--overshoot); }
+.site-part.is-missing { opacity: 0; transform: translateY(12px); }
+.is-loading .hammer-arm { animation: hammer 0.24s ease-in-out infinite alternate; }
+@keyframes hammer { from { transform: rotate(5deg); } to { transform: rotate(-8deg); } }
+
+/* the ideas on the wall */
+.idea-note { transform-box: fill-box; transform-origin: center; }
+
+/* the designs in the window */
+.design { opacity: 0; transition: opacity 0.3s ease-in-out; }
+.design.is-on { opacity: 1; }
+.bubble { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* ---------- Short break ---------- */
+.break { background: var(--text); color: var(--on-dark); }
+.break .row > .scene { flex: 0 1 17rem; min-width: 0; }
+.break .copy p { color: var(--on-dark-muted); max-width: 38rem; }
+.break h2 { max-width: 16em; }
+.break h2 span { color: var(--tint); }
+
+/* ---------- Last section ---------- */
+.last-call { padding-bottom: 0; text-align: center; }
+.last-call p { font: var(--type-big); color: var(--text-muted); margin-top: var(--space-4); text-wrap: balance; }
+.last-call .button { margin-top: var(--space-6); }
+.last-call .word { white-space: nowrap; }
+.last-call .loose { display: inline-block; transform: translateY(0.06em) rotate(14deg); transform-origin: 0 100%; }
+.team-scene { width: 100%; max-width: 62.5rem; height: 22.5rem; margin: var(--space-6) auto 0; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--text); color: var(--on-dark); padding-block: var(--space-7); }
+.footer-inner { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-7); }
+.footer-about { flex: 2 1 18.75rem; }
+.footer-about p { max-width: 24rem; margin-top: var(--space-2); color: var(--on-dark-muted); }
+.footer-contact { flex: 1 1 14rem; display: grid; gap: var(--space-2); align-content: start; }
+.footer-contact p { color: var(--on-dark-muted); }
+.footer-contact a { justify-self: start; text-decoration: underline; text-underline-offset: 4px; padding-block: var(--space-1); }
+.footer-social { flex: 1 1 14rem; }
+.footer-social ul { display: grid; grid-template-columns: repeat(2, max-content); gap: var(--space-2) var(--space-5); }
+.footer-social a { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-1); min-height: 2.25rem; }
+.footer-social svg { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.site-footer a { transition: var(--transition); }
+
+/* ---------- Pricing popup ---------- */
+.pricing { width: min(90%, 28rem); border: 0; border-radius: var(--radius-panel); background: var(--bg-light); color: var(--text); }
+.pricing::backdrop { background: hsl(18 55% 13% / 0.6); }
+.pricing-box { padding: var(--space-6); }
+.pricing h2 { font: var(--type-h3); }
+.pricing p { margin-top: var(--space-2); color: var(--text-muted); }
+.pricing-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.pricing .button-secondary { background: var(--bg-light); }
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); scale: 1.05; }
+  .button-secondary:hover, .pricing .button-secondary:hover { background: var(--accent); }
+  .menu-link:hover::after { transform: scaleX(1); }
+  .reload:hover { background: hsl(32 100% 98% / 0.25); }
+  .site-footer a:hover { color: var(--tint); }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Small screens, last in the file ---------- */
+@media (max-width: 50rem) {
+  .js .menu-button { display: grid; }
+  .js .menu {
+    display: none; position: absolute; top: calc(100% + var(--space-2)); left: 0; right: 0;
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--space-1);
+    padding: var(--space-4); border-radius: var(--radius-panel); background: var(--accent);
+  }
+  .js .menu.is-open { display: flex; animation: menu-in 0.2s ease-out; }
+  .js .menu .menu-link { padding: var(--space-2) var(--space-3); font: 600 1.25rem/1.6 var(--font-body); text-align: left; }
+  .js .menu .menu-link::after { display: none; }
+  .js .menu .button { margin-top: var(--space-2); padding: var(--button-pad); border-color: var(--bg-dark); }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-0.5rem); } }
+
+/* no room for the bills and the plant next to the team */
+@media (max-width: 60rem) {
+  .team-extra { display: none; }
+}
+
+@media (max-width: 47rem) {
+  :root { --section: 2.75rem; }
+  .hero { padding-top: var(--space-6); }
+  .row > .scene { max-width: 34rem; margin-inline: auto; }
+  .break .row > .scene { flex-basis: 11rem; margin-inline: 0 auto; }
+  .break { padding-block: 3.75rem; }
+  .last-call { padding-top: 3.75rem; }
+  .team-scene { height: 14rem; }
+  .site-footer { padding-block: 3.75rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- The three people of the agency. Each one is drawn one time and used in more than one drawing. Point 0,0 is the floor between the feet. -->
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="person-ideas">
+      <path class="stroke leg s-ink" d="M-11 -120 -21 -22M9 -120 35 -22"/>
+      <rect class="f-cream" x="-33" y="-13" width="38" height="13" rx="6.5"/>
+      <rect class="f-cream" x="23" y="-13" width="38" height="13" rx="6.5"/>
+      <rect class="f-accent" x="-33" y="-228" width="66" height="104" rx="28"/>
+      <rect class="f-ink" x="-31" y="-144" width="62" height="38" rx="14"/>
+      <circle class="f-ink" cx="-1" cy="-288" r="40"/>
+      <rect class="f-skin-b" x="-10" y="-254" width="20" height="36" rx="10"/>
+      <circle class="f-skin-b" cx="3" cy="-278" r="29"/>
+      <circle class="f-ink" cx="3" cy="-281" r="3.4"/>
+      <circle class="f-ink" cx="21" cy="-281" r="3.4"/>
+      <path class="f-cream" d="M1 -270h20a10 10 0 0 1-20 0z"/>
+    </g>
+    <g id="person-builder">
+      <path class="stroke leg s-ink" d="M-11 -120 -19 -22M11 -120 17 -22"/>
+      <rect class="f-brown" x="-41" y="-13" width="38" height="13" rx="6.5"/>
+      <rect class="f-brown" x="-1" y="-13" width="36" height="13" rx="6.5"/>
+      <rect class="f-cream" x="-33" y="-228" width="66" height="104" rx="28"/>
+      <rect class="f-ink" x="-31" y="-144" width="62" height="38" rx="14"/>
+      <rect class="f-ink" x="-19" y="-184" width="38" height="54" rx="6"/>
+      <path class="stroke mid s-ink" d="M-15 -180 -19 -222M15 -180 19 -222"/>
+      <circle class="f-ink" cx="28" cy="-262" r="12"/>
+      <rect class="f-skin-c" x="-10" y="-254" width="20" height="36" rx="10"/>
+      <circle class="f-skin-c" cx="0" cy="-278" r="29"/>
+      <circle class="f-ink" cx="-17" cy="-274" r="3.4"/>
+      <circle class="f-ink" cx="1" cy="-274" r="3.4"/>
+      <path class="f-cream" d="M-17 -265h17a8.5 8.5 0 0 1-17 0z"/>
+      <path class="f-accent" d="M-31 -288a31 31 0 0 1 62 0z"/>
+      <rect class="f-accent" x="-42" y="-294" width="76" height="10" rx="5"/>
+      <rect class="f-tint" x="-6" y="-324" width="12" height="30" rx="6"/>
+    </g>
+    <g id="person-designer">
+      <rect class="f-ink" x="-12" y="-302" width="50" height="66" rx="24"/>
+      <path class="stroke leg s-brown" d="M-10 -120 -16 -22M12 -120 20 -22"/>
+      <rect class="f-accent" x="-40" y="-13" width="37" height="13" rx="6.5"/>
+      <rect class="f-accent" x="-1" y="-13" width="37" height="13" rx="6.5"/>
+      <rect class="f-ink" x="-33" y="-228" width="66" height="104" rx="28"/>
+      <rect class="f-brown" x="-31" y="-144" width="62" height="38" rx="14"/>
+      <rect class="f-skin-a" x="-10" y="-254" width="20" height="36" rx="10"/>
+      <circle class="f-skin-a" cx="0" cy="-276" r="29"/>
+      <path class="f-ink" d="M-31 -278a31 31 0 0 1 62 0c-4 4-8 2-10-2-2-8-8-12-16-12-12 0-22 4-30 4-2 4-4 8-6 10z"/>
+      <circle class="stroke thin s-ink" cx="-16" cy="-275" r="9"/>
+      <circle class="stroke thin s-ink" cx="7" cy="-275" r="9"/>
+      <path class="stroke thin s-ink" d="M-7 -275h5M16 -275h10"/>
+      <circle class="f-ink" cx="-17" cy="-275" r="2.8"/>
+      <circle class="f-ink" cx="6" cy="-275" r="2.8"/>
+      <path class="f-cream" d="M-14 -261h16a8 8 0 0 1-16 0z"/>
+    </g>
+    <path id="note" d="M0 4a4 4 0 0 1 4-4h62a4 4 0 0 1 4 4v48L52 70H4a4 4 0 0 1-4-4z"/>
+    <path id="note-fold" d="M70 52H56a4 4 0 0 0-4 4v14z"/>
+  </defs>
+</svg>
+
+<div id="page">
+
+<header id="p1" class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#page">Almost<span>...</span></a>
+    <button type="button" class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="p7">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path class="line-top" d="M5 8h22"/><path class="line-middle" d="M5 16h22"/><path class="line-bottom" d="M5 24h22"/>
+      </svg>
+    </button>
+    <nav id="p7" class="menu" aria-label="Main">
+      <a class="menu-link" href="#p3">Services</a>
+      <a class="menu-link" href="#work">Our work</a>
+      <button type="button" class="menu-link pricing-open" aria-haspopup="dialog">Pricing</button>
+      <a class="menu-link" href="#p6">About</a>
+      <a class="button button-secondary small" href="#p5">Hire us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section id="p2" class="section hero">
+    <div class="container row">
+      <div class="copy">
+        <h1>We build websites</h1>
+        <p>Ever dreamed of a website that loads in under a minute? We make that happen, sometimes even faster.</p>
+        <a class="button button-primary" href="#p3">Explore the magic</a>
+      </div>
+
+      <div class="scene">
+        <svg class="site-demo" viewBox="0 -28 600 520" role="img" aria-label="A big browser window that loads a website, piece by piece. A builder with a hard hat hammers at its side, and a colleague looks over the top.">
+          <defs><clipPath id="clip-picture"><rect x="240" y="204" width="190" height="146" rx="14"/></clipPath></defs>
+          <rect class="f-ink" x="0" y="480" width="600" height="8" rx="4"/>
+          <rect class="f-brown" x="92" y="400" width="18" height="82"/>
+          <rect class="f-brown" x="368" y="400" width="18" height="82"/>
+
+          <!-- the colleague behind the window -->
+          <use href="#person-ideas" transform="translate(150 308)"/>
+          <path class="stroke sleeve s-accent" d="M130 98 112 106M170 98 190 106"/>
+
+          <!-- the window -->
+          <rect class="f-cream" x="24" y="100" width="430" height="312" rx="18"/>
+          <path class="f-ink" d="M24 146v-28a18 18 0 0 1 18-18h394a18 18 0 0 1 18 18v28z"/>
+          <circle class="f-accent" cx="48" cy="123" r="6"/>
+          <circle class="f-tint" cx="68" cy="123" r="6"/>
+          <circle class="f-cream" cx="88" cy="123" r="6"/>
+          <rect class="f-brown" x="112" y="111" width="268" height="24" rx="12"/>
+          <text class="f-cream t-body" x="126" y="128.5" font-size="16">almost.example</text>
+          <g class="stroke thin s-cream" transform="translate(406 111)">
+            <path d="M21 4v6h-6"/><path d="M19.5 15a8 8 0 1 1-1.9-8.3L21 10"/>
+          </g>
+          <ellipse class="f-skin-b" cx="110" cy="101" rx="13" ry="10"/>
+          <ellipse class="f-skin-b" cx="192" cy="101" rx="13" ry="10"/>
+
+          <rect class="f-wall" x="24" y="146" width="430" height="10"/>
+          <g transform="translate(24 146)"><rect class="site-bar f-accent" width="430" height="10"/></g>
+
+          <!-- empty places, visible while a part is missing -->
+          <g class="f-page">
+            <circle cx="56" cy="180" r="9"/>
+            <rect x="326" y="177" width="28" height="7" rx="3.5"/><rect x="364" y="177" width="28" height="7" rx="3.5"/><rect x="402" y="177" width="28" height="7" rx="3.5"/>
+            <rect x="48" y="204" width="168" height="22" rx="11"/><rect x="48" y="234" width="122" height="22" rx="11"/>
+            <rect x="48" y="272" width="150" height="8" rx="4"/><rect x="48" y="288" width="128" height="8" rx="4"/>
+            <rect x="48" y="314" width="100" height="36" rx="18"/>
+            <rect x="240" y="204" width="190" height="146" rx="14"/>
+          </g>
+
+          <!-- the real parts -->
+          <g class="site-part">
+            <circle class="f-accent" cx="56" cy="180" r="9"/>
+            <g class="f-brown"><rect x="326" y="177" width="28" height="7" rx="3.5"/><rect x="364" y="177" width="28" height="7" rx="3.5"/><rect x="402" y="177" width="28" height="7" rx="3.5"/></g>
+          </g>
+          <g class="site-part f-ink"><rect x="48" y="204" width="168" height="22" rx="11"/><rect x="48" y="234" width="122" height="22" rx="11"/></g>
+          <g class="site-part f-brown"><rect x="48" y="272" width="150" height="8" rx="4"/><rect x="48" y="288" width="128" height="8" rx="4"/></g>
+          <g class="site-part"><rect class="f-accent" x="48" y="314" width="100" height="36" rx="18"/><rect class="f-ink" x="72" y="328" width="52" height="8" rx="4"/></g>
+          <g class="site-part">
+            <g clip-path="url(#clip-picture)">
+              <rect class="f-tint" x="240" y="204" width="190" height="146"/>
+              <circle class="f-accent" cx="366" cy="250" r="30"/>
+              <circle class="f-ink" cx="356" cy="246" r="3.4"/><circle class="f-ink" cx="376" cy="246" r="3.4"/>
+              <path class="stroke thin s-ink" d="M356 257q10 9 20 0"/>
+              <path class="f-brown" d="M240 350v-40c30-34 70-34 100 0 26-22 62-24 90-4v44z"/>
+              <path class="f-ink" d="M240 350v-10c40-22 90-20 190 2v8z"/>
+            </g>
+          </g>
+
+          <path class="f-soft" d="M24 372h430v22a18 18 0 0 1-18 18H42a18 18 0 0 1-18-18z"/>
+          <text class="site-status f-ink t-strong" x="46" y="399" font-size="21">Loaded in 0:59</text>
+
+          <!-- the builder -->
+          <rect class="f-tint" x="472" y="440" width="96" height="40" rx="6"/>
+          <rect class="f-brown" x="472" y="456" width="96" height="7"/>
+          <g transform="translate(520 440)">
+            <use href="#person-builder"/>
+            <path class="stroke arm s-skin-c" d="M-44 -166 -63 -186"/>
+            <path class="stroke sleeve s-cream" d="M-21 -200 -44 -166"/>
+            <circle class="f-skin-c" cx="-65" cy="-189" r="12"/>
+            <g transform="translate(21 -200)">
+              <g class="hammer-arm">
+                <path class="stroke mid s-brown" d="M29 -48 27 -112"/>
+                <rect class="f-ink" x="5" y="-126" width="42" height="20" rx="5"/>
+                <path class="stroke arm s-skin-c" d="M27 -22 29 -56"/>
+                <path class="stroke sleeve s-cream" d="M0 0 27 -22"/>
+                <circle class="f-skin-c" cx="29" cy="-60" r="12"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <button type="button" class="reload" aria-label="Load the website again"></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="p3">
+    <section class="section">
+      <div class="container row reverse">
+        <div class="copy">
+          <h2>Marketing strategies that may or may not work</h2>
+          <p>We throw ideas at the wall so you don't have to. Some even stick.</p>
+          <button type="button" class="button button-secondary throw-button">See what sticks</button>
+          <p class="result throw-result" role="status"></p>
+        </div>
+
+        <div class="scene">
+          <svg class="wall-scene" viewBox="0 0 600 452" role="img" aria-label="A person throws paper notes with ideas at a wall. Some notes stick, others lie on the floor.">
+            <path class="f-wall" d="M0 442V24a24 24 0 0 1 24-24h552a24 24 0 0 1 24 24v418z"/>
+            <g class="f-page" opacity="0.55">
+              <rect x="34" y="34" width="46" height="16" rx="4"/><rect x="86" y="34" width="46" height="16" rx="4"/><rect x="60" y="56" width="46" height="16" rx="4"/>
+              <rect x="520" y="256" width="46" height="16" rx="4"/><rect x="494" y="278" width="46" height="16" rx="4"/><rect x="546" y="278" width="34" height="16" rx="4"/>
+              <rect x="214" y="300" width="46" height="16" rx="4"/><rect x="240" y="322" width="46" height="16" rx="4"/>
+            </g>
+            <rect class="f-ink" x="0" y="440" width="600" height="8" rx="4"/>
+
+            <g class="idea" transform="translate(252 60)"><g class="idea-note"><g transform="rotate(-6 35 35)">
+              <use href="#note" class="f-accent"/><use href="#note-fold" class="f-tint"/>
+              <path class="f-ink" d="M35 52 16 33a11 11 0 0 1 19-12 11 11 0 0 1 19 12z"/>
+            </g></g></g>
+            <g class="idea" transform="translate(366 36)"><g class="idea-note" style="transform: translate(0px, 330px) rotate(16deg) scale(1)"><g transform="rotate(4 35 35)">
+              <use href="#note" class="f-ink"/><use href="#note-fold" class="f-brown"/>
+              <text class="f-cream t-heading" x="33" y="50" font-size="42" text-anchor="middle">?</text>
+            </g></g></g>
+            <g class="idea" transform="translate(478 72)"><g class="idea-note"><g transform="rotate(7 35 35)">
+              <use href="#note" class="f-cream"/><use href="#note-fold" class="f-tint"/>
+              <g class="f-ink"><rect x="13" y="40" width="10" height="16" rx="2"/><rect x="27" y="30" width="10" height="26" rx="2"/></g><rect class="f-accent" x="41" y="16" width="10" height="36" rx="2"/>
+            </g></g></g>
+            <g class="idea" transform="translate(306 176)"><g class="idea-note" style="transform: translate(0px, 190px) rotate(-12deg) scale(1)"><g transform="rotate(-3 35 35)">
+              <use href="#note" class="f-accent"/><use href="#note-fold" class="f-tint"/>
+              <path class="f-ink" d="M13 28h11l24-13v36L24 41H13z"/><path class="stroke mid s-ink" d="M22 42l4 12"/>
+            </g></g></g>
+            <g class="idea" transform="translate(428 168)"><g class="idea-note"><g transform="rotate(-5 35 35)">
+              <use href="#note" class="f-cream"/><use href="#note-fold" class="f-tint"/>
+              <circle class="f-accent" cx="34" cy="34" r="20"/><circle class="f-ink" cx="27" cy="30" r="3"/><circle class="f-ink" cx="41" cy="30" r="3"/><path class="stroke thin s-ink" d="M25 39q9 9 18 0"/>
+            </g></g></g>
+
+            <g transform="translate(105 440)">
+              <use href="#person-ideas"/>
+              <g transform="rotate(-8 18 -146)">
+                <rect class="f-tint" x="-2" y="-162" width="46" height="40" rx="3"/>
+                <rect class="f-cream" x="-4" y="-168" width="46" height="40" rx="3"/>
+              </g>
+              <path class="stroke arm s-skin-b" d="M-41 -158 -8 -140"/>
+              <path class="stroke sleeve s-accent" d="M-19 -200 -41 -158"/>
+              <circle class="f-skin-b" cx="-3" cy="-139" r="12"/>
+              <g transform="translate(21 -200)">
+                <g class="throw-arm">
+                  <path class="stroke arm s-skin-b" d="M32 -18 56 -52"/>
+                  <path class="stroke sleeve s-accent" d="M0 0 32 -18"/>
+                  <circle class="f-skin-b" cx="58" cy="-56" r="12"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container row">
+        <div class="copy">
+          <h2>Designs that make you say 'Nice'</h2>
+          <p>We design things that look good and sometimes work on the first try.</p>
+          <button type="button" class="button button-secondary design-button">See the nice ones</button>
+          <p class="result design-result" role="status"></p>
+        </div>
+
+        <div class="scene">
+          <svg class="design-scene" viewBox="0 0 600 452" role="img" aria-label="A designer with glasses and a brush stands next to a browser window on an easel and comments on the design in it.">
+            <defs><clipPath id="clip-window"><rect x="16" y="76" width="400" height="300" rx="18"/></clipPath></defs>
+            <rect class="f-ink" x="0" y="440" width="600" height="8" rx="4"/>
+            <path class="stroke s-brown" stroke-width="13" d="M116 376 84 434M316 376 348 434M216 376v58"/>
+
+            <g clip-path="url(#clip-window)">
+              <rect class="f-cream" x="16" y="76" width="400" height="300"/>
+
+              <g class="design is-on" data-word="Nice">
+                <rect class="f-ink" x="44" y="166" width="140" height="22" rx="11"/><rect class="f-ink" x="44" y="196" width="98" height="22" rx="11"/>
+                <rect class="f-brown" x="44" y="236" width="122" height="8" rx="4"/><rect class="f-brown" x="44" y="252" width="100" height="8" rx="4"/>
+                <rect class="f-accent" x="44" y="282" width="96" height="36" rx="18"/>
+                <circle class="f-tint" cx="302" cy="250" r="90"/>
+                <path class="stroke s-ink" stroke-width="8" d="M274 270 262 324M330 270 342 324M280 236v24M324 236v24"/>
+                <rect class="f-accent" x="260" y="178" width="84" height="64" rx="20"/>
+                <rect class="f-accent" x="254" y="254" width="96" height="22" rx="11"/>
+              </g>
+
+              <g class="design" data-word="Nicer">
+                <rect class="f-ink" x="16" y="76" width="400" height="300"/>
+                <text class="f-accent t-heading" x="42" y="300" font-size="150">Aa</text>
+                <circle class="f-accent" cx="300" cy="190" r="22"/><circle class="f-tint" cx="300" cy="248" r="22"/><circle class="f-cream" cx="300" cy="306" r="22"/>
+                <g class="f-brown"><rect x="336" y="186" width="54" height="8" rx="4"/><rect x="336" y="244" width="42" height="8" rx="4"/><rect x="336" y="302" width="50" height="8" rx="4"/></g>
+              </g>
+
+              <g class="design" data-word="Nicest">
+                <rect class="f-tint" x="16" y="122" width="100" height="127"/><rect class="f-cream" x="116" y="122" width="100" height="127"/><rect class="f-accent" x="216" y="122" width="100" height="127"/><rect class="f-ink" x="316" y="122" width="100" height="127"/>
+                <rect class="f-ink" x="16" y="249" width="100" height="127"/><rect class="f-accent" x="116" y="249" width="100" height="127"/><rect class="f-cream" x="216" y="249" width="100" height="127"/><rect class="f-tint" x="316" y="249" width="100" height="127"/>
+                <path class="f-accent" d="M16 122h100a100 100 0 0 1-100 100z"/>
+                <circle class="f-ink" cx="166" cy="185" r="36"/>
+                <path class="f-cream" d="M216 206a50 50 0 0 1 100 0z"/>
+                <circle class="stroke s-tint" stroke-width="14" cx="366" cy="185" r="30"/>
+                <g class="f-tint"><rect x="36" y="280" width="60" height="12" rx="6"/><rect x="36" y="306" width="60" height="12" rx="6"/><rect x="36" y="332" width="60" height="12" rx="6"/></g>
+                <path class="f-cream" d="M216 376H116a100 100 0 0 1 100-100z"/>
+                <path class="f-accent" d="M232 350 266 276 300 350z"/>
+                <path class="f-ink" d="M316 298a50 50 0 0 0 100 0z"/>
+              </g>
+
+              <g class="design" data-word="Almost...">
+                <rect class="f-cream" x="16" y="76" width="400" height="300"/>
+                <rect class="f-ink" x="44" y="156" width="140" height="22" rx="11"/>
+                <rect class="f-ink" x="44" y="192" width="98" height="22" rx="11" transform="rotate(16 55 203)"/>
+                <rect class="f-brown" x="44" y="258" width="122" height="8" rx="4"/>
+                <rect class="f-brown" x="62" y="274" width="100" height="8" rx="4" transform="rotate(-7 62 278)"/>
+                <rect class="f-accent" x="36" y="326" width="96" height="36" rx="18" transform="rotate(12 84 344)"/>
+                <g transform="rotate(13 220 168)">
+                  <rect class="f-tint" x="208" y="156" width="176" height="146" rx="14"/>
+                  <circle class="f-ink" cx="276" cy="216" r="6"/><circle class="f-ink" cx="318" cy="216" r="6"/>
+                  <path class="stroke mid s-ink" d="M276 252q20 -16 42 0"/>
+                </g>
+                <circle class="f-ink" cx="220" cy="168" r="6"/>
+              </g>
+
+              <rect class="f-ink" x="16" y="76" width="400" height="46"/>
+              <circle class="f-accent" cx="40" cy="99" r="6"/><circle class="f-tint" cx="60" cy="99" r="6"/><circle class="f-cream" cx="80" cy="99" r="6"/>
+              <rect class="f-brown" x="104" y="87" width="288" height="24" rx="12"/>
+            </g>
+            <!-- the easel shelf under the window -->
+            <rect class="f-brown" x="40" y="374" width="352" height="12" rx="6"/>
+
+            <g class="bubble">
+              <path class="f-cream" d="M496 72l10 28 24-28z"/>
+              <rect class="f-cream" x="430" y="14" width="160" height="64" rx="32"/>
+              <text class="bubble-word f-ink t-heading" x="510" y="56" font-size="29" text-anchor="middle">Nice</text>
+            </g>
+
+            <g transform="translate(506 440)">
+              <use href="#person-designer"/>
+              <path class="stroke mid s-brown" d="M-66 -188 -96 -235"/>
+              <path class="stroke s-accent" stroke-width="13" d="M-99 -240 -104 -248"/>
+              <path class="stroke arm s-skin-a" d="M-54 -172 -74 -202"/>
+              <path class="stroke sleeve s-ink" d="M-22 -200 -54 -172"/>
+              <circle class="f-skin-a" cx="-76" cy="-205" r="12"/>
+              <path class="stroke arm s-skin-a" d="M56 -168 28 -140"/>
+              <path class="stroke sleeve s-ink" d="M22 -200 56 -168"/>
+              <circle class="f-skin-a" cx="26" cy="-138" r="11"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="p4" class="section break">
+    <div class="container row reverse">
+      <div class="copy">
+        <h2>Making Google happy <span>(at your own risk)</span></h2>
+        <p>SEO is an art, a science, and a guessing game all at once. We somehow make it work.</p>
+      </div>
+      <div class="scene">
+        <svg viewBox="0 0 300 300" role="img" aria-label="A magnifying glass with a happy face.">
+          <path class="stroke s-tint" stroke-width="36" d="M216 216l54 54"/>
+          <circle class="f-cream s-accent" stroke-width="26" cx="130" cy="130" r="100"/>
+          <ellipse class="f-ink" cx="98" cy="116" rx="9" ry="13"/><ellipse class="f-ink" cx="162" cy="116" rx="9" ry="13"/>
+          <circle class="f-tint" cx="76" cy="146" r="12"/><circle class="f-tint" cx="184" cy="146" r="12"/>
+          <path class="f-ink" d="M94 144h72a36 36 0 0 1-72 0z"/>
+          <path class="f-accent" d="M108 172a28 28 0 0 1 44 0 36 36 0 0 1-44 0z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="p5" class="section last-call">
+    <div class="container">
+      <h2 aria-label="We are almost perfect">We are almost <span class="word">perfec<span class="loose">t</span></span></h2>
+      <p>What are you waiting for? Hire us already. Please, we have bills to pay.</p>
+      <a class="button button-primary" href="mailto:bye@almost.example?subject=I%20take%20the%20risk">Take the risk</a>
+      <svg class="team-scene" viewBox="0 0 1000 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The three people of the agency stand side by side. Two of them wave, the one in the middle holds a very long bill.">
+        <g class="team-extra">
+        <!-- more bills -->
+        <g class="f-cream"><rect x="96" y="346" width="96" height="14" rx="3"/><rect x="88" y="318" width="96" height="14" rx="3"/><rect x="100" y="290" width="96" height="14" rx="3"/><rect x="90" y="262" width="96" height="14" rx="3"/></g>
+        <g class="f-tint"><rect x="90" y="332" width="96" height="14" rx="3"/><rect x="98" y="304" width="96" height="14" rx="3"/><rect x="86" y="276" width="96" height="14" rx="3"/></g>
+
+        <!-- plant -->
+        <g class="f-brown"><path d="M860 306c-6-40-30-52-48-54 2 32 18 50 48 54z"/><path d="M860 306c6-40 30-52 48-54-2 32-18 50-48 54z"/></g>
+        <path class="f-ink" d="M860 306c-18-32-16-68 0-94 16 26 18 62 0 94z"/>
+        <path class="f-accent" d="M828 300h64l-9 60h-46z"/>
+        </g>
+
+        <g transform="translate(320 360)">
+          <use href="#person-builder"/>
+          <path class="stroke arm s-skin-c" d="M-50 -222 -57 -258"/><path class="stroke sleeve s-cream" d="M-21 -200 -50 -222"/><circle class="f-skin-c" cx="-58" cy="-263" r="12"/>
+          <path class="stroke arm s-skin-c" d="M42 -162 42 -126"/><path class="stroke sleeve s-cream" d="M21 -200 42 -162"/><circle class="f-skin-c" cx="42" cy="-121" r="12"/>
+        </g>
+        <g transform="translate(680 360)">
+          <use href="#person-designer"/>
+          <path class="stroke arm s-skin-a" d="M52 -224 56 -260"/><path class="stroke sleeve s-ink" d="M22 -200 52 -224"/><circle class="f-skin-a" cx="57" cy="-265" r="12"/>
+          <path class="stroke arm s-skin-a" d="M-54 -170 -30 -142"/><path class="stroke sleeve s-ink" d="M-22 -200 -54 -170"/><circle class="f-skin-a" cx="-27" cy="-139" r="12"/>
+        </g>
+        <g transform="translate(500 360)">
+          <use href="#person-ideas"/>
+          <path class="f-cream" d="M-28 -158h56V-9l-8 8-8-8-8 8-8-8-8 8-8-8-8 8z"/>
+          <text class="f-ink t-heading" x="0" y="-116" font-size="18" text-anchor="middle">Bills</text>
+          <path class="stroke s-brown" stroke-width="4" d="M-16 -100h32M-16 -86h20M-16 -72h32M-16 -58h24M-16 -44h32"/>
+          <path class="stroke s-accent" stroke-width="7" d="M-16 -26h32"/>
+          <path class="stroke arm s-skin-b" d="M-46 -166 -34 -146M46 -166 34 -146"/>
+          <path class="stroke sleeve s-accent" d="M-19 -200 -46 -166M19 -200 46 -166"/>
+          <circle class="f-skin-b" cx="-31" cy="-143" r="12"/><circle class="f-skin-b" cx="31" cy="-143" r="12"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<footer id="p6" class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-about">
+      <a class="logo" href="#page">Almost<span>...</span></a>
+      <p>A small web agency that gets it right almost every time.</p>
+    </div>
+    <address class="footer-contact">
+      <p>3 Way, 69th Street, Somewhere</p>
+      <a href="tel:1234567890">123-456-7890</a>
+      <a href="mailto:bye@almost.example">bye@almost.example</a>
+    </address>
+    <nav class="footer-social" aria-label="Social pages">
+      <ul>
+        <li><a href="https://almost.example/instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">I</text></svg>Instagram</a></li>
+        <li><a href="https://almost.example/linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="currentColor" stroke="none">in</text></svg>LinkedIn</a></li>
+        <li><a href="https://almost.example/youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">Y</text></svg>YouTube</a></li>
+        <li><a href="https://almost.example/dribbble"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="currentColor" stroke="none">D</text></svg>Dribbble</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="pricing" class="pricing" aria-labelledby="pricing-title">
+  <div class="pricing-box">
+    <h2 id="pricing-title">Pricing</h2>
+    <p>We almost have a price list. Tell us what you need, and we send you a number.</p>
+    <div class="pricing-actions">
+      <a class="button button-primary small" href="mailto:bye@almost.example?subject=How%20much%3F">Ask for a price</a>
+      <button type="button" class="button button-secondary small pricing-close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+</div>
+
+<script>
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* ---------- Menu on small screens ---------- */
+const menuButton = document.querySelector(".menu-button");
+const menu = document.querySelector("#p7");
+
+function setMenu(open) {
+  menu.classList.toggle("is-open", open);
+  menuButton.setAttribute("aria-expanded", open);
+}
+menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a, button")) setMenu(false);
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#p1")) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !menu.classList.contains("is-open")) return;
+  setMenu(false);
+  menuButton.focus();
+});
+
+/* ---------- Pricing popup ---------- */
+const pricing = document.querySelector("#pricing");
+document.querySelector(".pricing-open").addEventListener("click", () => {
+  // the menu closes on a phone, so the focus must come back to the menu button
+  if (menuButton.offsetParent) menuButton.focus();
+  pricing.showModal();
+});
+document.querySelector(".pricing-close").addEventListener("click", () => pricing.close());
+pricing.addEventListener("click", (event) => {
+  if (event.target === pricing) pricing.close();
+});
+
+/* ---------- First section: the website loads, and waits at 99% ---------- */
+const site = document.querySelector(".site-demo");
+const siteBar = site.querySelector(".site-bar");
+const siteStatus = site.querySelector(".site-status");
+const siteParts = site.querySelectorAll(".site-part");
+let siteRun = 0;
+
+function showSite(percent) {
+  siteBar.style.transform = `scaleX(${percent / 100})`;
+  siteParts.forEach((part, index) => {
+    part.classList.toggle("is-missing", percent < ((index + 1) * 100) / siteParts.length);
+  });
+  siteStatus.textContent =
+    percent === 100 ? "Loaded in 0:59" : percent > 90 ? `Almost... ${percent}%` : `Loading... ${percent}%`;
+}
+
+async function loadSite() {
+  const run = ++siteRun;
+  site.classList.add("is-loading");
+  for (let percent = lessMotion.matches ? 99 : 0; percent < 100; percent += 3) {
+    showSite(percent);
+    await wait(60);
+    if (run !== siteRun) return;
+  }
+  await wait(1200);
+  if (run !== siteRun) return;
+  showSite(100);
+  site.classList.remove("is-loading");
+}
+document.querySelector(".reload").addEventListener("click", loadSite);
+if (!lessMotion.matches) loadSite();
+
+/* ---------- Marketing: throw the ideas, some stick ---------- */
+const wall = document.querySelector(".wall-scene");
+const ideas = [...wall.querySelectorAll(".idea")];
+const throwArm = wall.querySelector(".throw-arm");
+const throwResult = document.querySelector(".throw-result");
+const hand = { x: 190, y: 172 };
+const floor = 440;
+const noteSize = 70;
+let flights = [];
+
+function throwIdeas() {
+  flights.forEach((flight) => flight.cancel());
+  flights = [];
+  throwResult.textContent = "";
+  wall.scrollIntoView({ block: "nearest" });
+
+  const count = Math.random() < 0.5 ? 2 : 3;
+  const sticky = [...ideas].sort(() => Math.random() - 0.5).slice(0, count);
+
+  ideas.forEach((idea, index) => {
+    const note = idea.firstElementChild;
+    const { e: x, f: y } = idea.transform.baseVal.getItem(0).matrix;
+    const inHand = `translate(${hand.x - x - noteSize / 2}px, ${hand.y - y - noteSize / 2}px) rotate(-90deg) scale(0.3)`;
+    const onWall = "translate(0px, 0px) rotate(0deg) scale(1)";
+    const onFloor = `translate(0px, ${floor - y - noteSize - 4}px) rotate(${index % 2 ? 16 : -12}deg) scale(1)`;
+    const sticks = sticky.includes(idea);
+
+    note.style.transform = sticks ? onWall : onFloor;
+    if (lessMotion.matches) return;
+
+    const frames = sticks
+      ? [{ transform: inHand, easing: "cubic-bezier(0.3, 0.8, 0.2, 1.3)" }, { transform: onWall }]
+      : [
+          { transform: inHand, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
+          { transform: onWall, offset: 0.36 },
+          { transform: "translate(0px, 14px) rotate(4deg) scale(1)", offset: 0.62, easing: "ease-in" },
+          { transform: onFloor },
+        ];
+    flights.push(note.animate(frames, { duration: sticks ? 500 : 1400, delay: index * 250, fill: "backwards" }));
+  });
+
+  if (!lessMotion.matches) {
+    throwArm.animate(
+      [{ transform: "rotate(0deg)" }, { transform: "rotate(-40deg)", offset: 0.4 }, { transform: "rotate(25deg)", offset: 0.75 }, { transform: "rotate(0deg)" }],
+      { duration: 250, iterations: ideas.length },
+    );
+  }
+
+  // the number comes when the last note has arrived. A new throw cancels the old one.
+  Promise.all(flights.map((flight) => flight.finished)).then(
+    () => { throwResult.textContent = `${count} of ${ideas.length} ideas stuck.`; },
+    () => {},
+  );
+}
+document.querySelector(".throw-button").addEventListener("click", throwIdeas);
+
+/* ---------- Designs: show the next one ---------- */
+const designScene = document.querySelector(".design-scene");
+const designs = [...designScene.querySelectorAll(".design")];
+const bubble = designScene.querySelector(".bubble");
+const bubbleWord = designScene.querySelector(".bubble-word");
+const designResult = document.querySelector(".design-result");
+let current = 0;
+
+document.querySelector(".design-button").addEventListener("click", () => {
+  designs[current].classList.remove("is-on");
+  current = (current + 1) % designs.length;
+  designs[current].classList.add("is-on");
+
+  const { word } = designs[current].dataset;
+  bubbleWord.textContent = word;
+  designResult.textContent = `Design ${current + 1} of ${designs.length}: ${word}`;
+  designScene.scrollIntoView({ block: "nearest" });
+  if (lessMotion.matches) return;
+  bubble.animate([{ transform: "scale(0.7)" }, { transform: "scale(1)" }], { duration: 400, easing: "cubic-bezier(0.3, 0.8, 0.2, 1.3)" });
+});
+</script>
+</body>
+</html>

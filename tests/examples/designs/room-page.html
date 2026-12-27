@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room in Asheville, North Carolina - Nooks</title>
+<meta name="description" content="Private room with a king bed and a private bathroom in a bed and breakfast in Asheville. $156 in total for 1 night, all fees included. Reserve now, pay later.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 22V12a9 9 0 0 1 18 0v10z' fill='hsl(38 92%25 68%25)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;600;700&display=swap">
+<style>
+/* ---------- Variables ---------- */
+:root {
+  color-scheme: dark;
+
+  /* Neutrals: one hue (evening blue), only the lightness changes */
+  --bg-dark: hsl(222 20% 7%);       /* page, sunken parts */
+  --bg: hsl(222 18% 12%);           /* booking card */
+  --bg-light: hsl(222 16% 18%);     /* fields, quiet buttons */
+  --bg-lighter: hsl(222 15% 23%);   /* hover */
+  --border-muted: hsl(222 14% 22%);
+  --border: hsl(222 12% 32%);
+  --text: hsl(222 20% 95%);
+  --text-muted: hsl(222 12% 70%);
+
+  /* One accent: the light of the bedside lamp. Only for booking and focus. */
+  --accent: hsl(38 92% 68%);
+  --accent-hover: hsl(38 92% 78%);
+  --on-accent: hsl(38 60% 9%);
+
+  --success: hsl(146 35% 62%);
+  --danger: hsl(9 75% 74%);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --type-title: 700 clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem)/1.15 var(--font-display);
+  --type-h2: 700 1.5rem/1.3 var(--font-display);
+  --type-h3: 600 1.125rem/1.4 var(--font-body);
+  --type-body: 400 1rem/1.6 var(--font-body);
+  --type-small: 400 0.875rem/1.5 var(--font-body);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --gutter: var(--space-8);
+  --section-gap: var(--space-12);
+
+  /* Shape and depth */
+  --radius: 1.25rem;
+  --radius-inner: 0.75rem;
+  --shadow-s: inset 0 1px 0 hsl(222 30% 100% / 0.09), 0 1px 2px hsl(222 40% 2% / 0.3), 0 2px 4px hsl(222 40% 2% / 0.2);
+  --shadow-l: inset 0 1px 0 hsl(222 30% 100% / 0.16), 0 4px 8px hsl(222 40% 2% / 0.4), 0 24px 48px hsl(222 40% 2% / 0.5);
+  --shadow-sunken: inset 0 2px 4px hsl(222 40% 2% / 0.6), inset 0 -1px 0 hsl(222 30% 100% / 0.07);
+
+  --transition: all 0.3s ease-in-out;
+  interpolate-size: allow-keywords;
+}
+
+/* ---------- Reset and global ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-4); -webkit-text-size-adjust: 100%; }
+body { font: var(--type-body); color: var(--text-muted); background: var(--bg-dark); }
+h1, h2, h3, strong, dd { color: var(--text); }
+h1 { font: var(--type-title); letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font: var(--type-h2); letter-spacing: -0.01em; }
+h3 { font: var(--type-h3); }
+p { text-wrap: pretty; }
+strong { font-weight: 600; }
+ul { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.container { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.icon { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.icon.filled { fill: currentColor; stroke: none; }
+.icon.small { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--radius-inner);
+  font: var(--type-h3); text-decoration: none; cursor: pointer; transition: var(--transition);
+}
+.button-primary { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.button-secondary { background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-s); }
+
+/* ---------- Header ---------- */
+.page-header { padding-block: var(--space-6); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--type-h2); color: var(--text); text-decoration: none; border-radius: var(--space-1); }
+.logo svg { width: 1.5rem; height: 1.5rem; }
+
+/* ---------- Page layout ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); padding-bottom: var(--space-16); }
+.intro { display: grid; gap: var(--space-6); min-width: 0; }
+.details { display: grid; gap: var(--section-gap); align-content: start; min-width: 0; }
+
+.title { display: grid; gap: var(--space-2); }
+.room-facts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
+.room-facts li { display: flex; align-items: center; gap: var(--space-2); }
+
+.room-picture { border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+.room-picture svg { display: block; width: 100%; aspect-ratio: 2 / 1; }
+
+/* ---------- Guest favorite ---------- */
+.favorite {
+  display: flex; align-items: center; gap: var(--space-8);
+  padding: var(--space-5) var(--space-6); border: 1px solid var(--border-muted); border-radius: var(--radius);
+}
+.favorite-badge { display: flex; align-items: center; gap: var(--space-2); font: var(--type-h3); font-family: var(--font-display); font-weight: 700; line-height: 1.2; text-align: center; color: var(--text); }
+.favorite-badge svg { flex: none; width: 1.375rem; height: 2.5rem; fill: currentColor; }
+.favorite-badge svg:last-child { transform: scaleX(-1); }
+.favorite-text { flex: 1; min-width: 0; color: var(--text); text-wrap: balance; }
+.favorite-numbers { display: flex; gap: var(--space-6); }
+.favorite-numbers > div { display: flex; flex-direction: column-reverse; }
+.favorite-numbers > div + div { padding-left: var(--space-6); border-left: 1px solid var(--border-muted); }
+.favorite-numbers dt { font: var(--type-small); }
+.favorite-numbers dd { display: flex; align-items: center; gap: var(--space-1); font: var(--type-h2); }
+
+/* ---------- Host ---------- */
+.host { display: flex; align-items: center; gap: var(--space-4); }
+.host-photo { position: relative; flex: none; width: 4rem; height: 4rem; }
+.host-photo > svg:first-child { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.host-medal {
+  position: absolute; right: -0.25rem; bottom: -0.25rem; display: grid; place-items: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--text); color: var(--bg-dark);
+  box-shadow: 0 0 0 3px var(--bg-dark);
+}
+.host-medal .icon { width: 1rem; height: 1rem; }
+
+/* ---------- Good things ---------- */
+.good-things ul { display: grid; gap: var(--space-6); }
+.good-things li { display: flex; gap: var(--space-4); }
+.good-things .icon { color: var(--text); }
+
+/* ---------- About and offers ---------- */
+.about { display: grid; gap: var(--space-3); }
+.about p { max-width: 42rem; }
+.offers { display: grid; gap: var(--space-5); }
+.offers ul { display: grid; gap: var(--space-4) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+.offers li { display: flex; gap: var(--space-3); color: var(--text); }
+.offers .icon { color: var(--text-muted); }
+
+/* ---------- Booking card: the one raised element ---------- */
+.booking-card {
+  --pad: var(--space-6);
+  padding: var(--pad); border-radius: var(--radius);
+  background: linear-gradient(0deg, var(--bg) 60%, var(--bg-light) 150%);
+  box-shadow: var(--shadow-l);
+}
+.booking-form { display: grid; gap: var(--space-5); }
+
+/* Price and price details */
+.price summary {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-4);
+  min-height: 2.75rem; list-style: none; cursor: pointer; border-radius: var(--space-2);
+}
+.price summary::-webkit-details-marker { display: none; }
+.price-now { display: flex; align-items: baseline; gap: var(--space-2); }
+.price-now b { font: var(--type-h2); color: var(--text); }
+.price-toggle { display: flex; align-items: center; gap: var(--space-1); font: var(--type-small); text-decoration: underline; text-underline-offset: 4px; transition: var(--transition); }
+.price-toggle .icon { transition: var(--transition); }
+.price[open] .price-toggle .icon { transform: rotate(180deg); }
+.price-closed-total { flex-basis: 100%; color: var(--text); }
+.price[open] .price-closed-total { display: none; }
+
+.price-lines {
+  display: grid; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-4);
+  background: var(--bg-dark); border-radius: var(--radius-inner); box-shadow: var(--shadow-sunken);
+  font-variant-numeric: tabular-nums;
+}
+.price-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.price-lines .price-total { margin-top: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--border-muted); }
+.price-total dt { color: var(--text); font-weight: 600; }
+.price-total dt span { font: var(--type-small); color: var(--text-muted); margin-left: var(--space-1); }
+.price-total dd { font: var(--type-h3); font-weight: 700; }
+
+.price::details-content { height: 0; overflow: clip; transition: height 0.3s ease-in-out, content-visibility 0.3s allow-discrete; }
+.price[open]::details-content { height: auto; }
+
+/* Dates and guests */
+.stay { display: grid; gap: var(--space-3); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.field {
+  position: relative; display: block; min-width: 0; padding: var(--space-3);
+  background: var(--bg-light); border-radius: var(--radius-inner); box-shadow: var(--shadow-s);
+  cursor: pointer; transition: var(--transition);
+}
+.field:focus-within { outline: 2px solid var(--accent); }
+.field.is-wrong { outline: 2px solid var(--danger); }
+.field-guests { grid-column: 1 / -1; }
+.field-label { display: block; font: var(--type-small); }
+.field input, .field select {
+  display: block; width: 100%; min-width: 0; min-height: 1.5rem; border: 0; outline: 0; background: none;
+  color: var(--text); font: var(--type-body); cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.field input::-webkit-calendar-picker-indicator { margin: 0; padding: 0; cursor: pointer; }
+.field input::-webkit-date-and-time-value { text-align: left; }
+.field option { background: var(--bg-light); color: var(--text); }
+.field > .icon { position: absolute; right: var(--space-3); bottom: var(--space-3); pointer-events: none; }
+.error { display: flex; gap: var(--space-2); font: var(--type-small); color: var(--danger); }
+
+/* Reserve, with the answers to both worries right below */
+.confirm { display: grid; gap: var(--space-4); }
+.reserve { width: 100%; min-height: 3.5rem; box-shadow: 0 0 1.5rem hsl(38 92% 68% / 0.18); }
+.reserve:active { transform: scale(0.99); }
+.reserve[aria-busy="true"] { cursor: progress; }
+.spinner { display: none; width: 1.25rem; height: 1.25rem; border: 3px solid hsl(38 60% 9% / 0.25); border-top-color: var(--on-accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+.reserve[aria-busy="true"] .spinner { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.promises { display: grid; gap: var(--space-2); font: var(--type-small); }
+.promises li { display: flex; gap: var(--space-2); }
+.promises .icon { color: var(--success); stroke-width: 2.25; }
+
+/* After Reserve */
+.done { display: grid; gap: var(--space-4); justify-items: start; margin-top: var(--space-5); outline: 0; }
+.done-text { display: grid; gap: var(--space-1); }
+.done > .icon { width: 2.5rem; height: 2.5rem; color: var(--success); }
+.done path { stroke-dasharray: 1; animation: draw 0.8s ease-in-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Phone bar: price and booking stay in reach ---------- */
+.phone-bar { position: sticky; bottom: 0; z-index: 5; background: var(--bg); box-shadow: inset 0 1px 0 hsl(222 30% 100% / 0.14), 0 -8px 24px hsl(222 40% 2% / 0.5); transition: var(--transition); }
+.phone-bar.is-away { opacity: 0; visibility: hidden; }
+.phone-bar > div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); }
+.phone-bar p { font: var(--type-small); }
+.phone-bar strong { display: block; font: var(--type-h3); }
+.phone-bar .button { padding-inline: var(--space-5); font-size: 1rem; white-space: nowrap; }
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .button-primary:hover { background: var(--accent-hover); }
+  .button-secondary:hover, .field:hover { background: var(--bg-lighter); }
+  .price summary:hover .price-toggle { color: var(--text); }
+}
+
+/* ---------- Widths ---------- */
+@media (max-width: 39.99rem) {
+  :root { --gutter: var(--space-4); --section-gap: 2.5rem; }
+  .page-header { padding-block: var(--space-4); }
+  .room-picture svg { aspect-ratio: 16 / 10; }
+  .favorite { flex-wrap: wrap; gap: var(--space-4) var(--space-6); padding: var(--space-5); }
+  .favorite-text { flex: 1 0 100%; order: 3; }
+  .favorite-badge { flex: 1; justify-content: flex-start; }
+  .favorite-numbers { gap: var(--space-3); }
+  .favorite-numbers > div + div { padding-left: var(--space-3); }
+  .booking-card { --pad: var(--space-5); }
+}
+@media (min-width: 40rem) and (max-width: 61.99rem) {
+  .fields { grid-template-columns: repeat(3, 1fr); }
+  .field-guests { grid-column: auto; }
+}
+@media (min-width: 62rem) {
+  .layout { grid-template: "intro booking" auto "details booking" 1fr / minmax(0, 1fr) 22rem; column-gap: var(--space-12); }
+  .intro { grid-area: intro; }
+  .booking { grid-area: booking; }
+  .details { grid-area: details; }
+  .phone-bar { display: none; }
+}
+@media (min-width: 62rem) and (max-width: 74.99rem) {
+  .favorite { flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+  .favorite-text { flex: 1 0 100%; order: 3; }
+  .favorite-badge { flex: 1; justify-content: flex-start; }
+}
+@media (min-width: 75rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) 25rem; column-gap: var(--space-16); }
+}
+@media (min-width: 62rem) and (min-height: 44rem) {
+  .booking-card { position: sticky; top: var(--space-8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .price::details-content { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+  <symbol id="i-keypad" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 7.5h.01M12 7.5h.01M15 7.5h.01M9 12h.01M12 12h.01M15 12h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.4 7-11.8a7 7 0 0 0-14 0c0 5.4 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.7 8.7 0 0 1 12 0M9 16.4a4.3 4.3 0 0 1 6 0M12 19.5h.01"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><path d="M2.5 8h19M4.5 8v11.5M19.5 8v11.5M12.5 8v5.5h7M15.5 10.8h1"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-3.5l2-5.2A2 2 0 0 1 7.9 6h8.2a2 2 0 0 1 1.9 1.3l2 5.2V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4.3 12h15.4M6.5 17v2M17.5 17v2M7.5 14.5h.01M16.5 14.5h.01"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8.5 20.5h7"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M2.5 12h19M4 12v2a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5v-2M6 12V6a2.5 2.5 0 0 1 5 0M7.5 19l-1 2M16.5 19l1 2"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19.5V12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.5M3 16h18M5.5 10V7.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V10M12 5.5V10"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5.5 18v2M18.5 18v2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5h.01"/></symbol>
+  <symbol id="i-laurel" viewBox="-1 -1 20 40">
+    <path d="M16 37.5C7.5 33 5 21 8.5 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="9" cy="4.5" rx="2.1" ry="4.2" transform="rotate(18 9 4.5)"/>
+    <ellipse cx="4.2" cy="11" rx="2.1" ry="4.2" transform="rotate(-18 4.2 11)"/>
+    <ellipse cx="3" cy="19.5" rx="2.1" ry="4.2" transform="rotate(-34 3 19.5)"/>
+    <ellipse cx="4.8" cy="27.5" rx="2.1" ry="4.2" transform="rotate(-52 4.8 27.5)"/>
+    <ellipse cx="9.8" cy="34.3" rx="2.1" ry="4.2" transform="rotate(-70 9.8 34.3)"/>
+    <ellipse cx="11" cy="13.5" rx="1.9" ry="3.8" transform="rotate(38 11 13.5)"/>
+    <ellipse cx="10.6" cy="21.5" rx="1.9" ry="3.8" transform="rotate(26 10.6 21.5)"/>
+    <ellipse cx="13" cy="29" rx="1.9" ry="3.8" transform="rotate(10 13 29)"/>
+  </symbol>
+</svg>
+
+<div id="page">
+
+  <header class="page-header container">
+    <a class="logo" href="#page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22V12a9 9 0 0 1 18 0v10z" fill="currentColor"/><path d="M8.5 22v-8.5a3.5 3.5 0 0 1 7 0V22z" fill="var(--bg-dark)"/></svg>
+      Nooks
+    </a>
+  </header>
+
+  <main class="layout container">
+
+    <div class="intro">
+      <div class="title">
+        <h1>Room in Asheville, North Carolina</h1>
+        <ul class="room-facts">
+          <li><svg class="icon small" aria-hidden="true"><use href="#i-bed"/></svg>1 king bed</li>
+          <li><svg class="icon small" aria-hidden="true"><use href="#i-bath"/></svg>Private bathroom</li>
+        </ul>
+      </div>
+
+      <!-- Drawing of the room. Replace with real photos. -->
+      <div class="room-picture">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of the room in the evening: a king bed below a window, a lamp that is on, a door with a keypad, a TV and a desk with a laptop.">
+          <defs>
+            <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(222 24% 17%)"/><stop offset="1" stop-color="hsl(222 20% 24%)"/></linearGradient>
+            <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(226 46% 30%)"/><stop offset=".55" stop-color="hsl(258 24% 48%)"/><stop offset="1" stop-color="hsl(24 68% 66%)"/></linearGradient>
+            <radialGradient id="g-glow"><stop offset="0" stop-color="hsl(38 92% 68%)" stop-opacity=".5"/><stop offset=".45" stop-color="hsl(34 85% 60%)" stop-opacity=".18"/><stop offset="1" stop-color="hsl(34 85% 60%)" stop-opacity="0"/></radialGradient>
+            <clipPath id="c-window"><rect x="430" y="90" width="480" height="230" rx="8"/></clipPath>
+          </defs>
+
+          <!-- Wall and floor -->
+          <rect width="1600" height="650" fill="url(#g-wall)"/>
+          <rect y="626" width="1600" height="16" fill="hsl(222 16% 30%)"/>
+          <rect y="640" width="1600" height="160" fill="hsl(24 24% 18%)"/>
+          <path d="M0 682h1600M0 736h1600M180 640v42M520 682v54M860 640v42M1180 682v54M1420 640v42M320 736v64M1010 736v64" stroke="hsl(24 26% 13%)" stroke-width="3"/>
+
+          <!-- Door and keypad -->
+          <rect x="38" y="158" width="204" height="482" fill="hsl(222 16% 32%)"/>
+          <rect x="50" y="170" width="180" height="470" fill="hsl(24 26% 31%)"/>
+          <rect x="74" y="196" width="132" height="170" rx="6" fill="hsl(24 26% 26%)"/>
+          <rect x="74" y="392" width="132" height="220" rx="6" fill="hsl(24 26% 26%)"/>
+          <circle cx="214" cy="412" r="9" fill="hsl(36 30% 70%)"/>
+          <rect x="258" y="360" width="42" height="66" rx="9" fill="hsl(222 25% 10%)"/>
+          <circle cx="279" cy="372" r="4" fill="hsl(146 55% 60%)"/>
+          <path d="M269 386h.01M279 386h.01M289 386h.01M269 399h.01M279 399h.01M289 399h.01M269 412h.01M279 412h.01M289 412h.01" stroke="hsl(222 20% 80%)" stroke-width="6" stroke-linecap="round"/>
+
+          <!-- Window with the mountains -->
+          <g clip-path="url(#c-window)">
+            <rect x="430" y="90" width="480" height="230" fill="url(#g-sky)"/>
+            <circle cx="800" cy="138" r="17" fill="hsl(40 60% 90%)"/>
+            <path d="M430 235C480 205 520 215 560 200S650 170 700 195S800 215 850 190S900 200 910 205V320H430Z" fill="hsl(226 32% 48%)"/>
+            <path d="M430 262C490 235 540 250 600 232S700 245 760 225S870 245 910 232V320H430Z" fill="hsl(224 36% 35%)"/>
+            <path d="M430 295C500 265 560 285 640 270S780 290 910 262V320H430Z" fill="hsl(222 40% 21%)"/>
+            <path d="M540 298h.01M588 304h.01M640 292h.01M716 300h.01M742 306h.01M812 296h.01" stroke="hsl(38 92% 74%)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M670 90v230" stroke="hsl(222 14% 72%)" stroke-width="8"/>
+          <rect x="430" y="90" width="480" height="230" rx="8" fill="none" stroke="hsl(222 14% 72%)" stroke-width="12"/>
+          <path d="M384 72h572" stroke="hsl(36 24% 52%)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M396 74h84c4 90-8 180-26 270h-62c6-90 8-180 4-270z" fill="hsl(28 26% 62%)"/>
+          <path d="M944 74h-84c-4 90 8 180 26 270h62c-6-90-8-180-4-270z" fill="hsl(28 26% 62%)"/>
+          <path d="M420 80c2 90-2 176-8 262M448 80c2 90-4 176-16 262M920 80c-2 90 2 176 8 262M892 80c-2 90 4 176 16 262" stroke="hsl(28 24% 50%)" stroke-width="4" fill="none"/>
+
+          <!-- TV -->
+          <rect x="1180" y="160" width="300" height="174" rx="10" fill="hsl(222 28% 8%)"/>
+          <path d="M1194 174h120l-90 146h-30z" fill="hsl(222 24% 14%)"/>
+
+          <!-- Rug -->
+          <ellipse cx="670" cy="736" rx="440" ry="40" fill="hsl(16 32% 32%)"/>
+          <ellipse cx="670" cy="736" rx="404" ry="31" fill="none" stroke="hsl(28 36% 52%)" stroke-width="4"/>
+
+          <!-- Left bedside table with a plant -->
+          <path d="M274 690v18M340 690v18" stroke="hsl(24 28% 22%)" stroke-width="10"/>
+          <rect x="260" y="548" width="94" height="146" rx="8" fill="hsl(24 30% 33%)"/>
+          <path d="M270 620h74" stroke="hsl(24 30% 24%)" stroke-width="4"/>
+          <path d="M300 588h14M300 656h14" stroke="hsl(36 40% 66%)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M307 512c-4-26-22-34-34-34 0 20 12 34 34 34zM307 506c2-34 18-46 34-48 2 24-10 42-34 48zM307 508c-10-24-8-42 2-56 12 16 12 36-2 56z" fill="hsl(150 24% 42%)"/>
+          <path d="M288 508h38l-5 40h-28z" fill="hsl(36 26% 74%)"/>
+
+          <!-- King bed -->
+          <path d="M412 684v30M928 684v30" stroke="hsl(24 28% 20%)" stroke-width="16"/>
+          <rect x="396" y="368" width="548" height="230" rx="30" fill="hsl(24 34% 38%)"/>
+          <path d="M487 372v140M578 372v140M670 372v140M762 372v140M853 372v140" stroke="hsl(24 34% 31%)" stroke-width="4"/>
+          <rect x="432" y="424" width="222" height="104" rx="38" fill="hsl(36 30% 86%)"/>
+          <rect x="686" y="424" width="222" height="104" rx="38" fill="hsl(36 30% 86%)"/>
+          <rect x="590" y="452" width="160" height="78" rx="30" fill="hsl(16 48% 54%)"/>
+          <path d="M370 696V552q0-44 44-44h512q44 0 44 44v144z" fill="hsl(36 20% 74%)"/>
+          <path d="M370 560v-8q0-44 44-44h512q44 0 44 44v8z" fill="hsl(36 36% 90%)"/>
+          <path d="M370 606h600v62H370z" fill="hsl(204 26% 40%)"/>
+          <path d="M370 620h600M370 654h600" stroke="hsl(36 30% 80%)" stroke-width="4"/>
+
+          <!-- Right bedside table with the lamp -->
+          <path d="M1004 690v18M1076 690v18" stroke="hsl(24 28% 22%)" stroke-width="10"/>
+          <rect x="990" y="548" width="100" height="146" rx="8" fill="hsl(24 32% 38%)"/>
+          <path d="M1000 620h80" stroke="hsl(24 30% 27%)" stroke-width="4"/>
+          <path d="M1033 588h14M1033 656h14" stroke="hsl(36 40% 70%)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M1040 468v72" stroke="hsl(36 30% 62%)" stroke-width="10"/>
+          <rect x="1014" y="538" width="52" height="11" rx="5" fill="hsl(36 30% 62%)"/>
+          <circle cx="1040" cy="450" r="330" fill="url(#g-glow)"/>
+          <path d="M1016 396h48l22 76h-92z" fill="hsl(40 96% 78%)"/>
+
+          <!-- Desk with the laptop -->
+          <path d="M1176 530v178M1484 530v178" stroke="hsl(24 28% 26%)" stroke-width="12"/>
+          <rect x="1290" y="552" width="112" height="78" rx="20" fill="hsl(16 40% 42%)"/>
+          <path d="M1346 630v44M1306 706l40-32 40 32" stroke="hsl(222 14% 44%)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="1150" y="518" width="360" height="18" rx="7" fill="hsl(24 34% 42%)"/>
+          <rect x="1246" y="402" width="180" height="112" rx="9" fill="hsl(222 30% 9%)" stroke="hsl(222 12% 56%)" stroke-width="5"/>
+          <rect x="1226" y="510" width="220" height="10" rx="5" fill="hsl(222 12% 68%)"/>
+          <text x="1264" y="440" font-family="ui-monospace, Consolas, monospace" font-size="18" fill="hsl(222 20% 88%)">$ npm install</text>
+          <rect x="1264" y="456" width="144" height="9" rx="4.5" fill="hsl(146 45% 58%)"/>
+          <text x="1264" y="493" font-family="ui-monospace, Consolas, monospace" font-size="18" fill="hsl(146 45% 66%)">done</text>
+          <path d="M1184 484h30v28q0 6-6 6h-18q-6 0-6-6zM1214 490q12 0 12 9t-12 9" fill="hsl(36 30% 80%)" stroke="hsl(36 30% 80%)" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <section id="p1" class="favorite" aria-label="Guest favorite">
+        <p class="favorite-badge">
+          <svg aria-hidden="true"><use href="#i-laurel"/></svg>
+          <span>Guest<br>favorite</span>
+          <svg aria-hidden="true"><use href="#i-laurel"/></svg>
+        </p>
+        <p class="favorite-text">One of the most loved homes on Nooks, according to guests</p>
+        <dl class="favorite-numbers">
+          <div><dt>rating</dt><dd>4.8<svg class="icon filled small" aria-hidden="true"><use href="#i-star"/></svg></dd></div>
+          <div><dt>reviews</dt><dd>69</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <aside class="booking" aria-label="Booking">
+      <section id="p5" class="booking-card" aria-labelledby="booking-title">
+        <h2 id="booking-title" class="sr-only">Book this room</h2>
+
+        <form id="booking-form" class="booking-form">
+
+          <details id="p6" class="price" open>
+            <summary>
+              <span class="price-now"><b data-out="room">$91</b> <span data-out="nights">for 1 night</span></span>
+              <span class="price-toggle">Price details<svg class="icon small" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+              <span class="price-closed-total"><span data-out="total">$156</span> in total, all fees included</span>
+            </summary>
+            <dl class="price-lines">
+              <div><dt>Price <span data-out="nights">for 1 night</span></dt><dd data-out="room">$91</dd></div>
+              <div><dt>Cleaning fee</dt><dd data-out="cleaning">$35</dd></div>
+              <div><dt>Service fee</dt><dd data-out="service">$18</dd></div>
+              <div><dt>Taxes</dt><dd data-out="taxes">$12</dd></div>
+              <div class="price-total"><dt>Total <span>all fees included</span></dt><dd data-out="total">$156</dd></div>
+            </dl>
+          </details>
+
+          <div class="stay" data-step>
+            <div class="fields">
+              <label class="field">
+                <span class="field-label">Check-in</span>
+                <input id="check-in" type="date" name="check-in" value="2026-11-05" required aria-describedby="date-error">
+              </label>
+              <label class="field">
+                <span class="field-label">Checkout</span>
+                <input id="checkout" type="date" name="checkout" value="2026-11-06" min="2026-11-06" required aria-describedby="date-error">
+              </label>
+              <label class="field field-guests">
+                <span class="field-label">Guests</span>
+                <select id="guests" name="guests">
+                  <option value="1" selected>1 guest</option>
+                  <option value="2">2 guests</option>
+                </select>
+                <svg class="icon small" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </label>
+            </div>
+            <p id="date-error" class="error" role="alert" hidden>
+              <svg class="icon small" aria-hidden="true"><use href="#i-alert"/></svg>
+              <span></span>
+            </p>
+          </div>
+
+          <div class="confirm" data-step>
+            <button id="reserve" class="button button-primary reserve" type="submit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="reserve-label">Reserve</span>
+            </button>
+            <ul class="promises">
+              <li><svg class="icon small" aria-hidden="true"><use href="#i-check"/></svg><span><strong>You pay later.</strong> Your card is not charged now.</span></li>
+              <li><svg class="icon small" aria-hidden="true"><use href="#i-check"/></svg><span><strong>All fees included.</strong> You pay <span data-out="total">$156</span> in total.</span></li>
+            </ul>
+          </div>
+        </form>
+
+        <div id="done" class="done" tabindex="-1" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5 10-11"/></svg>
+          <div class="done-text">
+            <h3>Your room is reserved</h3>
+            <p><span id="done-stay"></span>. Your card was not charged. You pay <span data-out="total">$156</span> later.</p>
+          </div>
+          <button id="change" class="button button-secondary" type="button">Change booking</button>
+        </div>
+
+        <p id="price-status" class="sr-only" role="status"></p>
+      </section>
+    </aside>
+
+    <div class="details">
+      <section id="p2" class="host" aria-label="Your host">
+        <div class="host-photo">
+          <svg viewBox="0 0 96 96" role="img" aria-label="Portrait of Valentine">
+            <rect width="96" height="96" fill="hsl(204 28% 44%)"/>
+            <path d="M12 96c0-22 16-31 36-31s36 9 36 31z" fill="hsl(16 48% 52%)"/>
+            <path d="M41 54h14v13q-7 8-14 0z" fill="hsl(24 40% 54%)"/>
+            <ellipse cx="48" cy="42" rx="16" ry="19" fill="hsl(24 48% 67%)"/>
+            <path d="M31 44c-6-20 4-31 18-31 15 0 22 12 16 31-1-8-4-13-9-15-7 5-17 3-22 7-2 2-2 5-3 8z" fill="hsl(20 38% 18%)"/>
+            <g fill="none" stroke="hsl(20 38% 18%)" stroke-width="1.8" stroke-linecap="round"><circle cx="41.5" cy="43" r="5"/><circle cx="54.5" cy="43" r="5"/><path d="M46.5 43h3M42.5 53q5.5 4.5 11 0"/></g>
+            <circle cx="41.5" cy="43" r="1.6" fill="hsl(20 38% 18%)"/><circle cx="54.5" cy="43" r="1.6" fill="hsl(20 38% 18%)"/>
+          </svg>
+          <span class="host-medal" aria-hidden="true"><svg class="icon filled"><use href="#i-star"/></svg></span>
+        </div>
+        <div>
+          <h2>Hosted by Valentine</h2>
+          <p><strong>Superhost</strong>, 6 years hosting</p>
+        </div>
+      </section>
+
+      <section id="p3" class="good-things" aria-label="Three good things about this room">
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-keypad"/></svg><div><h3>Self check-in</h3><p>Let yourself in with the keypad. No small talk required.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><h3>Great location</h3><p>Guests who stayed here in the past year loved the location.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg><div><h3>Room in a bed and breakfast</h3><p>Your own room in a home, plus access to shared spaces.</p></div></li>
+        </ul>
+      </section>
+
+      <section class="about">
+        <h2>About this room</h2>
+        <p>A room with a king bed and your own bathroom, inside a bed and breakfast in Asheville. Park for free, type your code on the keypad and close the door behind you. There is a desk for the workday and a TV for after it. When you want company, the shared spaces of the house are open to you too.</p>
+      </section>
+
+      <section id="p4" class="offers">
+        <h2>What this place offers</h2>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Lock on bedroom door</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wifi that survives npm install</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-desk"/></svg>Dedicated workspace</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Free parking</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg>TV</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>King bed</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bath"/></svg>Private bathroom</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-keypad"/></svg>Keypad for self check-in</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-sofa"/></svg>Shared spaces</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="phone-bar" class="phone-bar">
+    <div class="container">
+      <p><strong><span data-out="total">$156</span> total</strong>All fees included</p>
+      <a class="button button-primary" href="#p5">Book this room</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DAY = 24 * 60 * 60 * 1000;
+const NIGHT_PRICE = 91;
+const CLEANING_FEE = 35;
+// Assumption: service fee and taxes grow with room price + cleaning fee.
+// For 1 night this gives exactly $18 and $12.
+const SERVICE_RATE = 18 / 126;
+const TAX_RATE = 12 / 126;
+
+const get = (id) => document.getElementById(id);
+const form = get("booking-form"), checkIn = get("check-in"), checkout = get("checkout"), guests = get("guests");
+const reserve = get("reserve"), done = get("done"), dateError = get("date-error"), phoneBar = get("phone-bar");
+const steps = form.querySelectorAll("[data-step]");
+let isReserved = false;
+
+const money = (value) => "$" + value.toLocaleString("en-US");
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+const shortDate = (input) => new Date(input.valueAsNumber).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const countNights = () => (checkout.valueAsNumber - checkIn.valueAsNumber) / DAY;
+
+function dateProblem() {
+  const nights = countNights();
+  if (Number.isNaN(nights)) return "Choose a check-in and a checkout date.";
+  if (nights < 1) return "Checkout must be after check-in.";
+  if (nights > 365) return "This stay is longer than a year. Check the dates.";
+  return "";
+}
+
+function showProblem(text) {
+  dateError.hidden = !text;
+  dateError.querySelector("span").textContent = text;
+  for (const input of [checkIn, checkout]) {
+    input.setAttribute("aria-invalid", String(Boolean(text)));
+    input.closest(".field").classList.toggle("is-wrong", Boolean(text));
+  }
+}
+
+function showPrice() {
+  const nights = countNights();
+  const room = NIGHT_PRICE * nights;
+  const service = Math.round((room + CLEANING_FEE) * SERVICE_RATE);
+  const taxes = Math.round((room + CLEANING_FEE) * TAX_RATE);
+  const total = room + CLEANING_FEE + service + taxes;
+  const texts = {
+    nights: `for ${plural(nights, "night")}`,
+    room: money(room), cleaning: money(CLEANING_FEE), service: money(service), taxes: money(taxes), total: money(total),
+  };
+  document.querySelectorAll("[data-out]").forEach((element) => { element.textContent = texts[element.dataset.out]; });
+  return `${texts.total} in total ${texts.nights}, all fees included`;
+}
+
+function datesChanged(event) {
+  // A new check-in after the old checkout: move the checkout to the next day
+  if (event.target === checkIn && !Number.isNaN(checkIn.valueAsNumber)) {
+    const nextDay = checkIn.valueAsNumber + DAY;
+    checkout.min = new Date(nextDay).toISOString().slice(0, 10);
+    if (countNights() < 1) checkout.valueAsNumber = nextDay;
+  }
+  if (dateProblem()) return;   // the message comes when the user leaves the field
+  showProblem("");
+  get("price-status").textContent = showPrice();
+}
+
+form.noValidate = true;        // use the messages of this page
+for (const input of [checkIn, checkout]) {
+  input.addEventListener("change", datesChanged);
+  input.addEventListener("blur", () => showProblem(dateProblem()));
+  input.addEventListener("click", () => { try { input.showPicker(); } catch { /* the browser opens it by itself */ } });
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (reserve.getAttribute("aria-busy") === "true") return;
+  const problem = dateProblem();
+  showProblem(problem);
+  if (problem) return (Number.isNaN(checkIn.valueAsNumber) ? checkIn : checkout).focus();
+
+  const label = reserve.querySelector(".reserve-label");
+  reserve.setAttribute("aria-busy", "true");
+  label.textContent = "Reserving";
+  await new Promise((resolve) => setTimeout(resolve, 900));   // Demo only. Send the booking to the server here.
+  reserve.setAttribute("aria-busy", "false");
+  label.textContent = "Reserve";
+
+  isReserved = true;
+  get("done-stay").textContent = `${shortDate(checkIn)} to ${shortDate(checkout)}, ${plural(Number(guests.value), "guest")}`;
+  steps.forEach((step) => { step.hidden = true; });
+  done.hidden = false;
+  phoneBar.classList.add("is-away");
+  done.focus();
+});
+
+get("change").addEventListener("click", () => {
+  isReserved = false;
+  done.hidden = true;
+  steps.forEach((step) => { step.hidden = false; });
+  phoneBar.classList.remove("is-away");
+  checkIn.focus();
+});
+
+// Phone: hide the bar while the real Reserve button is on the screen
+new IntersectionObserver(([entry]) => {
+  phoneBar.classList.toggle("is-away", entry.isIntersecting || isReserved);
+}).observe(reserve);
+
+// The browser can keep old dates after a reload
+if (!dateProblem()) showPrice();
+</script>
+</body>
+</html>

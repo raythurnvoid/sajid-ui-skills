@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icons in motion · Style library</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(222 16% 5%);
+      --bg: hsl(222 12% 10%);
+      --bg-light: hsl(222 12% 15%);
+      --text: hsl(222 12% 95%);
+      --muted: hsl(222 9% 68%);
+      --border: hsl(222 9% 20%);
+      --guide: hsl(222 8% 36%);
+      --line: hsl(222 7% 60%);
+      --yellow: hsl(44 100% 65%);
+      --yellow-light: hsl(44 100% 75%);
+      --blue: hsl(215 100% 67%);
+      --blue-light: hsl(208 100% 82%);
+      --blue-glow: hsl(215 100% 64% / .48);
+      --warm-glow: hsl(44 100% 65% / .5);
+      --dots: hsl(222 10% 70% / .13);
+      --shadow: inset 0 1px 1px hsl(0 0% 100% / .1), 0 2px 4px hsl(0 0% 0% / .28), 0 4px 8px hsl(0 0% 0% / .12);
+      --ff: "DM Sans", "Segoe UI", sans-serif;
+      --title: 600 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--ff);
+      --heading: 600 1.25rem/1.4 var(--ff);
+      --body: 400 1rem/1.4 var(--ff);
+      --small: 400 .875rem/1.4 var(--ff);
+      --control: 600 .875rem/1.4 var(--ff);
+      --xs: .25rem;
+      --sm: .5rem;
+      --md: 1rem;
+      --lg: 1.5rem;
+      --xl: 2rem;
+      --page-pad: 2.75rem;
+      --radius: 1.25rem;
+      --pill: 3rem;
+      --columns: repeat(3, minmax(0, 1fr));
+      --transition: all .3s ease-in-out;
+      --smooth: cubic-bezier(.4, 0, .2, 1);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: var(--body); color: var(--text); background: var(--bg-dark); }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible { outline: 2px solid var(--blue-light); outline-offset: var(--xs); }
+    [hidden] { display: none !important; }
+    h1 { font: var(--title); letter-spacing: -.05em; }
+    h2 { font: var(--heading); letter-spacing: -.03em; }
+    p { font: var(--small); color: var(--muted); margin-top: var(--xs); }
+    svg { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #art { position: absolute; width: 0; height: 0; }
+    #page { margin-inline: auto; width: min(90%, 67.5rem); padding-block: var(--page-pad); }
+    header, h1, .control, .period, .about-label {
+      display: flex;
+      align-items: center;
+      gap: var(--sm);
+    }
+    header { justify-content: space-between; margin-bottom: var(--xl); }
+    h1 { gap: var(--md); }
+    .mark { width: 1.25em; }
+    .control {
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: var(--sm) var(--lg);
+      font: var(--control);
+      background: var(--bg-light);
+      box-shadow: var(--shadow);
+      border-radius: var(--pill);
+      transition: var(--transition);
+    }
+    .control svg, .about-label svg { width: var(--md); height: var(--md); fill: currentColor; }
+    .control:active { scale: .96; }
+    .loops, .demo {
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top-color: hsl(222 9% 25%);
+    }
+    .loops { overflow: hidden; }
+    .sample {
+      display: grid;
+      grid-template-columns: 24% minmax(0, 1fr);
+      min-height: 11.25rem;
+      padding-inline: var(--xl);
+      align-items: center;
+    }
+    .sample + .sample { border-top: 1px solid var(--border); }
+    .period { margin-top: var(--sm); font-variant-numeric: tabular-nums; }
+    .period svg { width: var(--md); stroke: currentColor; stroke-width: 1.6; }
+    .icons {
+      display: grid;
+      grid-template-columns: var(--columns);
+      place-items: center;
+      align-self: stretch;
+      position: relative;
+    }
+    .icons::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(var(--dots) .8px, transparent 1px) center / var(--md) var(--md);
+      mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
+    }
+    .icons svg { width: min(78%, 7.5rem); position: relative; stroke-width: 2.5; }
+    #p1 .icons svg { stroke: var(--line); stroke-width: 2; }
+    .trail { stroke-dasharray: .016 .019714; }
+    .runner { fill: var(--yellow); stroke: none; filter: drop-shadow(0 0 4px var(--warm-glow)); }
+    #p2 .icons svg { stroke: var(--blue); }
+    .track { opacity: .14; }
+    .draw {
+      stroke-dasharray: 1;
+      animation: draw 3s var(--smooth) var(--phase) infinite;
+    }
+    @keyframes draw {
+      0% { stroke-dashoffset: 1; opacity: 0; }
+      5% { opacity: 1; }
+      67%, 92% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .paused .draw { animation-play-state: paused; }
+    .still .draw { animation: none; }
+    #p3 .icons svg { stroke: url(#turn); stroke-width: 2.2; }
+
+    .demos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+      gap: var(--xl) var(--md);
+      margin-top: var(--xl);
+    }
+    .demo {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: var(--md);
+      padding: var(--lg);
+      min-height: 21rem;
+    }
+    .stage { display: grid; place-items: center; min-width: 0; }
+    .player { width: min(100%, 19rem); display: grid; justify-items: center; gap: var(--lg); }
+    .shapes {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 20% 1fr 34% 1fr 20%;
+      gap: var(--sm);
+      align-items: center;
+    }
+    .shapes svg { width: 100%; stroke: var(--line); stroke-width: 3.2; }
+    .shapes .current { stroke: var(--yellow); stroke-width: 2.7; }
+    .shapes i { border-top: 1px dashed var(--guide); }
+    #play { color: var(--bg-dark); background: var(--yellow); min-width: 7rem; letter-spacing: .05em; }
+
+    .lock {
+      width: min(100%, 11.75rem);
+      aspect-ratio: 1;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: var(--md);
+      background: var(--bg-light);
+      box-shadow: var(--shadow);
+    }
+    .landscape, .shine, .sensor { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .lock::before, .lock::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(var(--bg-light), hsl(222 12% 12%));
+      box-shadow: inset 0 1px 1px hsl(0 0% 100% / .16);
+      transition: width .5s var(--smooth);
+    }
+    .lock::before { left: 0; }
+    .lock::after { right: 0; box-shadow: inset 1px 0 var(--bg), inset 0 1px 1px hsl(0 0% 100% / .16); }
+    .lock[aria-pressed="true"]::before, .lock[aria-pressed="true"]::after {
+      width: 0;
+      transition: width 1s var(--smooth) 1s;
+    }
+    .shine {
+      z-index: 2;
+      background: linear-gradient(105deg, transparent 25%, hsl(214 100% 90% / .13), transparent 75%);
+      transform: translateX(-100%);
+    }
+    .sensor {
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      transition: opacity .2s ease .35s;
+    }
+    .sensor svg { width: 60%; stroke: var(--blue); stroke-width: 2.4; }
+    .ridges { stroke: var(--blue-light); stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+    .sensor::after {
+      position: absolute;
+      content: "";
+      width: 52%;
+      height: 2px;
+      background: var(--blue-light);
+      box-shadow: 0 0 6px var(--blue), 0 -4px 12px var(--blue);
+      opacity: 0;
+    }
+    .lock[aria-pressed="true"] .shine { transform: translateX(100%); transition: transform .6s ease-in-out; }
+    .lock[aria-pressed="true"] .sensor { opacity: 0; transition: opacity .2s ease 1.15s; }
+    .lock[aria-pressed="true"] .ridges {
+      stroke-dashoffset: 0;
+      opacity: 1;
+      filter: drop-shadow(0 0 4px var(--blue));
+      transition: stroke-dashoffset 1s ease-in-out .3s, opacity .1s .3s, filter .3s .6s;
+    }
+    .lock[aria-pressed="true"] .sensor::after { animation: scan .9s ease-in-out .25s; }
+    @keyframes scan {
+      0% { top: 24%; opacity: 0; }
+      15%, 85% { opacity: 1; }
+      100% { top: 76%; opacity: 0; }
+    }
+    .mouse { display: none; }
+
+    .about-frame {
+      position: relative;
+      width: min(100%, 19rem);
+      aspect-ratio: 304/168;
+      display: grid;
+      place-items: center;
+    }
+    .shell {
+      position: absolute;
+      width: 100%;
+      pointer-events: none;
+      overflow: visible;
+      filter: drop-shadow(0 0 5px var(--blue-glow));
+      transition: var(--transition);
+    }
+    #about {
+      width: 42%;
+      height: 29%;
+      min-height: 2.75rem;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-radius: var(--pill);
+      font-weight: 600;
+    }
+    #about[aria-expanded="true"] { width: 95%; height: 90%; border-radius: var(--lg); }
+    .about-label svg { stroke: var(--yellow); stroke-width: 2; }
+    .cat-card {
+      display: grid;
+      justify-items: center;
+      gap: var(--xs);
+      width: 100%;
+      animation: reveal .18s ease-out;
+    }
+    .kitten { width: 46%; }
+    .close { position: absolute; top: 10%; right: 6%; width: var(--md); stroke: var(--muted); stroke-width: 2; }
+    @keyframes reveal { from { opacity: 0; translate: 0 var(--xs); } to { opacity: 1; translate: 0; } }
+
+    @media (hover: hover) {
+      .touch { display: none; }
+      .mouse { display: inline; }
+      #loops:hover { background: var(--border); }
+      #play:hover { background: var(--yellow-light); scale: 1.05; }
+      .about-frame:has(#about:hover) .shell { filter: drop-shadow(0 0 9px var(--blue-glow)); }
+    }
+    @media (min-width: 43.34rem) and (max-width: 65.55rem) {
+      .demos .demo:last-child { grid-column: 1/-1; }
+    }
+    @media (max-width: 47rem) {
+      :root { --page-pad: 2rem; }
+      h1 { gap: var(--sm); }
+      #loops { padding: 0; width: 2.75rem; }
+      #loops span { display: none; }
+      .sample { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: var(--lg) var(--md) var(--md); gap: var(--md); }
+      .sample > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sm); padding-inline: var(--xs); }
+      .period { margin-top: 0; }
+      .icons { min-height: 6.5rem; }
+      .icons svg { width: min(78%, 6rem); }
+      .demo { min-height: 19.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
+      .lock .sensor::after, .cat-card { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg id="art" aria-hidden="true">
+    <defs>
+      <path id="heart" pathLength="1" d="M50 86
+        C46 86 31 73 18 59 C11 51 7 44 7 34 C7 24 13 16 22 13 C31 10 40 12 47 19 C49 21 49 22 50 22
+        C51 22 51 21 53 19 C60 12 69 10 78 13 C87 16 93 24 93 34 C93 44 89 51 82 59 C69 73 54 86 50 86Z"/>
+      <path id="frame" pathLength="1" d="M26 17H74Q95 17 95 38V62Q95 83 74 83H26Q5 83 5 62V38Q5 17 26 17Z"/>
+      <path id="triangle" pathLength="1" d="M42 37Q42 33 46 35L66 48Q69 50 66 52L46 65Q42 67 42 63Z"/>
+      <g id="video"><use href="#frame"/><use href="#triangle"/></g>
+      <path id="head" pathLength="1" d="M50 86
+        C28 86 8 77 8 56 C8 49 10 44 14 38 C12 30 12 19 15 13 C17 9 31 17 37 23 C41 22 45 21 50 21
+        C55 21 59 22 63 23 C69 17 83 9 85 13 C88 19 88 30 86 38 C90 44 92 49 92 56 C92 77 72 86 50 86Z"/>
+      <g id="face">
+        <path pathLength="1" d="M34 47v5"/>
+        <path pathLength="1" d="M66 47v5"/>
+        <path pathLength="1" d="M42 60Q46 66 50 59Q54 66 58 60"/>
+        <path pathLength="1" d="M48 56L50 58L52 56Z"/>
+        <path pathLength="1" d="M18 56l7 1M18 63l7-1M82 56l-7 1M82 63l-7-1"/>
+      </g>
+      <g id="cat"><use href="#head"/><use href="#face"/></g>
+      <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="5" x2="95" y1="50" y2="50">
+        <stop offset=".26" stop-color="var(--yellow)"/>
+        <stop offset=".74" stop-color="var(--blue)"/>
+        <animateTransform attributeName="gradientTransform" type="rotate" from="0 50 50" to="360 50 50" begin="-0.6s" dur="4s" repeatCount="indefinite"/>
+      </linearGradient>
+      <path id="repeat" d="M20 11a8 8 0 1 0-2 6.4M20 5v6h-6"/>
+      <path id="start" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/>
+      <path id="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/>
+      <rect id="stop" x="4" y="4" width="16" height="16" rx="2"/>
+      <g id="print">
+        <path pathLength="1" d="M31 25C42 16 61 16 72 27"/>
+        <path pathLength="1" d="M23 45C29 20 68 18 77 43"/>
+        <path pathLength="1" d="M22 56C26 51 25 43 34 37C46 28 62 32 69 44C74 53 69 60 79 66"/>
+        <path pathLength="1" d="M25 64C36 53 28 44 44 39C53 36 65 42 65 54C65 62 68 68 75 71"/>
+        <path pathLength="1" d="M30 71C45 56 34 46 49 45C55 45 58 49 58 55C58 65 62 72 69 76"/>
+        <path pathLength="1" d="M36 76C44 69 45 59 45 55C45 50 51 50 51 55C51 68 56 76 61 80"/>
+        <path pathLength="1" d="M43 80Q47 75 48 69Q50 76 53 81"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main id="page">
+    <header>
+      <h1>
+        <svg class="mark" aria-hidden="true" viewBox="0 0 56 48">
+          <path stroke="var(--blue)" stroke-width="4" d="M4 35C4 16 36 3 35 15C34 28 13 41 11 31C8 16 46 0 48 14C51 28 30 42 23 38"/>
+          <circle cx="23" cy="38" r="5" fill="var(--yellow)"/>
+        </svg>
+        Icons in motion
+      </h1>
+      <button class="control" id="loops" type="button" aria-label="Pause loops" aria-controls="p1 p2 p3">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"/></svg>
+        <span>Pause loops</span>
+      </button>
+    </header>
+
+    <div class="loops">
+      <section id="p1" class="sample">
+        <div>
+          <h2>Motion path</h2>
+          <p class="period"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#repeat"/></svg>6s loop</p>
+        </div>
+        <div class="icons">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Dot following a dashed heart">
+            <use class="trail" href="#heart"/>
+            <circle class="runner" r="3.8">
+              <animateMotion begin="-1.2s" dur="6s" calcMode="paced" repeatCount="indefinite"><mpath href="#heart"/></animateMotion>
+            </circle>
+          </svg>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Dot following a dashed video player">
+            <use class="trail" href="#frame"/>
+            <use href="#triangle" stroke-dasharray=".05 .06111"/>
+            <circle class="runner" r="3.8">
+              <animateMotion begin="-1.7s" dur="6s" calcMode="paced" repeatCount="indefinite"><mpath href="#frame"/></animateMotion>
+            </circle>
+          </svg>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Dot following a dashed cat face">
+            <use class="trail" href="#head"/>
+            <use href="#face"/>
+            <circle class="runner" r="3.8">
+              <animateMotion begin="-4.2s" dur="6s" calcMode="paced" repeatCount="indefinite"><mpath href="#head"/></animateMotion>
+            </circle>
+          </svg>
+        </div>
+      </section>
+
+      <section id="p2" class="sample">
+        <div>
+          <h2>Line drawing</h2>
+          <p class="period"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#repeat"/></svg>3s loop</p>
+        </div>
+        <div class="icons">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Drawing a heart" style="--phase: -2.35s">
+            <use class="track" href="#heart"/><use class="draw" href="#heart"/>
+          </svg>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Drawing a video player" style="--phase: -1.85s">
+            <use class="track" href="#video"/><use class="draw" href="#video"/>
+          </svg>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Drawing a cat face" style="--phase: -1.35s">
+            <use class="track" href="#cat"/><use class="draw" href="#cat"/>
+          </svg>
+        </div>
+      </section>
+
+      <section id="p3" class="sample">
+        <div>
+          <h2>Moving gradient</h2>
+          <p class="period"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#repeat"/></svg>4s loop</p>
+        </div>
+        <div class="icons">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Heart with rotating colors"><use href="#heart"/></svg>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Video player with rotating colors"><use href="#video"/></svg>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Cat face with rotating colors"><use href="#cat"/></svg>
+        </div>
+      </section>
+    </div>
+
+    <div class="demos">
+      <section id="p4" class="demo">
+        <div><h2>Shape morph</h2><p>Cat to heart and back</p></div>
+        <div class="stage">
+          <div class="player">
+            <div class="shapes" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use href="#cat"/></svg>
+              <i></i>
+              <svg class="current" viewBox="0 0 100 100"><use href="#head"/><use href="#face"/></svg>
+              <i></i>
+              <svg viewBox="0 0 100 100"><use href="#heart"/></svg>
+            </div>
+            <button type="button" id="play" class="control">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#start"/></svg>
+              <span>PLAY</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="p5" class="demo">
+        <div><h2>Fingerprint lock</h2><p><span class="mouse">Hover</span><span class="touch">Tap</span> to unlock</p></div>
+        <div class="stage">
+          <button type="button" class="lock" aria-label="Scan fingerprint" aria-pressed="false">
+            <svg class="landscape" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                  <stop stop-color="hsl(225 72% 45%)"/>
+                  <stop offset=".44" stop-color="hsl(202 95% 73%)"/>
+                  <stop offset=".8" stop-color="hsl(36 100% 74%)"/>
+                  <stop offset="1" stop-color="hsl(21 98% 63%)"/>
+                </linearGradient>
+                <linearGradient id="lake" x2="0" y2="1">
+                  <stop stop-color="var(--blue-light)"/>
+                  <stop offset="1" stop-color="hsl(225 85% 40%)"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#sky)" d="M0 0H200V129H0Z"/>
+              <g fill="hsl(48 100% 84%)">
+                <circle cx="117" cy="95" r="41" opacity=".2"/>
+                <circle cx="117" cy="95" r="31"/>
+                <path d="M43 28l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM159 43l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+                <circle cx="79" cy="21" r="1.2"/><circle cx="135" cy="31" r="1.5"/><circle cx="32" cy="62" r="1"/>
+              </g>
+              <path fill="hsl(225 60% 61%)" d="M0 80L40 103L63 88L102 117L161 87L200 104V132H0Z"/>
+              <path fill="hsl(224 68% 42%)" d="M0 68L45 92L51 92L99 123L144 113L200 72V133H0Z"/>
+              <path fill="url(#lake)" d="M0 126H200V200H0Z"/>
+              <path stroke="var(--yellow-light)" stroke-width="2.6" d="M92 127h45m-31 5h24m-31 5h20m-7 6h13m-15 6h9m-6 7h3"/>
+              <path stroke="var(--blue-light)" stroke-width="1.4" d="M33 140h29m42 24h7m37-15h15m-90 11h16m53 13h8"/>
+              <path fill="hsl(222 71% 21%)" d="M0 101L44 123L72 134H0ZM200 108L149 128L135 130H200ZM0 153Q62 166 82 187L109 200H0ZM200 146L176 166L129 186L106 200H200Z"/>
+              <path stroke="hsl(224 66% 26%)" stroke-width="1.6" d="M54 62q5-1 8 4 2-6 8-7m7-12q4 0 6 3 2-4 6-5"/>
+            </svg>
+            <span class="shine"></span>
+            <span class="sensor">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path opacity=".6" stroke-width="1.8" d="M7 20V12Q7 7 12 7H20M80 7H88Q93 7 93 12V20M93 80V88Q93 93 88 93H80M20 93H12Q7 93 7 88V80"/>
+                <use href="#print"/><use class="ridges" href="#print"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section id="p6" class="demo">
+        <div><h2>Expanding button</h2><p><span class="mouse">Click</span><span class="touch">Tap</span> <span id="hint">to open the card</span></p></div>
+        <div class="stage">
+          <div class="about-frame">
+            <svg class="shell" viewBox="0 0 304 168" aria-hidden="true">
+              <defs>
+                <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".6">
+                  <stop stop-color="var(--yellow)"/><stop offset=".5" stop-color="var(--blue-light)"/><stop offset="1" stop-color="var(--blue)"/>
+                </linearGradient>
+                <linearGradient id="surface" x2="0" y2="1">
+                  <stop stop-color="var(--bg-light)"/><stop offset="1" stop-color="var(--bg)"/>
+                </linearGradient>
+              </defs>
+              <path id="shell-path" stroke="url(#rim)" stroke-width="1.5" fill="url(#surface)"
+                d="M112 60Q152 60 192 60Q216 60 216 84Q216 84 216 84Q216 108 192 108Q152 108 112 108Q88 108 88 84Q88 84 88 84Q88 60 112 60Z"/>
+            </svg>
+            <button type="button" id="about" aria-expanded="false" aria-label="About">
+              <span class="about-label">About<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3V17M3 10H17"/></svg></span>
+              <span class="cat-card" hidden>
+                <svg class="kitten" viewBox="0 0 144 88" aria-hidden="true">
+                  <path fill="var(--blue)" d="M22 24Q22 32 30 32Q22 32 22 41Q22 32 14 32Q22 32 22 24ZM120 10Q120 19 128 19Q120 19 120 28Q120 19 112 19Q120 19 120 10Z"/>
+                  <g stroke="var(--bg-dark)" stroke-width="2.6">
+                    <path fill="var(--yellow)" d="M30 73Q20 57 32 39Q27 4 37 9L59 23Q71 19 84 23L106 9Q116 4 111 39Q123 56 112 73Z"/>
+                    <path fill="hsl(28 88% 57%)" stroke="none" d="M37 33L36 17L50 27ZM106 33L107 17L93 27ZM59 23Q66 39 66 22L74 21Q77 43 81 22Q70 19 59 23Z"/>
+                    <path fill="var(--yellow-light)" stroke="none" d="M46 69Q48 52 72 52Q98 52 99 70Z"/>
+                    <path d="M46 47Q51 38 56 47M87 47Q92 38 97 47M62 55Q67 61 72 54Q77 61 82 55M39 54L21 50M40 60L19 63M104 54L122 50M104 60L125 63"/>
+                    <path fill="var(--bg-dark)" d="M69 51H75L72 54Z"/>
+                    <path d="M14 71H130" stroke="var(--blue-light)"/>
+                    <path fill="var(--yellow)" d="M37 73C37 58 61 58 61 73C61 86 37 86 37 73ZM83 73C83 58 107 58 107 73C107 86 83 86 83 73Z"/>
+                    <path d="M46 81V76M52 81V76M92 81V76M98 81V76" stroke-width="1.5"/>
+                  </g>
+                </svg>
+                <span>I ❤️ cat memes</span>
+                <svg class="close" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const loopButton = document.querySelector("#loops");
+    const timelines = document.querySelectorAll("#art, #p1 .icons svg");
+
+    function setLoops(paused) {
+      document.body.classList.toggle("paused", paused);
+      document.body.classList.toggle("still", paused && reduced.matches);
+      for (const svg of timelines) {
+        if (paused) svg.pauseAnimations();
+        else svg.unpauseAnimations();
+      }
+      const label = paused ? "Play loops" : "Pause loops";
+      loopButton.setAttribute("aria-label", label);
+      loopButton.querySelector("span").textContent = label;
+      loopButton.querySelector("use").setAttribute("href", paused ? "#start" : "#pause");
+    }
+    setLoops(reduced.matches);
+    loopButton.addEventListener("click", () => setLoops(!document.body.classList.contains("paused")));
+
+    // The outlines share ten curves, starting at the bottom.
+    const play = document.querySelector("#play");
+    const outline = document.querySelector("#head").cloneNode();
+    outline.removeAttribute("id");
+    document.querySelector(".current use").replaceWith(outline);
+    const features = document.querySelector(".current use");
+    const cat = outline.getAttribute("d").replace(/\s+/g, " ");
+    const heart = document.querySelector("#heart").getAttribute("d").replace(/\s+/g, " ");
+    const spring = "cubic-bezier(.3, .8, .2, 1.3)";
+    const morph = outline.animate([
+      { d: 'path("' + cat + '")', easing: spring },
+      { d: 'path("' + heart + '")', offset: .6 },
+      { d: 'path("' + heart + '")' }
+    ], { duration: 1000, iterations: Infinity, direction: "alternate" });
+    const expression = features.animate([
+      { opacity: 1 }, { opacity: 0, offset: .2 }, { opacity: 0 }
+    ], { duration: 1000, iterations: Infinity, direction: "alternate" });
+
+    function runMorph(running) {
+      for (const animation of [morph, expression]) {
+        if (running) animation.play();
+        else animation.pause();
+      }
+      play.querySelector("span").textContent = running ? "STOP" : "PLAY";
+      play.querySelector("use").setAttribute("href", running ? "#stop" : "#start");
+    }
+    runMorph(false);
+    play.addEventListener("click", () => runMorph(morph.playState !== "running"));
+    reduced.addEventListener("change", () => {
+      setLoops(reduced.matches);
+      if (reduced.matches) runMorph(false);
+    });
+
+    const lock = document.querySelector(".lock");
+    const hover = matchMedia("(hover: hover)");
+    function scan(open) {
+      lock.setAttribute("aria-pressed", open);
+    }
+    lock.addEventListener("pointerenter", event => {
+      if (hover.matches && event.pointerType !== "touch") scan(true);
+    });
+    lock.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "touch") scan(false);
+    });
+    lock.addEventListener("click", event => {
+      if (!hover.matches || event.pointerType === "touch" || event.detail === 0) {
+        scan(lock.getAttribute("aria-pressed") !== "true");
+      }
+    });
+    lock.addEventListener("blur", () => scan(false));
+
+    const about = document.querySelector("#about");
+    const label = about.querySelector(".about-label");
+    const card = about.querySelector(".cat-card");
+    const shell = document.querySelector("#shell-path");
+    const frames = [
+      shell.getAttribute("d"),
+      "M72 48Q152 68 232 48Q264 41 264 73Q257 84 264 95Q264 127 232 120Q152 100 72 120Q40 127 40 95Q47 84 40 73Q40 41 72 48Z",
+      "M45 31Q152 -4 259 31Q277 37 277 52Q290 84 277 116Q277 131 259 137Q152 172 45 137Q27 131 27 116Q14 84 27 52Q27 37 45 31Z",
+      "M32 9Q152 9 272 9Q296 9 296 33Q296 84 296 135Q296 159 272 159Q152 159 32 159Q8 159 8 135Q8 84 8 33Q8 9 32 9Z"
+    ];
+    let expansion;
+    about.addEventListener("click", () => {
+      const open = about.getAttribute("aria-expanded") !== "true";
+      const elapsed = expansion?.playState === "running" ? expansion.currentTime : null;
+      expansion?.cancel();
+      about.setAttribute("aria-expanded", open);
+      about.setAttribute("aria-label", open ? "I ❤️ cat memes. Close card" : "About");
+      label.hidden = card.hidden = true;
+      function showContent() {
+        label.hidden = open;
+        card.hidden = !open;
+        document.querySelector("#hint").textContent = open ? "again to close" : "to open the card";
+      }
+      if (reduced.matches) {
+        shell.setAttribute("d", open ? frames[3] : frames[0]);
+        showContent();
+        return;
+      }
+      expansion = shell.animate(frames.map(d => ({ d: 'path("' + d + '")' })), {
+        duration: 600, easing: spring, fill: "forwards", direction: open ? "normal" : "reverse"
+      });
+      if (elapsed !== null) expansion.currentTime = 600 - elapsed;
+      expansion.onfinish = showContent;
+    });
+  </script>
+</body>
+</html>

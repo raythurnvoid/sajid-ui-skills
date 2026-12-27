@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing page sections</title>
+<meta name="description" content="Seven landing page sections for a spacing tool, a photographer, a photo studio and a social network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Gloock&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;  --space-24: 6rem;
+
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --transition: all 0.3s ease-in-out;
+}
+
+/* Text styles. Each section sets its own heading font. */
+section {
+  --type-h2: 700 clamp(2.25rem, 4vw, 3.25rem)/1.1 var(--display);
+  --type-h3: 600 1.5rem/1.3 var(--display);
+  --type-lead: 400 1.25rem/1.6 var(--sans);
+  --type-body: 400 1rem/1.6 var(--sans);
+  --type-label: 600 0.875rem/1.4 var(--sans);
+  --type-code: 500 0.875rem/1.7 var(--mono);
+}
+
+/* Ratio: the accent is the color of measure lines in design tools */
+.ratio {
+  --display: "Space Grotesk", var(--sans);
+  --bg-dark: hsl(220 14% 91%); --bg: hsl(220 16% 96%); --bg-light: hsl(0 0% 100%);
+  --text: hsl(222 24% 12%); --text-muted: hsl(220 10% 34%);
+  --border: hsl(220 12% 82%);
+  --accent: hsl(342 84% 42%); --accent-hover: hsl(342 84% 34%); --on-accent: hsl(0 0% 100%);
+  --tint: hsl(342 84% 42% / 0.1); --tint-strong: hsl(342 84% 42% / 0.6);
+  --button-radius: 0.5rem;
+}
+
+/* Photographer: warm black, the accent is the hat in the photo */
+.portrait {
+  --display: "Gloock", Georgia, serif;
+  --bg-dark: hsl(24 14% 6%); --bg: hsl(24 12% 11%); --bg-light: hsl(24 10% 17%);
+  --text: hsl(36 40% 94%); --text-muted: hsl(32 16% 74%);
+  --accent: hsl(38 80% 60%); --accent-hover: hsl(38 80% 70%); --on-accent: hsl(24 30% 8%);
+  --button-radius: 0.125rem;
+  color-scheme: dark;
+}
+
+/* Studio: plain gray like a photo editor, so the photo is the only color. Green means "safe". */
+.studio {
+  --display: var(--sans);
+  --bg-dark: hsl(0 0% 6%); --bg: hsl(0 0% 11%); --bg-light: hsl(0 0% 17%);
+  --text: hsl(0 0% 95%); --text-muted: hsl(0 0% 70%); --border: hsl(0 0% 28%);
+  --accent: hsl(148 52% 62%); --on-accent: hsl(148 40% 8%);
+  --shadow: inset 0 1px 0 hsl(0 0% 100% / 0.1), 0 2px 4px hsl(0 0% 0% / 0.3), 0 8px 24px hsl(0 0% 0% / 0.25);
+  color-scheme: dark;
+}
+
+/* notbook: the accent is the evening sky in the photo */
+.notbook {
+  --display: "Bricolage Grotesque", var(--sans);
+  --bg-dark: hsl(168 38% 8%); --bg: hsl(168 30% 13%); --bg-light: hsl(168 24% 20%);
+  --text: hsl(40 40% 95%); --text-muted: hsl(160 14% 74%);
+  --accent: hsl(18 95% 72%); --accent-hover: hsl(18 95% 80%); --on-accent: hsl(18 50% 10%);
+  --button-radius: 99px;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: hsl(24 14% 6%); }
+section { position: relative; background: var(--bg-dark); color: var(--text-muted); font: var(--type-body); }
+h2 { font: var(--type-h2); color: var(--text); text-wrap: balance; letter-spacing: -0.02em; }
+h3 { font: var(--type-h3); color: var(--text); }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+svg { display: block; }
+button, input { font: inherit; color: inherit; }
+fieldset { border: 0; min-width: 0; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.container { width: min(75rem, 100% - 2rem); margin-inline: auto; }
+.section-pad { padding-block: var(--space-24); }
+.lead { font: var(--type-lead); max-width: 34rem; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 3.5rem; padding: var(--space-3) var(--space-8);
+  border: 2px solid var(--accent); border-radius: var(--button-radius);
+  font: 600 1.0625rem/1.4 var(--sans); text-decoration: none; cursor: pointer; transition: var(--transition);
+}
+.button-primary { background: var(--accent); color: var(--on-accent); }
+.button-secondary { background: transparent; color: var(--accent); }
+
+/* A small group of options, one is selected */
+.segments {
+  display: flex; padding: var(--space-1); border-radius: 0.625rem; background: var(--bg-dark);
+  box-shadow: inset 0 1px 2px hsl(222 24% 12% / 0.15);
+}
+.segments label { flex: 1 1 auto; position: relative; cursor: pointer; }
+.segments input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.segments span {
+  display: block; padding: var(--space-2); border-radius: 0.375rem; text-align: center;
+  font: var(--type-label); color: var(--text-muted); transition: var(--transition);
+}
+.segments input:checked + span { background: var(--bg-light); color: var(--text); box-shadow: 0 1px 2px hsl(222 24% 12% / 0.2), 0 2px 4px hsl(222 24% 12% / 0.1); }
+.segments input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 1px; }
+
+/* ---------- p1: three features of Ratio ---------- */
+.section-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-12); }
+
+.tiles { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-6); }
+.tile {
+  display: flex; flex-direction: column; min-width: 0; padding: var(--space-8);
+  border-radius: 1rem; background: var(--bg); border: 1px solid var(--bg-light);
+}
+.tile > p { margin-top: var(--space-1); }
+.tile-body { margin-top: var(--space-6); }
+.tile-main {
+  grid-row: span 2; background: var(--bg-light);
+  box-shadow: 0 2px 4px hsl(222 24% 12% / 0.08), 0 12px 32px hsl(222 24% 12% / 0.1);
+}
+
+.controls, .scale-pair { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-8); }
+.controls > * { flex: 1 1 15rem; }
+.scale-pair > * { flex: 1 1 17rem; }
+.control-head { display: flex; justify-content: space-between; margin-bottom: var(--space-2); font: var(--type-label); color: var(--text); }
+.control-head output { font-family: var(--mono); color: var(--accent); }
+
+.slider { --fill: 50%; appearance: none; display: block; width: 100%; height: 2.5rem; background: transparent; cursor: pointer; }
+.slider::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--fill), var(--bg-dark) var(--fill)); }
+.slider::-moz-range-track { height: 0.5rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--fill), var(--bg-dark) var(--fill)); }
+.slider::-webkit-slider-thumb {
+  appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.625rem; border-radius: 50%;
+  background: var(--bg-light); border: 1px solid var(--border); box-shadow: 0 2px 4px hsl(222 24% 12% / 0.25);
+}
+.slider::-moz-range-thumb {
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--bg-light); border: 1px solid var(--border); box-shadow: 0 2px 4px hsl(222 24% 12% / 0.25);
+}
+
+.scale { padding-top: var(--space-6); border-top: 1px solid var(--border); }
+.scale-title { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); font: var(--type-label); color: var(--text); }
+.scale-title span { font-weight: 400; color: var(--text-muted); }
+
+.bars { display: grid; gap: var(--space-3); font: var(--type-code); line-height: 1.25; }
+.bars li { display: grid; grid-template-columns: 4.5rem 1fr 4.5rem; gap: var(--space-4); align-items: center; }
+.bars li > :last-child { text-align: right; color: var(--text); }
+.bars i { display: block; height: 1rem; border-radius: 0.1875rem; background: var(--accent); transition: width 0.3s ease-in-out; }
+
+.samples { display: flex; justify-content: space-between; align-items: flex-end; max-width: 20rem; min-height: 6rem; font: var(--type-code); line-height: 1.25; }
+.samples li { display: grid; gap: var(--space-3); }
+.type-sample { font-family: var(--display); font-weight: 600; line-height: 1; color: var(--text); }
+.radius-sample { width: 3.5rem; height: 3.5rem; background: var(--bg); border: 2px solid var(--text); transition: border-radius 0.3s ease-in-out; }
+
+.sync { flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-3); align-items: center; }
+.sync-side { display: grid; gap: var(--space-2); font: var(--type-label); text-align: center; }
+.sync-box {
+  display: grid; place-items: center; height: 9rem; border-radius: 0.5rem;
+  background: var(--bg-light); border: 1px solid var(--border);
+}
+.sync-box.is-changed { animation: changed 0.9s ease-out; }
+@keyframes changed { from { background-color: hsl(342 84% 88%); border-color: var(--accent); } }
+.sync-code { font: var(--type-code); text-align: left; }
+.sync-code strong { display: block; font-size: 1.375rem; font-weight: 600; color: var(--accent); }
+.sync-card { position: relative; width: min(6.5rem, 84%); background: var(--tint); outline: 1px solid var(--accent); transition: padding 0.3s ease-in-out; }
+.sync-card span { position: absolute; top: 0; left: 0; right: 0; display: grid; place-items: center; font: 600 0.75rem/1 var(--mono); color: var(--accent); transition: height 0.3s ease-in-out; }
+.sync-card i { display: block; height: 2.75rem; background: var(--bg-light); }
+
+.code { position: relative; flex: 1; margin-top: var(--space-3); padding: var(--space-4); border-radius: 0.5rem; background: var(--bg-light); border: 1px solid var(--border); }
+.code pre { font: var(--type-code); overflow-x: auto; }
+.code b { font-weight: 600; color: var(--accent); }
+.icon-button {
+  position: absolute; top: var(--space-1); right: var(--space-1); display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; border: 0; border-radius: 0.375rem; background: var(--bg); color: var(--text); cursor: pointer; transition: var(--transition);
+}
+.icon-button .icon-done, .icon-button.is-done .icon-copy { display: none; }
+.icon-button.is-done .icon-done { display: block; }
+
+/* ---------- p2: proof ---------- */
+#p2 { background: var(--bg); }
+.proof { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-12); align-items: start; }
+.proof > * { min-width: 0; }
+
+.value-head, .value-row { display: grid; grid-template-columns: 6rem 6rem 1fr 7rem; gap: var(--space-4); align-items: center; width: 100%; padding-inline: var(--space-5); text-align: left; }
+.value-head { padding-block: var(--space-3); font: var(--type-label); border-bottom: 1px solid var(--border); }
+.values { border-radius: 1rem; overflow: hidden; background: var(--bg-light); box-shadow: 0 2px 4px hsl(222 24% 12% / 0.08), 0 12px 32px hsl(222 24% 12% / 0.08); }
+.values li + li { border-top: 1px solid var(--bg-dark); }
+.value-row { min-height: 3.5rem; border: 0; background: transparent; font: var(--type-code); color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+.value-row:focus-visible { outline-offset: -3px; }
+.value-name { color: var(--text); font-weight: 600; }
+.value-rem { color: var(--text); }
+.value-row[aria-pressed="true"] { background: var(--tint); box-shadow: inset 4px 0 0 var(--accent); }
+.value-row[aria-pressed="true"] .value-name { color: var(--accent); }
+.value-real { display: grid; grid-template-columns: 2rem auto; gap: var(--space-3); align-items: center; justify-content: start; color: var(--text); }
+.value-real i { display: block; height: 1rem; background: var(--accent); }
+
+.take { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-6); }
+.take .button { min-width: 11.5rem; }
+.take p { flex: 1 1 14rem; }
+
+/* The squares start at the corner of the sample card */
+.stage {
+  padding: 3rem; border-radius: 1rem; background-color: var(--bg-light);
+  background-image: linear-gradient(var(--bg-dark) 1px, transparent 1px), linear-gradient(90deg, var(--bg-dark) 1px, transparent 1px);
+  background-size: 1rem 1rem; background-origin: content-box;
+  border: 1px solid var(--border);
+}
+.sample {
+  --pad: var(--tint);
+  padding: var(--space-8); color: var(--text-muted);
+  background-color: var(--bg-light);
+  background-image: linear-gradient(var(--bg-light), var(--bg-light)), linear-gradient(var(--pad), var(--pad));
+  background-clip: content-box, border-box;
+  box-shadow: 0 0 0 1px var(--border), 0 12px 24px hsl(222 24% 12% / 0.12);
+}
+.sample.is-active { --pad: var(--tint-strong); }
+.sample-row { display: flex; align-items: center; }
+.sample-title { flex: 1; }
+.sample-title strong { display: block; font: 600 1.125rem/1.3 var(--sans); color: var(--text); }
+.sample-title span { display: block; font: 400 0.875rem/1.4 var(--sans); }
+.sample-picture { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--text); color: var(--bg-light); }
+.sample-button { display: inline-flex; align-items: center; padding-block: var(--space-2); border-radius: 0.5rem; font: 600 0.875rem/1.5 var(--sans); color: var(--text); background: var(--bg-dark); }
+.sample-button-main { background: var(--text); color: var(--bg-light); }
+.gap { display: block; flex: none; background: var(--tint); transition: background 0.3s ease-in-out; }
+.gap.is-active { background: var(--tint-strong); }
+.gap-x { width: var(--size); align-self: stretch; }
+.gap-y { height: var(--size); }
+.stage-note { margin-top: var(--space-4); }
+.stage-note strong { font: var(--type-code); font-weight: 600; color: var(--accent); }
+
+/* ---------- p3: hero with a photo next to the text ---------- */
+.portrait h2 { font: 400 clamp(2.875rem, 5.8vw, 5.25rem)/1.02 var(--display); letter-spacing: -0.01em; }
+.portrait .lead { margin-top: var(--space-6); max-width: 26rem; }
+.portrait .button { margin-top: var(--space-10); }
+
+.split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-16); align-items: center; }
+.photo { position: relative; overflow: hidden; border-radius: 0.125rem; background: var(--bg-light); box-shadow: 0 0 0 1px hsl(36 40% 94% / 0.08), 0 32px 80px hsl(38 60% 30% / 0.28); }
+.photo svg { width: 100%; height: auto; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.22; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- p4: the photo fills the section ---------- */
+.full { display: grid; align-items: center; min-height: 50rem; padding-block: var(--space-16); overflow: hidden; background: hsl(14 46% 30%); }
+.full .container { position: relative; z-index: 1; }
+.full h2 { font-size: clamp(2.875rem, 7vw, 6.5rem); line-height: 0.98; max-width: 8.5em; }
+.full .lead { color: hsl(36 40% 90%); }
+.full-scene { position: absolute; inset: 0; }
+.full-scene > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.full-sitter { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 600 / 720; overflow: visible; }
+.full-shade { position: absolute; inset: 0; background: linear-gradient(90deg, hsl(12 50% 8% / 0.88), hsl(12 50% 8% / 0.7) 35%, hsl(12 50% 8% / 0) 65%); }
+
+/* ---------- p5: more information ---------- */
+.info { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--space-16); align-items: center; }
+.info-picture { order: -1; border-radius: 1.5rem; background: linear-gradient(0deg, var(--bg), var(--bg-light)); box-shadow: var(--shadow); }
+.info-picture svg { width: 100%; height: auto; }
+.info-picture text { font: 600 22px var(--sans); fill: var(--text); text-anchor: middle; }
+.info h2 { font-size: clamp(2.5rem, 4.4vw, 3.75rem); line-height: 1.05; }
+.info .lead { margin-top: var(--space-5); }
+.flow { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 14; animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14.1; } }
+
+/* ---------- p6: features and benefits ---------- */
+.benefits { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6); }
+.benefit {
+  display: flex; flex-direction: column; grid-column: span 5; min-width: 0; padding: var(--space-8);
+  border-radius: 1.5rem; background: linear-gradient(0deg, var(--bg), hsl(0 0% 14%)); box-shadow: var(--shadow);
+}
+.benefit-wide { grid-column: span 7; }
+.benefit p { margin-top: var(--space-1); }
+.benefit-picture { flex: 1; display: grid; align-items: center; margin-top: var(--space-6); min-height: 11rem; }
+.thumb { display: block; width: 100%; border-radius: 0.375rem; background: hsl(26 18% 30%); }
+
+.days { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); align-items: stretch; }
+.days li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-2); border-radius: 0.75rem; background: hsl(0 0% 8%); font: var(--type-label); }
+.days li:last-child { background: var(--bg-light); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent), 0 4px 12px hsl(0 0% 0% / 0.3); }
+.days strong { font: var(--type-label); color: var(--text); }
+.days span { font-weight: 400; }
+.days .thumb { width: 3.5rem; aspect-ratio: 4 / 5; }
+
+.retake > svg { flex: none; }
+.retake { display: flex; align-items: center; justify-content: center; gap: var(--space-5); }
+.try { position: relative; flex: 0 1 7.5rem; min-width: 0; }
+.try .thumb { aspect-ratio: 4 / 5; border: 0.375rem solid hsl(0 0% 92%); border-radius: 0.25rem; box-shadow: 0 8px 20px hsl(0 0% 0% / 0.4); }
+.try:first-child { rotate: -5deg; }
+.try:first-child .thumb { filter: grayscale(1) brightness(0.55); }
+.try:last-child { rotate: 4deg; }
+.badge { position: absolute; right: -0.625rem; bottom: -0.625rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--border); color: var(--text); }
+.badge-good { background: var(--accent); color: var(--on-accent); }
+
+.print svg.print-sheet { width: 100%; max-width: 24rem; height: auto; margin-inline: auto; }
+
+.gallery { align-content: center; gap: var(--space-4); }
+.gallery-link { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: 0.625rem; background: hsl(0 0% 6%); box-shadow: inset 0 1px 3px hsl(0 0% 0% / 0.6), inset 0 -1px 0 hsl(0 0% 100% / 0.06); color: var(--text); }
+.gallery-link svg { flex: none; color: var(--accent); }
+.gallery-link span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gallery-link em { font: var(--type-label); color: var(--text-muted); }
+.gallery-photos { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); }
+.gallery-photos .thumb { aspect-ratio: 4 / 5; }
+
+/* ---------- p7: notbook ---------- */
+.notbook-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 50rem; }
+/* The text starts on the same left edge as the container of the other sections */
+.notbook-text { display: grid; grid-template-rows: auto 1fr; padding: var(--space-10) var(--space-12) var(--space-16) max(1rem, 100% - 37.5rem); }
+.logo { justify-self: start; font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+.logo span { color: var(--accent); }
+.notbook-main { align-self: center; padding-block: var(--space-8); }
+.notbook h2 { font-size: clamp(2.625rem, 4.7vw, 4.25rem); line-height: 1.02; }
+.notbook h2 span { display: block; }
+.notbook .lead { margin-top: var(--space-6); max-width: 28rem; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-10); }
+.friends { position: relative; overflow: hidden; margin: var(--space-6) var(--space-6) var(--space-6) 0; border-radius: 1.5rem; background: hsl(205 40% 26%); }
+.friends > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.friends figcaption {
+  position: absolute; left: var(--space-6); bottom: var(--space-6); display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5); border-radius: 99px; background: var(--bg-dark); color: var(--text); font: var(--type-label);
+  box-shadow: 0 8px 24px hsl(168 38% 4% / 0.4);
+}
+.friends figcaption svg { flex: none; color: var(--accent); }
+
+/* ---------- Mouse only ---------- */
+@media (hover: hover) {
+  .button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .button-secondary:hover { background: var(--accent); color: var(--on-accent); }
+  .segments label:hover span { color: var(--text); }
+  .icon-button:hover { background: var(--bg-dark); }
+  .value-row:hover { background: var(--tint); }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .tile { padding: var(--space-5); }
+  .tile-main { grid-row: auto; grid-column: span 2; padding: var(--space-8); }
+  .proof { grid-template-columns: 1fr; }
+  .benefit { grid-column: span 6; }
+  .benefit-wide { grid-column: span 12; }
+}
+
+@media (max-width: 899px) {
+  .split, .info, .notbook-hero { grid-template-columns: 1fr; }
+  .split { gap: var(--space-12); }
+  .photo { width: 100%; max-width: 32rem; }
+  .info { gap: var(--space-10); }
+  .info-picture { order: 0; }
+
+  .full { align-items: end; min-height: 46rem; padding-block: 0 var(--space-10); }
+  .full-sitter { top: var(--space-6); bottom: auto; height: 26rem; translate: -50% 0; }
+  .full-shade { background: linear-gradient(0deg, hsl(12 50% 8% / 0.96), hsl(12 50% 8% / 0.86) 42%, hsl(12 50% 8% / 0) 68%); }
+
+  .notbook-hero { min-height: 0; }
+  .notbook-text { padding: var(--space-6) 1rem var(--space-4); }
+  .notbook-main { padding-block: var(--space-12) var(--space-8); }
+  .friends { margin: 0 1rem 1rem; aspect-ratio: 1; }
+}
+
+@media (max-width: 700px) {
+  .section-pad { padding-block: var(--space-16); }
+  .section-head { margin-bottom: var(--space-8); }
+  .lead { font-size: 1.125rem; }
+  .tiles, .benefits { grid-template-columns: 1fr; gap: var(--space-4); }
+  .tile-main, .benefit, .benefit-wide { grid-column: auto; }
+  .tile-main, .benefit { padding: var(--space-5); }
+  .proof { gap: var(--space-10); }
+
+  .value-head, .value-row { grid-template-columns: 3.75rem 3.75rem 1fr 5.25rem; gap: var(--space-2); padding-inline: var(--space-3); }
+  .value-real { gap: var(--space-2); }
+  .sum-result { display: none; }
+  .take .button { width: 100%; }
+  .stage { padding: 1rem; }
+
+  .portrait .button { margin-top: var(--space-8); }
+  .friends figcaption { left: var(--space-3); bottom: var(--space-3); padding-inline: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Shared drawings: the man in the photos, and the faces of the friends -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="blur-s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="blur-l" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+
+    <path id="s-coat" d="M40 720C46 596 146 548 228 526L372 526C454 548 554 596 560 720L584 1240L16 1240Z"/>
+    <path id="s-roll" d="M222 486Q300 540 378 486L388 572Q300 624 212 572Z"/>
+    <ellipse id="s-ear-l" cx="199" cy="336" rx="17" ry="28"/>
+    <ellipse id="s-ear-r" cx="401" cy="336" rx="17" ry="28"/>
+    <ellipse id="s-face" cx="300" cy="320" rx="101" ry="126"/>
+    <path id="s-beard" d="M200 346C204 378 214 392 232 397C256 403 272 410 300 410C328 410 344 403 368 397C386 392 396 378 400 346C416 430 394 524 300 548C206 524 184 430 200 346Z"/>
+    <path id="s-hat" d="M188 262C180 134 250 90 300 90C350 90 420 134 412 262Z"/>
+    <rect id="s-cuff" x="180" y="214" width="240" height="56" rx="18"/>
+
+    <clipPath id="sitter-clip">
+      <use href="#s-coat"/><use href="#s-roll"/><use href="#s-ear-l"/><use href="#s-ear-r"/>
+      <use href="#s-face"/><use href="#s-beard"/><use href="#s-hat"/><use href="#s-cuff"/>
+    </clipPath>
+
+    <g id="sitter">
+      <use href="#s-coat" fill="hsl(200 26% 26%)"/>
+      <path d="M226 530L374 530L300 716Z" fill="hsl(12 40% 32%)"/>
+      <path d="M224 528L300 716L252 740L164 606Z" fill="hsl(200 24% 33%)"/>
+      <path d="M376 528L300 716L348 740L436 606Z" fill="hsl(200 24% 33%)"/>
+      <path d="M300 716V1240" stroke="hsl(200 30% 16%)" stroke-width="5"/>
+      <use href="#s-roll" fill="hsl(12 42% 40%)"/>
+      <path d="M216 548Q300 600 384 548" fill="none" stroke="hsl(12 42% 30%)" stroke-width="5"/>
+      <use href="#s-ear-l" fill="hsl(20 46% 60%)"/>
+      <use href="#s-ear-r" fill="hsl(20 46% 60%)"/>
+      <use href="#s-face" fill="hsl(24 52% 68%)"/>
+      <ellipse cx="238" cy="382" rx="24" ry="13" fill="hsl(10 70% 58%)" opacity=".35"/>
+      <ellipse cx="362" cy="382" rx="24" ry="13" fill="hsl(10 70% 58%)" opacity=".35"/>
+      <use href="#s-beard" fill="hsl(34 18% 82%)"/>
+      <path d="M240 470Q252 506 280 526M300 480V532M360 470Q348 506 320 526" fill="none" stroke="hsl(32 12% 66%)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M272 432Q300 446 328 432Q318 464 300 464Q282 464 272 432Z" fill="hsl(8 46% 30%)"/>
+      <path d="M296 338C292 364 278 376 280 390C284 404 316 404 320 390C322 376 308 364 304 338Z" fill="hsl(20 50% 60%)"/>
+      <path d="M300 406C280 396 244 404 228 432C254 426 280 442 300 428C320 442 346 426 372 432C356 404 320 396 300 406Z" fill="hsl(36 24% 90%)"/>
+      <path d="M236 334Q252 320 268 334M332 334Q348 320 364 334" fill="none" stroke="hsl(20 34% 34%)" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="253" cy="339" rx="6.5" ry="8" fill="hsl(20 30% 10%)"/>
+      <ellipse cx="347" cy="339" rx="6.5" ry="8" fill="hsl(20 30% 10%)"/>
+      <circle cx="250.500" cy="336" r="2.200" fill="#fff"/>
+      <circle cx="344.500" cy="336" r="2.200" fill="#fff"/>
+      <path d="M222 298Q250 278 284 296M316 296Q350 278 378 298" fill="none" stroke="hsl(34 16% 78%)" stroke-width="11" stroke-linecap="round"/>
+      <g fill="hsl(0 0% 100% / .12)" stroke="hsl(20 24% 13%)" stroke-width="7">
+        <circle cx="252" cy="338" r="36"/>
+        <circle cx="348" cy="338" r="36"/>
+        <path d="M288 334Q300 324 312 334M216 334L200 328M384 334L400 328" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M230 326L244 313" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+      <use href="#s-hat" fill="hsl(38 78% 52%)"/>
+      <path d="M300 92V214M262 99C246 130 240 172 240 214M338 99C354 130 360 172 360 214M226 122C212 150 208 182 208 214M374 122C388 150 392 182 392 214" fill="none" stroke="hsl(32 80% 34%)" stroke-width="4" opacity=".4"/>
+      <use href="#s-cuff" fill="hsl(40 82% 60%)"/>
+      <path d="M196 242H408" stroke="hsl(32 80% 34%)" stroke-width="44" stroke-dasharray="4 20" opacity=".3"/>
+      <!-- Light from the left: the right side is in the shadow -->
+      <g clip-path="url(#sitter-clip)">
+        <path d="M318 60C300 150 336 220 322 290C312 340 334 372 324 410C314 460 330 510 320 560C312 640 330 740 326 1240H660V60Z" fill="hsl(236 44% 9%)" opacity=".46"/>
+        <path d="M60 720C70 620 150 566 236 540" fill="none" stroke="hsl(36 80% 86%)" stroke-width="10" opacity=".25"/>
+      </g>
+      <path d="M300 90C343.1 90 401.2 122.8 411.1 213.9M418 232V252M374 528C454 550 552 598 558 720" fill="none" stroke="hsl(36 90% 80%)" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    </g>
+
+    <!-- Faces of the friends. 0,0 is the middle of the head. -->
+    <g id="smile">
+      <path d="M-3 2Q5 14 -4 15" fill="none" stroke="hsl(16 50% 12%)" stroke-width="3.500" stroke-linecap="round" opacity=".45"/>
+      <path d="M-24 23C-20 50 20 50 24 23Z" fill="hsl(356 50% 24%)"/>
+      <path d="M-22 23H22L19 31H-19Z" fill="#fff"/>
+    </g>
+    <path id="happy-eyes" d="M-30 -4Q-21 -15 -12 -4M12 -4Q21 -15 30 -4" fill="none" stroke="hsl(16 40% 8%)" stroke-width="5" stroke-linecap="round"/>
+    <path id="torso" d="M-122 270C-120 140 -64 110 -32 98L32 98C64 110 120 140 122 270V560H-122Z"/>
+    <path id="collar" d="M-36 100Q0 134 36 100" fill="none" stroke="hsl(0 0% 0% / .25)" stroke-width="9" stroke-linecap="round"/>
+    <rect id="neck" x="-22" y="40" width="44" height="74" rx="21"/>
+    <ellipse id="head" rx="54" ry="64"/>
+    <path id="chin-shade" d="M-22 62Q0 78 22 62V74Q0 92 -22 74Z" fill="hsl(0 0% 0% / .22)"/>
+    <g id="bulb">
+      <circle r="20" fill="hsl(44 100% 74%)" opacity=".28"/>
+      <circle r="7.500" fill="hsl(46 100% 86%)"/>
+    </g>
+  </defs>
+</svg>
+
+<main id="page">
+  <h1 class="hidden-text">Landing page sections</h1>
+
+  <!-- p1 -->
+  <section id="p1" class="ratio section-pad" aria-label="Features of Ratio">
+    <div class="container">
+      <div class="section-head">
+        <h2>Change one number. The rest follows.</h2>
+        <p class="lead">Move the base. All three cards use the same numbers.</p>
+      </div>
+
+      <div class="tiles">
+        <article class="tile tile-main">
+          <h3>Modular scale generator</h3>
+          <p>Set a base and a ratio, get spacing, type and radius.</p>
+
+          <div class="tile-body controls">
+            <div>
+              <div class="control-head">
+                <label for="base">Base</label>
+                <output id="base-value" for="base">16 px</output>
+              </div>
+              <input class="slider" id="base" type="range" min="12" max="20" step="1" value="16" autocomplete="off">
+            </div>
+            <fieldset>
+              <legend class="control-head">Ratio</legend>
+              <div class="segments">
+                <label><input type="radio" name="ratio" value="1.2" autocomplete="off"><span>1.2</span></label>
+                <label><input type="radio" name="ratio" value="1.25" autocomplete="off"><span>1.25</span></label>
+                <label><input type="radio" name="ratio" value="1.333" autocomplete="off"><span>1.333</span></label>
+                <label><input type="radio" name="ratio" value="1.5" autocomplete="off" checked><span>1.5</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="tile-body scale">
+            <h4 class="scale-title">Spacing <span>base ÷ 4 × step</span></h4>
+            <ul class="bars" id="bars">
+              <li data-step="1"><span>space-1</span><i style="width:10%"></i><span>0.25rem</span></li>
+              <li data-step="2"><span>space-2</span><i style="width:20%"></i><span>0.5rem</span></li>
+              <li data-step="3"><span>space-3</span><i style="width:30%"></i><span>0.75rem</span></li>
+              <li data-step="4"><span>space-4</span><i style="width:40%"></i><span>1rem</span></li>
+              <li data-step="6"><span>space-6</span><i style="width:60%"></i><span>1.5rem</span></li>
+              <li data-step="8"><span>space-8</span><i style="width:80%"></i><span>2rem</span></li>
+            </ul>
+          </div>
+
+          <div class="tile-body scale scale-pair">
+            <div>
+              <h4 class="scale-title">Type <span>base × ratio</span></h4>
+              <ul class="samples" id="types">
+                <li><span class="type-sample" style="font-size:16px">Ag</span><span>16</span></li>
+                <li><span class="type-sample" style="font-size:24px">Ag</span><span>24</span></li>
+                <li><span class="type-sample" style="font-size:36px">Ag</span><span>36</span></li>
+                <li><span class="type-sample" style="font-size:54px">Ag</span><span>54</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="scale-title">Radius <span>base ÷ 4 × step</span></h4>
+              <ul class="samples" id="radii">
+                <li><i class="radius-sample" style="border-radius:4px"></i><span>4</span></li>
+                <li><i class="radius-sample" style="border-radius:8px"></i><span>8</span></li>
+                <li><i class="radius-sample" style="border-radius:12px"></i><span>12</span></li>
+                <li><i class="radius-sample" style="border-radius:16px"></i><span>16</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3>Tokens always in sync</h3>
+          <p>One change updates code and design.</p>
+          <div class="tile-body sync">
+            <div class="sync-side">
+              <div class="sync-box"><code class="sync-code">--space-6 <strong id="sync-rem">1.5rem</strong></code></div>
+              Code
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>
+            <div class="sync-side">
+              <div class="sync-box"><div class="sync-card" id="sync-card" style="padding:24px"><span id="sync-px" style="height:24px">24</span><i></i></div></div>
+              Design
+            </div>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3>Export to any stack</h3>
+          <p>Tailwind, CSS, SwiftUI, Compose.</p>
+          <fieldset class="tile-body">
+            <legend class="hidden-text">Format</legend>
+            <div class="segments">
+              <label><input type="radio" name="format" value="tailwind" autocomplete="off" checked><span>Tailwind</span></label>
+              <label><input type="radio" name="format" value="css" autocomplete="off"><span>CSS</span></label>
+              <label><input type="radio" name="format" value="swiftui" autocomplete="off"><span>SwiftUI</span></label>
+              <label><input type="radio" name="format" value="compose" autocomplete="off"><span>Compose</span></label>
+            </div>
+          </fieldset>
+          <div class="code">
+            <pre><code id="export">@theme {
+  --spacing-1: <b>0.25rem</b>;
+  --spacing-2: <b>0.5rem</b>;
+  --spacing-3: <b>0.75rem</b>;
+  --spacing-4: <b>1rem</b>;
+  --spacing-6: <b>1.5rem</b>;
+  --spacing-8: <b>2rem</b>;
+}</code></pre>
+            <button class="icon-button" id="copy-export" type="button" aria-label="Copy the code">
+              <svg class="icon-copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg>
+              <svg class="icon-done" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500 10 17.500 19 7"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- p2 -->
+  <section id="p2" class="ratio section-pad" aria-label="Proof that Ratio works">
+    <div class="container">
+      <div class="section-head">
+        <h2>Do not believe us. Measure it.</h2>
+        <p class="lead">Ratio gets one number, a base of 16 px, and makes these six values. The bars have their real size, and your browser measures them.</p>
+      </div>
+
+      <div class="proof">
+        <div>
+          <div class="values">
+            <div class="value-head" aria-hidden="true"><span>Token</span><span>Value</span><span>Check</span><span>Measured</span></div>
+            <ul id="values">
+              <li><button type="button" class="value-row" data-step="1" aria-pressed="false" data-use="is between the title and the time."><span class="value-name">space-1</span><span class="value-rem">0.25rem</span><span>16 × 0.25<span class="sum-result"> = 4</span></span><span class="value-real"><i style="width:var(--space-1)"></i><span class="measured">4 px</span></span></button></li>
+              <li><button type="button" class="value-row" data-step="2" aria-pressed="false" data-use="is between the icon and the text of the button."><span class="value-name">space-2</span><span class="value-rem">0.5rem</span><span>16 × 0.5<span class="sum-result"> = 8</span></span><span class="value-real"><i style="width:var(--space-2)"></i><span class="measured">8 px</span></span></button></li>
+              <li><button type="button" class="value-row" data-step="3" aria-pressed="false" data-use="is between the picture and the title."><span class="value-name">space-3</span><span class="value-rem">0.75rem</span><span>16 × 0.75<span class="sum-result"> = 12</span></span><span class="value-real"><i style="width:var(--space-3)"></i><span class="measured">12 px</span></span></button></li>
+              <li><button type="button" class="value-row" data-step="4" aria-pressed="false" data-use="is on the sides of the buttons and between them."><span class="value-name">space-4</span><span class="value-rem">1rem</span><span>16 × 1<span class="sum-result"> = 16</span></span><span class="value-real"><i style="width:var(--space-4)"></i><span class="measured">16 px</span></span></button></li>
+              <li><button type="button" class="value-row" data-step="6" aria-pressed="true" data-use="is between the groups of the card."><span class="value-name">space-6</span><span class="value-rem">1.5rem</span><span>16 × 1.5<span class="sum-result"> = 24</span></span><span class="value-real"><i style="width:var(--space-6)"></i><span class="measured">24 px</span></span></button></li>
+              <li><button type="button" class="value-row" data-step="8" aria-pressed="false" data-use="is the space around the whole card."><span class="value-name">space-8</span><span class="value-rem">2rem</span><span>16 × 2<span class="sum-result"> = 32</span></span><span class="value-real"><i style="width:var(--space-8)"></i><span class="measured">32 px</span></span></button></li>
+            </ul>
+          </div>
+          <div class="take">
+            <button class="button button-primary" id="copy-values" type="button">Copy the CSS</button>
+            <p>Paste it into your own project and measure again.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="stage" id="stage">
+            <div class="sample" data-space="8" role="img" aria-label="A sample card for a restaurant table. Every space in it is one of the six values.">
+              <div class="sample-row">
+                <span class="sample-picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-8M17 13c-2 0-3-2-3-5s1-5 3-5z"/></svg></span>
+                <i class="gap gap-x" data-space="3" style="--size:var(--space-3)"></i>
+                <div class="sample-title"><strong>Table for two</strong><i class="gap gap-y" data-space="1" style="--size:var(--space-1)"></i><span>Friday, 19:30</span></div>
+              </div>
+              <i class="gap gap-y is-active" data-space="6" style="--size:var(--space-6)"></i>
+              <p>A quiet place at the window.</p>
+              <i class="gap gap-y is-active" data-space="6" style="--size:var(--space-6)"></i>
+              <div class="sample-row">
+                <span class="sample-button"><i class="gap gap-x" data-space="4" style="--size:var(--space-4)"></i>Change<i class="gap gap-x" data-space="4" style="--size:var(--space-4)"></i></span>
+                <i class="gap gap-x" data-space="4" style="--size:var(--space-4)"></i>
+                <span class="sample-button sample-button-main"><i class="gap gap-x" data-space="4" style="--size:var(--space-4)"></i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.500 6.500 12 13 4.500"/></svg><i class="gap gap-x" data-space="2" style="--size:var(--space-2)"></i>Confirm<i class="gap gap-x" data-space="4" style="--size:var(--space-4)"></i></span>
+              </div>
+            </div>
+          </div>
+          <p class="stage-note" id="stage-note" aria-live="polite"><strong>space-6</strong> <span>is between the groups of the card.</span></p>
+          <p>One square is 16 px. Choose a value in the list to see where the card uses it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- p3 -->
+  <section id="p3" class="portrait section-pad" aria-label="Photographer">
+    <div class="container split">
+      <div>
+        <h2>Portraits with character</h2>
+        <p class="lead">One hour, one place, ten photos that look like you.</p>
+        <a class="button button-primary" href="#p3">Book a date</a>
+      </div>
+      <div class="photo grain">
+        <svg viewBox="0 0 600 750" role="img" aria-label="Portrait of a smiling man with a gray beard, round glasses and a yellow hat">
+          <defs>
+            <radialGradient id="p3-wall" cx=".34" cy=".4" r=".8"><stop offset="0" stop-color="hsl(30 24% 50%)"/><stop offset=".5" stop-color="hsl(26 20% 28%)"/><stop offset="1" stop-color="hsl(24 20% 11%)"/></radialGradient>
+            <radialGradient id="p3-edge" cx=".45" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#p3-wall)"/>
+          <use href="#sitter" transform="translate(-21 24) scale(1.07)"/>
+          <rect width="600" height="750" fill="url(#p3-edge)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- p4 -->
+  <section id="p4" class="portrait full" aria-label="Photographer, with a full photo">
+    <div class="full-scene grain">
+      <svg viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="p4-wall" x1="0" x2="1" y1="0" y2=".4"><stop offset="0" stop-color="hsl(12 48% 22%)"/><stop offset=".7" stop-color="hsl(15 50% 38%)"/><stop offset="1" stop-color="hsl(12 48% 26%)"/></linearGradient>
+          <linearGradient id="p4-light" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="hsl(34 95% 72%)" stop-opacity=".75"/><stop offset="1" stop-color="hsl(24 90% 60%)" stop-opacity=".4"/></linearGradient>
+        </defs>
+        <rect width="1440" height="800" fill="url(#p4-wall)"/>
+        <!-- Window light on the wall -->
+        <g transform="translate(850 170) skewY(-12)" fill="url(#p4-light)" filter="url(#blur-s)">
+          <rect width="150" height="210"/><rect x="172" width="150" height="210"/><rect x="344" width="150" height="210"/>
+          <rect y="232" width="150" height="210"/><rect x="172" y="232" width="150" height="210"/><rect x="344" y="232" width="150" height="210"/>
+        </g>
+        <!-- Shadow of a plant in the light -->
+        <g fill="hsl(12 60% 14%)" opacity=".5" filter="url(#blur-s)">
+          <path d="M1330 640C1300 480 1300 340 1340 180" fill="none" stroke="hsl(12 60% 14%)" stroke-width="8"/>
+          <ellipse cx="1276" cy="470" rx="52" ry="17" transform="rotate(32 1276 470)"/>
+          <ellipse cx="1352" cy="420" rx="52" ry="17" transform="rotate(-38 1352 420)"/>
+          <ellipse cx="1268" cy="352" rx="52" ry="17" transform="rotate(28 1268 352)"/>
+          <ellipse cx="1364" cy="300" rx="50" ry="16" transform="rotate(-42 1364 300)"/>
+          <ellipse cx="1296" cy="226" rx="46" ry="15" transform="rotate(38 1296 226)"/>
+        </g>
+      </svg>
+      <svg class="full-sitter" viewBox="0 0 600 720" role="img" aria-label="Portrait of a smiling man with a gray beard, round glasses and a yellow hat, in window light">
+        <g transform="translate(84 26)" fill="hsl(10 60% 8%)" opacity=".5" filter="url(#blur-l)">
+          <use href="#s-coat"/><use href="#s-beard"/><use href="#s-face"/><use href="#s-hat"/><use href="#s-cuff"/>
+        </g>
+        <use href="#sitter"/>
+      </svg>
+      <div class="full-shade"></div>
+    </div>
+    <div class="container">
+      <h2>Portraits with character</h2>
+      <p class="lead">One hour, one place, ten photos that look like you.</p>
+      <a class="button button-primary" href="#p4">Book a date</a>
+    </div>
+  </section>
+
+  <!-- p5 -->
+  <section id="p5" class="studio section-pad" aria-label="More information">
+    <div class="container info">
+      <div>
+        <h2>Never lose a photo again</h2>
+        <p class="lead">Every photo is saved twice, at home and online, before you leave the studio.</p>
+      </div>
+      <div class="info-picture">
+        <svg viewBox="0 0 560 500" role="img" aria-label="A camera in the studio sends the same photo to two places: online and at home. Both have a check mark.">
+          <defs>
+            <linearGradient id="p5-camera" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="hsl(0 0% 46%)"/><stop offset="1" stop-color="hsl(0 0% 28%)"/></linearGradient>
+            <linearGradient id="p5-cloud" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="34" y2="176"><stop offset="0" stop-color="hsl(0 0% 58%)"/><stop offset="1" stop-color="hsl(0 0% 36%)"/></linearGradient>
+            <radialGradient id="p5-glass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="hsl(200 30% 62%)"/><stop offset=".5" stop-color="hsl(214 30% 26%)"/><stop offset="1" stop-color="hsl(220 30% 8%)"/></radialGradient>
+            <!-- The same photo, two times -->
+            <g id="p5-print">
+              <rect width="76" height="94" rx="4" y="5" fill="#000" opacity=".35"/>
+              <rect width="76" height="94" rx="4" fill="hsl(0 0% 96%)"/>
+              <rect x="6" y="6" width="64" height="82" fill="hsl(28 24% 42%)"/>
+              <svg x="6" y="6" width="64" height="82" viewBox="80 60 440 564" preserveAspectRatio="xMidYMid slice"><use href="#sitter"/></svg>
+            </g>
+            <g id="p5-check">
+              <circle r="18" fill="hsl(148 52% 62%)" stroke="hsl(0 0% 14%)" stroke-width="4"/>
+              <path d="M-7 0.500 -2 5.500 7.500 -5" fill="none" stroke="hsl(148 40% 8%)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </defs>
+
+          <path class="flow" d="M214 238C276 238 268 124 332 124"/>
+          <path class="flow" d="M214 262C276 262 276 372 346 372"/>
+
+          <!-- Camera -->
+          <path d="M80 192 92 164Q94 160 99 160H137Q142 160 144 164L156 192Z" fill="hsl(0 0% 40%)"/>
+          <rect x="42" y="176" width="28" height="14" rx="5" fill="hsl(0 0% 60%)"/>
+          <rect x="28" y="186" width="172" height="124" rx="20" fill="url(#p5-camera)"/>
+          <rect x="28" y="222" width="172" height="58" fill="hsl(0 0% 20%)"/>
+          <path d="M46 188H182" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+          <rect x="164" y="198" width="22" height="13" rx="4" fill="hsl(44 60% 88%)"/>
+          <circle cx="116" cy="250" r="50" fill="hsl(0 0% 36%)"/>
+          <circle cx="116" cy="250" r="43" fill="hsl(0 0% 11%)"/>
+          <circle cx="116" cy="250" r="30" fill="url(#p5-glass)"/>
+          <circle cx="106" cy="239" r="6" fill="#fff" opacity=".8"/>
+          <text x="114" y="350">In the studio</text>
+
+          <!-- Online -->
+          <g fill="url(#p5-cloud)">
+            <circle cx="392" cy="130" r="46"/><circle cx="442" cy="98" r="64"/><circle cx="494" cy="128" r="48"/><rect x="392" y="110" width="102" height="66"/>
+          </g>
+          <use href="#p5-print" x="404" y="62"/>
+          <use href="#p5-check" x="484" y="154"/>
+          <text x="442" y="212">Online</text>
+
+          <!-- At home -->
+          <rect x="488" y="268" width="22" height="50" rx="3" fill="hsl(0 0% 34%)"/>
+          <rect x="370" y="322" width="144" height="126" rx="6" fill="hsl(0 0% 31%)"/>
+          <path d="M356 332 442 262 528 332Z" fill="hsl(0 0% 50%)" stroke="hsl(0 0% 50%)" stroke-width="12" stroke-linejoin="round"/>
+          <use href="#p5-print" x="404" y="345"/>
+          <use href="#p5-check" x="484" y="436"/>
+          <text x="442" y="484">At home</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- p6 -->
+  <section id="p6" class="studio section-pad" aria-label="Features and benefits">
+    <div class="container">
+      <div class="section-head">
+        <h2>What you get with every booking</h2>
+      </div>
+      <div class="benefits">
+        <article class="benefit benefit-wide">
+          <h3>Fast delivery</h3>
+          <p>Your photos arrive two days after the shoot.</p>
+          <ol class="benefit-picture days">
+            <li><strong>Monday</strong><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3.500L9 4.500h6L16.500 7H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Shoot</span></li>
+            <li><strong>Tuesday</strong><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="18" cy="12" r="1.500"/></svg><span>Day 1</span></li>
+            <li><strong>Wednesday</strong><svg class="thumb" viewBox="60 60 480 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sitter"/></svg><span>Day 2</span></li>
+          </ol>
+        </article>
+
+        <article class="benefit">
+          <h3>Free retake</h3>
+          <p>Not happy? We do it again, and it costs nothing.</p>
+          <div class="benefit-picture" aria-hidden="true">
+            <div class="retake">
+              <div class="try"><svg class="thumb" viewBox="190 110 480 600" preserveAspectRatio="xMidYMid slice"><use href="#sitter"/></svg><span class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6 18 18M18 6 6 18"/></svg></span></div>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.500 6.500 19 12l-5.500 5.500"/></svg>
+              <div class="try"><svg class="thumb" viewBox="60 60 480 600" preserveAspectRatio="xMidYMid slice"><use href="#sitter"/></svg><span class="badge badge-good"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500 10 17.500 19 7"/></svg></span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="benefit">
+          <h3>Print ready</h3>
+          <p>You get the files in full size, ready for the print shop.</p>
+          <div class="benefit-picture print" aria-hidden="true">
+            <svg class="print-sheet" viewBox="0 0 360 226">
+              <rect x="60" y="24" width="240" height="160" fill="hsl(28 24% 38%)"/>
+              <svg x="60" y="24" width="240" height="160" viewBox="90 130 420 280" preserveAspectRatio="xMidYMid slice"><use href="#sitter"/></svg>
+              <path d="M30 24H50M60 0V14M310 24H330M300 0V14M30 184H50M60 194V208M310 184H330M300 194V208" stroke="hsl(0 0% 80%)" stroke-width="2"/>
+              <circle cx="153" cy="207" r="7" fill="hsl(190 90% 50%)"/><circle cx="171" cy="207" r="7" fill="hsl(325 85% 55%)"/><circle cx="189" cy="207" r="7" fill="hsl(52 95% 58%)"/><circle cx="207" cy="207" r="6" fill="#000" stroke="hsl(0 0% 60%)" stroke-width="2"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="benefit benefit-wide">
+          <h3>Private gallery</h3>
+          <p>Only you have the link to your photos.</p>
+          <div class="benefit-picture gallery" aria-hidden="true">
+            <div class="gallery-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span>gallery / ••••••••••</span>
+              <em>Only you</em>
+            </div>
+            <div class="gallery-photos">
+              <svg class="thumb" viewBox="60 60 480 600" preserveAspectRatio="xMidYMid slice"><use href="#sitter"/></svg>
+              <svg class="thumb" viewBox="160 180 280 350" preserveAspectRatio="xMidYMid slice" style="background:hsl(14 40% 36%)"><use href="#sitter"/></svg>
+              <svg class="thumb" viewBox="-160 -40 720 900" preserveAspectRatio="xMidYMid slice" style="background:hsl(200 14% 46%)"><use href="#sitter"/></svg>
+              <svg class="thumb" viewBox="60 60 480 600" preserveAspectRatio="xMidYMid slice" style="background:hsl(40 24% 58%)"><use href="#sitter" transform="translate(600 0) scale(-1 1)"/></svg>
+              <svg class="thumb" viewBox="110 60 380 475" preserveAspectRatio="xMidYMid slice" style="background:hsl(0 0% 40%);filter:grayscale(1)"><use href="#sitter"/></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- p7 -->
+  <section id="p7" class="notbook" aria-label="notbook">
+    <div class="notbook-hero">
+      <div class="notbook-text">
+        <a class="logo" href="#p7"><span>not</span>book</a>
+        <div class="notbook-main">
+          <h2><span>No ads.</span> <span>No privacy risks.</span></h2>
+          <p class="lead">Connect with your friends and family without losing your privacy.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#p7">Sign up</a>
+            <a class="button button-secondary" href="#p7">Log in</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="friends">
+        <svg viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Four friends stand close together and laugh, in the evening under a string of lights">
+          <defs>
+            <linearGradient id="p7-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="hsl(204 46% 26%)"/><stop offset=".35" stop-color="hsl(330 24% 46%)"/><stop offset=".62" stop-color="hsl(18 88% 70%)"/><stop offset="1" stop-color="hsl(34 92% 72%)"/></linearGradient>
+          </defs>
+          <rect width="640" height="640" fill="url(#p7-sky)"/>
+          <circle cx="326" cy="380" r="150" fill="hsl(44 100% 78%)" opacity=".6" filter="url(#blur-l)"/>
+          <g fill="hsl(178 32% 20%)">
+            <path d="M-20 400Q40 330 110 360Q160 320 230 372V660H-20Z" opacity=".85"/>
+            <path d="M660 390Q600 320 530 356Q480 326 420 376V660H660Z" opacity=".85"/>
+          </g>
+          <path d="M-20 60Q160 150 330 80Q500 160 680 70" fill="none" stroke="hsl(204 40% 14%)" stroke-width="3"/>
+          <use href="#bulb" x="69" y="106"/><use href="#bulb" x="157" y="121"/><use href="#bulb" x="244" y="116"/><use href="#bulb" x="330" y="91"/><use href="#bulb" x="416" y="120"/><use href="#bulb" x="502" y="128"/><use href="#bulb" x="591" y="115"/>
+
+          <!-- Back left: curly hair and beard -->
+          <g transform="translate(252 274) rotate(-3) scale(1.15)">
+            <use href="#torso" fill="hsl(182 38% 34%)"/>
+            <g fill="hsl(18 26% 11%)"><circle cx="-46" cy="-34" r="26"/><circle cx="-26" cy="-62" r="28"/><circle cx="8" cy="-70" r="30"/><circle cx="38" cy="-52" r="27"/><circle cx="52" cy="-24" r="22"/><circle cx="-56" cy="-10" r="17"/></g>
+            <use href="#neck" fill="hsl(20 44% 34%)"/><use href="#chin-shade"/>
+            <circle cx="-54" cy="6" r="11" fill="hsl(20 44% 36%)"/><circle cx="54" cy="6" r="11" fill="hsl(20 44% 36%)"/>
+            <use href="#head" fill="hsl(20 46% 41%)"/>
+            <path d="M-54 4C-54 46 -30 70 0 70C30 70 54 46 54 4C46 22 38 15 26 14C10 12 -10 12 -26 14C-38 15 -46 22 -54 4Z" fill="hsl(18 26% 11%)"/>
+            <path d="M-54 -12C-52 -50 -28 -62 0 -62C28 -62 52 -50 54 -12C44 -34 26 -40 0 -40C-26 -40 -44 -34 -54 -12Z" fill="hsl(18 26% 11%)"/>
+            <use href="#happy-eyes"/><use href="#smile"/><use href="#collar"/>
+          </g>
+
+          <!-- Back right: red hair and glasses -->
+          <g transform="translate(398 282) rotate(4) scale(1.12)">
+            <use href="#torso" fill="hsl(44 62% 58%)"/>
+            <path d="M-66 24C-76 -68 -36 -86 0 -86C36 -86 76 -68 66 24C66 50 52 58 40 50H-40C-52 58 -66 50 -66 24Z" fill="hsl(16 68% 40%)"/>
+            <use href="#neck" fill="hsl(20 58% 70%)"/><use href="#chin-shade"/>
+            <use href="#head" fill="hsl(22 72% 80%)"/>
+            <path d="M-56 4C-62 -58 -30 -76 0 -76C34 -76 62 -58 56 4C50 -20 40 -36 22 -46C2 -30 -34 -30 -56 4Z" fill="hsl(16 68% 46%)"/>
+            <circle cx="-34" cy="18" r="10" fill="hsl(8 80% 62%)" opacity=".4"/><circle cx="34" cy="18" r="10" fill="hsl(8 80% 62%)" opacity=".4"/>
+            <circle cx="-21" cy="-4" r="4.500" fill="hsl(16 40% 8%)"/><circle cx="21" cy="-4" r="4.500" fill="hsl(16 40% 8%)"/>
+            <g fill="none" stroke="hsl(204 40% 14%)" stroke-width="4"><circle cx="-21" cy="-4" r="16"/><circle cx="21" cy="-4" r="16"/><path d="M-5 -6Q0 -10 5 -6M-37 -6-53 -9M37 -6 53 -9"/></g>
+            <use href="#smile"/><use href="#collar"/>
+          </g>
+
+          <!-- Front left: long dark hair -->
+          <g transform="translate(138 404) rotate(6) scale(1.24)">
+            <use href="#torso" fill="hsl(8 68% 58%)"/>
+            <path d="M-64 0C-74 -70 -36 -86 0 -86C36 -86 74 -70 64 0C64 50 86 90 76 146C52 158 32 136 32 102H-32C-32 136 -52 158 -76 146C-86 90 -64 50 -64 0Z" fill="hsl(14 42% 15%)"/>
+            <use href="#neck" fill="hsl(22 46% 50%)"/><use href="#chin-shade"/>
+            <use href="#head" fill="hsl(24 52% 58%)"/>
+            <path d="M-56 0C-62 -58 -32 -76 2 -76C36 -76 62 -58 56 0C48 -24 30 -40 10 -46C-8 -28 -36 -20 -56 0Z" fill="hsl(14 42% 15%)"/>
+            <circle cx="-34" cy="16" r="10" fill="hsl(4 74% 52%)" opacity=".35"/><circle cx="34" cy="16" r="10" fill="hsl(4 74% 52%)" opacity=".35"/>
+            <use href="#happy-eyes"/><use href="#smile"/><use href="#collar"/>
+          </g>
+
+          <!-- Front right: headscarf -->
+          <g transform="translate(512 410) rotate(-6) scale(1.24)">
+            <use href="#torso" fill="hsl(206 40% 38%)"/>
+            <path d="M0 -84C54 -84 72 -44 69 6C67 50 54 76 42 94C62 104 86 118 96 146Q0 178 -96 146C-86 118 -62 104 -42 94C-54 76 -67 50 -69 6C-72 -44 -54 -84 0 -84Z" fill="hsl(36 56% 84%)"/>
+            <path d="M-46 86C-14 112 34 104 70 122M-40 70C-8 100 26 88 46 84" fill="none" stroke="hsl(30 34% 64%)" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cy="4" rx="47" ry="58" fill="hsl(26 54% 66%)"/>
+            <path d="M-47 0C-46 -40 -26 -54 0 -54C26 -54 46 -40 47 0C42 -30 24 -42 0 -42C-24 -42 -42 -30 -47 0Z" fill="hsl(30 34% 70%)"/>
+            <circle cx="-31" cy="16" r="9" fill="hsl(4 74% 56%)" opacity=".35"/><circle cx="31" cy="16" r="9" fill="hsl(4 74% 56%)" opacity=".35"/>
+            <use href="#happy-eyes"/><use href="#smile"/>
+          </g>
+        </svg>
+        <figcaption><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Only your friends see this photo</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+/* ---------- p1: one base and one ratio for all three cards ---------- */
+const steps = [1, 2, 3, 4, 6, 8];
+const toRem = (px) => `${Number((px / 16).toFixed(3))}rem`;
+const round = (px) => Number(px.toFixed(1));
+
+// Each format: first line, text before the value, value, text after it
+const formats = {
+  tailwind: { first: "@theme {", before: (n) => `  --spacing-${n}: `, value: toRem, after: ";" },
+  css: { first: ":root {", before: (n) => `  --space-${n}: `, value: toRem, after: ";" },
+  swiftui: { first: "enum Space {", before: (n) => `  static let s${n}: CGFloat = `, value: (px) => `${round(px)}`, after: "" },
+  compose: { first: "object Space {", before: (n) => `  val s${n} = `, value: (px) => `${round(px)}.dp`, after: "" },
+};
+
+const baseInput = $("#base");
+const getBase = () => Number(baseInput.value);
+const spaceOf = (step) => (getBase() / 4) * step;
+
+function showExport() {
+  const format = formats[$("input[name=format]:checked").value];
+  const code = $("#export");
+  code.textContent = `${format.first}\n`;
+  steps.forEach((step) => {
+    const value = document.createElement("b");
+    value.textContent = format.value(spaceOf(step));
+    code.append(format.before(step), value, `${format.after}\n`);
+  });
+  code.append("}");
+}
+
+function showScale() {
+  const base = getBase();
+  const ratio = Number($("input[name=ratio]:checked").value);
+
+  $("#base-value").textContent = `${base} px`;
+  baseInput.style.setProperty("--fill", `${((base - 12) / 8) * 100}%`);
+
+  $$("#bars li").forEach((row) => {
+    const px = spaceOf(Number(row.dataset.step));
+    row.children[1].style.width = `${(px / 40) * 100}%`;
+    row.children[2].textContent = toRem(px);
+  });
+  $$("#types li").forEach((item, index) => {
+    const px = base * ratio ** index;
+    item.children[0].style.fontSize = `${px}px`;
+    item.children[1].textContent = round(px);
+  });
+  $$("#radii li").forEach((item, index) => {
+    const px = spaceOf(index + 1);
+    item.children[0].style.borderRadius = `${px}px`;
+    item.children[1].textContent = round(px);
+  });
+
+  const px = spaceOf(6);
+  $("#sync-rem").textContent = toRem(px);
+  $("#sync-px").textContent = round(px);
+  $("#sync-px").style.height = `${px}px`;
+  $("#sync-card").style.padding = `${px}px`;
+  showExport();
+}
+
+// Code and design light up together, because both changed
+function markChanged() {
+  $$(".sync-box").forEach((box) => {
+    box.classList.remove("is-changed");
+    void box.offsetWidth;
+    box.classList.add("is-changed");
+  });
+}
+
+baseInput.addEventListener("input", () => { showScale(); markChanged(); });
+$$("input[name=ratio]").forEach((input) => input.addEventListener("change", showScale));
+$$("input[name=format]").forEach((input) => input.addEventListener("change", showExport));
+
+/* ---------- Copy ---------- */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    return done;
+  }
+}
+
+$("#copy-export").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  if (!(await copyText($("#export").textContent))) return;
+  button.classList.add("is-done");
+  button.setAttribute("aria-label", "Copied");
+  setTimeout(() => {
+    button.classList.remove("is-done");
+    button.setAttribute("aria-label", "Copy the code");
+  }, 2000);
+});
+
+$("#copy-values").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const lines = $$(".value-row").map((row) => `  --${row.querySelector(".value-name").textContent}: ${row.querySelector(".value-rem").textContent};`);
+  const done = await copyText(`:root {\n${lines.join("\n")}\n}`);
+  button.textContent = done ? "Copied" : "Copy did not work";
+  setTimeout(() => { button.textContent = "Copy the CSS"; }, 2000);
+});
+
+/* ---------- p2: measure the bars, show where a value is used ---------- */
+function measure() {
+  $$(".value-real").forEach((cell) => {
+    cell.querySelector(".measured").textContent = `${round(cell.querySelector("i").getBoundingClientRect().width)} px`;
+  });
+}
+
+function showUse(row) {
+  $$(".value-row").forEach((other) => other.setAttribute("aria-pressed", other === row));
+  $$("#stage [data-space]").forEach((part) => part.classList.toggle("is-active", part.dataset.space === row.dataset.step));
+  $("#stage-note strong").textContent = `space-${row.dataset.step}`;
+  $("#stage-note span").textContent = row.dataset.use;
+}
+
+$$(".value-row").forEach((row) => row.addEventListener("click", () => showUse(row)));
+addEventListener("resize", measure);
+measure();
+</script>
+</body>
+</html>

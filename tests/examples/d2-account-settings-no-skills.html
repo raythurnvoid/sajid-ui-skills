@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model settings</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf0f5;
+      --paper: #fff;
+      --footer: #f9fafc;
+      --ink: #171d2d;
+      --body: #303749;
+      --muted: #687286;
+      --icon: #758096;
+      --line: #e6e9ef;
+      --faint: #eff1f5;
+      --edge: #d3d9e3;
+      --track: #e2e6ef;
+      --well: #edf0f5;
+      --control: linear-gradient(#fff, #f8f9fc);
+      --highlight: rgba(255,255,255,.92);
+      --accent: #345fe9;
+      --choice: #f0f5ff;
+      --selected: #537af4;
+      --submit: linear-gradient(#30394b, #1d2434);
+      --submit-ink: white;
+      --elevation: 0 1px 2px #202e4a0d, 0 4px 8px -4px #202e4a13, 0 18px 34px -15px #202e4a25;
+      --raised: inset 0 1px var(--highlight), 0 1px 2px #101c3420;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10131b;
+      --paper: #1c212c;
+      --footer: #191e28;
+      --ink: #f1f4fc;
+      --body: #dfe4ef;
+      --muted: #a4afc4;
+      --icon: #9daac0;
+      --line: #333a49;
+      --faint: #2a303d;
+      --edge: #424b5e;
+      --track: #424c61;
+      --well: #121721;
+      --control: linear-gradient(#303746, #282f3e);
+      --highlight: rgba(255,255,255,.07);
+      --accent: #8caaff;
+      --choice: #222f50;
+      --selected: #7699ff;
+      --submit: linear-gradient(#fff, #dce3f2);
+      --submit-ink: #172030;
+      --elevation: 0 2px 4px #0003, 0 16px 36px -12px #0006;
+      --raised: inset 0 1px var(--highlight), 0 2px 3px #0003;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      padding: 28px;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      background: var(--page);
+      color: var(--body);
+      font: 500 15px/1.4 "DM Sans", "Segoe UI", sans-serif;
+      letter-spacing: -.018em;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, select, input {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: none;
+    }
+    button, select, label, input[type="range"], input[type="checkbox"] { cursor: pointer }
+    :focus-visible { outline: 3px solid var(--selected); outline-offset: 3px }
+    svg { display: block; width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    h1, h2, p { margin: 0 }
+    h1, h2 { color: var(--ink); font-size: 21px; line-height: 26px; font-weight: 700; letter-spacing: -.04em }
+    h1 { font-size: 23px; line-height: 29px }
+    main { width: min(936px, 100%); margin: auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: inset 0 1px var(--highlight), var(--elevation);
+    }
+    .settings { display: flex; flex-direction: column }
+    .settings header { display: flex; align-items: center; padding: 25px 28px; gap: 15px; border-bottom: 1px solid var(--line) }
+    .tile {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      flex: none;
+      color: white;
+      border-radius: 14px;
+      background: linear-gradient(150deg,#769aff,#406df6 52%,#294ed1);
+      box-shadow: inset 0 1px 1px #ffffff9e, inset 0 -2px 2px #14369836, 0 3px 6px #315ac431;
+    }
+    .tile svg { width: 25px; height: 25px }
+    .settings header p { margin-top: 3px; font-size: 14px; font-weight: 450; color: var(--muted) }
+    .theme {
+      display: flex;
+      flex: none;
+      margin-left: auto;
+      padding: 3px;
+      background: var(--well);
+      box-shadow: inset 0 1px 3px #101d361c;
+      border-radius: 24px;
+    }
+    .theme button { display: grid; place-items: center; width: 33px; height: 30px; border-radius: 18px; color: var(--muted) }
+    .theme svg { width: 17px; height: 17px; stroke-width: 2 }
+    .theme button:hover { color: var(--ink) }
+    .theme [aria-pressed="true"] { background: var(--control); color: var(--ink); box-shadow: var(--raised), 0 1px 5px #14244118 }
+    .rows { padding: 5px 28px; display: grid; grid-template-rows: repeat(7, 1fr); flex: 1 }
+    .row { display: flex; min-height: 60px; justify-content: space-between; align-items: center; gap: 12px }
+    .row + .row { border-top: 1px solid var(--faint) }
+    .row label { display: flex; align-items: center; gap: 13px }
+    .row label svg { color: var(--icon) }
+    .dropdown { position: relative; display: flex; align-items: center }
+    .dropdown svg { position: absolute; right: 12px; width: 16px; height: 16px; stroke-width: 2.2; pointer-events: none }
+    .row select, .number {
+      border: 1px solid var(--edge);
+      color: var(--ink);
+      background: var(--control);
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: var(--raised);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .row select { padding: 0 34px 0 13px; width: 132px; appearance: none }
+    .row select:hover, .number:hover, .option:hover { border-color: var(--icon) }
+    .number { display: flex; width: 76px; flex: none; font-variant-numeric: tabular-nums }
+    .number input { appearance: textfield; -moz-appearance: textfield; width: 100%; min-width: 0; border-radius: inherit; text-align: center; padding-left: 6px }
+    .number input::-webkit-inner-spin-button, .number input::-webkit-outer-spin-button { appearance: none; margin: 0 }
+    .steps { display: grid; width: 28px; flex: none; padding: 2px 4px 2px 0 }
+    .steps button { display: grid; place-items: center; color: var(--muted); border-radius: 4px }
+    .steps button:hover { background: var(--track); color: var(--ink) }
+    .steps svg { width: 13px; height: 13px; stroke-width: 2.4 }
+    .steps button:first-child svg { transform: rotate(180deg) }
+    .switch {
+      appearance: none;
+      width: 44px;
+      height: 25px;
+      flex: none;
+      border-radius: 22px;
+      padding: 3px;
+      background: var(--edge);
+      box-shadow: inset 0 1px 3px #101a3533;
+    }
+    .switch:checked { background: #3968f4 }
+    .switch::before { content: ""; display: block; width: 19px; height: 19px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #121e4a66; transition: transform .16s }
+    .switch:checked::before { transform: translateX(19px) }
+    .slider { display: flex; align-items: center; gap: 15px; width: 237px; min-width: 0 }
+    #level {
+      appearance: none;
+      height: 34px;
+      min-width: 0;
+      width: 100%;
+      background: linear-gradient(to right,#416ff8 var(--fill,53%),var(--track) var(--fill,53%)) center / 100% 5px no-repeat;
+      clip-path: inset(-6px -6px round 8px);
+    }
+    #level::-webkit-slider-thumb {
+      appearance: none; width: 17px; height: 17px; background: white; border-radius: 50%; border: 1px solid #c5cfe3; box-shadow: 0 1px 4px #0e255852;
+    }
+    #level::-moz-range-thumb { width: 15px; height: 15px; background: white; border-radius: 50%; border: 1px solid #c5cfe3; box-shadow: 0 1px 4px #0e255852 }
+    .settings footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--footer);
+      border-top: 1px solid var(--line);
+      padding: 20px 28px;
+      border-radius: 0 0 21px 21px;
+    }
+    .reset { display: flex; gap: 9px; align-items: center; min-height: 42px; color: var(--muted); font-weight: 600; font-size: 14px }
+    .reset svg { width: 17px; height: 17px; stroke-width: 2 }
+    .reset:hover { color: var(--ink) }
+    .action {
+      height: 44px;
+      border-radius: 11px;
+      font-weight: 650;
+      font-size: 15px;
+      border: 1px solid #1e3c9d77;
+      background: linear-gradient(#527fff, #305ce5);
+      color: white;
+      min-width: 162px;
+      box-shadow: inset 0 1px #ffffff54, inset 0 -1px 2px #0001, 0 1px 2px #1a389c33, 0 4px 8px -3px #315fe54d;
+    }
+    .action:hover { filter: brightness(1.06) }
+    .action:active { transform: translateY(1px); filter: brightness(.98) }
+    .side { display: grid; grid-template-rows: auto 1fr; gap: 20px }
+    .billing {
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      padding: 25px 26px 24px;
+      color: #d1dafa;
+      background: radial-gradient(ellipse at 94% 4%, #4265da 0%, transparent 52%),
+                  linear-gradient(116deg, #151d39, #1b2b58 73%, #273e86);
+      border: 1px solid #101e4533;
+      box-shadow: inset 0 1px #ffffff35, 0 3px 7px -3px #0f21504d, 0 14px 28px -12px #112c784d;
+    }
+    .wave { position: absolute; right: 0; top: 0; z-index: -1; width: 60%; height: auto; stroke-width: 1 }
+    .billing h2 { color: white }
+    .account { display: flex; align-items: center; gap: 10px; margin: 16px 0 21px }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffdf81;
+      background: linear-gradient(140deg, #495371, #253358);
+      box-shadow: inset 0 0 0 1px #ffffff33, 0 2px 3px #0002;
+    }
+    .avatar svg { width: 17px; height: 17px; fill: currentColor; stroke-width: 1.5 }
+    .account select { appearance: none; color: white; height: 32px; font-size: 16px; padding-right: 22px; font-weight: 650 }
+    .account option { color: var(--ink); background: var(--paper) }
+    .account .dropdown svg { right: 0; width: 14px; height: 14px }
+    .badge { background: #d2e0ff1a; border: 1px solid #e8f2ff40; color: #f3f6ff; font-size: 10px; font-weight: 750; letter-spacing: .04em; line-height: 18px; padding: 0 6px; border-radius: 6px }
+    .limit, .balance { font-size: 14px; font-weight: 450; font-variant-numeric: tabular-nums }
+    .limit strong { color: white; font-weight: 600 }
+    .meter { background: #ffffff29; box-shadow: inset 0 1px 3px #07143a38; border-radius: 10px; height: 9px; margin: 10px 0 14px }
+    .meter::before { content: ""; display: block; height: 100%; border-radius: inherit; width: 61.53%; background: linear-gradient(90deg, #6086ff, #8ecaff); box-shadow: inset 0 1px #ffffff60, 0 0 12px #457eff55 }
+    .balance strong { color: white; font-size: 25px; line-height: 32px; font-weight: 650; letter-spacing: -.04em; margin-right: 3px }
+    .models { display: flex; flex-direction: column; padding: 24px 26px 25px }
+    .models h2 { margin-bottom: 18px }
+    .option {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 16px;
+      min-height: 74px;
+      border-radius: 13px;
+      border: 1px solid var(--edge);
+      box-shadow: 0 1px 2px #101c3408;
+    }
+    .option + .option { margin-top: 11px }
+    .option svg { color: var(--icon); width: 23px; height: 23px }
+    .option strong { display: block; font-size: 15.5px; font-weight: 650; color: var(--ink) }
+    .option small { display: block; margin-top: 2px; color: var(--muted); font-size: 13.5px; font-weight: 450 }
+    .option input {
+      appearance: none;
+      margin-left: auto;
+      flex: none;
+      width: 19px;
+      height: 19px;
+      background: var(--paper);
+      border: 1.5px solid var(--edge);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: inset 0 1px 2px #101c3415;
+    }
+    .option:has(:checked) { border-color: var(--selected); background: var(--choice); box-shadow: 0 0 0 .5px var(--selected) }
+    .option:has(:checked) svg { color: var(--accent) }
+    .option input:checked { border: 5.5px solid #3c69f4; background: white; box-shadow: 0 1px 3px #315ac42b }
+    .models p { margin-top: auto; padding: 19px 0 16px; font-size: 14px; text-align: center; font-weight: 500; color: var(--muted) }
+    .models .action {
+      background: var(--submit);
+      color: var(--submit-ink);
+      border-color: #0002;
+      box-shadow: inset 0 1px #ffffff30, 0 1px 2px #11192d24, 0 4px 7px -3px #11192d35;
+    }
+    @media (max-width: 930px) {
+      body { padding: 20px }
+      main { gap: 16px; grid-template-columns: 1.32fr 1fr }
+      .rows, .settings header, .settings footer, .billing, .models { padding-inline: 20px }
+      .option { gap: 12px; padding-inline: 13px }
+      .slider { width: 206px }
+      .side { gap: 16px }
+    }
+    @media (max-width: 800px) {
+      main { width: min(540px, 100%); grid-template-columns: minmax(0, 1fr) }
+      .wave { max-width: 260px }
+      .row { min-height: 62px }
+    }
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; font-size: 14px }
+      .rows, .settings header, .settings footer, .billing, .models { padding-inline: 17px }
+      .settings header { padding-block: 20px; gap: 10px }
+      .tile { height: 36px; width: 36px; border-radius: 11px }
+      .tile svg { width: 21px; height: 21px }
+      h1 { font-size: 19px; line-height: 24px }
+      .settings header p { font-size: 12px }
+      .theme button { width: 28px; height: 28px }
+      .theme svg { width: 16px; height: 16px }
+      .row, .row label { gap: 8px }
+      .row label svg { width: 17px; height: 17px }
+      .row select { width: 101px; padding-left: 10px; padding-right: 24px }
+      .dropdown svg { right: 8px }
+      .slider { width: min(59%, 205px); gap: 10px }
+      .number { width: 70px }
+      .number, .row select { height: 40px }
+      .steps { width: 29px }
+      .number input { font-size: 16px }
+      .settings footer { padding-block: 16px }
+      .reset { gap: 6px; font-size: 13.5px }
+      .action { min-width: 137px; font-size: 14px }
+      .billing, .models { padding-block: 22px }
+      .side { grid-template-columns: minmax(0, 1fr) }
+    }
+    @media (max-width: 350px) {
+      .tile, .row label svg { display: none }
+      .slider { width: 61% }
+      .balance { font-size: 13px }
+    }
+    @media (prefers-reduced-motion: reduce) { .switch::before { transition: none } }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <main>
+    <form class="panel settings" id="settings" aria-labelledby="tune-title">
+      <header>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h2m5.5 0H21M3 17h10.5m5.5 0h2"/>
+            <circle cx="7.75" cy="7" r="2.75"/><circle cx="16.25" cy="17" r="2.75"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="tune-title">Fine tune Model</h1>
+          <p>No need to read all this filler text</p>
+        </div>
+        <div class="theme" role="group" aria-label="Theme">
+          <button type="button" data-mode="light" aria-label="Light theme" title="Light theme" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
+          <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10Z"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="rows">
+        <div class="row">
+          <label for="scope">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg>
+            The first dropdown
+          </label>
+          <div class="dropdown">
+            <select id="scope" name="scope"><option>All</option><option>Some</option><option>None</option></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </div>
+        </div>
+        <div class="row">
+          <label for="amount">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>
+            Input field also necessary
+          </label>
+          <div class="number">
+            <input id="amount" name="amount" value="67" type="number" inputmode="numeric" min="0" max="999" required>
+            <div class="steps">
+              <button type="button" aria-label="Increase input"><svg aria-hidden="true"><use href="#down"/></svg></button>
+              <button type="button" aria-label="Decrease input"><svg aria-hidden="true"><use href="#down"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M9 3l2 3m4-3-2 3M5 8l2 2H3m14 0h2l2-2M3 14h4m10 0h4M4 20l3-3m3-10a5 5 0 0 1 7 4v2m-.7 5A5 5 0 0 1 7 16v-5q0-1 .4-2"/></svg>
+            Another dropdown
+          </label>
+          <div class="dropdown">
+            <select id="mode" name="mode"><option>Strict</option><option>Balanced</option><option>Relaxed</option></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </div>
+        </div>
+        <div class="row">
+          <label for="repeat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg>
+            Once more
+          </label>
+          <div class="dropdown">
+            <select id="repeat" name="repeat"><option>Yes</option><option>No</option></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </div>
+        </div>
+        <div class="row">
+          <label for="enabled">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zm2 5v10a1 1 0 0 0 1 1h2m11-11v10a1 1 0 0 1-1 1h-2m-4 0v-8m-3 3 3-3 3 3"/></svg>
+            Every UI needs a toggle
+          </label>
+          <input class="switch" type="checkbox" name="enabled" id="enabled" role="switch" checked>
+        </div>
+        <div class="row">
+          <label for="level">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21m-9-8a9.1 9.1 0 0 0 18 0M3 16v-3h3m12 0h3v3"/></svg>
+            And a Slider
+          </label>
+          <div class="slider">
+            <input type="range" min="0" max="100" value="53" id="level">
+            <div class="number">
+              <input id="levelValue" name="levelValue" type="number" inputmode="numeric" min="0" max="100" value="53" aria-label="Slider value" required>
+              <div class="steps">
+                <button type="button" aria-label="Increase slider"><svg aria-hidden="true"><use href="#down"/></svg></button>
+                <button type="button" aria-label="Decrease slider"><svg aria-hidden="true"><use href="#down"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-1 8 5-3 5 3-1-8"/></svg>
+            The last dropdown
+          </label>
+          <div class="dropdown">
+            <select id="game" name="game"><option>GTA VI</option><option>GTA V</option><option>GTA IV</option></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <button class="reset" type="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/></svg>
+          Reset defaults
+        </button>
+        <button class="action" type="submit" aria-live="polite">Apply changes</button>
+      </footer>
+    </form>
+
+    <div class="side">
+      <section class="panel billing" aria-labelledby="billing-title">
+        <svg class="wave" viewBox="0 0 240 160" aria-hidden="true">
+          <defs>
+            <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="25" y1="80" x2="240" y2="10">
+              <stop stop-color="#6b80fc" stop-opacity="0"/>
+              <stop offset=".38" stop-color="#7c91ff" stop-opacity=".45"/>
+              <stop offset=".72" stop-color="#addbff" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#83a6ff" stop-opacity=".5"/>
+            </linearGradient>
+          </defs>
+          <g id="strands" stroke="url(#silk)"></g>
+        </svg>
+        <h2 id="billing-title">Billing Account</h2>
+        <div class="account">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg>
+          </div>
+          <div class="dropdown">
+            <select aria-label="Billing account"><option>Alex</option></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </div>
+          <span class="badge">PRO</span>
+        </div>
+        <p class="limit">Credit limit : <strong>$10,000</strong></p>
+        <div class="meter" role="meter" aria-label="Credit used" aria-valuenow="6153" aria-valuemin="0" aria-valuemax="10000" aria-valuetext="$6,153 used of $10,000"></div>
+        <p class="balance"><strong>$3,847</strong> remaining of $10,000</p>
+      </section>
+
+      <form class="panel models" id="models" aria-labelledby="model-title">
+        <h2 id="model-title">Model</h2>
+        <label class="option">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 2 6 3.5 8.5 4v5c0 5-3.5 9-8.5 11-5-2-8.5-6-8.5-11V6C6 5.5 10 4 12 2Z"/><path d="m8.5 12 2.5 2.5 4.8-5"/></svg>
+          <span><strong>Safe &amp; Stable</strong><small>Imagine some text here</small></span>
+          <input type="radio" name="model" value="stable" checked>
+        </label>
+        <label class="option">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c1.3 6.2 2.8 7.7 9 9-6.2 1.3-7.7 2.8-9 9-1.3-6.2-2.8-7.7-9-9 6.2-1.3 7.7-2.8 9-9ZM19 2v6m-3-3h6"/></svg>
+          <span><strong>Latest</strong><small>Some more text here</small></span>
+          <input type="radio" name="model" value="latest">
+        </label>
+        <p>I can’t believe you reading this</p>
+        <button class="action" type="submit" aria-live="polite">Submit</button>
+      </form>
+    </div>
+  </main>
+  <script>
+    const strands = document.querySelector('#strands');
+    for (let i = 0; i < 38; i++) {
+      const t = i / 37;
+      const curve = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      curve.setAttribute('d', `M0 ${84 - 100*t} C110 ${168 - 50*t} ${115 + 26*t} ${-47 + 210*t} 260 ${-24 + 70*t}`);
+      strands.append(curve);
+    }
+
+    const themes = document.querySelectorAll('[data-mode]');
+    themes.forEach(button => button.addEventListener('click', () => {
+      document.documentElement.dataset.theme = button.dataset.mode;
+      themes.forEach(item => item.setAttribute('aria-pressed', item === button));
+    }));
+
+    const settings = document.querySelector('#settings');
+    const level = document.querySelector('#level');
+    const levelValue = document.querySelector('#levelValue');
+    function syncLevel(value) {
+      level.value = value;
+      levelValue.value = level.value;
+      level.style.setProperty('--fill', level.value + '%');
+    }
+    level.addEventListener('input', () => syncLevel(level.value));
+    levelValue.addEventListener('input', () => {
+      if (levelValue.value !== '') syncLevel(levelValue.value);
+    });
+    levelValue.addEventListener('blur', () => syncLevel(level.value));
+    settings.addEventListener('reset', () => requestAnimationFrame(() => syncLevel(level.defaultValue)));
+    document.querySelectorAll('.number').forEach(group => {
+      const input = group.querySelector('input');
+      const [up, down] = group.querySelectorAll('button');
+      up.addEventListener('click', () => {
+        input.stepUp();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      down.addEventListener('click', () => {
+        input.stepDown();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+
+    for (const form of document.forms) {
+      const key = 'alex-ai:' + form.id;
+      const button = form.querySelector('.action');
+      const original = button.textContent;
+      let timeout;
+      try {
+        const values = JSON.parse(localStorage.getItem(key));
+        if (values) {
+          for (const [name, value] of Object.entries(values)) {
+            form.elements.namedItem(name).value = value;
+          }
+          if (form === settings) {
+            settings.elements.enabled.checked = !!values.enabled;
+            syncLevel(levelValue.value);
+          }
+        }
+      } catch {
+        // The page can run with browser storage disabled.
+      }
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const values = Object.fromEntries(new FormData(form));
+        try {
+          localStorage.setItem(key, JSON.stringify(values));
+          button.textContent = form === settings ? 'Changes applied' : 'Submitted';
+        } catch {
+          button.textContent = 'Could not save';
+        }
+        clearTimeout(timeout);
+        timeout = setTimeout(() => button.textContent = original, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

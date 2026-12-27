@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Toe Oxford by Allen & Reed | SHOOZ</title>
+<meta name="description" content="Plain Toe Oxford by Allen & Reed. Smooth calf leather, sewn by hand in Porto. $110.00.">
+<meta name="theme-color" content="#141517">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #141517;
+    --surface: #1e2023;
+    --surface-up: #2b2e33;
+    --line: #303338;
+    --control-line: #666b74;
+    --text: #f2f2f0;
+    --muted: #adb1b8;
+    --accent: #e2a765;
+    --accent-up: #efbb80;
+    --on-accent: #1c1206;
+    --error: #ff9d90;
+    --gutter: clamp(16px, 4.2vw, 80px);
+    --radius: 8px;
+  }
+
+  /* Shoe colors. Every drawing takes its color from the closest data-color. */
+  [data-color="black"] { --leather: #1b1c1f; --lace: #3a3c41; --stitch: #74777e; }
+  [data-color="gray"]  { --leather: #464a50; --lace: #25272a; --stitch: #969aa1; }
+  [data-color="red"]   { --leather: #8e1c22; --lace: #3f0c0f; --stitch: #d9756d; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { scrollbar-gutter: stable; scroll-padding-bottom: 104px; -webkit-text-size-adjust: 100%; }
+  html:has(dialog[open]) { overflow: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 17px/1.45 Archivo, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  svg { display: block; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1920px; margin-inline: auto; padding-inline: var(--gutter); }
+  .icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Shop header ---------- */
+
+  .shop { border-bottom: 1px solid var(--line); }
+  .shop .wrap {
+    display: grid;
+    grid-template: "logo nav search login cart" 80px / auto auto 1fr auto auto;
+    align-items: center;
+    column-gap: 32px;
+  }
+  .logo { grid-area: logo; font-size: 28px; font-weight: 800; font-stretch: 125%; line-height: 44px; }
+  .shop nav { grid-area: nav; display: flex; gap: 32px; margin-left: 24px; }
+  .shop nav a, .login { display: inline-flex; align-items: center; min-height: 44px; }
+  .login { grid-area: login; }
+  .shop nav a, .login, .cart-btn, .back { transition: color .15s; }
+  .shop nav a:hover, .login:hover, .cart-btn:hover, .back:hover { color: var(--accent-up); }
+
+  .search { grid-area: search; justify-self: end; position: relative; width: 100%; max-width: 320px; }
+  .search .icon { position: absolute; left: 14px; top: 11px; color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; height: 44px; padding: 0 14px 0 46px;
+    background: var(--surface); border: 1px solid var(--control-line); border-radius: var(--radius);
+  }
+  .search input:focus-visible { outline-offset: 0; border-radius: var(--radius); }
+  ::placeholder { color: var(--muted); opacity: 1; }
+
+  .cart-btn { grid-area: cart; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+  .cart-count {
+    min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px;
+    background: var(--accent); color: var(--on-accent);
+    font-size: 14px; font-weight: 700; line-height: 24px; text-align: center;
+  }
+
+  /* ---------- Page grid ---------- */
+
+  .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: 8px; color: var(--muted); }
+
+  .product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(400px, 28vw, 520px);
+    gap: 40px clamp(32px, 3.75vw, 72px);
+    padding-bottom: 64px;
+  }
+
+  /* ---------- Pictures ---------- */
+
+  /* The gallery is as tall as the buy column, so both end on the same line. */
+  .gallery { display: grid; grid-template-columns: clamp(88px, 7.3vw, 140px) minmax(0, 1fr); gap: 16px; }
+  .thumbs { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+  /* A lit gray backdrop, or the black shoe is lost on the dark page. */
+  .stage, .thumb, .line-pic {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 45%, #b2b4b8 0%, #96989d 45%, #64666b 100%);
+  }
+  .stage { border-radius: 12px; touch-action: pan-y; }
+  .stage svg, .thumb svg, .line-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage svg { padding: 2%; overflow: visible; }
+
+  .thumb { border-radius: var(--radius); opacity: .62; transition: opacity .15s; }
+  .thumb:hover { opacity: .85; }
+  .thumb[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+  .thumb:focus-visible { outline-offset: 6px; border-radius: var(--radius); opacity: 1; }
+
+  /* ---------- Buy column ---------- */
+
+  .brand { font-size: 18px; line-height: 24px; color: var(--muted); }
+  h1 {
+    margin-top: 4px;
+    font-size: clamp(30px, 2.5vw, 48px); font-weight: 700; font-stretch: 112%;
+    line-height: 1.1; letter-spacing: -.015em; text-wrap: balance;
+  }
+  .rating { display: flex; align-items: center; gap: 10px; margin-top: 12px; line-height: 24px; color: var(--muted); }
+  .stars { display: flex; gap: 2px; }
+  .stars svg { width: 20px; height: 20px; fill: var(--accent); }
+  .stars svg:last-child { fill: #54575e; }
+  .price { margin-top: 20px; font-size: 34px; font-weight: 650; line-height: 40px; }
+
+  .group { margin-top: 30px; }
+  .group-head { display: flex; align-items: center; gap: 12px; min-height: 24px; margin-bottom: 10px; }
+  .group-head h2 { font-size: 17px; font-weight: 650; line-height: 24px; }
+  .group-head h2 span { font-weight: 400; color: var(--muted); }
+  .size-error { color: var(--error); font-weight: 600; line-height: 24px; }
+  .text-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding-block: 10px; margin-block: -10px;
+    line-height: 24px; text-decoration: underline; text-decoration-color: var(--control-line); text-underline-offset: 4px;
+  }
+  .text-btn:hover { color: var(--accent-up); text-decoration-color: currentColor; }
+
+  .colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+  .opt { position: relative; display: block; }
+  .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .opt > span {
+    display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px;
+    background: var(--surface); border: 1px solid var(--control-line); border-radius: var(--radius);
+    transition: background-color .15s, border-color .15s;
+  }
+  .opt input:hover + span { background: var(--surface-up); border-color: var(--muted); }
+  .opt input:checked + span { background: var(--surface-up); border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); font-weight: 650; }
+  .opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .dot { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--leather); border: 1px solid rgb(255 255 255 / .55); }
+
+  .sizes .opt > span { height: 56px; font-size: 18px; }
+  .sizes .opt input:disabled { cursor: not-allowed; }
+  .sizes .opt input:disabled + span {
+    flex-direction: column; gap: 1px; background: none; border: 1px dashed var(--control-line);
+    color: var(--muted); line-height: 20px;
+  }
+  .sizes .opt input:disabled + span b { font-weight: 400; text-decoration: line-through; }
+  .sizes .opt small { font-size: 13px; line-height: 15px; }
+  .sizes.is-missing .opt input:enabled + span { border-color: var(--error); }
+
+  .delivery {
+    display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 14px;
+    margin-top: 30px; padding: 18px 20px 20px;
+    background: var(--surface); border-radius: 12px;
+  }
+  .delivery .icon { width: 26px; height: 26px; color: var(--accent); }
+  .arrives { font-size: 20px; font-weight: 650; line-height: 26px; }
+  .to { margin-top: 2px; line-height: 24px; color: var(--muted); }
+  .zip-box { grid-column: 2; }
+  .zip {
+    display: flex; align-items: center; max-width: 320px; height: 48px; margin-top: 14px;
+    background: var(--bg); border: 1px solid var(--control-line); border-radius: var(--radius);
+  }
+  .zip:focus-within { border-color: var(--muted); }
+  .zip.is-wrong { border-color: var(--error); }
+  .zip label { padding-left: 14px; color: var(--muted); white-space: nowrap; }
+  .zip input {
+    flex: 1; min-width: 0; height: 100%; padding: 0 10px;
+    background: none; border: 0; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .zip input:focus-visible { outline: 0; }
+  .zip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .zip button { align-self: stretch; padding-inline: 18px; border-left: 1px solid var(--control-line); border-radius: 0 7px 7px 0; font-weight: 600; }
+  .zip button:hover { background: var(--surface-up); }
+  .zip-error { color: var(--error); }
+  .zip-error:not(:empty) { margin-top: 8px; }
+
+  /* The spread shadow paints the page color around the buttons when they stick. */
+  .actions {
+    position: sticky; bottom: 16px; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;
+    background: var(--bg); box-shadow: 0 0 0 16px var(--bg);
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; padding: 0 20px;
+    border: 1px solid var(--muted); border-radius: var(--radius);
+    font-size: 18px; font-weight: 650; transition: background-color .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--surface-up); border-color: var(--text); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { border-radius: var(--radius); }
+  .btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-main:hover { background: var(--accent-up); border-color: var(--accent-up); }
+
+  /* ---------- Product details ---------- */
+
+  .details {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: clamp(150px, 11vw, 200px) minmax(0, 1fr); gap: 32px;
+    padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .details h2 { font-size: 18px; font-weight: 650; line-height: 26px; }
+  .details ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; }
+  .details li { font-size: 18px; line-height: 26px; }
+
+  /* ---------- Dialogs ---------- */
+
+  dialog { padding: 0; border: 0; background: var(--surface); color: var(--text); }
+  dialog::backdrop { background: rgb(0 0 0 / .65); }
+  .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .dialog-head h2 { font-size: 24px; font-weight: 700; font-stretch: 112%; line-height: 32px; }
+  .close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border-radius: 50%; }
+  .close:hover { background: var(--surface-up); }
+
+  .chart { width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; border-radius: 16px; }
+  .chart-in { padding: 24px 32px 28px; }
+  .chart p { margin-top: 8px; color: var(--muted); text-wrap: pretty; }
+  .chart table { width: 100%; margin-top: 20px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .chart th, .chart td { padding: 9px 12px; text-align: right; border-top: 1px solid var(--line); }
+  .chart th:first-child, .chart td:first-child { text-align: left; }
+  .chart thead th { border-top: 0; color: var(--muted); font-weight: 400; }
+  .chart tbody th { font-weight: 650; }
+  .chart tbody small { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .chart tr.is-picked > * { background: var(--surface-up); }
+
+  .drawer { width: min(460px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; }
+  .drawer-in { display: flex; flex-direction: column; height: 100%; padding: 20px 28px 28px; }
+  .lines { flex: 1; min-height: 0; margin-top: 12px; overflow-y: auto; }
+  .line { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; column-gap: 16px; padding-block: 20px; }
+  .line + .line { border-top: 1px solid var(--line); }
+  .line-pic { grid-row: span 2; height: 84px; border-radius: var(--radius); }
+  .line h3 { font-size: 17px; font-weight: 650; line-height: 24px; }
+  .line-text p { color: var(--muted); }
+  .line-price { font-weight: 650; line-height: 24px; font-variant-numeric: tabular-nums; }
+  .amount { grid-column: 2 / -1; display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+  .amount button { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: var(--radius); }
+  .amount button:first-child { margin-left: -12px; }
+  .amount button:hover:enabled { background: var(--surface-up); }
+  .amount button:disabled { color: #6b6f77; cursor: not-allowed; }
+  .amount output { min-width: 24px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .amount .remove { margin-left: auto; padding-inline: 8px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+  .empty { flex: 1; display: grid; place-content: center; gap: 20px; text-align: center; color: var(--muted); }
+  .sum { padding-top: 20px; border-top: 1px solid var(--line); }
+  .sum-row { display: flex; justify-content: space-between; font-size: 20px; font-weight: 650; }
+  .sum-arrives { margin-block: 4px 20px; color: var(--muted); }
+  .sum-note { color: var(--muted); text-align: center; }
+  .sum-note:not(:empty) { margin-top: 12px; }
+
+  /* ---------- Message after "Add to cart" ---------- */
+
+  .toast {
+    position: fixed; top: 92px; right: max(var(--gutter), calc((100vw - 1920px) / 2 + var(--gutter))); z-index: 5;
+    display: flex; align-items: center; gap: 20px; max-width: calc(100vw - 32px); min-height: 56px; padding: 6px 20px;
+    background: var(--text); color: #17181a; border-radius: var(--radius); box-shadow: 0 12px 32px rgb(0 0 0 / .5);
+  }
+  .toast:empty { min-height: 0; padding: 0; background: none; box-shadow: none; }
+  .toast button { min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .toast :focus-visible { outline-color: #17181a; }
+
+  /* ---------- Shoe drawing ---------- */
+
+  .leather { fill: var(--leather); }
+  .leather-edge { fill: none; stroke: var(--leather); }
+  .lace { fill: none; stroke: var(--lace); stroke-width: 7; stroke-linecap: round; }
+  .eyelet { fill: #0c0d0e; }
+  .seam { fill: none; stroke: #000; stroke-opacity: .5; stroke-width: 2.5; stroke-linecap: round; }
+  .stitch { fill: none; stroke: var(--stitch); stroke-width: 1.6; stroke-dasharray: 5 3.5; }
+  .sole { fill: #b98249; }
+  .sole-edge { fill: none; stroke: #b98249; }
+  .sole-dark { fill: #8b5c33; }
+  .sole-line { fill: none; stroke: #6a4424; stroke-width: 1.8; }
+  .sole-text { fill: #6a4424; font-family: Archivo, "Segoe UI", sans-serif; font-weight: 650; text-anchor: middle; }
+  .lining { fill: #76502d; }
+  .insole { fill: #b4844f; }
+
+  /* ---------- Smaller screens ---------- */
+
+  @media (max-width: 1199px) {
+    .gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; align-self: start; }
+    .stage { grid-row: 1; aspect-ratio: 4 / 3; }
+    .thumbs { grid-template: none / repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .thumb { aspect-ratio: 5 / 4; }
+    .product { grid-template-columns: minmax(0, 1fr) 380px; }
+    .details ul { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 12px 32px; }
+  }
+
+  @media (max-width: 859px) {
+    .shop .wrap {
+      grid-template: "logo login cart" 56px "nav search search" 52px / auto 1fr auto;
+      column-gap: 16px; padding-bottom: 8px;
+    }
+    .logo { font-size: 24px; }
+    .shop nav { gap: 18px; margin-left: 0; }
+    .login { justify-self: end; }
+    .search { max-width: none; }
+    .search .icon { left: 12px; }
+    .search input { padding-left: 42px; padding-right: 8px; }
+    .cart-btn { min-width: 44px; justify-content: center; }
+    .cart-btn .cart-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    .back { margin-block: 2px; }
+    .product { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: 40px; }
+    .price { margin-top: 14px; font-size: 30px; line-height: 36px; }
+    .group, .delivery { margin-top: 28px; }
+    .btn { min-height: 56px; }
+    .details { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; padding-top: 24px; }
+    .toast { top: 12px; left: 16px; right: 16px; justify-content: space-between; }
+  }
+
+  @media (max-width: 479px) {
+    .colors .opt > span { gap: 7px; font-size: 16px; }
+    .dot { width: 20px; height: 20px; }
+    .thumbs { gap: 10px; }
+    .delivery { padding: 16px 16px 18px; column-gap: 12px; }
+    .arrives { font-size: 19px; }
+    .zip-box { grid-column: 1 / -1; }
+    .zip { max-width: none; }
+    .details ul { grid-template-columns: 1fr; gap: 0; }
+    .details li { padding-block: 12px; font-size: 17px; }
+    .details li + li { border-top: 1px solid var(--line); }
+    .chart-in { padding: 16px 16px 20px; }
+    .chart th, .chart td { padding-inline: 6px; }
+    .chart tbody small { display: block; margin-left: 0; }
+    .drawer-in { padding: 12px 16px 16px; }
+    .line { grid-template-columns: 88px minmax(0, 1fr) auto; column-gap: 12px; }
+    .line-pic { height: 72px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- The shoe drawings. Each picture on the page points to one of the v-* groups. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="blur-big" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset=".62" stop-color="#000" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </linearGradient>
+
+    <path id="p-upper" d="M120 395C104 350 112 300 134 244C136 238 142 236 148 240C190 272 240 276 292 232C300 224 312 216 326 214C340 214 352 226 366 242C410 290 460 322 530 338C600 350 680 358 704 404C650 425 580 429 500 425C425 421 360 394 290 397C235 400 180 399 120 395Z"/>
+    <path id="p-top" d="M0 0C0 -45 30 -62 80 -62C150 -62 190 -58 240 -62C310 -70 360 -92 420 -90C500 -86 565 -50 570 -4C572 40 520 76 440 80C370 82 320 62 250 58C190 56 140 62 80 62C30 62 0 45 0 0Z"/>
+    <clipPath id="c-upper"><use href="#p-upper"/></clipPath>
+    <clipPath id="c-top"><use href="#p-top"/></clipPath>
+    <clipPath id="c-front"><rect x="172" y="-120" width="440" height="240"/></clipPath>
+
+    <!-- 1. Side -->
+    <g id="v-side">
+      <ellipse cx="410" cy="445" rx="306" ry="12" fill="#000" opacity=".6" filter="url(#blur)"/>
+      <path class="lining" d="M138 242C188 234 250 226 304 208L332 214L292 242C240 286 190 280 138 242Z"/>
+      <path class="leather" d="M300 234C308 206 322 194 338 196C352 198 362 216 376 254L330 264Z"/>
+      <path d="M300 234C308 206 322 194 338 196C352 198 362 216 376 254L330 264Z" fill="#000" opacity=".3"/>
+
+      <path class="sole" d="M118 393C180 398 235 399 290 396C360 393 425 420 500 424C580 428 650 424 706 403Q713 411 704 418C655 438 585 441 510 440C430 438 370 412 292 411L118 408Z"/>
+      <path class="sole-dark" d="M120 407L264 410Q256 424 256 440L126 440Q124 422 120 407Z"/>
+      <path class="sole-line" d="M122 416L261 418M124 425L258 426"/>
+      <path d="M125 433H256V440H126Z" fill="#26272a"/>
+
+      <use href="#p-upper" class="leather"/>
+      <g clip-path="url(#c-upper)">
+        <rect x="100" y="205" width="610" height="225" fill="url(#shade)"/>
+        <path d="M490 344C565 350 640 362 674 390C630 380 556 374 492 366Z" fill="#fff" opacity=".42" filter="url(#blur)"/>
+        <path d="M140 268C124 310 122 345 130 378C148 350 152 310 156 276Z" fill="#fff" opacity=".24" filter="url(#blur)"/>
+        <path d="M212 312C250 300 300 302 338 332C300 332 250 342 214 354Z" fill="#fff" opacity=".12" filter="url(#blur)"/>
+      </g>
+
+      <path class="seam" d="M447 307C430 326 410 342 394 360C374 382 354 392 332 396"/>
+      <path class="stitch" d="M455 312C438 331 418 347 402 365C384 386 366 396 346 400"/>
+      <path class="stitch" d="M141 254C190 286 246 287 300 241C322 246 346 262 371 286C390 303 408 315 428 322"/>
+      <path class="stitch" d="M170 270C174 310 192 362 236 396"/>
+
+      <g class="eyelet">
+        <circle cx="342" cy="237" r="4"/><circle cx="360" cy="256" r="4"/><circle cx="379" cy="275" r="4"/><circle cx="400" cy="292" r="4"/><circle cx="422" cy="308" r="4"/>
+      </g>
+      <path class="lace" d="M342 237L354 224M360 256L372 243M379 275L390 261M400 292L410 278M422 308L431 294"/>
+
+      <path d="M119 395C180 400 235 401 290 398C360 395 425 422 500 426C580 430 650 426 705 405" fill="none" stroke="#d3a56d" stroke-width="5"/>
+      <path class="sole-line" stroke-dasharray="5 5" d="M290 398C360 395 425 422 500 426C580 430 650 426 703 406"/>
+    </g>
+
+    <!-- 2. The pair from above -->
+    <g id="top-shoe">
+      <use href="#p-top" class="sole-edge" stroke-width="16"/>
+      <use href="#p-top" class="leather"/>
+      <g clip-path="url(#c-top)">
+        <use href="#p-top" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="34" filter="url(#blur)"/>
+        <ellipse cx="478" cy="-32" rx="62" ry="17" transform="rotate(12 478 -32)" fill="#fff" opacity=".42" filter="url(#blur)"/>
+        <ellipse cx="140" cy="-54" rx="70" ry="5" fill="#fff" opacity=".22" filter="url(#blur)"/>
+      </g>
+      <path class="seam" d="M394 0C386 -36 342 -60 280 -67M394 0C386 34 342 56 286 61"/>
+      <path class="stitch" d="M402 0C394 -42 348 -68 290 -75M402 0C394 40 348 63 296 68"/>
+      <path class="lining" d="M20 0C20 -37 50 -45 90 -45C140 -45 200 -35 238 -23V23C200 35 140 45 90 45C50 45 20 37 20 0Z"/>
+      <path class="insole" d="M34 4C34 -22 58 -29 92 -29C140 -29 188 -22 222 -12V18C188 28 140 36 92 36C58 36 34 30 34 4Z"/>
+      <path class="leather" d="M204 -25C262 -28 334 -20 374 0C334 20 262 28 204 25C196 10 196 -10 204 -25Z"/>
+      <path d="M204 -25C262 -28 334 -20 374 0C334 20 262 28 204 25C196 10 196 -10 204 -25Z" fill="#000" opacity=".4"/>
+      <path class="stitch" d="M226 -44C292 -44 350 -32 384 0C350 32 292 44 226 44"/>
+      <path class="lace" d="M232 -28V28M262 -28V28M292 -26V26M322 -22V22M350 -16V16"/>
+    </g>
+    <g id="v-top">
+      <use href="#p-top" transform="translate(144 188)" fill="#000" opacity=".5" filter="url(#blur-big)"/>
+      <use href="#p-top" transform="translate(104 414) scale(1 -1)" fill="#000" opacity=".5" filter="url(#blur-big)"/>
+      <use href="#top-shoe" transform="translate(132 168)"/>
+      <use href="#top-shoe" transform="translate(94 394) scale(1 -1)"/>
+    </g>
+
+    <!-- 3. The sole -->
+    <g id="v-sole" transform="translate(74 284) scale(1.15)">
+      <use href="#p-top" transform="translate(8 18)" fill="#000" opacity=".5" filter="url(#blur-big)"/>
+      <use href="#p-top" class="leather-edge" stroke-width="18"/>
+      <use href="#p-top" class="sole"/>
+      <g clip-path="url(#c-top)">
+        <use href="#p-top" fill="none" stroke="#5a3719" stroke-opacity=".5" stroke-width="22" filter="url(#blur)"/>
+        <ellipse cx="440" cy="-20" rx="80" ry="26" fill="#fff" opacity=".22" filter="url(#blur-big)"/>
+      </g>
+      <g clip-path="url(#c-front)">
+        <use href="#p-top" class="sole-line" stroke-dasharray="6 5" transform="translate(17 0) scale(.94 .86)"/>
+      </g>
+      <path class="sole-dark" d="M0 0C0 -45 30 -62 80 -62C108 -62 132 -61 152 -60C160 -20 160 20 152 59C132 61 108 62 80 62C30 62 0 45 0 0Z"/>
+      <path d="M0 0C0 -45 30 -62 80 -62L62 0L80 62C30 62 0 45 0 0Z" fill="#26272a"/>
+      <path class="sole-line" d="M152 -60C160 -20 160 20 152 59"/>
+      <g fill="#dcb27e">
+        <circle cx="100" cy="-46" r="2.4"/><circle cx="136" cy="-46" r="2.4"/><circle cx="142" cy="-16" r="2.4"/><circle cx="142" cy="16" r="2.4"/><circle cx="136" cy="45" r="2.4"/><circle cx="100" cy="46" r="2.4"/>
+      </g>
+      <text class="sole-text" x="282" y="0" font-size="25">Allen &amp; Reed</text>
+      <text class="sole-text" x="282" y="22" font-size="15">Porto</text>
+    </g>
+
+    <!-- 4. Close-up of the laces, cut from the side drawing -->
+    <g id="v-close"><use href="#v-side" transform="translate(-440 -350) scale(2.1)"/></g>
+  </defs>
+</svg>
+
+<header class="shop">
+  <div class="wrap">
+    <a class="logo" href="#" data-later aria-label="SHOOZ, home">SHOOZ</a>
+    <nav aria-label="Shop">
+      <a href="#" data-later>Men</a>
+      <a href="#" data-later>Women</a>
+      <a href="#" data-later>Kids</a>
+    </nav>
+    <form class="search" role="search" data-later>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" aria-label="Search shoes" placeholder="Search shoes">
+    </form>
+    <a class="login" href="#" data-later>Log in</a>
+    <button class="cart-btn" type="button" id="cart-open">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10.500V7a3 3 0 0 1 6 0v3.500"/></svg>
+      <span class="cart-word">Cart</span>
+      <span class="cart-count" id="cart-count" hidden></span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="page" data-color="black">
+  <a class="back" href="#" data-later>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    All shoes
+  </a>
+
+  <div class="product">
+
+    <section class="gallery" aria-label="Pictures">
+      <div class="thumbs" id="thumbs">
+        <button class="thumb" type="button" aria-label="Side" aria-current="true" data-view="v-side"><svg viewBox="0 0 800 560" aria-hidden="true"><use href="#v-side"/></svg></button>
+        <button class="thumb" type="button" aria-label="The pair from above" data-view="v-top"><svg viewBox="0 0 800 560" aria-hidden="true"><use href="#v-top"/></svg></button>
+        <button class="thumb" type="button" aria-label="Sole" data-view="v-sole"><svg viewBox="0 0 800 560" aria-hidden="true"><use href="#v-sole"/></svg></button>
+        <button class="thumb" type="button" aria-label="Laces, close up" data-view="v-close"><svg viewBox="0 0 800 560" aria-hidden="true"><use href="#v-close"/></svg></button>
+      </div>
+      <figure class="stage" id="stage">
+        <svg id="stage-pic" viewBox="0 0 800 560" role="img" aria-label="Plain Toe Oxford in black. Side."><use id="stage-use" href="#v-side"/></svg>
+      </figure>
+    </section>
+
+    <section class="buy" aria-label="Buy this shoe">
+      <p class="brand">Allen &amp; Reed</p>
+      <h1>Plain Toe Oxford</h1>
+      <div class="rating">
+        <span class="stars" role="img" aria-label="4 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2.200l3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.800l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.200l3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.800l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.200l3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.800l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.200l3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.800l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.200l3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.800l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9z"/></svg>
+        </span>
+        503 ratings
+      </div>
+      <p class="price">$110.00</p>
+
+      <div class="group">
+        <div class="group-head"><h2 id="color-label">Color</h2></div>
+        <div class="colors" role="radiogroup" aria-labelledby="color-label" id="colors">
+          <label class="opt" data-color="black"><input type="radio" name="color" value="black" checked><span><i class="dot"></i>Black</span></label>
+          <label class="opt" data-color="gray"><input type="radio" name="color" value="gray"><span><i class="dot"></i>Dark gray</span></label>
+          <label class="opt" data-color="red"><input type="radio" name="color" value="red"><span><i class="dot"></i>Red</span></label>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2 id="size-label">Size <span>US</span></h2>
+          <p class="size-error" id="size-error" role="alert"></p>
+          <button class="text-btn" type="button" id="chart-open">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 8h19v8h-19zM7 8v3.500M12 8v4.500M17 8v3.500"/></svg>
+            Size chart
+          </button>
+        </div>
+        <div class="sizes" role="radiogroup" aria-labelledby="size-label" aria-describedby="size-error" id="sizes">
+          <label class="opt"><input type="radio" name="size" value="6"><span>6</span></label>
+          <label class="opt"><input type="radio" name="size" value="6.5"><span>6.5</span></label>
+          <label class="opt"><input type="radio" name="size" value="7"><span>7</span></label>
+          <label class="opt"><input type="radio" name="size" value="7.5"><span>7.5</span></label>
+          <label class="opt"><input type="radio" name="size" value="8"><span>8</span></label>
+          <label class="opt"><input type="radio" name="size" value="8.5"><span>8.5</span></label>
+          <label class="opt"><input type="radio" name="size" value="9"><span>9</span></label>
+          <label class="opt"><input type="radio" name="size" value="9.5"><span>9.5</span></label>
+          <label class="opt"><input type="radio" name="size" value="10" disabled><span><b>10</b> <small>Sold out</small></span></label>
+          <label class="opt"><input type="radio" name="size" value="11"><span>11</span></label>
+        </div>
+      </div>
+
+      <div class="delivery">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H9.500M4.500 17H2V6M14 10h4.500l3.500 3.500V17h-2.500M14.500 17H14"/><circle cx="7" cy="17.500" r="2.200"/><circle cx="17" cy="17.500" r="2.200"/></svg>
+        <div aria-live="polite">
+          <p class="arrives">Arrives <span id="arrives">Monday, January 6</span></p>
+          <p class="to">to <span id="place">Los Angeles 90001</span></p>
+        </div>
+        <div class="zip-box">
+          <form class="zip" id="zip-form" novalidate>
+            <label for="zip">ZIP code</label>
+            <input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="90001" aria-describedby="zip-error">
+            <button type="submit">Check</button>
+          </form>
+          <p class="zip-error" id="zip-error" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-main" type="button" id="buy-now">Buy now</button>
+        <button class="btn" type="button" id="add">Add to cart</button>
+      </div>
+    </section>
+
+    <section class="details" aria-labelledby="details-label">
+      <h2 id="details-label">Product details</h2>
+      <ul>
+        <li>Smooth calf leather</li>
+        <li>Leather sole</li>
+        <li>Sewn by hand in Porto</li>
+        <li>Comes with a second pair of laces</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<dialog class="chart" id="chart" aria-labelledby="chart-title">
+  <div class="chart-in">
+    <div class="dialog-head">
+      <h2 id="chart-title">Size chart</h2>
+      <button class="close" type="button" data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p>Stand on a sheet of paper. Measure from your heel to your longest toe.</p>
+    <table>
+      <thead><tr><th scope="col">US</th><th scope="col">UK</th><th scope="col">EU</th><th scope="col">Foot, inches</th><th scope="col">Foot, cm</th></tr></thead>
+      <tbody id="chart-rows"></tbody>
+    </table>
+  </div>
+</dialog>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-in">
+    <div class="dialog-head">
+      <h2 id="drawer-title">Your cart</h2>
+      <button class="close" type="button" data-close id="drawer-close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <div class="empty" id="empty" hidden>
+      <p>Your cart is empty.</p>
+      <button class="btn" type="button" data-close>Back to the shoe</button>
+    </div>
+    <div class="sum" id="sum">
+      <p class="sum-row"><span>Subtotal</span><span id="subtotal"></span></p>
+      <p class="sum-arrives" id="sum-arrives"></p>
+      <button class="btn btn-main" type="button" id="pay"></button>
+      <p class="sum-note" id="sum-note" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+  const PRICE = 110;
+  const COLORS = { black: 'Black', gray: 'Dark gray', red: 'Red' };
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+  const picked = { color: 'black', size: null };
+  const delivery = { date: 'Monday, January 6', place: 'Los Angeles 90001' };
+  const cart = []; // { color, size, count }
+
+  /* ---------- Pictures and colors ---------- */
+
+  const thumbs = $$('.thumb');
+
+  function namePicture() {
+    const view = $('.thumb[aria-current="true"]').getAttribute('aria-label');
+    $('#stage-pic').setAttribute('aria-label', `Plain Toe Oxford in ${COLORS[picked.color].toLowerCase()}. ${view}.`);
+  }
+
+  function showPicture(thumb) {
+    thumbs.forEach((t) => t.removeAttribute('aria-current'));
+    thumb.setAttribute('aria-current', 'true');
+    $('#stage-use').setAttribute('href', `#${thumb.dataset.view}`);
+    namePicture();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      $('#stage-pic').animate([{ opacity: 0 }, { opacity: 1 }], 200);
+    }
+  }
+
+  thumbs.forEach((thumb) => thumb.addEventListener('click', () => showPicture(thumb)));
+
+  // On a phone, a swipe over the big picture goes to the next or the previous one.
+  let touchStart = 0;
+  $('#stage').addEventListener('touchstart', (e) => { touchStart = e.touches[0].clientX; }, { passive: true });
+  $('#stage').addEventListener('touchend', (e) => {
+    const moved = e.changedTouches[0].clientX - touchStart;
+    if (Math.abs(moved) < 40) return;
+    const now = thumbs.findIndex((t) => t.hasAttribute('aria-current'));
+    const next = thumbs[now + (moved < 0 ? 1 : -1)];
+    if (next) showPicture(next);
+  });
+
+  $('#colors').addEventListener('change', (e) => {
+    picked.color = e.target.value;
+    $('#page').dataset.color = picked.color;
+    namePicture();
+  });
+
+  /* ---------- Sizes ---------- */
+
+  $('#sizes').addEventListener('change', (e) => {
+    picked.size = e.target.value;
+    $('#size-error').textContent = '';
+    $('#sizes').classList.remove('is-missing');
+  });
+
+  function hasSize() {
+    if (picked.size) return true;
+    $('#size-error').textContent = 'Pick a size first';
+    $('#sizes').classList.add('is-missing');
+    $('#sizes').scrollIntoView({ block: 'center' });
+    $('#sizes input').focus({ preventScroll: true });
+    return false;
+  }
+
+  // Foot length comes from the US men's rule: size = 3 x inches - 22.
+  $('#chart-rows').innerHTML = $$('#sizes input').map((input) => {
+    const us = Number(input.value);
+    const inches = (us + 22) / 3;
+    return `<tr data-size="${input.value}">
+      <th scope="row">${us}${input.disabled ? '<small>Sold out</small>' : ''}</th>
+      <td>${us - 1}</td><td>${us + 33}</td><td>${inches.toFixed(1)}</td><td>${(inches * 2.54).toFixed(1)}</td>
+    </tr>`;
+  }).join('');
+
+  $('#chart-open').addEventListener('click', () => {
+    $$('#chart-rows tr').forEach((row) => row.classList.toggle('is-picked', row.dataset.size === picked.size));
+    $('#chart').showModal();
+  });
+
+  /* ---------- Delivery ---------- */
+
+  // Sample data. The real shop must ask its delivery service here.
+  // Days after January 6, by the first digit of the ZIP code.
+  const EXTRA_DAYS = [4, 4, 4, 3, 3, 2, 2, 2, 1, 0];
+  const FAR_AWAY = ['Hawaii', 'Alaska', 'Puerto Rico'];
+  const CITIES = {
+    '021': 'Boston', 100: 'New York', 191: 'Philadelphia', 303: 'Atlanta', 331: 'Miami', 606: 'Chicago',
+    752: 'Dallas', 770: 'Houston', 802: 'Denver', 850: 'Phoenix', 891: 'Las Vegas', 900: 'Los Angeles',
+    921: 'San Diego', 941: 'San Francisco', 972: 'Portland', 981: 'Seattle',
+  };
+  // First three digits of the ZIP code: from, to, state.
+  const STATES = [
+    [5, 5, 'New York'], [6, 7, 'Puerto Rico'], [9, 9, 'Puerto Rico'], [10, 27, 'Massachusetts'], [28, 29, 'Rhode Island'],
+    [30, 38, 'New Hampshire'], [39, 49, 'Maine'], [50, 54, 'Vermont'], [55, 55, 'Massachusetts'], [56, 59, 'Vermont'],
+    [60, 69, 'Connecticut'], [70, 89, 'New Jersey'], [100, 149, 'New York'], [150, 196, 'Pennsylvania'], [197, 199, 'Delaware'],
+    [200, 205, 'Washington, D.C.'], [206, 219, 'Maryland'], [220, 246, 'Virginia'], [247, 268, 'West Virginia'],
+    [270, 289, 'North Carolina'], [290, 299, 'South Carolina'], [300, 319, 'Georgia'], [320, 349, 'Florida'],
+    [350, 369, 'Alabama'], [370, 385, 'Tennessee'], [386, 397, 'Mississippi'], [398, 399, 'Georgia'], [400, 427, 'Kentucky'],
+    [430, 459, 'Ohio'], [460, 479, 'Indiana'], [480, 499, 'Michigan'], [500, 528, 'Iowa'], [530, 549, 'Wisconsin'],
+    [550, 567, 'Minnesota'], [570, 577, 'South Dakota'], [580, 588, 'North Dakota'], [590, 599, 'Montana'],
+    [600, 629, 'Illinois'], [630, 658, 'Missouri'], [660, 679, 'Kansas'], [680, 693, 'Nebraska'], [700, 714, 'Louisiana'],
+    [716, 729, 'Arkansas'], [733, 733, 'Texas'], [730, 749, 'Oklahoma'], [750, 799, 'Texas'], [800, 816, 'Colorado'], [820, 831, 'Wyoming'],
+    [832, 838, 'Idaho'], [840, 847, 'Utah'], [850, 865, 'Arizona'], [870, 884, 'New Mexico'], [885, 885, 'Texas'],
+    [889, 898, 'Nevada'], [900, 961, 'California'], [967, 968, 'Hawaii'], [970, 979, 'Oregon'], [980, 994, 'Washington'],
+    [995, 999, 'Alaska'],
+  ];
+
+  function showZipError(text) {
+    $('#zip-error').textContent = text;
+    $('#zip-form').classList.toggle('is-wrong', Boolean(text));
+    if (text) {
+      $('#zip').setAttribute('aria-invalid', 'true');
+      $('#zip').focus();
+    } else {
+      $('#zip').removeAttribute('aria-invalid');
+    }
+  }
+
+  $('#zip').addEventListener('input', (e) => {
+    const digits = e.target.value.replace(/\D/g, '');
+    if (digits !== e.target.value) e.target.value = digits;
+    showZipError('');
+  });
+
+  $('#zip-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const zip = $('#zip').value;
+    if (zip.length !== 5) return showZipError('Enter all 5 digits of the ZIP code.');
+
+    const area = Number(zip.slice(0, 3));
+    const state = STATES.find(([from, to]) => area >= from && area <= to)?.[2];
+    if (!state) return showZipError('We cannot find this ZIP code. Please check the number.');
+
+    showZipError('');
+    const days = FAR_AWAY.includes(state) ? 7 : EXTRA_DAYS[zip[0]];
+    // January 6 is a Monday in 2025.
+    delivery.date = new Date(2025, 0, 6 + days).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    delivery.place = `${CITIES[zip.slice(0, 3)] ?? state} ${zip}`;
+    $('#arrives').textContent = delivery.date;
+    $('#place').textContent = delivery.place;
+  });
+
+  /* ---------- Cart ---------- */
+
+  function lineHtml(line, i, canChange) {
+    const name = `${COLORS[line.color]}, size ${line.size}`;
+    return `<li class="line">
+      <div class="line-pic" data-color="${line.color}"><svg viewBox="0 0 800 560" aria-hidden="true"><use href="#v-side"/></svg></div>
+      <div class="line-text">
+        <h3>Plain Toe Oxford</h3>
+        <p>${name}</p>
+      </div>
+      <p class="line-price">${money.format(PRICE * line.count)}</p>
+      ${canChange ? `<div class="amount">
+          <button type="button" data-act="less" data-line="${i}" aria-label="One less, ${name}" ${line.count === 1 ? 'disabled' : ''}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <output>${line.count}</output>
+          <button type="button" data-act="more" data-line="${i}" aria-label="One more, ${name}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          <button class="remove" type="button" data-act="remove" data-line="${i}" aria-label="Remove ${name}">Remove</button>
+        </div>` : ''}
+    </li>`;
+  }
+
+  // The same panel shows the cart, and the single shoe after "Buy now".
+  function fillDrawer(lines, isCart) {
+    $('#drawer-title').textContent = isCart ? 'Your cart' : 'Your order';
+    $('#lines').innerHTML = lines.map((line, i) => lineHtml(line, i, isCart)).join('');
+    $('#lines').hidden = lines.length === 0;
+    $('#sum').hidden = lines.length === 0;
+    $('#empty').hidden = lines.length > 0;
+    $('#subtotal').textContent = money.format(lines.reduce((sum, line) => sum + PRICE * line.count, 0));
+    $('#sum-arrives').textContent = `Arrives ${delivery.date}, to ${delivery.place}`;
+    $('#pay').textContent = isCart ? 'Check out' : 'Go to payment';
+    $('#sum-note').textContent = '';
+  }
+
+  function showCount() {
+    const count = cart.reduce((sum, line) => sum + line.count, 0);
+    $('#cart-count').textContent = count;
+    $('#cart-count').hidden = count === 0;
+  }
+
+  function openCart() {
+    hideToast();
+    fillDrawer(cart, true);
+    $('#drawer').showModal();
+  }
+
+  $('#cart-open').addEventListener('click', openCart);
+
+  $('#add').addEventListener('click', () => {
+    if (!hasSize()) return;
+    const same = cart.find((line) => line.color === picked.color && line.size === picked.size);
+    if (same) same.count += 1;
+    else cart.push({ ...picked, count: 1 });
+    showCount();
+    showToast(`Added to cart: ${COLORS[picked.color].toLowerCase()}, size ${picked.size}`, true);
+  });
+
+  $('#buy-now').addEventListener('click', () => {
+    if (!hasSize()) return;
+    hideToast();
+    fillDrawer([{ ...picked, count: 1 }], false);
+    $('#drawer').showModal();
+  });
+
+  $('#lines').addEventListener('click', (e) => {
+    const button = e.target.closest('[data-act]');
+    if (!button) return;
+    const { act, line } = button.dataset;
+    if (act === 'less') cart[line].count -= 1;
+    if (act === 'more') cart[line].count += 1;
+    if (act === 'remove') cart.splice(line, 1);
+    showCount();
+    fillDrawer(cart, true);
+    // The list is new, so put the keyboard focus back.
+    ($(`[data-act="${act}"][data-line="${line}"]:enabled`) ?? $('#drawer-close')).focus();
+  });
+
+  $('#pay').addEventListener('click', () => {
+    $('#sum-note').textContent = 'The payment page is not built yet.';
+  });
+
+  /* ---------- Dialogs and messages ---------- */
+
+  $$('dialog').forEach((dialog) => dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
+  }));
+
+  let toastTimer;
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    $('#toast').replaceChildren();
+  }
+
+  function showToast(text, withCart) {
+    hideToast();
+    const message = document.createElement('span');
+    message.textContent = text;
+    $('#toast').append(message);
+    if (withCart) {
+      const view = document.createElement('button');
+      view.type = 'button';
+      view.textContent = 'View cart';
+      view.addEventListener('click', openCart);
+      $('#toast').append(view);
+    }
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+
+  // Links and the search lead to pages that do not exist yet.
+  $$('[data-later]').forEach((el) => el.addEventListener(el.tagName === 'FORM' ? 'submit' : 'click', (e) => {
+    e.preventDefault();
+    showToast('This page is not built yet.');
+  }));
+</script>
+</body>
+</html>

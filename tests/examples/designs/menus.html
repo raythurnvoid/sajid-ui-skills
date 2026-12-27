@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation menus · Style library</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(225 8% 6%);
+      --bg: hsl(225 8% 10%);
+      --bg-light: hsl(225 8% 21%);
+      --border: hsl(225 8% 18%);
+      --text: hsl(0 0% 95%);
+      --text-muted: hsl(225 6% 70%);
+      --accent: hsl(45 100% 65%);
+      --shadow: inset 0 1px 2px hsl(0 0% 100% / 18%),
+        0 1px 2px hsl(0 0% 0% / 19%), 0 2px 4px hsl(0 0% 0% / 9%);
+      --font: system-ui, sans-serif;
+      --title: 650 1.5rem/1.2 var(--font);
+      --link: 500 1.125rem/1.4 var(--font);
+      --label: 500 0.875rem/1.4 var(--font);
+      --xs: 0.25rem;
+      --sm: 0.5rem;
+      --md: 0.75rem;
+      --lg: 1rem;
+      --xl: 1.5rem;
+      --section: 2rem;
+      --link-pad: var(--xl);
+      --transition: all 0.3s ease-in-out;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: var(--bg-dark);
+      font: var(--label);
+      color: var(--text-muted);
+    }
+    main {
+      width: min(44rem, 90vw);
+      padding-block: var(--xl);
+    }
+    header, .hint, .label, .links, a { display: flex; align-items: center; }
+    header {
+      justify-content: space-between;
+      gap: var(--lg);
+      padding-bottom: var(--xl);
+    }
+    h1 { font: var(--title); color: var(--text); letter-spacing: -0.035em; }
+    .hint { gap: var(--sm); }
+    .touch { display: none; }
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .hint svg { width: var(--lg); height: var(--lg); }
+    .examples {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      padding-block: var(--section);
+      border-top: 1px solid var(--border);
+    }
+    .label { gap: var(--md); align-self: start; min-height: 2.75rem; }
+    .label svg { color: var(--accent); }
+    .links { justify-self: start; }
+    a {
+      min-height: 2.75rem;
+      padding: var(--sm) var(--link-pad);
+      color: var(--text);
+      font: var(--link);
+      letter-spacing: -0.015em;
+      text-decoration: none;
+      border-radius: var(--sm);
+    }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    a:is(:active, :focus-visible) { --engaged: 1; --ink: var(--accent); }
+
+    /* Only the word moves. The link keeps its full hit area. */
+    #p1 a span {
+      color: var(--ink, var(--text));
+      transform: translateY(calc(-0.25rem * var(--engaged, 0)));
+      transition: var(--transition);
+    }
+
+    #p2 .links { position: relative; }
+    #p2 a { z-index: 1; }
+    .highlight {
+      position: absolute;
+      inset-block: 0;
+      pointer-events: none;
+      border-radius: var(--sm);
+      background: linear-gradient(var(--bg-light), var(--bg) 180%);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    #p2:has(a:is(:active, :focus-visible)) .highlight { opacity: 1; }
+
+    #p3 a span { position: relative; }
+    #p3 a span::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: calc(-1 * var(--xs));
+      height: 0.1rem;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(var(--engaged, 0));
+      transition: var(--transition);
+    }
+
+    #p4 .links { flex-direction: column; align-items: stretch; }
+    #p4 a span {
+      position: relative;
+      margin-left: var(--lg);
+      transform: translateX(calc(var(--sm) * var(--engaged, 0)));
+      transition: var(--transition);
+    }
+    #p4 a span::before {
+      content: "";
+      position: absolute;
+      right: calc(100% + var(--sm));
+      top: 50%;
+      width: calc(var(--sm) + var(--sm) * var(--engaged, 0));
+      height: 0.1rem;
+      background: var(--ink, var(--text-muted));
+      transition: var(--transition);
+    }
+
+    @media (max-width: 38rem) {
+      :root { --link-pad: var(--lg); --title: 650 1.25rem/1.2 var(--font); }
+      .examples { grid-template-columns: 1fr; }
+      nav { gap: var(--sm); padding-block: var(--lg); }
+      .label { min-height: auto; }
+      .links { margin-left: var(--lg); }
+      header { padding-bottom: var(--lg); }
+    }
+    @media (hover: hover) {
+      a:hover { --engaged: 1; --ink: var(--accent); }
+      #p2:has(a:hover) .highlight { opacity: 1; }
+    }
+    @media (hover: none) {
+      .hint { display: none; }
+      .touch { display: block; }
+      a:focus { --engaged: 1; --ink: var(--accent); }
+      #p2:has(a:focus) .highlight { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page">
+    <header>
+      <h1>Navigation menus</h1>
+      <p class="hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 9-7 1-3 7Z"/></svg>
+        Hover or use Tab
+      </p>
+      <p class="touch">Tap a link</p>
+    </header>
+    <div class="examples">
+      <nav id="p1" aria-labelledby="lift">
+        <div class="label" id="lift">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M12 15V4m-5 5 5-5 5 5"/></svg>
+          Lift
+        </div>
+        <div class="links">
+          <a href="#home"><span>Home</span></a>
+          <a href="#about"><span>About</span></a>
+          <a href="#services"><span>Services</span></a>
+        </div>
+      </nav>
+      <nav id="p2" aria-labelledby="slide">
+        <div class="label" id="slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="10" y="5" width="11" height="14" rx="3"/><path d="M3 9h3m-5 6h5"/>
+          </svg>
+          Sliding highlight
+        </div>
+        <div class="links">
+          <span class="highlight" aria-hidden="true"></span>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+        </div>
+      </nav>
+      <nav id="p3" aria-labelledby="underline">
+        <div class="label" id="underline">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg>
+          Underline
+        </div>
+        <div class="links">
+          <a href="#home"><span>Home</span></a>
+          <a href="#about"><span>About</span></a>
+          <a href="#services"><span>Services</span></a>
+        </div>
+      </nav>
+      <nav id="p4" aria-labelledby="dash">
+        <div class="label" id="dash">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7M3 12h18M3 18h7"/></svg>
+          Extending dash
+        </div>
+        <div class="links">
+          <a href="#home"><span>Home</span></a>
+          <a href="#about"><span>About</span></a>
+          <a href="#services"><span>Services</span></a>
+        </div>
+      </nav>
+    </div>
+  </main>
+  <script>
+    // Keep the preview on this page and let a tap show the effect.
+    for (const link of document.querySelectorAll("nav a")) {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        link.focus({ preventScroll: true });
+      });
+    }
+
+    const row = document.querySelector("#p2 .links");
+    const highlight = row.querySelector(".highlight");
+    function moveHighlight(link) {
+      highlight.style.left = link.offsetLeft + "px";
+      highlight.style.width = link.offsetWidth + "px";
+    }
+    for (const link of row.querySelectorAll("a")) {
+      link.addEventListener("pointerenter", () => moveHighlight(link));
+      link.addEventListener("focus", () => moveHighlight(link));
+    }
+    row.addEventListener("pointerleave", () => {
+      const focused = row.querySelector("a:focus-visible");
+      if (focused) moveHighlight(focused);
+    });
+    new ResizeObserver(() => {
+      const current = row.querySelector("a:hover") || row.querySelector("a:focus");
+      if (current) moveHighlight(current);
+    }).observe(row);
+  </script>
+</body>
+</html>

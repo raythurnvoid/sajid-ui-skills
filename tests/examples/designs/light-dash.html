@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store overview · Paperlane</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-dark: oklch(0.932 0.014 255);
+      --bg: oklch(0.968 0.008 255);
+      --bg-light: oklch(1 0 255);
+      --well: oklch(0.915 0.016 255);
+      --text: oklch(0.24 0.042 260);
+      --muted: oklch(0.445 0.038 258);
+      --faint: oklch(0.61 0.038 258);
+      --line: oklch(0.34 0.048 255 / 0.13);
+      --highlight: oklch(1 0 255 / 0.75);
+      --ink: oklch(0.22 0.035 255 / 0.12);
+      --shade: oklch(0.22 0.035 255 / 0.06);
+      --scrim: oklch(0.2 0.035 255 / 0.32);
+      --blue: oklch(0.55 0.21 259);
+      --blue-deep: oklch(0.46 0.21 259);
+      --blue-wash: oklch(0.91 0.045 259);
+      --success: oklch(0.43 0.10 163);
+      --growth: oklch(0.955 0.035 163);
+      --returned: oklch(0.46 0.106 42);
+      --sent: oklch(0.46 0.076 253);
+      --shadow-s: inset 0 1px 2px var(--highlight), 0 1px 2px var(--ink), 0 2px 4px var(--shade);
+      --shadow-m: inset 0 1px 2px var(--highlight), 0 2px 4px var(--ink), 0 4px 8px var(--shade);
+      --shadow-in: inset 0 2px 4px var(--ink), inset 0 -1px 2px var(--highlight);
+      --ff: "DM Sans", "Segoe UI", sans-serif;
+      --amount: 700 2.75rem/1.1 var(--ff);
+      --title: 700 1.5rem/1.3 var(--ff);
+      --heading: 700 1.125rem/1.4 var(--ff);
+      --body: 500 0.875rem/1.4 var(--ff);
+      --small: 500 0.75rem/1.4 var(--ff);
+      --s1: 0.25rem;
+      --s2: 0.5rem;
+      --s3: 0.75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+      --s10: 2.5rem;
+      --gutter: var(--s10);
+      --gap: var(--s5);
+      --pad: var(--s6);
+      --radius: 1rem;
+      --control: 0.5rem;
+      --circle: 50%;
+      --transition: all 0.3s ease-in-out;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: var(--body); color: var(--text); background: var(--bg-dark); }
+    h1, .name { font: var(--title); letter-spacing: -0.035em; }
+    h2 { font: var(--heading); letter-spacing: -0.025em; }
+    a, button, input, textarea, kbd { font: inherit; color: inherit; }
+    button, a, summary { cursor: pointer; transition: var(--transition); }
+    button, dialog, aside, input, textarea { border: 0; }
+    button, a { text-decoration: none; background: none; border-radius: var(--control); }
+    button:active, nav a:active { background-color: var(--well); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    svg { display: block; }
+    .icon {
+      width: var(--s5); height: var(--s5); flex: none;
+      fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .row, .between, .btn, .square, .link { display: flex; align-items: center; gap: var(--s2); }
+    .between { justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
+    .muted, .label { color: var(--muted); }
+    .label { font: var(--body); font-weight: 600; letter-spacing: 0; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    .btn, .square { justify-content: center; min-height: var(--s10); font-weight: 600; }
+    .btn { padding: var(--s2) var(--s4); background: var(--bg); }
+    .btn .icon { width: 1.125rem; height: 1.125rem; }
+    .primary { color: var(--bg-light); background: var(--text); box-shadow: var(--shadow-s); }
+    .square { width: var(--s10); aspect-ratio: 1; }
+    .mobile { display: none; }
+
+    #page { min-height: 100dvh; display: flex; }
+    aside {
+      position: sticky; top: 0; align-self: flex-start; flex: none;
+      width: 14.5rem; height: 100dvh; overflow-y: auto;
+      display: flex; flex-direction: column; gap: var(--s8);
+      padding: var(--s8) var(--s5) var(--s6);
+      background: var(--bg); color: var(--text); box-shadow: var(--shadow-s);
+    }
+    .brand { font: var(--title); letter-spacing: -0.055em; padding-inline: var(--s2); }
+    .brand svg { width: var(--s8); height: var(--s8); color: var(--blue); }
+    .search {
+      color: var(--muted); padding: var(--s2) var(--s3);
+      min-height: var(--s10); background: var(--bg-dark); border-radius: var(--control);
+    }
+    kbd { font: var(--small); margin-left: auto; padding: 0 var(--s1); border-radius: var(--s1); background: var(--bg); }
+    nav { flex: 1; display: flex; flex-direction: column; gap: var(--s1); color: var(--muted); }
+    .group { font: var(--small); letter-spacing: 0.09em; text-transform: uppercase; margin: 0 var(--s4) var(--s2); }
+    .link { min-height: 2.75rem; gap: var(--s3); padding: var(--s2) var(--s4); font-weight: 600; }
+    .link[aria-current] { color: var(--blue-deep); background: var(--bg-light); box-shadow: var(--shadow-s); }
+    .link[aria-current] .icon { fill: currentColor; }
+    .support { margin-top: auto; padding-top: var(--s8); }
+    .owner { padding: var(--s5) var(--s2) 0; border-top: 1px solid var(--line); gap: var(--s3); }
+    .owner svg { width: var(--s10); border-radius: var(--circle); background: var(--blue-wash); }
+    .owner span { display: block; font: var(--small); color: var(--muted); }
+
+    main {
+      width: 100%; max-width: 80rem; min-width: 0; margin-inline: auto;
+      padding: var(--s8) var(--gutter); display: grid; align-content: start;
+      grid-template-columns: minmax(0, 1fr); gap: var(--gap);
+    }
+    .date .icon, .call .icon { width: var(--s4); height: var(--s4); }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: var(--gap); }
+    .card, .sales, #p1, dialog { border-radius: var(--radius); padding: var(--pad); }
+    .card {
+      background: var(--bg-light); box-shadow: var(--shadow-m); container-type: inline-size;
+      display: grid; grid-template-columns: minmax(0, 1fr); align-content: center;
+    }
+    .balance { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+    .balance > div { min-width: 0; }
+    .balance .icon { width: 1.125rem; height: 1.125rem; }
+    .value { font: var(--amount); letter-spacing: -0.05em; margin-block: var(--s2); overflow-wrap: anywhere; }
+    .growth { font-weight: 700; color: var(--success); background: var(--growth); border-radius: var(--control);
+              padding: var(--s1) var(--s2); gap: var(--s1); line-height: 1.2; }
+    .growth .icon { width: var(--s4); height: var(--s4); stroke-width: 2.25; }
+    .spark { width: 42%; min-width: 0; color: var(--faint); }
+    .manager { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: var(--s1) var(--s4); }
+    .portrait { width: 5.5rem; border-radius: var(--circle); background: var(--blue-wash); grid-area: 1 / 1 / 4 / 2; }
+    .manager .label, .name, .call { grid-column: 2; overflow-wrap: anywhere; }
+    .call { margin-top: var(--s1); }
+    .write { grid-area: 1 / 3 / 4 / 4; }
+
+    .sales { background: var(--bg); box-shadow: var(--shadow-s); }
+    .legend { color: var(--muted); gap: var(--s5); flex-wrap: wrap; }
+    .legend span, .status { display: inline-flex; align-items: center; gap: var(--s2); }
+    .legend span::before, .status::before {
+      content: ""; width: var(--s2); height: var(--s2); background: currentColor; border-radius: var(--circle);
+    }
+    .legend .current::before { background: var(--blue); }
+    .legend .previous::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--faint); }
+    .chart { margin: var(--s6) var(--s3) 0 3rem; position: relative; font: var(--small); color: var(--muted); }
+    .plot { position: relative; height: 9rem; }
+    .level { position: absolute; inset-inline: 0; top: var(--y); border-top: 1px dashed var(--line); }
+    .level span { position: absolute; right: calc(100% + var(--s3)); transform: translateY(-50%); }
+    .level.base { border-top-style: solid; }
+    .lines, .picker { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .lines path { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .lines .previous { stroke: var(--faint); stroke-dasharray: 5 6; stroke-width: 1.75; opacity: 0.8; }
+    .lines .today { stroke: var(--blue); stroke-width: 3; }
+    .lines .area { fill: url(#wash); }
+    .lines stop { stop-color: var(--blue); }
+    .ticks { position: relative; margin-top: var(--s3); height: 1.05rem; }
+    .ticks span { position: absolute; left: var(--x); transform: translateX(-50%); white-space: nowrap; }
+    .ticks span:first-child { transform: none; }
+    .ticks span:last-child { transform: translateX(calc(-100% + var(--s3))); }
+    .picker { opacity: 0; cursor: crosshair; }
+    .plot:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: var(--s1); }
+    .point {
+      position: absolute; top: var(--y); left: var(--x); width: var(--s3); height: var(--s3);
+      transform: translate(-50%,-50%); border-radius: var(--circle);
+      background: var(--blue); border: 2px solid var(--bg-light); box-shadow: 0 0 0 4px var(--blue-wash);
+    }
+    .guide { position: absolute; left: var(--x); inset-block: 0; border-left: 1px dashed var(--faint); }
+    .tip {
+      position: absolute; left: clamp(0%, calc(var(--x) - 5.25rem), 100% - 10.5rem);
+      width: 10.5rem; padding: var(--s2) var(--s3); border-radius: var(--control);
+      background: var(--bg-light); box-shadow: var(--shadow-m); color: var(--text);
+      pointer-events: none; font-variant-numeric: tabular-nums;
+    }
+    .tip div { display: flex; justify-content: space-between; margin-top: var(--s1); }
+    .tip .previous { color: var(--muted); }
+    .solo .previous { display: none; }
+
+    #p1 {
+      background: var(--well); box-shadow: var(--shadow-in); color: var(--muted);
+      padding-block: var(--s5) var(--s4); scroll-margin-top: var(--s4);
+    }
+    #p1 h2 { color: var(--text); }
+    #p1 > header { margin-bottom: var(--s4); }
+    .count { font: var(--small); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+    th, td { padding-inline: var(--s4); }
+    th { height: var(--s8); font: var(--small); font-weight: 600; background: var(--shade); }
+    th:first-child { border-radius: var(--control) 0 0 var(--control); }
+    th:last-child { border-radius: 0 var(--control) var(--control) 0; }
+    tbody tr { transition: var(--transition); }
+    tbody tr + tr td { border-top: 1px solid var(--line); }
+    td { height: 2.75rem; font-variant-numeric: tabular-nums; }
+    td:nth-child(2), td:last-child { color: var(--text); font-weight: 600; }
+    .status { font-weight: 600; color: var(--sent); }
+    .paid { color: var(--success); }
+    .returned { color: var(--returned); }
+    .compact td { height: 2.25rem; }
+    tbody tr:target { background: var(--bg-light); }
+    tr { scroll-margin-block: var(--s10); }
+
+    dialog { margin: auto; width: min(28rem, 92%); max-height: 90dvh; background: var(--bg-light); color: var(--text); box-shadow: var(--shadow-m); }
+    dialog::backdrop, aside::backdrop { background: var(--scrim); }
+    dialog header { margin-bottom: var(--s4); }
+    dialog form, .stack { display: grid; gap: var(--s4); }
+    input:not(.picker, [type=checkbox]), textarea {
+      width: 100%; font: inherit; font-size: 1rem; padding: var(--s3) var(--s4);
+      background: var(--bg); border-radius: var(--control); box-shadow: var(--shadow-in);
+    }
+    textarea { min-height: 8rem; resize: vertical; }
+    form label { display: grid; gap: var(--s2); }
+    input[type=checkbox] { width: var(--s5); height: var(--s5); accent-color: var(--blue); }
+    .results { display: grid; gap: var(--s1); margin-top: var(--s3); }
+    .results a { padding: var(--s3); background: var(--bg); }
+    .results span { color: var(--muted); }
+    #empty { overflow-wrap: anywhere; margin-top: var(--s3); }
+    summary { font-weight: 700; }
+    details p { margin-top: var(--s2); color: var(--muted); }
+
+    @media (hover: hover) {
+      .link:hover, .search:hover, .square:hover, tbody tr:hover { background-color: var(--bg-light); color: var(--text); }
+      .btn:hover, .results a:hover { background-color: var(--blue-wash); }
+      .primary:hover { color: var(--bg-light); background-color: var(--muted); box-shadow: var(--shadow-m); }
+      summary:hover { color: var(--blue-deep); }
+    }
+    @media (max-width: 72rem) {
+      :root { --gutter: var(--s6); --pad: var(--s5); --gap: var(--s4); }
+      aside { width: 13.5rem; padding-inline: var(--s4); }
+    }
+    @media (max-width: 62rem) {
+      .mobile { display: flex; }
+      aside { display: none; position: fixed; inset: 0 auto 0 0; width: min(17rem, 90vw); }
+      aside:popover-open { display: flex; }
+      main { padding-block: var(--s4); }
+    }
+    @container (max-width: 26rem) {
+      .portrait { width: 3.5rem; grid-row: 1 / 3; }
+      .manager { column-gap: var(--s3); }
+      .manager .name { font: var(--heading); }
+      .write { grid-row: 1 / 3; }
+      .call { grid-column: 2 / 4; }
+      .spark { width: 36%; }
+      .value { font-size: 2.25rem; }
+    }
+    @container (max-width: 20rem) {
+      .write .icon { display: none; }
+      .spark { width: 31%; }
+      .manager .label { font: var(--small); }
+    }
+    @container (max-width: 17rem) {
+      .manager { grid-template-columns: auto minmax(0, 1fr); }
+      .write, .call { grid-area: auto / 1 / auto / 3; }
+      .spark { display: none; }
+    }
+    @media (max-width: 42rem) {
+      :root { --gutter: var(--s4); --pad: var(--s4); }
+      main { padding-top: var(--s2); }
+      main > header { gap: var(--s1); }
+      h1 { font: var(--heading); }
+      .date { display: none; }
+      .card { padding: var(--s5); }
+      .chart { margin-left: var(--s10); }
+      .legend { font: var(--small); gap: var(--s3); }
+      .ticks .wide { display: none; }
+      .plot { height: 8rem; }
+      #p1 > header { margin-bottom: var(--s2); }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      table, tbody { display: block; }
+      tbody tr {
+        display: grid; align-items: center; grid-template-columns: auto auto minmax(0,1fr) auto;
+        grid-template-areas: "name name name amount" "id qty date state";
+        gap: var(--s1) var(--s3); padding: var(--s3) 0;
+      }
+      tbody tr + tr { border-top: 1px solid var(--line); }
+      td, .compact td, tbody tr + tr td { height: auto; border: 0; padding: 0; }
+      td { font: var(--small); }
+      td:nth-child(1) { grid-area: id; }
+      td:nth-child(2) { grid-area: name; overflow-wrap: anywhere; }
+      td:nth-child(3) { grid-area: qty; }
+      td:nth-child(4) { grid-area: state; text-align: right; }
+      td:nth-child(5) { grid-area: date; }
+      td:last-child { grid-area: amount; }
+      td:nth-child(2), td:last-child { font: var(--body); font-weight: 700; }
+      .compact tr { padding-block: var(--s2); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    </svg>
+    <aside id="sidebar" aria-label="Store menu">
+      <div class="between">
+        <div class="brand row">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M1 12 34 2 10 21Z" fill="currentColor"/>
+            <path d="M10 21 34 2 14 33Z" fill="var(--blue-deep)"/>
+            <path d="m14 33 2-12 8 4Z" fill="var(--faint)"/>
+            <path d="M16 21 34 2l-5 28Z" fill="currentColor"/>
+          </svg>
+          Paperlane
+        </div>
+        <button class="mobile square" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+        </button>
+      </div>
+      <button class="search row" data-view="Search orders" aria-keyshortcuts="Control+k Meta+k" aria-label="Search orders">
+        <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        Search <kbd id="shortcut">Ctrl K</kbd>
+      </button>
+      <nav aria-label="Main">
+        <p class="group">Store</p>
+        <a class="link" href="#page" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg>
+          Home
+        </a>
+        <a class="link" href="#p1">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l2 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          Orders
+        </a>
+        <button class="link" data-view="Products">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10M7.5 4.5l9 5"/></svg>
+          Products
+        </button>
+        <button class="link" data-view="Customers">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>
+          Customers
+        </button>
+        <div class="support group">Account</div>
+        <button class="link" data-dialog="settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 4 .6-2h3.8l.6 2 2.2 1.3 2-.4 1.9 3.3-1.4 1.6v3.8l1.4 1.8-1.9 3.3-2.1-.4-2.1 1.3-.6 2.4h-3.8l-.6-2.4-2.1-1.3-2.1.4-1.9-3.3 1.4-1.8V9.8L3.4 8.2l1.9-3.3 2 .4Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+          Settings
+        </button>
+        <button class="link" data-dialog="help">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4 2.6c-1 .6-1.3 1-1.3 2M12 17v.1"/></svg>
+          Help
+        </button>
+      </nav>
+      <div class="owner row">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="var(--text)" d="M3 48q3-13 20-13t21 13"/>
+          <path fill="hsl(27 55% 69%)" d="M19 26v10q5 6 10 0V26"/>
+          <path fill="hsl(29 65% 76%)" d="M14 19q-4-1-2 5l3 2q2 8 9 8t9-8l3-3q1-5-3-4L32 9 15 13Z"/>
+          <path fill="hsl(24 30% 20%)" d="M14 22q-5-11 0-13 2-6 10-4 9-2 10 5 4 2 0 12l-3-7q-6 3-13 0Z"/>
+          <path d="M18 22h1m9 0h1m-7 6q2 2 5 0" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div><strong>Alex Morgan</strong><span>Shop owner</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="between">
+        <div class="row">
+          <button class="mobile square" popovertarget="sidebar" aria-label="Open menu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <h1>Store overview</h1>
+        </div>
+        <p class="date muted row"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>December 18</p>
+        <button class="mobile square" data-view="Search orders" aria-label="Search orders">
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        </button>
+      </header>
+
+      <div class="summary">
+        <section class="card" aria-labelledby="balance-title">
+          <div class="balance">
+            <div>
+              <h2 class="label row" id="balance-title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V5a1 1 0 0 0-1.2-1L5 6a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8M21 13h-4a2 2 0 0 0 0 4h4"/></svg>
+                Available balance
+              </h2>
+              <p class="value">$24,860</p>
+              <p class="row muted">
+                <span class="growth row">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18 18 5M7 5h11v11"/></svg>
+                  +8%
+                </span>
+                this month
+              </p>
+            </div>
+            <svg class="spark" viewBox="0 0 200 68" aria-hidden="true">
+              <path d="M3 56C12 56 15 42 23 43S34 50 42 46 52 33 60 34 72 42 81 39 91 24 100 25 113 37 121 35 132 27 140 27 148 30 157 27 166 15 175 17 184 18 193 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="193" cy="8" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="contact-title">
+          <div class="manager">
+            <svg class="portrait" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                  <stop stop-color="var(--blue-wash)"/><stop offset="1" stop-color="oklch(0.8 0.073 253)"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#sky)"/>
+              <g fill="hsl(248 25% 18%)">
+                <path d="M14 78Q20 62 20 43C19 1 77 2 79 42Q80 66 89 78C87 92 14 96 14 78"/>
+                <ellipse cx="42" cy="19" rx="18" ry="15"/>
+              </g>
+              <path fill="var(--blue)" d="M7 103Q13 77 37 75H63Q89 76 94 103Z"/>
+              <path fill="var(--bg-light)" d="M34 75 40 71H60L66 75 50 96Z"/>
+              <path fill="hsl(19 60% 65%)" d="M41 59V74Q50 84 59 74V59Z"/>
+              <path fill="hsl(16 49% 53%)" d="M41 61v9q10 6 18-3v-6Z"/>
+              <g fill="hsl(22 75% 73%)">
+                <ellipse cx="28" cy="49" rx="5" ry="7"/><ellipse cx="72" cy="49" rx="5" ry="7"/>
+                <path d="M28 37Q29 19 50 20 73 19 72 40L70 51C68 63 58 70 50 70S31 63 30 51Z"/>
+              </g>
+              <path fill="hsl(248 25% 18%)" d="M25 46Q21 12 50 12 79 12 75 49 67 40 63 26 52 37 29 39L28 48Z"/>
+              <g fill="none" stroke-linecap="round">
+                <path d="M32 30Q44 29 54 20M29 34Q47 33 57 23M65 21Q73 25 75 39" stroke="hsl(250 16% 30%)" stroke-width="1.5"/>
+                <path d="M34 42q5-3 10-1m12 0q5-2 10 1" stroke="var(--text)" stroke-width="2"/>
+                <path d="M49 49l-1 5 3 1" stroke="hsl(16 54% 53%)" stroke-width="1.5"/>
+                <path d="M44 59q6 5 12 0" stroke="hsl(350 46% 37%)" stroke-width="2"/>
+                <path d="M27 54a3 4 0 1 0 4 3m42-3a3 4 0 1 1-4 3" stroke="hsl(39 86% 77%)" stroke-width="2.5"/>
+                <path d="M32 78 38 88 34 89 45 100m23-22L62 88l4 1-11 11" stroke="var(--blue-deep)" stroke-width="2"/>
+              </g>
+              <g fill="var(--text)"><ellipse cx="40" cy="47" rx="1.9" ry="2.4"/><ellipse cx="60" cy="47" rx="1.9" ry="2.4"/></g>
+              <g fill="hsl(6 76% 65% / .4)"><ellipse cx="36" cy="53" rx="4" ry="2"/><ellipse cx="64" cy="53" rx="4" ry="2"/></g>
+            </svg>
+            <h2 class="label" id="contact-title">Account manager</h2>
+            <p class="name">Dana Reyes</p>
+            <p class="call row muted"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Next call on Friday, 10:00</p>
+            <button class="write btn primary" data-dialog="draft">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+              Write
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <section class="sales" aria-labelledby="sales-heading">
+        <header class="between">
+          <h2 id="sales-heading">Sales</h2>
+          <div class="legend row">
+            <span class="current">Last 30 days</span>
+            <span class="previous">Previous 30 days</span>
+          </div>
+        </header>
+        <div class="chart">
+          <div class="plot">
+            <div class="level" style="--y:0%"><span>$300</span></div>
+            <div class="level" style="--y:33.333%"><span>$200</span></div>
+            <div class="level" style="--y:66.667%"><span>$100</span></div>
+            <div class="level base" style="--y:100%"><span>$0</span></div>
+            <svg class="lines" viewBox="0 0 870 300" preserveAspectRatio="none" role="img" aria-label="Daily sales from November 19 to December 18. Sales peaked at $264 on November 28.">
+              <defs>
+                <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-opacity=".17"/><stop offset="1" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="area"/>
+              <path class="previous"/>
+              <path class="today"/>
+            </svg>
+            <div class="guide" hidden></div>
+            <div class="point"></div>
+            <input class="picker" type="range" min="0" max="29" value="29" aria-label="Daily sales. Use the arrow keys to change days.">
+            <div class="tip" hidden>
+              <strong id="tip-date"></strong>
+              <div>Sales <b id="tip-total"></b></div>
+              <div class="previous">Previous <b id="tip-prior"></b></div>
+            </div>
+          </div>
+          <div class="ticks" aria-hidden="true">
+            <span style="--x:0%">Nov 19</span>
+            <span class="wide" style="--x:17.241%">Nov 24</span>
+            <span style="--x:34.483%">Nov 29</span>
+            <span class="wide" style="--x:51.724%">Dec 4</span>
+            <span style="--x:68.966%">Dec 9</span>
+            <span class="wide" style="--x:86.207%">Dec 14</span>
+            <span style="--x:100%">Dec 18</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="p1" aria-labelledby="orders-heading" tabindex="-1">
+        <header class="between">
+          <h2 id="orders-heading">Recent orders</h2>
+          <span class="count">Last 5 orders</span>
+        </header>
+        <table aria-labelledby="orders-heading">
+          <thead>
+            <tr>
+              <th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="number">Items</th>
+              <th scope="col">Status</th><th scope="col">Date</th><th scope="col" class="number">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="order-1042"><td>#1042</td><td>Lena Park</td><td class="number">2 items</td><td><span class="status paid">Paid</span></td><td>Dec 18</td><td class="number">$84.00</td></tr>
+            <tr id="order-1041"><td>#1041</td><td>Tom Hale</td><td class="number">1 item</td><td><span class="status">Sent</span></td><td>Dec 18</td><td class="number">$42.50</td></tr>
+            <tr id="order-1040"><td>#1040</td><td>Mia Wolf</td><td class="number">4 items</td><td><span class="status">Sent</span></td><td>Dec 17</td><td class="number">$196.00</td></tr>
+            <tr id="order-1039"><td>#1039</td><td>Ravi Shah</td><td class="number">1 item</td><td><span class="status returned">Returned</span></td><td>Dec 16</td><td class="number">$30.00</td></tr>
+            <tr id="order-1038"><td>#1038</td><td>June Cole</td><td class="number">3 items</td><td><span class="status">Sent</span></td><td>Dec 16</td><td class="number">$120.75</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <dialog id="lookup" aria-labelledby="lookup-title">
+      <header class="between">
+        <h2 id="lookup-title">Search orders</h2>
+        <button class="square" aria-label="Close search" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <input id="query" type="search" inputmode="search" aria-label="Search recent orders" placeholder="Order number, customer or status" autofocus>
+      <p class="muted" id="lookup-note" hidden></p>
+      <div class="results"></div>
+      <div id="empty" class="stack" hidden>
+        <p role="status"></p>
+        <button id="clear" class="btn">Clear search</button>
+      </div>
+    </dialog>
+
+    <dialog id="draft" aria-labelledby="draft-title">
+      <header class="between">
+        <h2 id="draft-title">Write to Dana Reyes</h2>
+        <button class="square" aria-label="Close draft" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <form>
+        <label>Dana’s email address
+          <input type="email" inputmode="email" aria-label="Dana’s email address" required>
+        </label>
+        <label>Message
+          <textarea inputmode="text" aria-label="Message to Dana Reyes" required></textarea>
+        </label>
+        <p class="muted">Review and send the draft in your email app.</p>
+        <button class="btn primary" type="submit">Open email app</button>
+      </form>
+    </dialog>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <header class="between">
+        <h2 id="settings-title">Settings</h2>
+        <button class="square" aria-label="Close settings" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <div class="stack">
+        <label class="between">Compare sales with the previous 30 days<input type="checkbox" id="compare" aria-label="Compare sales with the previous 30 days" checked></label>
+        <label class="between">Compact order rows<input type="checkbox" id="compact" aria-label="Compact order rows"></label>
+      </div>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="help-title">
+      <header class="between">
+        <h2 id="help-title">Help</h2>
+        <button class="square" aria-label="Close help" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <div class="stack">
+        <details open>
+          <summary>How do I find an order?</summary>
+          <p>Open Search and enter a name, number or status. Pick a result to see the order in the table.</p>
+        </details>
+        <details>
+          <summary>How do I check sales for one day?</summary>
+          <p>Tap the line, move your pointer along it or use the arrow keys. The chart uses sample sales for this store.</p>
+        </details>
+        <details>
+          <summary>How do I contact Dana?</summary>
+          <p>Select Write, enter Dana’s email address and add your message. Your email app opens the draft for you to send.</p>
+        </details>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    const get = selector => document.querySelector(selector);
+    const sidebar = get('#sidebar');
+    const small = matchMedia('(max-width: 62rem)');
+    function setMenu() {
+      sidebar.toggleAttribute('popover', small.matches);
+    }
+    setMenu();
+    small.addEventListener('change', setMenu);
+    function closeMenu() {
+      if (sidebar.matches(':popover-open')) sidebar.hidePopover();
+    }
+    sidebar.querySelector('nav').addEventListener('click', closeMenu);
+    function selectLink() {
+      const orders = location.hash === '#p1' || location.hash.startsWith('#order-');
+      get('nav [aria-current]').removeAttribute('aria-current');
+      get(orders ? 'nav a[href="#p1"]' : 'nav a[href="#page"]').setAttribute('aria-current', 'page');
+    }
+    selectLink();
+    window.addEventListener('hashchange', selectLink);
+    document.querySelectorAll('[data-dialog]').forEach(button => {
+      button.onclick = () => document.getElementById(button.dataset.dialog).showModal();
+    });
+    document.querySelectorAll('[data-close]').forEach(button => {
+      button.onclick = () => button.closest('dialog').close();
+    });
+    get('#draft form').onsubmit = event => {
+      event.preventDefault();
+      const email = get('#draft input').value.trim();
+      const body = encodeURIComponent(get('#draft textarea').value);
+      location.href = 'mailto:' + encodeURIComponent(email).replace('%40', '@') + '?subject=Paperlane&body=' + body;
+    };
+
+    const lookup = get('#lookup');
+    const query = get('#query');
+    const results = get('.results');
+    const rows = [...document.querySelectorAll('#p1 tbody tr')];
+    const note = get('#lookup-note');
+    const empty = get('#empty');
+    function listOrders() {
+      const view = get('#lookup-title').textContent;
+      const term = query.value.trim().toLowerCase();
+      results.replaceChildren();
+      const matches = rows.filter(row => [...row.cells].some(cell => cell.textContent.toLowerCase().includes(term)));
+      if (view === 'Customers') matches.sort((a, b) => a.cells[1].textContent.localeCompare(b.cells[1].textContent));
+      for (const row of matches) {
+        const [id, name, count, status, date, total] = [...row.cells].map(cell => cell.textContent);
+        const link = document.createElement('a');
+        link.className = 'between';
+        link.href = '#' + row.id;
+        link.onclick = () => lookup.close();
+        const label = document.createElement('strong');
+        const detail = document.createElement('span');
+        label.textContent = view === 'Customers' ? name : id + ' · ' + name;
+        detail.textContent = view === 'Products' ? count : view === 'Customers' ? id + ' · ' + date : status + ' · ' + total;
+        link.append(label, detail);
+        results.append(link);
+      }
+      empty.hidden = matches.length > 0;
+      if (!matches.length) get('#empty p').textContent = 'No recent orders match “' + query.value.trim() + '”.';
+    }
+    function openLookup(view) {
+      closeMenu();
+      get('#lookup-title').textContent = view;
+      query.value = '';
+      query.hidden = view === 'Products';
+      note.hidden = view === 'Search orders';
+      note.textContent = view === 'Products'
+        ? 'The last five orders list item counts only. Choose an order to check its details.'
+        : 'Customers from the last five orders';
+      listOrders();
+      lookup.showModal();
+    }
+    query.oninput = listOrders;
+    get('#clear').onclick = () => {
+      query.value = '';
+      listOrders();
+      query.focus();
+    };
+    document.querySelectorAll('[data-view]').forEach(button => {
+      button.onclick = () => openLookup(button.dataset.view);
+    });
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) get('#shortcut').textContent = '⌘ K';
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !get('dialog[open]')) {
+        event.preventDefault();
+        openLookup('Search orders');
+      }
+    });
+
+    // Sample daily sales. The last three totals use the listed orders.
+    const sales = [64, 87, 76, 118, 130, 93, 112, 101, 156, 264, 182, 152, 218, 164, 143,
+      116, 128, 172, 186, 152, 160, 194, 177, 201, 246, 222, 169, 150.75, 196, 126.50];
+    const previous = [41, 54, 72, 81, 69, 89, 73, 56, 76, 113, 96, 84, 99, 138, 108,
+      88, 98, 117, 106, 73, 95, 92, 123, 142, 106, 114, 147, 122, 91, 73];
+    function curve(values) {
+      let path = 'M0 ' + (300 - values[0]);
+      for (let i = 1; i < values.length; i++) {
+        const x = i * 30;
+        const y = 300 - values[i];
+        path += ' C' + (x - 18) + ' ' + (300 - values[i - 1]) + ' ' + (x - 12) + ' ' + y + ' ' + x + ' ' + y;
+      }
+      return path;
+    }
+    const current = curve(sales);
+    get('.today').setAttribute('d', current);
+    get('.area').setAttribute('d', current + ' V300 H0 Z');
+    get('.lines .previous').setAttribute('d', curve(previous));
+
+    const compare = get('#compare');
+    const plot = get('.plot');
+    const picker = get('.picker');
+    const tip = get('.tip');
+    const guide = get('.guide');
+    const money = value => '$' + value.toFixed(2);
+    function readDay(i, show = true) {
+      const date = i < 12 ? 'Nov ' + (i + 19) : 'Dec ' + (i - 11);
+      picker.value = i;
+      picker.setAttribute('aria-valuetext', date + ', ' + money(sales[i]) +
+        (compare.checked ? ', previous period ' + money(previous[i]) : ''));
+      plot.style.setProperty('--x', (100 * i / 29) + '%');
+      plot.style.setProperty('--y', (100 - sales[i] / 3) + '%');
+      tip.hidden = guide.hidden = !show;
+      tip.style.top = sales[i] > 150 ? 'calc(var(--y) + 1rem)' : 'auto';
+      tip.style.bottom = sales[i] > 150 ? 'auto' : 'calc(100% - var(--y) + 1rem)';
+      get('#tip-date').textContent = date;
+      get('#tip-total').textContent = money(sales[i]);
+      get('#tip-prior').textContent = money(previous[i]);
+    }
+    readDay(29, false);
+    picker.oninput = picker.onfocus = () => readDay(picker.valueAsNumber);
+    picker.onpointermove = event => {
+      if (event.pointerType === 'mouse' && !event.buttons) {
+        const box = plot.getBoundingClientRect();
+        readDay(Math.round(29 * Math.max(0, Math.min(1, (event.clientX - box.left) / box.width))));
+      }
+    };
+    picker.onpointerleave = event => {
+      if (event.pointerType === 'mouse' && document.activeElement !== picker) readDay(29, false);
+    };
+    picker.onblur = () => readDay(29, false);
+    compare.onchange = () => {
+      get('.sales').classList.toggle('solo', !compare.checked);
+      readDay(29, false);
+    };
+    get('#compact').onchange = event => get('#p1').classList.toggle('compact', event.target.checked);
+  </script>
+</body>
+</html>

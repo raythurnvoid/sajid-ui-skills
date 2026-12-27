@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion Lab — Type and scroll</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(0 0% 4%);
+      --bg: hsl(0 0% 8%);
+      --bg-light: hsl(0 0% 13%);
+      --border: hsl(0 0% 24%);
+      --text: hsl(0 0% 95%);
+      --muted: hsl(0 0% 70%);
+      --accent: hsl(16 100% 59%);
+      --ember: hsl(16 100% 34%);
+      --light: hsl(23 100% 72%);
+      --glow: hsl(16 100% 56% / 12%);
+      --shadow: inset 0 1px 2px hsl(0 0% 100% / 20%),
+                0 2px 4px hsl(0 0% 0% / 30%), 0 12px 32px hsl(0 0% 0% / 24%);
+      --font: "Helvetica Neue", Arial, sans-serif;
+      --body: 500 1rem/1.5 var(--font);
+      --small: 500 .875rem/1.4 var(--font);
+      --title: 700 min(9.4vw, 7.25rem)/1.1 var(--font);
+      --heading: 700 clamp(2.25rem, 5vw, 4.5rem)/1.1 var(--font);
+      --giant: 700 min(16vw, 12rem)/1.1 var(--font);
+      --xs: .5rem;
+      --sm: 1rem;
+      --md: 1.5rem;
+      --lg: 2.5rem;
+      --xl: 5rem;
+      --edge: 2rem;
+      --radius: 1.5rem;
+      --transition: all .3s ease-in-out;
+      --ruler: repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px .75rem);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: var(--body); background: var(--bg-dark); color: var(--text); }
+    svg { display: block; }
+    h1, h2, .messages p { font: var(--heading); letter-spacing: -.065em; }
+    a, button { color: inherit; font: var(--small); transition: var(--transition); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: .25rem; }
+    section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-block: var(--xl);
+      gap: var(--lg);
+    }
+    .wrap { width: min(90%, 67.5rem); margin-inline: auto; }
+    .row { display: flex; align-items: center; gap: var(--xs); }
+    .mark { width: 1.6em; height: 1.6em; color: var(--accent); }
+    .icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+    /* Letter focus */
+    #p1 {
+      isolation: isolate;
+      overflow: clip;
+      background: radial-gradient(ellipse at 87% 20%, var(--glow), transparent 34%),
+                  radial-gradient(ellipse at 13% 80%, var(--glow), transparent 34%);
+    }
+    .threads {
+      position: absolute;
+      z-index: -1;
+      width: max(100%, 42rem);
+      height: 100%;
+      pointer-events: none;
+    }
+    header { position: absolute; top: var(--edge); justify-content: space-between; }
+    .wordmark { font-weight: 700; font-size: 1.25rem; letter-spacing: -.055em; }
+    button {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: var(--xs) var(--sm);
+      min-height: 2.75rem;
+      cursor: pointer;
+    }
+    h1 { font: var(--title); white-space: pre; }
+    h1 > span { display: inline-block; }
+    .face { display: inline-block; width: .96em; height: .96em; vertical-align: -.11em; }
+    .face svg { width: 100%; height: 100%; transform: rotate(9deg); }
+    .face > span { position: absolute; font-size: 0; }
+    .play > span {
+      animation: sharpen .65s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 65ms) backwards;
+    }
+    @keyframes sharpen {
+      from { filter: blur(.18em); opacity: .25; }
+      to { filter: blur(0); opacity: 1; }
+    }
+    .explore {
+      position: absolute;
+      bottom: var(--edge);
+      padding: var(--xs) var(--sm);
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .explore svg { color: var(--accent); }
+
+    /* The space for the panel stays still as the panel turns. */
+    .stage { height: min(56svh, clamp(12.5rem, 38vw, 28rem)); }
+    .panel, .messages {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: linear-gradient(0deg, var(--bg), var(--bg-light));
+    }
+    .panel {
+      --fold: 0;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      height: 100%;
+      opacity: calc(1 - var(--fold) * .5);
+      transform: perspective(800px) translateY(calc(50px * var(--fold)))
+                 rotateX(calc(90deg * var(--fold))) scale(calc(1 - .5 * var(--fold)));
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, var(--glow), transparent 50%),
+        repeating-radial-gradient(circle, transparent 0 1.95rem, var(--border) 1.95rem 2rem);
+      mask-image: radial-gradient(circle, transparent 12%, currentColor 24%, transparent 65%);
+    }
+    .panel .mark {
+      width: min(28vw, 10rem, 32svh);
+      height: auto;
+      aspect-ratio: 1;
+      filter: drop-shadow(0 .5rem 1.5rem var(--glow));
+    }
+
+    /* The marks on the two edges follow the same plane as the type. */
+    #p3 { overflow: clip; }
+    #p3 h2 {
+      position: relative;
+      font: var(--giant);
+      text-align: center;
+      padding-block: .25em;
+      transform: translateX(14%) perspective(5em) rotateY(35deg);
+    }
+    #p3 h2::before, #p3 h2::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      height: .08em;
+      border-top: 1px solid var(--accent);
+      background: var(--ruler);
+    }
+    #p3 h2::before { top: 0; transform: scaleY(-1); }
+    #p3 h2::after { bottom: 0; }
+
+    /* Live sizes */
+    #p4 { gap: var(--xl); }
+    .measure h2 { font-size: 5vw; }
+    .measure:last-child h2 { font-size: clamp(24px, 5vw, 72px); }
+    .reading { gap: var(--sm); margin-top: var(--md); font: var(--small); color: var(--muted); }
+    .reading::after {
+      content: "";
+      flex: 1;
+      height: .75rem;
+      background: var(--ruler);
+      border-inline: 2px solid var(--accent);
+    }
+    output { order: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+
+    /* Only the message box snaps. */
+    .messages {
+      height: min(68svh, 32rem);
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .messages p {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 100%;
+      padding: var(--md);
+      text-align: center;
+      text-wrap: balance;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: radial-gradient(ellipse at 50% 115%, var(--glow), transparent 60%);
+    }
+    .messages p::after {
+      content: "";
+      position: absolute;
+      bottom: var(--lg);
+      width: 6.25rem;
+      height: .25rem;
+      background: linear-gradient(to right, var(--accent) var(--progress), var(--border) var(--progress));
+      mask-image: repeating-linear-gradient(to right, currentColor 0 16%, transparent 16% 20%);
+    }
+    .messages p:nth-child(1) { --progress: 20%; }
+    .messages p:nth-child(2) { --progress: 40%; }
+    .messages p:nth-child(3) { --progress: 60%; }
+    .messages p:nth-child(4) { --progress: 80%; }
+    .messages p:nth-child(5) { --progress: 100%; }
+
+    @media (hover: hover) {
+      button:hover { background: var(--bg-light); border-color: var(--muted); }
+      .explore:hover { color: var(--text); transform: translateY(.25rem); }
+    }
+    @media (max-width: 40rem) {
+      :root { --edge: 1.25rem; --radius: 1rem; }
+      .reading { gap: var(--xs); margin-top: var(--sm); }
+      .messages p { font-size: 8vw; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .play > span { animation: none; }
+      .panel { transform: none; opacity: 1; }
+      a, button { transition: none; }
+      button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="blade" d="M47 36 37 4Q45 1 54 3L58 37Z"/>
+      <g id="quarter">
+        <use href="#blade"/>
+        <use href="#blade" transform="rotate(30 50 50)"/>
+        <use href="#blade" transform="rotate(60 50 50)"/>
+      </g>
+      <symbol id="logo" viewBox="0 0 100 100" fill="currentColor">
+        <use href="#quarter"/>
+        <use href="#quarter" transform="rotate(90 50 50)"/>
+        <use href="#quarter" transform="rotate(180 50 50)"/>
+        <use href="#quarter" transform="rotate(270 50 50)"/>
+      </symbol>
+      <radialGradient id="sun" cx="38%" cy="28%" r="74%">
+        <stop stop-color="hsl(52 100% 77%)"/>
+        <stop offset=".7" stop-color="hsl(44 100% 53%)"/>
+        <stop offset="1" stop-color="hsl(28 98% 52%)"/>
+      </radialGradient>
+      <symbol id="shades" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="url(#sun)"/>
+        <path fill="var(--bg-dark)" d="M3 32Q28 28 45 33Q50 35 55 33Q72 28 97 32V39L93 42Q91 62 74 61Q60 61 56 48Q50 35 44 48Q40 61 26 61Q9 62 7 42L3 39Z"/>
+        <path stroke="var(--text)" stroke-width="3" opacity=".6" stroke-linecap="round" d="M18 45 24 38M67 45 73 38"/>
+        <path fill="none" stroke="hsl(18 64% 19%)" stroke-width="5" stroke-linecap="round" d="M33 70Q50 85 67 70"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="page">
+    <section id="p1">
+      <svg class="threads" aria-hidden="true" viewBox="0 0 1280 800" preserveAspectRatio="none">
+        <linearGradient id="copper">
+          <stop stop-color="var(--ember)" stop-opacity=".18"/>
+          <stop offset=".36" stop-color="var(--accent)" stop-opacity=".48"/>
+          <stop offset=".63" stop-color="var(--ember)"/>
+          <stop offset=".8" stop-color="var(--accent)"/>
+          <stop offset="1" stop-color="var(--light)"/>
+        </linearGradient>
+        <g id="wave" stroke="url(#copper)" fill="none"></g>
+        <use href="#wave" transform="rotate(180 640 400)"/>
+      </svg>
+      <header class="row wrap">
+        <div class="wordmark row">
+          <svg class="mark" aria-hidden="true"><use href="#logo"/></svg>Motion Lab
+        </div>
+        <button class="row" type="button" aria-label="Replay the letter animation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          Replay
+        </button>
+      </header>
+      <h1 aria-label="Have fun creating 😎">Have fun creating <span class="face"><span>😎</span><svg aria-hidden="true"><use href="#shades"/></svg></span></h1>
+      <a class="explore row" href="#p2">
+        Scroll to explore
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v17m-7-7 7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <section id="p2">
+      <h2>Rotate in 3D</h2>
+      <div class="stage wrap">
+        <div class="panel">
+          <svg class="mark" role="img" aria-label="Motion Lab logo"><use href="#logo"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="p3">
+      <h2 class="wrap">Perspective</h2>
+    </section>
+
+    <section id="p4">
+      <div class="measure wrap">
+        <h2>Resize your window</h2>
+        <div class="reading row">5vw<output aria-label="Unrestricted font size"></output></div>
+      </div>
+      <div class="measure wrap">
+        <h2>More control</h2>
+        <div class="reading row">clamp(24px, 5vw, 72px)<output aria-label="Limited font size"></output></div>
+      </div>
+    </section>
+
+    <section id="p5" aria-label="Scroll snap">
+      <div class="messages wrap" tabindex="0" role="region" aria-label="Scroll through five messages">
+        <p>Scroll here</p>
+        <p>to snap</p>
+        <p>to the next section,</p>
+        <p>at full height.</p>
+        <p><span>Enjoy <span class="face"><span>😎</span><svg aria-hidden="true"><use href="#shades"/></svg></span></span></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const wave = document.querySelector('#wave');
+    for (let i = 0; i <= 36; i++) {
+      const t = i / 36;
+      const path = document.createElementNS(wave.namespaceURI, 'path');
+      path.setAttribute('d', [
+        'M', -80, 260 + 70*t,
+        'C', 310, 365 - 420*t, 460, 118 + 50*t, 700, 154 + 60*t,
+        'S', 1100, 470 - 460*t, 1390, 128 - 80*t
+      ].join(' '));
+      wave.append(path);
+    }
+
+    const title = document.querySelector('h1');
+    const words = title.firstChild;
+    words.replaceWith(...Array.from(words.data, char => {
+      if (char === ' ') return char;
+      const letter = document.createElement('span');
+      letter.textContent = char;
+      return letter;
+    }));
+    Array.from(title.children).forEach((letter, i) => letter.style.setProperty('--i', i));
+
+    const observer = new IntersectionObserver(([entry]) => {
+      title.classList.toggle('play', entry.isIntersecting);
+    });
+    observer.observe(title);
+    document.querySelector('button').addEventListener('click', () => {
+      title.classList.remove('play');
+      void title.offsetWidth;
+      title.classList.add('play');
+    });
+
+    const stage = document.querySelector('.stage');
+    const panel = document.querySelector('.panel');
+    function rotatePanel() {
+      const { top, height } = stage.getBoundingClientRect();
+      const travel = innerHeight * .4 + height / 2;
+      const fold = 1 - (innerHeight - top) / travel;
+      panel.style.setProperty('--fold', Math.max(0, Math.min(1, fold)));
+    }
+
+    const measures = document.querySelectorAll('.measure');
+    function resize() {
+      rotatePanel();
+      for (const measure of measures) {
+        measure.querySelector('output').value = getComputedStyle(measure.querySelector('h2')).fontSize;
+      }
+    }
+    addEventListener('scroll', rotatePanel, { passive: true });
+    addEventListener('resize', resize);
+    resize();
+  </script>
+</body>
+</html>

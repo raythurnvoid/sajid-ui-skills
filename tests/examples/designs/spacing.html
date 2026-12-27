@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spacing · UI style guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;750&amp;display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: dark;
+      --bg-dark: hsl(0 0% 0%);
+      --bg: hsl(0 0% 8%);
+      --bg-light: hsl(0 0% 17%);
+      --border: hsl(0 0% 21%);
+      --highlight: hsl(0 0% 26%);
+      --text: hsl(0 0% 95%);
+      --muted: hsl(0 0% 70%);
+      --yellow: hsl(53 100% 55%);
+      --yellow-light: hsl(53 100% 71%);
+      --warning: hsl(43 94% 70%);
+      --gold: hsl(42 97% 49%);
+      --ink: hsl(0 0% 6%);
+      --paper: hsl(48 33% 97%);
+      --silver: hsl(44 6% 76%);
+      --shade: hsl(0 0% 0% / 75%);
+      --raised: inset 0 1px 1px hsl(0 0% 100% / 15%),
+                0 1px 2px hsl(0 0% 0% / 18%), 0 2px 4px hsl(0 0% 0% / 9%);
+
+      --font: "DM Sans", "Segoe UI", Arial, sans-serif;
+      --heading: 750 clamp(2.25rem, 6vw, 3rem)/1.15 var(--font);
+      --title: 700 1.5rem/1.25 var(--font);
+      --lead: 500 1.25rem/1.4 var(--font);
+      --post: 400 1.125rem/1.5 var(--font);
+      --body: 400 1rem/1.4 var(--font);
+      --label: 700 1rem/1.5 var(--font);
+      --small: 500 0.875rem/1.4 var(--font);
+      --large-button: 700 2rem/1.25 var(--font);
+
+      --s1: 0.25rem;
+      --s2: 0.5rem;
+      --s3: 0.75rem;
+      --s4: 1rem;
+      --s5: 1.25rem;
+      --s6: 1.5rem;
+      --s8: 2rem;
+      --s10: 2.5rem;
+      --section: 3.75rem;
+      --pad: var(--s6);
+      --radius: var(--s5);
+      --transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    }
+
+    body { font: var(--body); background: var(--bg-dark); color: var(--text); }
+    h1 { font: var(--heading); letter-spacing: -0.05em; }
+    h2, .price { font: var(--title); letter-spacing: -0.035em; }
+    ul { list-style: none; }
+    svg { display: block; }
+    .symbols { position: absolute; width: 0; height: 0; }
+    .icon {
+      width: 1.2em;
+      height: 1.2em;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .row { display: flex; align-items: center; }
+    .spread { justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+    .meta { font: var(--small); color: var(--muted); }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top-color: var(--highlight);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    #page {
+      width: min(42rem, 100% - 2 * var(--s4));
+      margin-inline: auto;
+      padding-block: var(--section);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--section);
+    }
+
+    /* Checklist */
+    #p1 { justify-content: space-between; gap: var(--s4); }
+    .checklist { display: grid; gap: var(--s3); margin-top: var(--s6); font: var(--lead); }
+    .checklist li { gap: var(--s3); }
+    .checklist .icon { color: var(--yellow); }
+    .monitor { width: 36%; max-width: 15rem; }
+
+    /* Post */
+    #p2 { display: grid; gap: var(--s5); padding: var(--pad); }
+    .profile { gap: var(--s3); }
+    .avatar { width: 3rem; height: 3rem; border-radius: 50%; background: var(--yellow); }
+    .profile h2 { font: var(--post); font-weight: 700; letter-spacing: -0.02em; }
+    .post-copy { display: grid; gap: var(--s2); font: var(--post); overflow-wrap: anywhere; }
+    .count { gap: var(--s1); }
+    .count .icon { width: var(--s5); height: var(--s5); }
+    .reactions {
+      gap: var(--s8);
+      border-top: 1px solid var(--border);
+      padding-top: var(--s4);
+    }
+
+    /* Course */
+    .cover { width: 100%; aspect-ratio: 3 / 1; background: var(--yellow); }
+    .details { display: grid; gap: var(--s3); padding: var(--pad); }
+    .byline { margin-top: var(--s1); color: var(--muted); }
+    .ratings { gap: var(--s4); }
+    .warning { gap: var(--s2); color: var(--warning); font: var(--small); }
+    .purchase { margin-top: var(--s2); }
+
+    /* Both button sizes use the side padding as the gap between buttons. */
+    .actions {
+      --side: var(--s4);
+      --inside: var(--s2);
+      --button-font: var(--label);
+      --button-radius: var(--s2);
+      gap: var(--side);
+      flex-wrap: wrap;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--inside);
+      padding: calc(var(--side) / 2) var(--side);
+      font: var(--button-font);
+      letter-spacing: -0.02em;
+      border: 0;
+      border-radius: var(--button-radius);
+      box-shadow: var(--raised);
+      background: var(--bg-light);
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .primary { background: var(--yellow); color: var(--ink); }
+    .save[aria-pressed="true"] { color: var(--yellow); }
+    .save[aria-pressed="true"] .icon { fill: currentColor; }
+    button:focus-visible { outline: 2px solid var(--text); outline-offset: var(--s1); }
+    #p4 {
+      --side: var(--s10);
+      --inside: var(--s3);
+      --button-font: var(--large-button);
+      --button-radius: var(--s4);
+      justify-content: center;
+    }
+    dialog.card { margin: auto; width: min(24rem, 90%); padding: var(--pad); color: var(--text); }
+    dialog::backdrop { background: var(--shade); }
+    dialog p { margin-block: var(--s4); }
+
+    @media (hover: hover) {
+      button:hover { background-color: var(--highlight); }
+      .primary:hover { background-color: var(--yellow-light); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: none; }
+    }
+    @media (max-width: 38rem) {
+      :root {
+        --section: var(--s10);
+        --pad: var(--s4);
+        --radius: var(--s4);
+        --lead: 500 1rem/1.5 var(--font);
+        --post: 400 1rem/1.5 var(--font);
+        --title: 700 1.25rem/1.3 var(--font);
+        --large-button: 700 1.125rem/1.4 var(--font);
+      }
+      .monitor { display: none; }
+      .checklist { margin-top: var(--s5); }
+      .checklist li, .profile { gap: var(--s2); }
+      .avatar { width: var(--s10); height: var(--s10); }
+      .cover { aspect-ratio: 2.2 / 1; }
+      .purchase .actions { width: 100%; }
+      .purchase button { flex-grow: 1; }
+      #p4 { --side: var(--s6); --inside: var(--s2); --button-radius: var(--s3); }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="check">
+        <circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/>
+        <path d="m6.8 12.2 3.4 3.4 7.1-7.3" stroke="var(--ink)" stroke-width="2.5"/>
+      </g>
+      <path id="bookmark" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/>
+      <g id="cart">
+        <path d="M2 3h2.5L7 15h12l2.5-9H5.2"/>
+        <circle cx="9" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/>
+      </g>
+      <path id="thumb" d="M7.5 10 12 3.2c.9-1.6 3.5-.3 3.2 2L14.5 9H20a2 2 0 0 1 2 2.5l-1.9 7.6A2.5 2.5 0 0 1 17.7 21H9l-1.5-.8zM7.5 10H2.8v10.2h4.7"/>
+      <path id="star" d="M0-15Q1-1 13 0 1 1 0 15-1 1-13 0-1-1 0-15Z"/>
+
+      <!-- The same crowned robot appears in the avatar and on the course cover. -->
+      <g id="king" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-110 126q4-43 69-54l40-5 41 5q65 11 70 54" fill="var(--ink)"/>
+        <path d="M-46 72 0 125 46 72 21 63h-42Z" fill="var(--paper)"/>
+        <path d="M-15 76 0 93 15 76 0 65ZM0 92l-11 20 11 14 11-14Z" fill="var(--yellow)"/>
+        <path d="m-48 80-19 18 20 1-9 12 26 12M48 80l19 18-20 1 9 12-26 12" fill="none" stroke="var(--silver)" stroke-width="3"/>
+        <rect x="-96" y="-13" width="192" height="48" rx="14" fill="var(--silver)"/>
+        <path d="M-87 2v18M87 2v18"/>
+        <rect x="-79" y="-52" width="158" height="124" rx="36" fill="var(--silver)"/>
+        <rect x="-78" y="-51" width="148" height="114" rx="33" fill="var(--paper)" stroke="none"/>
+        <path d="M-79-18q75-8 157 0v12l-6 2-6 18q-3 10-13 10H24q-9 0-13-10L6 0H-6l-5 14q-4 10-13 10h-29q-10 0-13-10l-6-18-7-2Z" fill="var(--ink)"/>
+        <path d="m-55 8 15-19m-4 20 12-15M24 8l15-19M35 9 47-6" fill="none" stroke="var(--paper)" stroke-width="4"/>
+        <path d="M-37 34q33 11 74-6-5 27-34 28-23 1-40-22Z" fill="var(--paper)" stroke-width="4"/>
+        <path d="m-11 41 3 12M6 39l1 16m15-19-2 14" stroke-width="2.5"/>
+        <circle cx="-59" cy="38" r="3" fill="var(--ink)" stroke="none"/>
+        <circle cx="57" cy="35" r="3" fill="var(--ink)" stroke="none"/>
+        <g transform="translate(-8 -40) rotate(-6)">
+          <path d="M-46-1-58-54l32 21L0-69l26 36 32-21L46-1Z" fill="var(--yellow)"/>
+          <path d="M-46-2v-11h92v11Z" fill="var(--gold)"/>
+          <path d="M-6-31 0-41l6 10-6 9Z" fill="var(--ink)" stroke-width="2"/>
+          <circle cx="-58" cy="-54" r="5" fill="var(--yellow)"/>
+          <circle cy="-69" r="5" fill="var(--yellow)"/>
+          <circle cx="58" cy="-54" r="5" fill="var(--yellow)"/>
+        </g>
+      </g>
+      <g id="coin" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round">
+        <circle cx="4" cy="4" r="26" fill="var(--gold)"/>
+        <circle r="26" fill="var(--yellow-light)"/>
+        <circle r="20" fill="var(--yellow)" stroke-width="1.5"/>
+        <path d="M8-7C6-14-9-13-9-5S9-2 9 6C9 13-6 15-9 7M0-16v32" fill="none" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main id="page">
+    <section id="p1" class="row" aria-labelledby="intro">
+      <div>
+        <h1 id="intro">Before we start</h1>
+        <ul class="checklist" aria-label="Completed setup">
+          <li class="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>This is a 27 inch, 2K monitor</li>
+          <li class="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Base font size is 1rem or 16px</li>
+          <li class="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>We will use rem instead of pixels</li>
+        </ul>
+      </div>
+      <svg class="monitor" aria-hidden="true" viewBox="0 0 250 198">
+        <g stroke="var(--paper)" stroke-width="2.2" stroke-linejoin="round">
+          <path d="m84 173 72-7 29 10v6l-74 8-27-11Z" fill="var(--bg-light)"/>
+          <path d="m84 173 72-7 29 10-74 8Z" fill="var(--paper)"/>
+          <path d="m105 126 36-4 4 48-36 4Z" fill="var(--bg-light)"/>
+          <path d="m107 141 35-4 1 14-35 4Z" fill="var(--ink)" stroke="none"/>
+          <g transform="translate(14 32) skewY(-6)">
+            <path d="M6 0h187l11 6q4 2 4 8v111q0 8-8 8H12l-10-6Z" fill="var(--bg-light)"/>
+            <rect width="199" height="128" rx="8" fill="var(--ink)"/>
+            <rect x="7" y="7" width="185" height="105" rx="3" fill="var(--yellow)" stroke="none"/>
+            <path d="M95 120h9" stroke-linecap="round"/>
+            <path d="M23 32h153M23 88h153M53 20v80m93-80v80" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="98" y="88" text-anchor="middle" fill="var(--ink)" stroke="none" font-family="var(--font)" font-size="78" font-weight="750" letter-spacing="-5">Aa</text>
+            <path d="M144 70v38l9-10 8 15 8-4-8-15 14-1Z" fill="var(--ink)" stroke-width="2.5"/>
+          </g>
+        </g>
+        <g fill="var(--yellow)">
+          <use href="#star" transform="translate(231 26) scale(.85)"/>
+          <use href="#star" transform="translate(223 48) scale(.38)"/>
+          <use href="#star" transform="translate(40 174) scale(.65)"/>
+        </g>
+      </svg>
+    </section>
+
+    <article id="p2" class="card" aria-labelledby="author">
+      <header class="row spread">
+        <div class="row profile">
+          <svg class="avatar" viewBox="-119 -119 238 238" aria-hidden="true">
+            <use href="#king" transform="rotate(-6)"/>
+          </svg>
+          <div>
+            <h2 id="author">AI &amp; Crypto King</h2>
+            <p class="meta">@fullofit</p>
+          </div>
+        </div>
+        <time class="meta" datetime="PT1H">1 hour ago</time>
+      </header>
+      <div class="post-copy">
+        <p>3 months ago: I had 0 followers, I was making $0.</p>
+        <p>And now: I have 42,481,639 followers, $645,467,690 a month.</p>
+        <p>Buy my course to do it yourself 🔥</p>
+      </div>
+      <ul class="row meta reactions" aria-label="Post activity">
+        <li class="row count" aria-label="478 likes">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 21C9 18 2 13.7 2 8.5 2 3 8.5 1 12 6c3.5-5 10-3 10 2.5C22 13.7 15 18 12 21Z"/>
+          </svg>478
+        </li>
+        <li class="row count" aria-label="38 comments">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M21.5 11.5c0 5-4.3 8.8-9.5 8.8-1.6 0-3-.3-4.4-.9L2.5 21l1.6-4.8a8.3 8.3 0 0 1-1.6-4.7c0-5 4.3-8.8 9.5-8.8s9.5 3.8 9.5 8.8Z"/>
+          </svg>38
+        </li>
+        <li class="row count" aria-label="23 times saved">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg>23
+        </li>
+      </ul>
+    </article>
+
+    <article id="p3" class="card" aria-labelledby="course">
+      <svg class="cover" viewBox="0 0 672 224" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A grinning robot in a crown and sunglasses, surrounded by coins and a rising arrow">
+        <defs>
+          <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+            <circle cx="4" cy="4" r="1.6" fill="var(--ink)"/>
+          </pattern>
+        </defs>
+        <path fill="var(--yellow-light)" d="M332 131 0 14V0h91ZM332 131 177 0h84ZM332 131 381 0h60ZM332 131 584 0h88v14ZM332 131l340-52v41ZM332 131l340 39v54h-71ZM332 131l183 93h-80ZM332 131l-94 93H132ZM332 131 0 217v-53ZM332 131 0 104V75Z"/>
+        <path d="M0 0h190L0 125Zm672 224H442l230-134Z" fill="url(#dots)" opacity=".32"/>
+        <path d="M-28 225 98 133l51 40 77-72 141 23 98-59 35 25 78-49" fill="none" stroke="var(--ink)" stroke-width="14" stroke-linejoin="round"/>
+        <path d="m551 29 65-10-34 56Z" fill="var(--ink)"/>
+        <use href="#coin" transform="translate(139 64) rotate(-23) scale(1.13)"/>
+        <use href="#coin" transform="translate(524 166) rotate(23) scale(1.34)"/>
+        <use href="#coin" transform="translate(24 79) rotate(36) scale(.55)"/>
+        <use href="#coin" transform="translate(639 112) rotate(-16) scale(.64)"/>
+        <g fill="var(--ink)">
+          <use href="#star" transform="translate(66 53)"/>
+          <use href="#star" transform="translate(230 46) scale(1.2)"/>
+          <use href="#star" transform="translate(188 104) scale(.6)"/>
+          <use href="#star" transform="translate(459 157) scale(.8)"/>
+          <use href="#star" transform="translate(609 176) scale(1.4)"/>
+          <use href="#star" transform="translate(102 200) scale(.7)"/>
+          <use href="#star" transform="translate(460 25) scale(.65)"/>
+        </g>
+        <path d="m204 172 34-11-8 18 26-4-44 32 8-20-26 4ZM410 65l15-34 7 9 16-12-17 31-6-9Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+        <use href="#king" transform="translate(337 132) rotate(-7) scale(.99)"/>
+      </svg>
+      <div class="details">
+        <header class="row spread">
+          <div>
+            <h2 id="course">Killer AI course 🔥</h2>
+            <p class="byline">by AI &amp; Crypto King</p>
+          </div>
+          <ul class="row meta ratings" aria-label="Course ratings">
+            <li class="row count" aria-label="190 thumbs up">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#thumb"/></svg>190
+            </li>
+            <li class="row count" aria-label="11K thumbs down">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#thumb" transform="rotate(180 12 12)"/></svg>11K
+            </li>
+          </ul>
+        </header>
+        <p class="row warning">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3.4v.1"/>
+          </svg>Most people return this item
+        </p>
+        <div class="row spread purchase">
+          <strong class="price">$6,769</strong>
+          <div class="row actions">
+            <button type="button" class="primary" aria-haspopup="dialog">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cart"/></svg>Buy now
+            </button>
+            <button type="button" class="save" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg>
+              <span>Save for later</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section id="p4" class="row actions" aria-label="Large button spacing">
+      <button type="button" class="primary" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cart"/></svg>Buy now
+      </button>
+      <button type="button" class="save" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg>
+        <span>Save</span>
+      </button>
+    </section>
+  </main>
+
+  <dialog class="card" aria-labelledby="spacing-title">
+    <h2 id="spacing-title">Button spacing</h2>
+    <p>Each side has twice the padding of the top and bottom. The gap between buttons matches the side padding.</p>
+    <form method="dialog" class="row actions"><button>Close</button></form>
+  </dialog>
+  <script>
+    const example = document.querySelector("dialog");
+    for (const button of document.querySelectorAll(".primary")) {
+      button.addEventListener("click", () => example.showModal());
+    }
+
+    for (const button of document.querySelectorAll(".save")) {
+      const label = button.querySelector("span");
+      const originalLabel = label.textContent;
+      button.addEventListener("click", () => {
+        const saved = button.getAttribute("aria-pressed") === "false";
+        button.setAttribute("aria-pressed", String(saved));
+        label.textContent = saved ? "Saved" : originalLabel;
+      });
+    }
+  </script>
+</body>
+</html>
