@@ -12,8 +12,7 @@ const p = await open("dark"),
 await p.size(1280, 800);
 await p.go(page);
 const shot = async (n) => {
-  const { data } = await p.send("Page.captureScreenshot", { format: "png" });
-  writeFileSync(`${out}/${n}.png`, Buffer.from(data, "base64"));
+  await p.picture(`${out}/${n}.png`);
 };
 const mouse = async (x, y) => {
   for (const type of ["mouseMoved", "mousePressed", "mouseReleased"])

@@ -1,9 +1,9 @@
 // Opens a hidden Edge or Chrome and gives the click tests a small page object. No packages.
 // Set BROWSER to the path of Edge or Chrome if it is not found. Needs Node 22 or newer.
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const browser = [
@@ -92,6 +92,15 @@ export async function open(scheme = "light") {
       if (result.exceptionDetails)
         throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
       return result.result.value;
+    },
+    // Without bringToFront a picture after a click can wait for minutes in a hidden browser.
+    // A missing picture is not a step of the test, so it only prints a line.
+    async picture(file) {
+      await send("Page.bringToFront");
+      const late = new Promise((done) => setTimeout(done, 20000).unref()); // unref: this timer does not keep Node open
+      const result = await Promise.race([send("Page.captureScreenshot", { format: "png" }), late]);
+      if (result) writeFileSync(file, Buffer.from(result.data, "base64"));
+      else console.log("     no picture after 20 seconds:", basename(file));
     },
     async close() {
       try {

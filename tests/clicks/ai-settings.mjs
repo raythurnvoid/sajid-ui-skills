@@ -14,8 +14,7 @@ let n = 0;
 const E = (x) => p.eval(x),
   S = (id) => E(state(id)),
   shot = async (name) => {
-    const { data } = await p.send("Page.captureScreenshot", { format: "png" });
-    writeFileSync(`${out}/${++n}-${name}.png`, Buffer.from(data, "base64"));
+    await p.picture(`${out}/${++n}-${name}.png`);
   };
 const key = async (k, code, vk, text) => {
   await p.send("Input.dispatchKeyEvent", { type: "keyDown", key: k, code, windowsVirtualKeyCode: vk, text });

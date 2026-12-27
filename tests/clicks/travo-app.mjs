@@ -11,8 +11,7 @@ const p = await open("light"),
 await p.size(1440, 900);
 let n = 0;
 const shot = async (name) => {
-  const { data } = await p.send("Page.captureScreenshot", { format: "png" });
-  writeFileSync(`${out}/${++n}-${name}.png`, Buffer.from(data, "base64"));
+  await p.picture(`${out}/${++n}-${name}.png`);
 };
 const add = (step, ok, more) => {
   log.push({ step, ok: !!ok, ...more });
