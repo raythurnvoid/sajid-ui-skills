@@ -52,7 +52,11 @@ For softer corners like app icons there is a new property: `corner-shape: squirc
 7. **An icon on a photo must work on bright and dark photos.** Give it a dark fill and a white edge, or the other way round, or put it in a circle ([5:58](https://youtu.be/FAGDMbL5SHQ?t=358)).
 8. **Whole card clickable plus a button on it: lay the button on top.** A button cannot be inside a link ([6:07](https://youtu.be/FAGDMbL5SHQ?t=367)).
 9. **In a grid of cards like the YouTube home page, the gap between rows is bigger than the gap between columns.** He usually takes exactly double ([6:17](https://youtu.be/FAGDMbL5SHQ?t=377)).
-10. **On a stat card, show one number big.** Put the change next to it, the other numbers in columns with a small label above, then a line for the trend. Do the polish last ([6:29](https://youtu.be/FAGDMbL5SHQ?t=389)).
+10. **On a stat card, show one number big** ([6:30](https://youtu.be/FAGDMbL5SHQ?t=390)). A small gray label stands above it, the change beside it. All other parts stay quieter than this number:
+    - the trend is one thin gray line with a dot at the end, with no axes, bars or color ([6:39](https://youtu.be/FAGDMbL5SHQ?t=399))
+    - the other numbers are in columns, with a small label above each one and thin lines between them, not in boxes ([6:34](https://youtu.be/FAGDMbL5SHQ?t=394))
+    - the last row has the time of the update, small on the left, and the only filled button on the right ([6:43](https://youtu.be/FAGDMbL5SHQ?t=403))
+    - the polish comes last: gradient, light top edge, rounder corners, more padding ([6:41](https://youtu.be/FAGDMbL5SHQ?t=401))
 11. **Mark one plan as the chosen one.** Use a filled button, then a colored border, then a lighter fill. The other plans keep outline buttons ([7:43](https://youtu.be/FAGDMbL5SHQ?t=463)).
 12. **Line up prices and buttons of all cards.** If the button is the last thing, `margin-top: auto` pushes it to the bottom of its card. For this the card must be a column: `display: flex; flex-direction: column`. If the features are under the button, use `subgrid` ([8:06](https://youtu.be/FAGDMbL5SHQ?t=486), [8:15](https://youtu.be/FAGDMbL5SHQ?t=495)).
 13. **Four equal cards give no place to start. Make one bigger.** A bigger card can also change its layout: in the video the photo goes from above the text to beside it when the card is 416px wide ([8:20](https://youtu.be/FAGDMbL5SHQ?t=500), [8:36](https://youtu.be/FAGDMbL5SHQ?t=516)).
