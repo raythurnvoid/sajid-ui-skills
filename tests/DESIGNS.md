@@ -2,7 +2,7 @@
 
 We looked for every UI design that Sajid builds, redesigns or shows as his own finished example in the 21 UI videos. This list has 319 different designs with a test. If he shows the same example again, it counts once. **3 more designs have no test yet.** A last check of the videos found them. [They are below](#found-later-not-tested-yet).
 
-Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own mark. They have 222 pictures, because three pairs share one. One has its own request.6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [PARTS.md](PARTS.md) lists all 246.
+Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own mark. They have 222 pictures, because three pairs share one. One has its own request. 6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [PARTS.md](PARTS.md) lists all 246.
 
 Each design has its own picture, its own checks and its own score. Only these 5 or 6 checks decide if it is a pass, a close or a miss. The marks of the smaller parts do not change the result. "Near" says how near the result is to the video, from 1 to 5.
 
