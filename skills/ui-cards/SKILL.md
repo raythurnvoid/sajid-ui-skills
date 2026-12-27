@@ -11,7 +11,7 @@ A card is everything about one thing, grouped together ([0:16](https://youtu.be/
 
 - **It must make sense alone.** Move it to another page in your head. If it is still clear, it is a card. A menu is not a card, even with a box, border and shadow ([0:52](https://youtu.be/FAGDMbL5SHQ?t=52)).
 - **Take the box away.** If the content falls apart without the box, fix the layout first. A box makes any content look organized, so it can hide a bad layout ([0:21](https://youtu.be/FAGDMbL5SHQ?t=21), [0:34](https://youtu.be/FAGDMbL5SHQ?t=34)).
-- **A box is not always needed.** An image with its own edge and neat text under it already reads as a card. Without the box the text also gets more room ([0:40](https://youtu.be/FAGDMbL5SHQ?t=40), [5:18](https://youtu.be/FAGDMbL5SHQ?t=318)).
+- **A box is not always needed.** An image with its own edge and neat text under it already reads as a card. Without the box the text also gets more room ([0:40](https://youtu.be/FAGDMbL5SHQ?t=40), [5:18](https://youtu.be/FAGDMbL5SHQ?t=318)). A radius and a shadow on the image already make a big difference ([4:32](https://youtu.be/xyA-1YBXNB4?t=272)).
 
 **Cards or rows?** Ask what the user is doing right now ([7:19](https://youtu.be/FAGDMbL5SHQ?t=439)).
 

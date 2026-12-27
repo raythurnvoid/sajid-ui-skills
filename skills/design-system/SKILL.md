@@ -103,6 +103,14 @@ In the video the row has `min-width: 400px`. `min(400px, 100%)` is added here, s
 
 In the video the text of the second button is blue, like its line. The accent of this starter is too light for text, so the text uses `--text`. With a dark or strong accent, give the second button `color: var(--accent)`, and white text on hover.
 
+**A button with more character** ([2:08](https://youtu.be/xyA-1YBXNB4?t=128)). All buttons share `padding: 12px 20px`, `border-radius: 8px`, font and transition. Then each kind gets one effect of its own:
+
+| Effect | Value | Video |
+|---|---|---|
+| Glow | `box-shadow: 0 0 16px` in the accent color, `24px` on hover | [2:13](https://youtu.be/xyA-1YBXNB4?t=133) |
+| Line in two colors | the border gradient of `ui-color`, 2px. On hover the line gets one color | [2:20](https://youtu.be/xyA-1YBXNB4?t=140) |
+| Thicker bottom line | a thin line around the button that is stronger at the bottom | [2:08](https://youtu.be/xyA-1YBXNB4?t=128) |
+
 ## Before and after
 
 **Fixed values and variables** ([5:45](https://youtu.be/-uyI0TjhXdk?t=345))

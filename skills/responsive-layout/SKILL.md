@@ -33,7 +33,7 @@ A responsive layout is mostly about moving boxes into other rows and columns whe
 3. **Grid of equal cards in three lines:** `display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))` ([5:53](https://youtu.be/l04dDYW-QaI?t=353)). Fixed columns like `1fr 1fr` do not change with the screen ([5:25](https://youtu.be/l04dDYW-QaI?t=325)).
 4. **Protect the minimum width on small screens:** `minmax(min(400px, 100%), 1fr)`. Only `400px` can overflow a phone ([16:20](https://youtu.be/l04dDYW-QaI?t=980)).
 5. **To make columns equal, give them a fixed start size.** With `flex: 1 1 auto` the box with the most content takes nearly all free space ([15:04](https://youtu.be/l04dDYW-QaI?t=904)). `flex: 1 1 300px` on all of them makes them equal ([15:28](https://youtu.be/l04dDYW-QaI?t=928)).
-6. **Give the most important column a bigger grow number.** `flex: 3 1 300px` for the chart, `flex: 1 1 300px` for the others ([15:42](https://youtu.be/l04dDYW-QaI?t=942)). Ratios work better than pixel widths, which look odd on other screens ([1:31](https://youtu.be/xyA-1YBXNB4?t=91)).
+6. **Give the most important column a bigger grow number.** `flex: 3 1 300px` for the chart, `flex: 1 1 300px` for the others ([15:42](https://youtu.be/l04dDYW-QaI?t=942)). Ratios work better than pixel widths, which look odd on other screens ([1:31](https://youtu.be/xyA-1YBXNB4?t=91)). `flex: 1`, `flex: 2` and `flex: 3` share one row as 1:2:3 ([1:39](https://youtu.be/xyA-1YBXNB4?t=99)).
 7. **Header:** three children in a flex row with `justify-content: space-between` ([10:25](https://youtu.be/l04dDYW-QaI?t=625)). The search in the middle may grow, but only to `max-width: 25%` ([10:35](https://youtu.be/l04dDYW-QaI?t=635)).
 8. **Sidebar and main part:** a flex parent with two children. Only the main part gets `flex-grow: 1` ([12:07](https://youtu.be/l04dDYW-QaI?t=727)).
 9. **Sticky header and sidebar:** `top: 0` for the header and `top: 80px` for the sidebar, to leave room for the header ([13:25](https://youtu.be/l04dDYW-QaI?t=805)). In a flex parent the sticky box also needs `align-self: flex-start` ([13:31](https://youtu.be/l04dDYW-QaI?t=811)).
@@ -42,7 +42,7 @@ A responsive layout is mostly about moving boxes into other rows and columns whe
 12. **Put the media queries at the end of the CSS file.** If not, later rules overwrite them ([14:00](https://youtu.be/l04dDYW-QaI?t=840)).
 13. **Limit the page width and center it:** `max-width: 1280px` and `margin: auto` on the sides ([12:24](https://youtu.be/PgxT1wItu8M?t=744)). Long lines of text are hard to read ([2:35](https://youtu.be/l04dDYW-QaI?t=155)).
 14. **Every image gets `width: 100%`,** so it fills its box and does not leave the screen ([10:54](https://youtu.be/PgxT1wItu8M?t=654)). Keep a fixed shape with `aspect-ratio`, for example `16/9` ([3:39](https://youtu.be/AmY3db_Qs94?t=219)). Load a smaller picture on phones with `<picture>` ([1:56](https://youtu.be/AmY3db_Qs94?t=116)).
-15. **Let big headings grow with the screen.** `font-size: max(36px, 4vw)` never gets smaller than 36px ([9:27](https://youtu.be/OjEg0IBR_ak?t=567)). `clamp()` also sets an upper limit ([1:22](https://youtu.be/xyA-1YBXNB4?t=82)).
+15. **Let big headings grow with the screen.** `font-size: max(36px, 4vw)` never gets smaller than 36px ([9:27](https://youtu.be/OjEg0IBR_ak?t=567)). `clamp(24px, 5vw, 72px)` also sets an upper limit ([1:25](https://youtu.be/xyA-1YBXNB4?t=85)).
 16. **Tables get `width: 100%`,** so they fill their column ([15:50](https://youtu.be/l04dDYW-QaI?t=950)).
 17. **Follow the color scheme of the user,** or add a theme button ([17:12](https://youtu.be/l04dDYW-QaI?t=1032)).
 
@@ -124,7 +124,7 @@ He uses 300px for small cards and 400px for tables ([16:16](https://youtu.be/l04
 
 `90vw` is there because the page is 90% wide. For price cards he uses `flex: 1; min-width: 200px` ([9:38](https://youtu.be/OjEg0IBR_ak?t=578)).
 
-**Page that snaps to its sections** ([10:14](https://youtu.be/OjEg0IBR_ak?t=614)): an extra for landing pages.
+**Page that snaps to its sections** ([10:14](https://youtu.be/OjEg0IBR_ak?t=614), [1:45](https://youtu.be/xyA-1YBXNB4?t=105)): an extra for landing pages.
 
 ```css
 html { scroll-snap-type: y mandatory; }

@@ -76,6 +76,20 @@ These values are a start and not a law. In a dashboard he tints all grays a litt
 
 To try hues with your eyes, use the free color tools on [his site](https://www.iamsajid.com).
 
+## Gradients
+
+When a flat color is not enough, a gradient of two colors helps ([0:21](https://youtu.be/xyA-1YBXNB4?t=21)). You mostly need the linear one: an angle, then two colors with a start and an end ([0:34](https://youtu.be/xyA-1YBXNB4?t=34)). It works well on borders and buttons ([0:44](https://youtu.be/xyA-1YBXNB4?t=44)). His demo has it on the heading, the text and the border at once, and says "don't overuse it like this" ([0:30](https://youtu.be/xyA-1YBXNB4?t=30)). For cards, see `ui-depth`.
+
+```css
+/* a line in two colors: the first layer covers the inside, the second one shows at the border */
+.gradient-line {
+  border: 1px solid transparent; border-radius: 8px;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(45deg, var(--color-1), var(--color-2)) border-box;
+}
+/* text in two colors */
+.gradient-text { background: linear-gradient(45deg, var(--color-1), var(--color-2)); background-clip: text; color: transparent; }
+```
+
 ## HSL or OKLCH
 
 | | HSL | OKLCH |

@@ -52,12 +52,12 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 
 17. **Remove each control that does the same job as another one.** A device filter next to a Devices tab, three ways to pick a date ([5:03](https://youtu.be/H0hhK4wP7pU?t=303)). Each extra control is one more thing to read ([5:18](https://youtu.be/H0hhK4wP7pU?t=318)).
 18. **Changes work at once.** Then you do not need an Apply button ([5:29](https://youtu.be/H0hhK4wP7pU?t=329)). Do not offer a chart type picker when you can pick the right chart yourself ([5:08](https://youtu.be/H0hhK4wP7pU?t=308)).
-19. **Take the right kind of control:** a toggle for on or off, checkboxes when the user can pick more than one, a slider with words at both ends, like "Faster" and "Accurate" ([5:39](https://youtu.be/H0hhK4wP7pU?t=339)). Style them all. No browser defaults ([5:14](https://youtu.be/H0hhK4wP7pU?t=314)).
+19. **Take the right kind of control:** a toggle for on or off, checkboxes when the user can pick more than one, a slider with words at both ends, like "Faster" and "Accurate", and the value between them, like "82%" ([5:39](https://youtu.be/H0hhK4wP7pU?t=339), [5:49](https://youtu.be/H0hhK4wP7pU?t=349)). Style them all. No browser defaults ([5:14](https://youtu.be/H0hhK4wP7pU?t=314)).
 
 ### Tables
 
 20. **Numbers go to the right side of their column,** so people can compare them from top to bottom ([6:22](https://youtu.be/H0hhK4wP7pU?t=382)).
-21. **Rows get a hover state,** so the user does not lose the place ([6:19](https://youtu.be/H0hhK4wP7pU?t=379)).
+21. **Rows get a hover state,** so the user does not lose the place ([6:19](https://youtu.be/H0hhK4wP7pU?t=379)). Below the table: "1 to 5 of 42 pages", and "…" for page numbers that you leave out, like 1 2 3 … 9 ([6:25](https://youtu.be/H0hhK4wP7pU?t=385)).
 22. **Use rows, not cards, for things people compare** ([6:55](https://youtu.be/FAGDMbL5SHQ?t=415)).
 23. **Add the logo of known sites or brands.** People find Google faster by its logo ([6:47](https://youtu.be/H0hhK4wP7pU?t=407)). A filled header row and thin lines between the rows are enough. Use a color for the status and tags for the types ([8:34](https://youtu.be/qyomWr_C_jA?t=514)).
 

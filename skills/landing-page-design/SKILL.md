@@ -60,6 +60,16 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 3. **Put your goal in the main button:** sign up, buy now, learn more ([4:22](https://youtu.be/OjEg0IBR_ak?t=262)). A second button gets a quieter style ([9:36](https://youtu.be/PgxT1wItu8M?t=576)). On a product page two actions are enough for each section: learn more or buy ([2:46](https://youtu.be/Kkjpvfwhv-c?t=166)).
 4. **Two columns are the easy choice,** text on one side and media on the other. They work on every screen, because the second column moves below ([4:35](https://youtu.be/OjEg0IBR_ak?t=275), [7:58](https://youtu.be/NJGLR5gl6m4?t=478)). One column is fine too, if it works on all screens ([4:46](https://youtu.be/OjEg0IBR_ak?t=286)). For a free photo he names Unsplash, Freepik, Pexels and Pixabay ([6:25](https://youtu.be/OjEg0IBR_ak?t=385)).
 
+Values to start with, from a simple hero in two columns that he builds:
+
+| Part | Value | Video |
+|---|---|---|
+| Heading | bold 64px, line height 72px | [8:34](https://youtu.be/PgxT1wItu8M?t=514) |
+| Text | 18px, line height 30px, 20px below the heading | [12:30](https://youtu.be/PgxT1wItu8M?t=750), [3:03](https://youtu.be/PgxT1wItu8M?t=183) |
+| Both buttons | padding 20px 40px, radius 10px. The first one is filled, the second one has only a 2px line in the same accent color | [10:40](https://youtu.be/PgxT1wItu8M?t=640) |
+| Columns | `flex: 1` on both, gap 40px, `align-items: center` | [12:14](https://youtu.be/PgxT1wItu8M?t=734) |
+| Page | `max-width: 1280px; margin: 100px auto` | [12:30](https://youtu.be/PgxT1wItu8M?t=750) |
+
 ### Next sections
 
 5. **Repeat a pattern.** Sections with text and picture have the same parts. In every second one, the picture is on the other side ([3:23](https://youtu.be/-uyI0TjhXdk?t=203)). See the skill `design-system`.

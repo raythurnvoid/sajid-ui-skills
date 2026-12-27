@@ -13,7 +13,9 @@ Motion must have a job. It shows something true about the product or tells the u
 |---|---|---|
 | Hover changes | `transition: all 0.3s ease-in-out` in one variable | [5:57](https://youtu.be/hZh-CiPt91w?t=357) |
 | Lift of a link on hover | `translateY(-0.25rem)` | [3:47](https://youtu.be/hZh-CiPt91w?t=227) |
-| Button that grows on hover | `scale: 1.05` with a color change | [10:33](https://youtu.be/OjEg0IBR_ak?t=633) |
+| Button that grows on hover | `scale: 1.05` with a color change | [10:33](https://youtu.be/OjEg0IBR_ak?t=633), [1:08](https://youtu.be/xyA-1YBXNB4?t=68) |
+| Fill on hover | an outlined SVG icon gets `fill` (not possible with a PNG or JPEG), hollow text gets `color` | [1:14](https://youtu.be/xyA-1YBXNB4?t=74), [5:01](https://youtu.be/xyA-1YBXNB4?t=301) |
+| Text that appears on hover | `opacity` from 0 to 1 | [5:19](https://youtu.be/xyA-1YBXNB4?t=319) |
 | Curve that goes a little too far and comes back | `cubic-bezier(0.3, 0.8, 0.2, 1.3)` | [3:21](https://youtu.be/hZh-CiPt91w?t=201) |
 | Click on a like icon | 0.7s, up to `scale(1.2)` | [7:15](https://youtu.be/hZh-CiPt91w?t=435) |
 | Card flip | 1s with the curve above, `perspective: 800px` | [8:12](https://youtu.be/hZh-CiPt91w?t=492) |
@@ -24,7 +26,7 @@ Motion must have a job. It shows something true about the product or tells the u
 
 ## Rules
 
-1. **Build big effects from small ones.** Move, rotate, scale, skew, opacity, blur, glow, color, clip and perspective are the basics. Every complex animation is a mix of them ([2:07](https://youtu.be/hZh-CiPt91w?t=127)). Start with simple ones ([5:33](https://youtu.be/xyA-1YBXNB4?t=333)).
+1. **Build big effects from small ones.** Move, rotate, scale, skew, opacity, blur, glow, color, clip and perspective are the basics. Every complex animation is a mix of them ([2:07](https://youtu.be/hZh-CiPt91w?t=127)). One big effect on a real site is only float, fill and reveal together ([5:13](https://youtu.be/xyA-1YBXNB4?t=313)). Start with simple ones ([5:33](https://youtu.be/xyA-1YBXNB4?t=333)).
 2. **`transition` for a change from state A to state B,** like hover ([3:37](https://youtu.be/hZh-CiPt91w?t=217)). **`@keyframes` for steps or loops.** Use percentages for steps, and `from` and `to` when there is only a start and an end ([1:29](https://youtu.be/hZh-CiPt91w?t=89)).
 3. **To move something and bring it back, give 0% and 100% the same value** and put the change at 50% ([1:19](https://youtu.be/hZh-CiPt91w?t=79)).
 4. **Choose the easing by the feeling:**

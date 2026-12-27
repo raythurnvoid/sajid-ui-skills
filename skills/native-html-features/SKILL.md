@@ -23,7 +23,7 @@ Before you build a component or add a library, look if HTML or one line of CSS d
 | Smaller image on phones | `<picture>` and `<source media>` | one big image for all | [1:56](https://youtu.be/AmY3db_Qs94?t=116) |
 | Box that keeps its shape | `aspect-ratio: 16/9` | fixed height | [3:39](https://youtu.be/AmY3db_Qs94?t=219) |
 | Dark mode from the system | `prefers-color-scheme` | script | [2:30](https://youtu.be/AmY3db_Qs94?t=150) |
-| Own list markers | `list-style: "😎 "` | pseudo elements | [4:27](https://youtu.be/AmY3db_Qs94?t=267) |
+| Own list markers | `list-style: "😎 "` | pseudo elements | [4:27](https://youtu.be/AmY3db_Qs94?t=267), [1:56](https://youtu.be/xyA-1YBXNB4?t=116) |
 | Code or text with exact spaces | `<pre>` | line break tags | [7:15](https://youtu.be/AmY3db_Qs94?t=435) |
 | Small text above a word | `<ruby>` and `<rt>` | positioned spans | [7:29](https://youtu.be/AmY3db_Qs94?t=449) |
 | Objects with the same properties | a table | a list of text blocks | [5:34](https://youtu.be/AmY3db_Qs94?t=334) |
