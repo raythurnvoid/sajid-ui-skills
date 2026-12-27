@@ -45,7 +45,7 @@ He plans a shoe shop with one made up customer: David, 24, needs black Oxford sh
 The rules for one screen are in `ui-hierarchy`: known patterns, clear buttons, what to remove and what must stay. For the plan, keep these two in mind:
 
 1. **Being useful is more important than being original** ([1:06](https://youtu.be/41IMbwQR-dc?t=66)). Keep the known design and put your own style in color, font and small animations ([1:11](https://youtu.be/41IMbwQR-dc?t=71)). Take an existing idea and make it better ([2:00](https://youtu.be/41IMbwQR-dc?t=120)). New things come from old ones: copy, change, combine ([7:42](https://youtu.be/41IMbwQR-dc?t=462)).
-2. **When you are in doubt, make it simpler.** Would a new user know what to do next? ([3:27](https://youtu.be/9zt__YPULm8?t=207))
+2. **When you are in doubt, make it simpler.** Would a new user know what to do next? ([3:27](https://youtu.be/9zt__YPULm8?t=207)) It is easier to add extra things than to make something clean and clear ([3:50](https://youtu.be/9zt__YPULm8?t=230)). So at the end, look for what you can leave out: a box, a drawing, a third button, a second color. Leave out only what users do not need ([4:15](https://youtu.be/9zt__YPULm8?t=255) to [4:22](https://youtu.be/9zt__YPULm8?t=262)).
 
 ## Which skill comes next
 

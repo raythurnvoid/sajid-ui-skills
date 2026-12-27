@@ -20,12 +20,15 @@ He does this with a boarding pass from [6:15](https://youtu.be/OCgt_ESKHk4?t=375
 7. **Use color for a status that people already know,** such as green for "On time" ([7:34](https://youtu.be/OCgt_ESKHk4?t=454)).
 8. **Space the groups.** The card is now a few pockets of information, not one block ([7:41](https://youtu.be/OCgt_ESKHk4?t=461)).
 
-He does the same with a doctor's appointment, a package and a yoga class ([8:30](https://youtu.be/OCgt_ESKHk4?t=510) to [8:47](https://youtu.be/OCgt_ESKHk4?t=527)). There you also see ([8:39](https://youtu.be/OCgt_ESKHk4?t=519)):
+He does the same with a doctor's appointment, a package and a yoga class ([8:30](https://youtu.be/OCgt_ESKHk4?t=510) to [8:47](https://youtu.be/OCgt_ESKHk4?t=527)). Each card has three small groups and no labels:
 
-- a note with its own icon box
-- a status as a pill at the top right
-- a rule as one full sentence: "Free cancellation before 9:00 PM, July 27"
-- the way of a package as two points with a line, start muted and goal white
+| Card | Top | Middle | Bottom | Video |
+|---|---|---|---|---|
+| Doctor | name left and time right, both bold. Muted below: department, room | clinic and date | a note with its own small icon box: "Bring previous ECG reports" | [8:33](https://youtu.be/OCgt_ESKHk4?t=513) |
+| Package | product, bold. Muted below: order number. At the top right the status as a pill: "Out for delivery" | the way as two points with a line. The start is muted, the goal is white: "Home - by 8:00 PM" | muted: who brings it, and how | [8:39](https://youtu.be/OCgt_ESKHk4?t=519) |
+| Yoga class | small icon box, then the class, bold. Muted below: teacher, room | the seat in a filled pill, "SPOT 12", and the time beside it in the same color | the rule as one full sentence: "Free cancellation before 9:00 PM, July 27" | [8:45](https://youtu.be/OCgt_ESKHk4?t=525) |
+
+Each card stays in one color family: a dark fill, light text and one stronger spot for the pill or the icon box. There is no picture. A small icon is enough.
 
 ## Emphasis
 

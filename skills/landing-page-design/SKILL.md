@@ -39,9 +39,19 @@ Do them in this order. He uses the same steps for a light, technical tool and fo
 5. **Signature: the main thing in the hero shows the product at work** ([5:13](https://youtu.be/DBJoepxxQdg?t=313)). A nice picture is only decoration ([6:00](https://youtu.be/DBJoepxxQdg?t=360)). Build the thing people came for, and let them use it:
    - the spacing tool has a slider, and all values and a sample card change live ([5:23](https://youtu.be/DBJoepxxQdg?t=323)). Hover a value, and the card shows where it is used, for example "card padding" ([6:06](https://youtu.be/DBJoepxxQdg?t=366)). A switch shows the same card with random values, so people see the difference ([6:18](https://youtu.be/DBJoepxxQdg?t=378))
    - the music app has a record player. A tap on a cover changes the color of the whole page ([8:29](https://youtu.be/DBJoepxxQdg?t=509))
-6. **Craft: carry the same quality down the page** ([6:45](https://youtu.be/DBJoepxxQdg?t=405)). Three equal cards become tiles of different sizes, and each one shows a real part of the product ([6:53](https://youtu.be/DBJoepxxQdg?t=413)). Motion shows something true about the product ([7:09](https://youtu.be/DBJoepxxQdg?t=429)).
+6. **Craft: carry the same quality down the page** ([6:45](https://youtu.be/DBJoepxxQdg?t=405)). After step 4 he still has three equal cards, now with a simple line icon, a concrete title and a short text at the left edge ([3:54](https://youtu.be/DBJoepxxQdg?t=234)). Here the three equal cards become tiles of different sizes, and each one shows a real part of the product ([6:53](https://youtu.be/DBJoepxxQdg?t=413)). Motion shows something true about the product ([7:09](https://youtu.be/DBJoepxxQdg?t=429)).
    - In the spacing tool, one tile shows the same values in the code format of each platform, one after the other ([6:57](https://youtu.be/DBJoepxxQdg?t=417)). Another tile sends a pulse of color from the base value to each value that changes ([7:00](https://youtu.be/DBJoepxxQdg?t=420)).
    - In the music app, the plain cards and the stats go away. Now there is a shop with records, with quotes from the people who pick them. Then come one plan with a price per month and per year, a running line of track names and a big last sentence ([8:48](https://youtu.be/DBJoepxxQdg?t=528) to [9:02](https://youtu.be/DBJoepxxQdg?t=542)). Film grain and a soft glow in the accent color lie over the page ([8:59](https://youtu.be/DBJoepxxQdg?t=539)).
+
+**The finished music page, part by part.** It has a strong style, but most parts are quiet: dark page, light text, thin lines and one accent. Only the album covers have many colors.
+
+| Part | How it looks | Video |
+|---|---|---|
+| Header | at the left a small mark, the name and four small links. At the right edge a small play icon with "Listen free", not a filled button | [8:45](https://youtu.be/DBJoepxxQdg?t=525) |
+| Player | one small dark pill: round play button in the accent color, title above artist, five small moving bars | [8:29](https://youtu.be/DBJoepxxQdg?t=509) |
+| Wall of covers | one cover takes two columns and two rows. Seven small covers fill the grid around it. The kind of music is small at the top left, the title at the bottom left | [8:49](https://youtu.be/DBJoepxxQdg?t=529) |
+| Quotes | three dark cards, one below the other. A big quote mark in the accent color, one or two concrete sentences, then the name, small and bold. No picture | [8:57](https://youtu.be/DBJoepxxQdg?t=537) |
+| Price | one panel with two halves. Left: the price is by far the biggest text, then one line about the free month, the price per year and how to cancel, then the button. Right: six benefits with check marks in two columns | [9:01](https://youtu.be/DBJoepxxQdg?t=541) |
 
 ## Sections
 
@@ -79,11 +89,13 @@ Values to start with, from a simple hero in two columns that he builds:
 6. **Use the words of your users.** Answer questions that many of them have. Talk to them and look at your competition ([5:40](https://youtu.be/OjEg0IBR_ak?t=340)).
 7. **Study real pages before you write code.** Ask what good pages do differently, not only how they look ([4:40](https://youtu.be/DBJoepxxQdg?t=280)).
 8. **Use few pictures, and only strong ones.** People skim pictures and headings, but each picture makes the page slower ([15:35](https://youtu.be/NJGLR5gl6m4?t=935)). A picture must say something to the visitor. Do not add one only to fill space ([15:47](https://youtu.be/NJGLR5gl6m4?t=947)). Convert photos to WebP ([15:30](https://youtu.be/NJGLR5gl6m4?t=930)). For free icons he shows Iconfinder, Icons8 and Flaticon ([15:20](https://youtu.be/NJGLR5gl6m4?t=920)).
+9. **A section can be only text.** If its job is to explain something, just do that, in simple words ([5:31](https://youtu.be/OjEg0IBR_ak?t=331)). His example "Features and Benefits" is one heading and four equal columns on the plain page. Each column has a bold short title and a few lines of text. Space holds them together, without boxes, icons or pictures ([5:18](https://youtu.be/OjEg0IBR_ak?t=318)).
+10. **Take away what adds no value.** Go over each box, drawing, button and color. Everything unnecessary that you remove makes the design clearer ([5:06](https://youtu.be/9zt__YPULm8?t=306), [5:10](https://youtu.be/9zt__YPULm8?t=310)).
 
 ### Prices
 
-9. **Make the choice easy.** Put the plans next to each other. Each one says who should buy it, what is in it and what is not ([5:19](https://youtu.be/OjEg0IBR_ak?t=319)). His cards have name, one line of details, price, button, then a list with check marks and crosses ([5:21](https://youtu.be/OjEg0IBR_ak?t=321)).
-10. **All plans use one card style.** Only the main plan is different: a darker shadow and a filled button ([9:37](https://youtu.be/OjEg0IBR_ak?t=577)). See `ui-cards` for how to mark a plan and line up the buttons.
+11. **Make the choice easy.** Put the plans next to each other. Each one says who should buy it, what is in it and what is not ([5:19](https://youtu.be/OjEg0IBR_ak?t=319)). His cards have name, one line of details, price, button, then a list with check marks and crosses ([5:21](https://youtu.be/OjEg0IBR_ak?t=321)).
+12. **All plans use one card style.** Only the main plan is different: a darker shadow and a filled button ([9:37](https://youtu.be/OjEg0IBR_ak?t=577)). See `ui-cards` for how to mark a plan and line up the buttons.
 
 In a demo of his sponsor, an AI compares real price pages. He does not read the result aloud, but it is on the screen ([5:07](https://youtu.be/DBJoepxxQdg?t=307), [5:08](https://youtu.be/DBJoepxxQdg?t=308)):
 
