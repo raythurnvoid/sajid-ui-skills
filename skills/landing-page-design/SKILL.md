@@ -27,8 +27,9 @@ Do them in this order. He uses the same steps for a light, technical tool and fo
 
 1. **Type: a font with a job** ([1:49](https://youtu.be/DBJoepxxQdg?t=109)). One display font for headlines that says something true about the product. One calm font for the text that is easy to read all day ([2:23](https://youtu.be/DBJoepxxQdg?t=143)).
    - Tool for design systems, about precision: Space Grotesk for headlines, JetBrains Mono for small labels and code ([2:05](https://youtu.be/DBJoepxxQdg?t=125)).
-   - Music app about vinyl records, warm: a serif with high contrast ([7:56](https://youtu.be/DBJoepxxQdg?t=476)).
-2. **Layout: move it off the center** ([2:30](https://youtu.be/DBJoepxxQdg?t=150)). Align logo, headline, text and buttons on one left edge. This opens the right side of the hero for step 5 ([8:03](https://youtu.be/DBJoepxxQdg?t=483)).
+   - Music app about vinyl records, warm: a serif with high contrast ([7:56](https://youtu.be/DBJoepxxQdg?t=476)). The logo, the titles and the big numbers get it. Descriptions and controls stay sans ([7:51](https://youtu.be/DBJoepxxQdg?t=471)).
+   - Look at your words in more than one weight before you choose ([1:59](https://youtu.be/DBJoepxxQdg?t=119)).
+2. **Layout: move it off the center** ([2:30](https://youtu.be/DBJoepxxQdg?t=150)). Align logo, headline, text and buttons on one left edge. Do the same with section headings and the text in each card ([2:40](https://youtu.be/DBJoepxxQdg?t=160)). This opens the right side of the hero for step 5 ([8:03](https://youtu.be/DBJoepxxQdg?t=483)).
 3. **Color: grays plus one accent** ([2:45](https://youtu.be/DBJoepxxQdg?t=165)). Go back to gray. Add one color that fits the product, and use it only where it has a job, like the main button. Two colors at most ([3:18](https://youtu.be/DBJoepxxQdg?t=198)). The accent can come from the content, like the cover of the album ([8:12](https://youtu.be/DBJoepxxQdg?t=492)).
 4. **Content: say something specific** ([3:27](https://youtu.be/DBJoepxxQdg?t=207)). This step does the most work, and most people skip it.
    - Replace each sentence that could be on any page ([3:41](https://youtu.be/DBJoepxxQdg?t=221)).
@@ -39,7 +40,8 @@ Do them in this order. He uses the same steps for a light, technical tool and fo
    - the spacing tool has a slider, and all values and a sample card change live ([5:23](https://youtu.be/DBJoepxxQdg?t=323)). Hover a value, and the card shows where it is used, for example "card padding" ([6:06](https://youtu.be/DBJoepxxQdg?t=366)). A switch shows the same card with random values, so people see the difference ([6:18](https://youtu.be/DBJoepxxQdg?t=378))
    - the music app has a record player. A tap on a cover changes the color of the whole page ([8:29](https://youtu.be/DBJoepxxQdg?t=509))
 6. **Craft: carry the same quality down the page** ([6:45](https://youtu.be/DBJoepxxQdg?t=405)). Three equal cards become tiles of different sizes, and each one shows a real part of the product ([6:53](https://youtu.be/DBJoepxxQdg?t=413)). Motion shows something true about the product ([7:09](https://youtu.be/DBJoepxxQdg?t=429)).
-   - In the music app, the plain cards and the stats go away. Now there is a shop with records, with quotes from the people who pick them. Then come one plan with a price per month and per year, a running line of track names and a big last sentence ([8:48](https://youtu.be/DBJoepxxQdg?t=528) to [9:02](https://youtu.be/DBJoepxxQdg?t=542)).
+   - In the spacing tool, one tile shows the same values in the code format of each platform, one after the other ([6:57](https://youtu.be/DBJoepxxQdg?t=417)). Another tile sends a pulse of color from the base value to each value that changes ([7:00](https://youtu.be/DBJoepxxQdg?t=420)).
+   - In the music app, the plain cards and the stats go away. Now there is a shop with records, with quotes from the people who pick them. Then come one plan with a price per month and per year, a running line of track names and a big last sentence ([8:48](https://youtu.be/DBJoepxxQdg?t=528) to [9:02](https://youtu.be/DBJoepxxQdg?t=542)). Film grain and a soft glow in the accent color lie over the page ([8:59](https://youtu.be/DBJoepxxQdg?t=539)).
 
 ## Sections
 
@@ -47,9 +49,9 @@ Break the page into sections and work on one at a time ([3:23](https://youtu.be/
 
 | Section | What goes in | Video |
 |---|---|---|
-| Header | logo, a few links, one button | [7:14](https://youtu.be/-uyI0TjhXdk?t=434) |
+| Header | logo, a few links, one button. On a phone the links go behind a menu icon, see `responsive-layout` | [7:14](https://youtu.be/-uyI0TjhXdk?t=434) |
 | Hero (the top section) | heading, a short text of up to three sentences, main button, and an image, video or demo of the product | [4:01](https://youtu.be/OjEg0IBR_ak?t=241) |
-| Details | features, benefits, price. No fluff | [5:04](https://youtu.be/OjEg0IBR_ak?t=304) |
+| Details | features, benefits, price. No fluff. Say what each feature does for the buyer ([5:15](https://youtu.be/OjEg0IBR_ak?t=315)) | [5:04](https://youtu.be/OjEg0IBR_ak?t=304) |
 | Trust | two or three real quotes in simple words, with a face. Not a wall of reviews without feelings ([10:10](https://youtu.be/qyomWr_C_jA?t=610), [10:21](https://youtu.be/qyomWr_C_jA?t=621)). One at a time: big photo, quote in the heading font, name below in small text ([10:16](https://youtu.be/qyomWr_C_jA?t=616)). Side by side: photo, name and user name, all in the same card | [2:20](https://youtu.be/-uyI0TjhXdk?t=140) |
 | Last call | heading, one line, one button, centered. For a developer tool, the install command stands above the button ([7:21](https://youtu.be/DBJoepxxQdg?t=441)) | [11:11](https://youtu.be/-uyI0TjhXdk?t=671) |
 | Footer | the same on the whole site | [11:23](https://youtu.be/-uyI0TjhXdk?t=683) |
@@ -67,7 +69,7 @@ Values to start with, from a simple hero in two columns that he builds:
 |---|---|---|
 | Heading | bold 64px, line height 72px | [8:34](https://youtu.be/PgxT1wItu8M?t=514) |
 | Text | 18px, line height 30px, 20px below the heading | [12:30](https://youtu.be/PgxT1wItu8M?t=750), [3:27](https://youtu.be/PgxT1wItu8M?t=207) |
-| Both buttons | padding 20px 40px, radius 10px. The first one is filled, the second one has only a 2px line in the same accent color | [10:40](https://youtu.be/PgxT1wItu8M?t=640) |
+| Both buttons | bold label without underline ([9:33](https://youtu.be/PgxT1wItu8M?t=573)), padding 20px 40px, radius 10px. The first one is filled, the second one has only a 2px line in the same accent color | [10:40](https://youtu.be/PgxT1wItu8M?t=640) |
 | Columns | `flex: 1` on both, gap 40px, `align-items: center` | [12:14](https://youtu.be/PgxT1wItu8M?t=734) |
 | Page | `max-width: 1280px; margin: 100px auto` | [12:30](https://youtu.be/PgxT1wItu8M?t=750) |
 
@@ -76,7 +78,22 @@ Values to start with, from a simple hero in two columns that he builds:
 5. **Repeat a pattern.** Sections with text and picture have the same parts. In every second one, the picture is on the other side ([3:23](https://youtu.be/-uyI0TjhXdk?t=203)). See the skill `design-system`.
 6. **Use the words of your users.** Answer questions that many of them have. Talk to them and look at your competition ([5:40](https://youtu.be/OjEg0IBR_ak?t=340)).
 7. **Study real pages before you write code.** Ask what good pages do differently, not only how they look ([4:40](https://youtu.be/DBJoepxxQdg?t=280)).
-8. **Use few pictures, and only strong ones.** People skim pictures and headings, but each picture makes the page slower ([15:35](https://youtu.be/NJGLR5gl6m4?t=935)). A picture must say something to the visitor. Do not add one only to fill space ([15:47](https://youtu.be/NJGLR5gl6m4?t=947)). Convert photos to WebP ([15:30](https://youtu.be/NJGLR5gl6m4?t=930)).
+8. **Use few pictures, and only strong ones.** People skim pictures and headings, but each picture makes the page slower ([15:35](https://youtu.be/NJGLR5gl6m4?t=935)). A picture must say something to the visitor. Do not add one only to fill space ([15:47](https://youtu.be/NJGLR5gl6m4?t=947)). Convert photos to WebP ([15:30](https://youtu.be/NJGLR5gl6m4?t=930)). For free icons he shows Iconfinder, Icons8 and Flaticon ([15:20](https://youtu.be/NJGLR5gl6m4?t=920)).
+
+### Prices
+
+9. **Make the choice easy.** Put the plans next to each other. Each one says who should buy it, what is in it and what is not ([5:19](https://youtu.be/OjEg0IBR_ak?t=319)). His cards have name, one line of details, price, button, then a list with check marks and crosses ([5:21](https://youtu.be/OjEg0IBR_ak?t=321)).
+10. **All plans use one card style.** Only the main plan is different: a darker shadow and a filled button ([9:37](https://youtu.be/OjEg0IBR_ak?t=577)). See `ui-cards` for how to mark a plan and line up the buttons.
+
+In a demo of his sponsor, an AI compares real price pages. He does not read the result aloud, but it is on the screen ([5:07](https://youtu.be/DBJoepxxQdg?t=307), [5:08](https://youtu.be/DBJoepxxQdg?t=308)):
+
+- The heading sells: "Start free. Upgrade when you need more." Not only "Pricing".
+- Each plan says who it is for before the list of features.
+- The list of a bigger plan has only the new things: "Everything in Pro, plus…"
+- "2 months free" is better than "-20%" for the yearly price.
+- The offer for big companies is a thin bar below the cards.
+- If the price depends on use, show a slider that changes all prices.
+- The full table to compare comes after the cards. It is too dense to decide from.
 
 ## Before and after
 

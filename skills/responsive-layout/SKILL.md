@@ -38,7 +38,7 @@ A responsive layout is mostly about moving boxes into other rows and columns whe
 8. **Sidebar and main part:** a flex parent with two children. Only the main part gets `flex-grow: 1` ([12:07](https://youtu.be/l04dDYW-QaI?t=727)).
 9. **Sticky header and sidebar:** `top: 0` for the header and `top: 80px` for the sidebar, to leave room for the header ([13:25](https://youtu.be/l04dDYW-QaI?t=805)). In a flex parent the sticky box also needs `align-self: flex-start` ([13:31](https://youtu.be/l04dDYW-QaI?t=811)).
 10. **On tablets and phones the open sidebar lies over the page.** It must not push the page away ([12:23](https://youtu.be/l04dDYW-QaI?t=743)). Use `position: absolute` with a background and padding, so the text stays readable ([13:40](https://youtu.be/l04dDYW-QaI?t=820)). Give the parent `position: relative` ([14:14](https://youtu.be/l04dDYW-QaI?t=854)).
-11. **On a small screen, make the header simpler:** hide the search field, push its icon to the right with `margin-left: auto`, and hide the text of the button ([11:07](https://youtu.be/l04dDYW-QaI?t=667)).
+11. **On a small screen, make the header simpler:** hide the search field, push its icon to the right with `margin-left: auto`, and hide the text of the button ([11:07](https://youtu.be/l04dDYW-QaI?t=667)). The links of a website go behind a menu icon. The code is below.
 12. **Put the media queries at the end of the CSS file.** If not, later rules overwrite them ([14:00](https://youtu.be/l04dDYW-QaI?t=840)).
 13. **Limit the page width and center it:** `max-width: 1280px` and `margin: auto` on the sides ([12:24](https://youtu.be/PgxT1wItu8M?t=744)). Long lines of text are hard to read ([2:35](https://youtu.be/l04dDYW-QaI?t=155)). On two other sites he takes 1080px. Take one width for the whole site.
 14. **Every image gets `width: 100%`,** so it fills its box and does not leave the screen ([10:54](https://youtu.be/PgxT1wItu8M?t=654)). Keep a fixed shape with `aspect-ratio`, for example `16/9` ([3:39](https://youtu.be/AmY3db_Qs94?t=219)). Add `object-fit: cover`, so a photo is cut and not squeezed (our note). Load a smaller picture on phones with `<picture>` ([1:56](https://youtu.be/AmY3db_Qs94?t=116)).
@@ -97,6 +97,37 @@ main { flex: 3 1 300px; }              /* the chart is the most important part *
 - `left: -2.5%` and the padding belong to his page, which has a side space of 2.5%. Change them to the side space of your page.
 - On a wide screen the sidebar is open. The same button can hide it with `display: none` ([12:15](https://youtu.be/l04dDYW-QaI?t=735)).
 - On a long page, the user may open the sidebar after scrolling. Then it is above the visible part. Take `position: fixed; top: 80px; left: 0` for this case (our note).
+
+**Links of a website behind a menu icon** ([7:18](https://youtu.be/-uyI0TjhXdk?t=438), [7:22](https://youtu.be/-uyI0TjhXdk?t=442))
+
+Below 800px the links are hidden and the icon is there. A click opens a column in the accent color, below the header at the right. A click on the icon or on a link closes it. It is closed when the page opens ([17:51](https://youtu.be/-uyI0TjhXdk?t=1071)). The values are his, the button and its label are ours. The header has `position: relative`.
+
+```html
+<button class="menu-icon" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
+<nav id="menu"><a href="#services">Services</a> <a href="#prices">Prices</a> <a class="button" href="#contact">Hire us</a></nav>
+```
+
+```css
+nav { display: flex; align-items: center; gap: 2.5rem; }
+.menu-icon { display: none; }
+
+@media (max-width: 800px) {
+  .menu-icon { display: block; }
+  nav { display: none; }
+  nav.show {
+    display: flex; flex-direction: column; gap: 1.25rem; padding: 1.25rem;
+    position: absolute; top: 5rem; right: 0; z-index: 5;
+    background: var(--accent); border-radius: 0.5rem;
+  }
+}
+```
+
+```js
+const icon = document.querySelector(".menu-icon"), nav = document.querySelector("nav");
+function toggle() { icon.setAttribute("aria-expanded", nav.classList.toggle("show")); }
+icon.addEventListener("click", toggle);
+nav.addEventListener("click", toggle);
+```
 
 **Cards or tables that go from one to many columns** ([16:03](https://youtu.be/l04dDYW-QaI?t=963))
 

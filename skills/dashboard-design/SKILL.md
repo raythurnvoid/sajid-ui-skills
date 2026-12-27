@@ -24,7 +24,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 
 1. **Fix where things go before you fix how they look** ([0:50](https://youtu.be/H0hhK4wP7pU?t=50)). The numbers must be the first thing on the page.
 2. **Put the filters in a column on the right, beside the data.** Above the data, they push it down. Below it, the user must scroll down to change a filter and up again to see the result ([0:33](https://youtu.be/H0hhK4wP7pU?t=33)).
-3. **Put related tables next to each other,** so almost all of the dashboard fits on one screen ([6:52](https://youtu.be/H0hhK4wP7pU?t=412)).
+3. **Put related tables next to each other,** so almost all of the dashboard fits on one screen ([6:52](https://youtu.be/H0hhK4wP7pU?t=412)). Each one has "View all" at the right of its title ([6:55](https://youtu.be/H0hhK4wP7pU?t=415)).
 
 ### Look
 
@@ -44,7 +44,7 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 ### Charts
 
 13. **A chart answers a question in one second** ([4:53](https://youtu.be/H0hhK4wP7pU?t=293)). Test it with a real one: how many visitors on Sunday?
-14. **Add three things:** an axis with soft grid lines, a tooltip with the exact number, and the last period as a dashed gray line ([4:25](https://youtu.be/H0hhK4wP7pU?t=265)).
+14. **Add three things:** an axis with soft grid lines, a tooltip with the exact number, and the last period as a dashed gray line ([4:25](https://youtu.be/H0hhK4wP7pU?t=265)). Beside the title, a filled dot names this period and an empty circle the last one ([4:27](https://youtu.be/H0hhK4wP7pU?t=267)).
 15. **Color the current period, keep the last period gray.** A thin blue line has weak contrast in dark mode, so he takes yellow there ([4:43](https://youtu.be/H0hhK4wP7pU?t=283)). In light mode it is blue, because yellow is hard to see on white ([7:06](https://youtu.be/H0hhK4wP7pU?t=426)).
 16. **Do not show a wall of numbers where a chart is easier.** The clean version is easy to design, the one with axes and context is easy to use ([3:46](https://youtu.be/OCgt_ESKHk4?t=226)).
 
@@ -52,19 +52,19 @@ Fix one problem at a time. Start with what hurts the user most ([0:12](https://y
 
 17. **Remove each control that does the same job as another one.** A device filter next to a Devices tab, three ways to pick a date ([5:03](https://youtu.be/H0hhK4wP7pU?t=303)). Each extra control is one more thing to read ([5:18](https://youtu.be/H0hhK4wP7pU?t=318)).
 18. **Changes work at once.** Then you do not need an Apply button ([5:29](https://youtu.be/H0hhK4wP7pU?t=329)). Do not offer a chart type picker when you can pick the right chart yourself ([5:08](https://youtu.be/H0hhK4wP7pU?t=308)).
-19. **Take the right kind of control.** A toggle is for on or off. Checkboxes are for more than one choice. A slider gets words at both ends, like "Faster" and "Accurate", and the value between them, like "82%" ([5:39](https://youtu.be/H0hhK4wP7pU?t=339), [5:49](https://youtu.be/H0hhK4wP7pU?t=349)). Style them all. No browser defaults ([5:14](https://youtu.be/H0hhK4wP7pU?t=314)).
+19. **Take the right kind of control.** A toggle is for on or off. A small line under its name says what it does: "Compare period, vs. previous 7 days" ([5:42](https://youtu.be/H0hhK4wP7pU?t=342)). Checkboxes are for more than one choice. A slider gets words at both ends, like "Faster" and "Accurate", and the value between them, like "82%" ([5:39](https://youtu.be/H0hhK4wP7pU?t=339), [5:49](https://youtu.be/H0hhK4wP7pU?t=349)). Style them all. No browser defaults ([5:14](https://youtu.be/H0hhK4wP7pU?t=314)).
 
 ### Tables
 
 20. **Numbers go to the right side of their column,** so people can compare them from top to bottom ([6:22](https://youtu.be/H0hhK4wP7pU?t=382)).
-21. **Rows get a hover state,** so the user does not lose the place ([6:19](https://youtu.be/H0hhK4wP7pU?t=379)). Below the table: "1 to 5 of 42 pages", and "…" for page numbers that you leave out, like 1 2 3 … 9 ([6:25](https://youtu.be/H0hhK4wP7pU?t=385)).
+21. **Rows get a hover state,** so the user does not lose the place ([6:19](https://youtu.be/H0hhK4wP7pU?t=379)). In another list the row gets a soft gray background and bold text ([3:47](https://youtu.be/OCgt_ESKHk4?t=227)). Below the table: "1 to 5 of 42 pages", and "…" for page numbers that you leave out, like 1 2 3 … 9 ([6:25](https://youtu.be/H0hhK4wP7pU?t=385)).
 22. **Use rows, not cards, for things people compare** ([6:55](https://youtu.be/FAGDMbL5SHQ?t=415)).
 23. **Add the logo of known sites or brands.** People find Google faster by its logo ([6:47](https://youtu.be/H0hhK4wP7pU?t=407)). A filled header row and thin lines between the rows are enough. Use a color for the status and tags for the types ([8:34](https://youtu.be/qyomWr_C_jA?t=514)).
 
 ### What a real app has
 
 24. **Hover state on everything you can click** ([6:13](https://youtu.be/H0hhK4wP7pU?t=373)).
-25. **Sidebar:** workspace switcher and search at the top, links with icons, then settings and a profile with photo at the bottom, where most people look for them ([6:26](https://youtu.be/H0hhK4wP7pU?t=386), [6:40](https://youtu.be/H0hhK4wP7pU?t=400)).
+25. **Sidebar:** workspace switcher and search at the top, links with icons in groups with a small label ([6:44](https://youtu.be/H0hhK4wP7pU?t=404)), then settings and a profile with photo at the bottom, where most people look for them ([6:26](https://youtu.be/H0hhK4wP7pU?t=386), [6:40](https://youtu.be/H0hhK4wP7pU?t=400)).
 26. **Breadcrumbs,** so people know where they are ([6:31](https://youtu.be/H0hhK4wP7pU?t=391)).
 27. **Light and dark mode,** or at least follow the system ([7:03](https://youtu.be/H0hhK4wP7pU?t=423)).
 

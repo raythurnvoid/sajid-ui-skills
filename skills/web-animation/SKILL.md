@@ -192,7 +192,7 @@ function flyToCart(image, cart, onArrive) {
 
 - Move an element along the edge of its parent box with `offset-path: content-box` and animate `offset-distance` from 0% to 100% ([13:01](https://youtu.be/hZh-CiPt91w?t=781)). For another shape, put a path there ([14:01](https://youtu.be/hZh-CiPt91w?t=841)).
 - Inside an SVG, `<animateMotion>` with `<mpath>` lets a circle follow a path. It gets bigger together with the SVG ([14:07](https://youtu.be/hZh-CiPt91w?t=847)).
-- Colors that run along a line: use a gradient as the stroke and rotate the gradient with `<animateTransform>`. The center is the middle of the viewBox: `12 12` for a 24 x 24 icon ([15:21](https://youtu.be/hZh-CiPt91w?t=921)).
+- Colors that run along a line: use a gradient as the stroke and rotate the gradient with `<animateTransform>`. The center is the middle of the viewBox: `12 12` for a 24 x 24 icon ([15:21](https://youtu.be/hZh-CiPt91w?t=921)). The same gradient as `fill` colors the whole shape ([15:57](https://youtu.be/hZh-CiPt91w?t=957)).
 
 **Unlock sequence** ([16:06](https://youtu.be/hZh-CiPt91w?t=966))
 
@@ -203,7 +203,7 @@ function flyToCart(image, cart, onArrive) {
 | 3 | the border of the icon glows | 0.6s ([16:52](https://youtu.be/hZh-CiPt91w?t=1012)) |
 | 4 | the two doors open: `width` from 50% to 0 (1s) | 1s ([16:41](https://youtu.be/hZh-CiPt91w?t=1001)) |
 
-The doors are `::before` and `::after` ([16:30](https://youtu.be/hZh-CiPt91w?t=990)). For a PIN field, use the same sequence on success and a shake on failure ([17:06](https://youtu.be/hZh-CiPt91w?t=1026)):
+The doors are `::before` and `::after` ([16:30](https://youtu.be/hZh-CiPt91w?t=990)). For a PIN field, use the same sequence on success and a shake on failure ([17:06](https://youtu.be/hZh-CiPt91w?t=1026)). The box for the next digit has a bright border ([17:13](https://youtu.be/hZh-CiPt91w?t=1033)):
 
 ```css
 @keyframes shake {

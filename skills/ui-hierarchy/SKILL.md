@@ -41,7 +41,8 @@ He does the same with a doctor's appointment, a package and a yoga class ([8:30]
 - **Ask what the user looks for.** Sometimes it is the title, sometimes the label, the value or an icon ([7:22](https://youtu.be/qyomWr_C_jA?t=442)).
 - **One thing bold, one thing colored, the rest muted.** Then the eye has a clear place to land ([3:37](https://youtu.be/OCgt_ESKHk4?t=217)).
 - **Two buttons side by side need a main one.** "Add to cart" and "Buy now" compete until "Buy now" gets the color ([9:38](https://youtu.be/9zt__YPULm8?t=578)).
-- **Zoom out at the end.** Two strong texts next to each other compete. Change one of them ([10:34](https://youtu.be/9-oefwZ6Z74?t=634)).
+- **In a list of people or channels, the name is bigger and bolder.** The user name and the number of followers are smaller and gray ([7:14](https://youtu.be/9-oefwZ6Z74?t=434)).
+- **Zoom out at the end.** Look at the design at its real size, in the page where it will be ([6:27](https://youtu.be/9-oefwZ6Z74?t=387)). Do the titles stand out? If not, try another size, a stronger color or more space ([7:02](https://youtu.be/qyomWr_C_jA?t=422), [7:13](https://youtu.be/qyomWr_C_jA?t=433)). Two strong texts next to each other compete. Change one of them ([10:34](https://youtu.be/9-oefwZ6Z74?t=634)).
 
 ## Grouping
 
@@ -62,6 +63,7 @@ He does the same with a doctor's appointment, a package and a yoga class ([8:30]
 6. **Ask of each element: does it add value, or is it a distraction?** Do you need three buttons, or is one clear button better? ([4:53](https://youtu.be/9zt__YPULm8?t=293) to [5:10](https://youtu.be/9zt__YPULm8?t=310), [0:57](https://youtu.be/OCgt_ESKHk4?t=57)) Do you need three colors, or can space solve it? ([1:02](https://youtu.be/OCgt_ESKHk4?t=62))
 7. **Show what changed after a click.** The thumb is filled, "Subscribe" becomes "Subscribed", and a short message comes up ([0:13](https://youtu.be/9zt__YPULm8?t=13)).
 8. **Help with the search.** Suggest words while people type ([0:59](https://youtu.be/9zt__YPULm8?t=59)). Make only the new part of each suggestion bold ([4:06](https://youtu.be/NJGLR5gl6m4?t=246), [10:28](https://youtu.be/NJGLR5gl6m4?t=628)). Every result has the same parts: icon, name and address, then the title as a link, then a short text ([10:39](https://youtu.be/NJGLR5gl6m4?t=639)). Show each active filter above the results, so it can be removed there ([1:06](https://youtu.be/9zt__YPULm8?t=66)).
+9. **Show why people can trust you when they deal with strangers:** reviews, safe payment, guarantees ([6:53](https://youtu.be/41IMbwQR-dc?t=413)).
 
 ## Less is not always more
 
@@ -69,7 +71,7 @@ Simple does not mean few elements ([1:48](https://youtu.be/OCgt_ESKHk4?t=108)). 
 
 | Too little | Better | Video |
 |---|---|---|
-| Plain white text, one style | One bold, one colored, the rest muted | [3:08](https://youtu.be/OCgt_ESKHk4?t=188) |
+| Plain white text, one style. A modern font alone does not save it ([3:16](https://youtu.be/OCgt_ESKHk4?t=196)) | One bold, one colored, the rest muted | [3:08](https://youtu.be/OCgt_ESKHk4?t=188) |
 | Three text tabs | Icons, a container for the active tab, related tabs grouped | [2:15](https://youtu.be/OCgt_ESKHk4?t=135) |
 | A table of numbers only | A chart with axes, tooltip and context | [3:46](https://youtu.be/OCgt_ESKHk4?t=226) |
 | Search results with only titles | Title, a short preview, breadcrumbs | [4:08](https://youtu.be/OCgt_ESKHk4?t=248) |
