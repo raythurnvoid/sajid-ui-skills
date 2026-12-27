@@ -49,7 +49,7 @@ A responsive layout is mostly about moving boxes into other rows and columns whe
 
 ## Patterns
 
-The property values are from the videos. The class names and the short comments are written for this skill.
+The property values are from the videos, but the `z-index` numbers are ours. The class names and the short comments are written for this skill.
 
 **Dashboard shell with sidebar** ([built from 11:52](https://youtu.be/l04dDYW-QaI?t=712))
 
@@ -101,7 +101,7 @@ main { flex: 3 1 300px; }              /* the chart is the most important part *
 
 **Links of a website behind a menu icon** ([7:18](https://youtu.be/-uyI0TjhXdk?t=438), [7:22](https://youtu.be/-uyI0TjhXdk?t=442))
 
-Below 800px the links are hidden and the icon is there. A click opens a column in the accent color, below the header at the right. A click on the icon or on a link closes it. It is closed when the page opens ([17:51](https://youtu.be/-uyI0TjhXdk?t=1071)). The values are his, the button and its label are ours. The header has `position: relative`.
+Below 800px the links are hidden and the icon is there. A click opens a column in the accent color, below the header at the right. While it is open, the icon is a cross ([7:26](https://youtu.be/-uyI0TjhXdk?t=446)). A click on the icon or on a link closes it. It is closed when the page opens ([17:51](https://youtu.be/-uyI0TjhXdk?t=1071)). The values are his. The button, its label and the script are ours. In his script a click on a link switches the menu. Here it only closes it, because on a wide screen the menu is not open and must stay closed. The header has `position: relative`.
 
 ```html
 <button class="menu-icon" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
@@ -125,9 +125,13 @@ nav { display: flex; align-items: center; gap: 2.5rem; }
 
 ```js
 const icon = document.querySelector(".menu-icon"), nav = document.querySelector("nav");
-function toggle() { icon.setAttribute("aria-expanded", nav.classList.toggle("show")); }
-icon.addEventListener("click", toggle);
-nav.addEventListener("click", toggle);
+function setMenu(open) {
+  nav.classList.toggle("show", open);
+  icon.setAttribute("aria-expanded", open);
+  icon.textContent = open ? "✕" : "☰";
+}
+icon.addEventListener("click", () => setMenu(!nav.classList.contains("show")));
+nav.addEventListener("click", () => setMenu(false));
 ```
 
 **Cards or tables that go from one to many columns** ([16:03](https://youtu.be/l04dDYW-QaI?t=963))
@@ -144,7 +148,7 @@ nav.addEventListener("click", toggle);
 }
 ```
 
-He uses 300px for small cards and 400px for tables ([16:16](https://youtu.be/l04dDYW-QaI?t=976)).
+He uses 300px for small cards and 400px for tables. Both are on screen at [16:36](https://youtu.be/l04dDYW-QaI?t=996).
 
 **Two columns that become one** ([12:52](https://youtu.be/PgxT1wItu8M?t=772))
 

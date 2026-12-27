@@ -94,7 +94,7 @@ Values to start with, from a simple hero in two columns that he builds:
 
 ### Prices
 
-11. **Make the choice easy.** Put the plans next to each other. Each one says who should buy it, what is in it and what is not ([5:19](https://youtu.be/OjEg0IBR_ak?t=319)). His cards have name, one line of details, price, button, then a list with check marks and crosses ([5:21](https://youtu.be/OjEg0IBR_ak?t=321)).
+11. **Make the choice easy.** Put the plans next to each other. Each one says who should buy it, what is in it and what is not ([5:19](https://youtu.be/OjEg0IBR_ak?t=319)). His cards have the name, two short lines (what the plan is, who should buy it), price, button, then a list with check marks and crosses ([5:21](https://youtu.be/OjEg0IBR_ak?t=321)).
 12. **All plans use one card style.** Only the main plan is different: a darker shadow and a filled button ([9:37](https://youtu.be/OjEg0IBR_ak?t=577)). See `ui-cards` for how to mark a plan and line up the buttons.
 
 In a demo of his sponsor, an AI compares real price pages. He does not read the result aloud, but it is on the screen ([5:07](https://youtu.be/DBJoepxxQdg?t=307), [5:08](https://youtu.be/DBJoepxxQdg?t=308)):
@@ -102,10 +102,19 @@ In a demo of his sponsor, an AI compares real price pages. He does not read the 
 - The heading sells: "Start free. Upgrade when you need more." Not only "Pricing".
 - Each plan says who it is for before the list of features.
 - The list of a bigger plan has only the new things: "Everything in Pro, plus…"
+- The recommended plan stands out with its button, not only with a badge: filled there, outlines on the others.
 - "2 months free" is better than "-20%" for the yearly price.
 - The offer for big companies is a thin bar below the cards.
 - If the price depends on use, show a slider that changes all prices.
 - The full table to compare comes after the cards. It is too dense to decide from.
+
+The same screen has five points about the hero ([5:07](https://youtu.be/DBJoepxxQdg?t=307)). They are from the AI too, not from him:
+
+- The heading gives the angle, the line below explains it.
+- Show the real product, not abstract art.
+- Two buttons for two kinds of buyers: start alone, or talk to sales.
+- Under the button, take away a worry: "No credit card required."
+- Show proof on the first screen, like a star rating or logos of customers. Only if it is true, see step 4.
 
 ## Before and after
 
@@ -175,7 +184,7 @@ document.querySelector("#street").addEventListener("input", (event) => {
 - Hide the logo. Can you still say which product this page is for?
 - No text could be on the page of another company.
 - Every logo, number, quote and customer name is real, or it is not there.
-- There is one accent color, and it marks what people should click. It covers about 5 or 10 percent of the page, not half of a section.
+- There is one accent color, and it marks what people should click. It covers about 5 or 10 percent of the page. One section may have it as background, with the colors the other way round, as on his travel page ([14:43](https://youtu.be/NJGLR5gl6m4?t=883), see `ui-color`).
 - In each section one thing is bold, one thing is colored and the rest is muted ([3:37](https://youtu.be/OCgt_ESKHk4?t=217)). Big type, filled color and a drawing do not compete.
 - The biggest thing in the hero shows the product doing its job.
 - The last section looks as finished as the first one.

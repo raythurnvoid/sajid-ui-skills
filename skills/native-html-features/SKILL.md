@@ -31,12 +31,12 @@ He says that `progress` and `meter` are for different things, but he does not ex
 
 `showModal()` opens in the middle and blocks the page. For a small panel at a button, like a menu or a list of messages, the `popover` attribute fits better. This is our note, it is not in the videos.
 
-An area with `inert` looks the same as before, but its buttons, links and fields do nothing, and screen readers skip it ([3:29](https://youtu.be/AmY3db_Qs94?t=209)). So make it paler yourself.
+An area with `inert` looks the same as before, but its buttons, links and fields do nothing, and screen readers skip it ([3:29](https://youtu.be/AmY3db_Qs94?t=209)). Our note: make it paler, so users see that it is off.
 
 ## Rules
 
 1. **Write the content first, then wrap it.** For a popup: write everything that is in it, put it in `<dialog>`, add a button that opens it ([3:52](https://youtu.be/AmY3db_Qs94?t=232)).
-2. **A popup needs two ways out:** the Escape key, which works by itself with `showModal()`, and a Close button ([4:15](https://youtu.be/AmY3db_Qs94?t=255)).
+2. **A popup from `showModal()` closes with the Escape key by itself.** You can also add a button that calls `close()` ([4:15](https://youtu.be/AmY3db_Qs94?t=255)). Our note: always add the button, because a phone has no Escape key.
 3. **Every phone input gets an `inputmode`** that fits: `email` for a mail address, `numeric` for numbers ([4:39](https://youtu.be/AmY3db_Qs94?t=279)).
 4. **Hover effects go into `@media (hover: hover)`.** They can cause problems on touch screens, so touch gets its own version ([5:00](https://youtu.be/AmY3db_Qs94?t=300)). There is an example below.
 5. **Images are WebP,** with the same quality at about half the size ([1:42](https://youtu.be/AmY3db_Qs94?t=102)). For phones, crop the image too ([1:51](https://youtu.be/AmY3db_Qs94?t=111)).
@@ -121,6 +121,8 @@ If your CSS has a reset with `* { margin: 0; }`, the popup opens in the top left
 }
 ```
 
+In his code the text is hidden on touch screens too, and only the icon is bright. Here the text stays visible there, because nobody can hover (our change).
+
 **Thumbnails with the same shape** ([3:39](https://youtu.be/AmY3db_Qs94?t=219))
 
 ```css
@@ -130,7 +132,7 @@ If your CSS has a reset with `* { margin: 0; }`, the popup opens in the top left
 ## Check before you finish
 
 - No custom popup, accordion or progress bar is left where a native element is enough.
-- Every popup closes with Escape and with a button.
+- Every popup closes with Escape and with a button (the button is our rule).
 - On a phone, each field opens the right keyboard.
 - The page follows the color scheme of the system, or it has a theme button.
-- Nothing important is visible only on hover.
+- Nothing important is visible only on hover (our rule).

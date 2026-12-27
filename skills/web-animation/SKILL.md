@@ -16,7 +16,7 @@ Motion must have a job. It shows something true about the product or tells the u
 | Button that grows on hover | `scale: 1.05` with a color change | [10:33](https://youtu.be/OjEg0IBR_ak?t=633), [1:08](https://youtu.be/xyA-1YBXNB4?t=68) |
 | Fill on hover | an outlined SVG icon gets `fill` (not possible with a PNG or JPEG), hollow text gets `color` | [1:14](https://youtu.be/xyA-1YBXNB4?t=74), [5:01](https://youtu.be/xyA-1YBXNB4?t=301) |
 | Text that appears on hover | `opacity` from 0 to 1. The hidden words have their space from the start, so nothing moves ([5:21](https://youtu.be/xyA-1YBXNB4?t=321)) | [5:19](https://youtu.be/xyA-1YBXNB4?t=319) |
-| Smooth curve without a bounce, also good for closing | `cubic-bezier(0.4, 0, 0.2, 1)` or `cubic-bezier(0.6, 0, 0.2, 1)` | [3:23](https://youtu.be/hZh-CiPt91w?t=203) |
+| Smooth curve without a bounce | `cubic-bezier(0.4, 0, 0.2, 1)` or `cubic-bezier(0.6, 0, 0.2, 1)` | [3:23](https://youtu.be/hZh-CiPt91w?t=203) |
 | Curve that goes a little too far and comes back | `cubic-bezier(0.3, 0.8, 0.2, 1.3)` | [3:21](https://youtu.be/hZh-CiPt91w?t=201) |
 | Click on a like icon | 0.7s. At 25% `scale(0.9) translateY(2px) rotate(5deg)`, at 50% `scale(1.2) translateY(-4px) rotate(-5deg)` with a glow of 10px, then back | [7:15](https://youtu.be/hZh-CiPt91w?t=435) |
 | Card flip | 1s with the curve above, `perspective: 800px` | [8:12](https://youtu.be/hZh-CiPt91w?t=492) |
@@ -39,7 +39,7 @@ Motion must have a job. It shows something true about the product or tells the u
 5. **Save the transition as a variable** and use it everywhere ([5:57](https://youtu.be/hZh-CiPt91w?t=357)).
 6. **Change values with JavaScript, move with CSS.** JavaScript alone jumps to the new place. The transition makes it slide ([5:19](https://youtu.be/hZh-CiPt91w?t=319)).
 7. **Time the feedback to the motion.** The cart number changes when the item arrives, not at the click ([12:32](https://youtu.be/hZh-CiPt91w?t=752)).
-8. **In a sequence, each step waits for the one before.** Set the delays one after the other ([16:38](https://youtu.be/hZh-CiPt91w?t=998)).
+8. **In a sequence, each step starts later than the one before.** Give each step its own delay ([16:38](https://youtu.be/hZh-CiPt91w?t=998)). The steps can overlap. In his card the doors start at 1s, while the icon still draws itself.
 9. **Animate a copy when the original must stay.** Moving the real product image breaks the grid ([11:22](https://youtu.be/hZh-CiPt91w?t=682)).
 10. **Trigger with a real button,** not with the SVG itself. This is for accessibility. A transparent button on top of the SVG works too ([18:50](https://youtu.be/hZh-CiPt91w?t=1130)).
 11. **Touch screens have no hover.** `native-html-features` shows how to make one version for touch and one for the mouse.
@@ -117,6 +117,11 @@ tabs.forEach((tab) => {
   tab.addEventListener("mouseover", () => moveTo(tab));
   tab.addEventListener("focus", () => moveTo(tab));   // ours: for the keyboard
 });
+// ours: the mouse leaves, but a link still has the focus. Go back to this link
+document.querySelector(".tabs").addEventListener("mouseleave", () => {
+  const focused = document.querySelector(".tab:focus");
+  if (focused) moveTo(focused);
+});
 ```
 
 **One button that opens more options** ([6:28](https://youtu.be/hZh-CiPt91w?t=388))
@@ -133,6 +138,22 @@ The parent has `position: relative`. All buttons are `position: absolute` in the
   opacity: 0.1; transform: skewX(-20deg); transition: var(--transition);
 }
 .shine:hover::before { left: 100%; }
+```
+
+**Button with colors that move** ([2:22](https://youtu.be/xyA-1YBXNB4?t=142))
+
+The background is three times as big as the button, and it moves slowly to one side and back. On hover it moves faster. The two colors come two times in the gradient.
+
+```css
+.moving {
+  background: linear-gradient(270deg, var(--color-1), var(--color-2), var(--color-1), var(--color-2));
+  background-size: 300% 300%; animation: move-colors 10s ease-in-out infinite;
+}
+.moving:hover { animation: move-colors 2s ease-in-out infinite; }
+@keyframes move-colors {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 100%; }
+}
 ```
 
 **3D card flip** ([7:59](https://youtu.be/hZh-CiPt91w?t=479))

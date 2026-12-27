@@ -1,10 +1,12 @@
 # All designs from the videos
 
-This list has every UI design that Sajid builds, redesigns or shows as his own finished example in the 21 UI videos: 319 different designs. If he shows the same example again, it counts once.
+We looked for every UI design that Sajid builds, redesigns or shows as his own finished example in the 21 UI videos. This list has 319 different designs with a test. If he shows the same example again, it counts once. **3 more designs have no test yet.** A last check of the videos found them. [They are below](#found-later-not-tested-yet).
 
 Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own picture and mark, and 1 has its own request. 6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [PARTS.md](PARTS.md) lists all 246.
 
 Each design has its own picture, its own checks and its own score. Only these 5 or 6 checks decide if it is a pass, a close or a miss. The marks of the smaller parts do not change the result. "Near" says how near the result is to the video, from 1 to 5.
+
+A pass can still look different from the video. The main difference is written only for a close and a miss. For a pass, see the points of each check in [results-designs.json](results-designs.json).
 
 The checks of 267 designs were set before the build. The other 52 are parts of the pages of set 1, and their checks were set after the build. Each design says which one it is.
 
@@ -61,9 +63,19 @@ Open a video to see its designs with pictures.
 | [Bank card where the value is strong](designs/the-easy-way-to-design-top-tier-websites.md) | 2.5 of 5 | The balance is big, but the card is bright blue with a pattern, and card number and date are small and gray. In the video the card is dark and calm, with gray labels above white values. |
 | [Warning where the icon is strongest](designs/the-easy-way-to-design-top-tier-websites.md) | 1.5 of 5 | It is a low brown strip with a very small shield. The big yellow warning sign and the white button "Take action" are missing. |
 
+## Found later, not tested yet
+
+These 3 designs belong in the list above, but they have no build and no score:
+
+| What | In the video | Why |
+|---|---|---|
+| First screen of a personal website | [2:18](https://youtu.be/AmY3db_Qs94?t=138) | A page that he redesigned, as a picture in his project list: name, three short facts and two outlined buttons on the left, a big portrait on the right, all on black. We left it out by mistake. Only the list row around it is tested. |
+| Six text panels of different length: under each other, in wrapping rows, and in a grid | [2:16](https://youtu.be/l04dDYW-QaI?t=136) | We first took it for a drawing that explains flexbox and grid. But it is a working page with real sentences, and it changes with the window. The finished rows are at 4:39, the grid is at 5:54. |
+| Row of three boxes L, XL and XXL with the widths 1 to 2 to 3 | [1:31](https://youtu.be/xyA-1YBXNB4?t=91) | We first took it for a drawing that explains flexbox. But it is a working example that keeps the ratio when the window changes. The headings above it are tested. |
+
 ## Looked at, but not tested
 
-38 things from the videos have no test of their own:
+38 things from the videos have no test of their own. Most of them are drawings without text, or a bad version that he replaces:
 
 | What | In the video | Why |
 |---|---|---|
@@ -80,7 +92,6 @@ Open a video to see its designs with pictures.
 | Page full of options that users scan | [5:31](https://youtu.be/9zt__YPULm8?t=331) | 331 s. Every text is only "Option". It shows how eyes jump, he does not design it. |
 | Shoe store start page with 15 names | [6:00](https://youtu.be/9zt__YPULm8?t=360) | 360 s. A bad example on purpose. The good version is the header with the wide menu (tested: shop-header, shop-menu). |
 | User flow of the shoe store | [7:00](https://youtu.be/9zt__YPULm8?t=420) | 420 s. A plan with boxes and arrows, not a part of a page. The pages that come out of it are tested (shop-list, shoe-page). |
-| Lex Fridman hero thumbnail | [2:18](https://youtu.be/AmY3db_Qs94?t=138) | 138 s. A small thumbnail picture inside his project list, the text cannot be read well. The list row around it is tested (project-row). |
 | My Site tab icon | [3:05](https://youtu.be/AmY3db_Qs94?t=185) | 185.6 s. The browser draws the tab, not the page. He only shows where the icon file goes (next to index.html). No design rule to compare. |
 | Style sheet with colors and text sizes | [4:29](https://youtu.be/Kkjpvfwhv-c?t=269) | 269.5 s. A list of colors and text sizes, the source for products-page (tested). A style sheet as a design is tested in style-sheet. |
 | Gray color set with three text styles | [5:17](https://youtu.be/Kkjpvfwhv-c?t=317) | 317 s. Same, the source for video-home (tested). |
@@ -93,6 +104,7 @@ Open a video to see its designs with pictures.
 | Form with checkboxes and sliders (only bars) | [1:45](https://youtu.be/OCgt_ESKHk4?t=105) | 105 s. Bars, check boxes and sliders without names. Real forms with these controls are tested in model-form and light-settings. |
 | List of five months with amounts | [3:47](https://youtu.be/OCgt_ESKHk4?t=227) | 226 to 231 s. The weak version: he says that tables of numbers are too much to read, and puts a bar chart in its place. The bar chart is tested (bar-chart). |
 | Landing page card sketch | [2:04](https://youtu.be/OjEg0IBR_ak?t=124) | 124 s. Empty boxes to count cards. He then shows the real page (tested: travo-page). |
+| Progress bar with six steps | [6:45](https://youtu.be/OjEg0IBR_ak?t=405) | 405 s. On screen without a word. The same kind of bar, with five steps, is tested in step-bar. |
 | Thumbnail and avatar grid sketch | [3:06](https://youtu.be/OjEg0IBR_ak?t=186) | 186 s. Blue boxes with circles, sample shapes in a diagram. |
 | Image and button pair sketch | [3:07](https://youtu.be/OjEg0IBR_ak?t=187) | 187.6 s. Empty boxes, sample shapes in the same diagram. |
 | Simple page against a busy page (only bars) | [0:44](https://youtu.be/qyomWr_C_jA?t=44) | 44 s. Bars and boxes. The rules (one accent, table without inner lines) are tested in content-table and one-review. |

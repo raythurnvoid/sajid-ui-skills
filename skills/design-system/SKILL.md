@@ -37,7 +37,7 @@ Start with the basic styles. Add more only when you need them ([5:53](https://yo
 6. **Keep the utility classes few and name them yourself,** for example container, text align, flex, padding and margin ([6:15](https://youtu.be/-uyI0TjhXdk?t=375)).
 7. **Do not copy the same HTML for each section.** Each copy lives on its own. To add one link to the header of ten pages you must edit ten files ([7:50](https://youtu.be/-uyI0TjhXdk?t=470), [8:19](https://youtu.be/-uyI0TjhXdk?t=499)). Make it a component. Without a framework, a custom HTML element does the same: write the header one time in JavaScript, then use `<t-header>` on each page ([8:32](https://youtu.be/-uyI0TjhXdk?t=512)).
 8. **Only the things that change are inputs of the component:** heading, details, link, link text, picture. The rest is fixed inside ([9:30](https://youtu.be/-uyI0TjhXdk?t=570)). A footer that is always the same has no inputs ([11:23](https://youtu.be/-uyI0TjhXdk?t=683)).
-9. **One component can give more than one look.** A section with text and picture gets one class that turns the direction around for the next section ([7:37](https://youtu.be/-uyI0TjhXdk?t=457)). In a bento grid all cards are the same component with another width ([2:32](https://youtu.be/-uyI0TjhXdk?t=152)). For a before and after comparison, use the same card two times and change icon and text ([2:56](https://youtu.be/-uyI0TjhXdk?t=176)).
+9. **One component can give more than one look.** A section with text and picture gets one class that turns the direction around for the next section ([7:37](https://youtu.be/-uyI0TjhXdk?t=457)). If two such sections always come together, he prefers one component with both inside, and the second one has the class ([10:23](https://youtu.be/-uyI0TjhXdk?t=623)). In a bento grid all cards are the same component with another width ([2:32](https://youtu.be/-uyI0TjhXdk?t=152)). For a before and after comparison, use the same card two times and change icon and text ([2:56](https://youtu.be/-uyI0TjhXdk?t=176)).
 10. **Keep the order inside a card the same,** for example heading, details, media ([2:44](https://youtu.be/-uyI0TjhXdk?t=164)).
 11. **Repeat layout, fonts, colors and gaps on every page.** People expect things to repeat ([11:03](https://youtu.be/NJGLR5gl6m4?t=663)). Few colors are enough. His example is Netflix with black, white and red ([11:24](https://youtu.be/NJGLR5gl6m4?t=684)).
 12. **Put the CSS of a component next to the component.** Only the global styles stay in the shared file. So names do not clash ([14:04](https://youtu.be/-uyI0TjhXdk?t=844)). For a small site, one file for all CSS is simpler ([6:44](https://youtu.be/-uyI0TjhXdk?t=404)).
@@ -47,7 +47,7 @@ Start with the basic styles. Add more only when you need them ([5:53](https://yo
 
 ## Starter stylesheet
 
-The variable values, the reset, the container and the flex row are from the code in the video, which starts at [4:55](https://youtu.be/-uyI0TjhXdk?t=295) and ends at [6:30](https://youtu.be/-uyI0TjhXdk?t=390). The names are from this skill, and the colors have the same names as in `ui-color`. Change the hue and the fonts to fit your product. For an app, take the sizes from the `ui-typography` and `ui-spacing` skills, and the colors from `ui-color`.
+The variable values, the reset, the container and the flex row are from the code in the video, which starts at [4:55](https://youtu.be/-uyI0TjhXdk?t=295) and ends at [6:30](https://youtu.be/-uyI0TjhXdk?t=390). Two things are different: his fonts have `serif` as the second choice, and his row also has `justify-content: center`. The names are from this skill, and the colors have the same names as in `ui-color`. Change the hue and the fonts to fit your product. For an app, take the sizes from the `ui-typography` and `ui-spacing` skills, and the colors from `ui-color`.
 
 ```css
 :root {
@@ -123,6 +123,7 @@ In the video the text of the second button is blue, like its line. The accent of
 | Glow | `box-shadow: 0 0 16px` in the accent color, `24px` on hover | [2:13](https://youtu.be/xyA-1YBXNB4?t=133) |
 | Line in two colors | the border gradient of `ui-color`, 2px. On hover the line gets one color | [2:20](https://youtu.be/xyA-1YBXNB4?t=140) |
 | Thicker bottom line | a thin line around the button that is stronger at the bottom | [2:08](https://youtu.be/xyA-1YBXNB4?t=128) |
+| Filled, with colors that move | a gradient of two colors that moves slowly, and faster on hover. The code is in `web-animation` | [2:22](https://youtu.be/xyA-1YBXNB4?t=142) |
 
 ## Before and after
 
