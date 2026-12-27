@@ -60,5 +60,7 @@ try {
   socket.close();
 } finally {
   await sleep(500); proc.kill();
-  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
+  // Windows can hold the browser's files for some seconds. So try for 10 seconds
+  for (let i = 0; i < 40 && existsSync(profile); i++) try { rmSync(profile, { recursive: true, force: true }); } catch { await sleep(250); }
+  if (existsSync(profile)) console.log("You can delete this folder of the hidden browser:", profile);
 }
