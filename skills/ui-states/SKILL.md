@@ -76,7 +76,7 @@ else if (bills.length === 0) showEmpty();
 
 ```js
 // Before
-if (loading) return <Spinner />;   // the whole page is gone
+if (loading) showOnlySpinner();   // the whole page is gone
 
 // After: show after 500ms, then keep it for at least 200ms
 async function withSpinner(request, show, hide) {
