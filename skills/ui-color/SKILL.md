@@ -60,7 +60,7 @@ These are the values of his finished palette, with a purple hue ([dark](https://
 9. **Never show a state with color only.** About 1 in 12 men is colorblind. Add an icon and a message ([6:08](https://youtu.be/3OxMNHG4usM?t=368)).
 10. **Offer light mode, or follow the system theme.** Most users use it ([6:57](https://youtu.be/H0hhK4wP7pU?t=417)).
 11. **Check every color again in the other mode.** A yellow chart line is good on dark and hard to see on white. There he takes blue ([7:06](https://youtu.be/H0hhK4wP7pU?t=426)). An accent for text or buttons needs more lightness on dark: `hsl(229 100% 59%)` becomes `hsl(229 100% 79%)` ([2:36](https://youtu.be/AmY3db_Qs94?t=156)).
-12. **Do not follow the psychology of colors.** The colors must be legible and must not overwhelm the user ([4:56](https://youtu.be/qyomWr_C_jA?t=296)).
+12. **Do not follow the psychology of colors.** The colors must be legible and must not overwhelm the user ([4:56](https://youtu.be/qyomWr_C_jA?t=296)). Two accents do not get the same space. In his sample, white text stands on a wide blue bar, and yellow is only a thin stripe at its left ([5:13](https://youtu.be/qyomWr_C_jA?t=313)).
 
 ## From dark mode to light mode
 
@@ -88,7 +88,7 @@ These are the values of his finished palette, with a purple hue ([dark](https://
 |---|---|---|
 | primary | `#283618`, dark green | the default color for text ([14:15](https://youtu.be/NJGLR5gl6m4?t=855)) |
 | secondary | `#FEFAE0`, cream | the background. A dark primary needs a light secondary ([14:23](https://youtu.be/NJGLR5gl6m4?t=863)) |
-| accent | `#606C38`, olive | buttons, icons, graphics, about 5 or 10 percent ([14:35](https://youtu.be/NJGLR5gl6m4?t=875)). In the example one section also has it as background ([14:43](https://youtu.be/NJGLR5gl6m4?t=883)) |
+| accent | `#606C38`, olive | buttons, icons, graphics, about 5 or 10 percent ([14:35](https://youtu.be/NJGLR5gl6m4?t=875)). In the example one section also has it as background, with the colors the other way round: cream heading, and four equal cream cards in one row with only a title and two lines of text ([14:43](https://youtu.be/NJGLR5gl6m4?t=883)) |
 | accent 2 | `#283618`, dark green | hover, a darker shade of the accent. The label stays white ([14:47](https://youtu.be/NJGLR5gl6m4?t=887), [14:57](https://youtu.be/NJGLR5gl6m4?t=897)) |
 
 To try hues with your eyes, use the free color tools on [his site](https://www.iamsajid.com).

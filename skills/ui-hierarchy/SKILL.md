@@ -41,7 +41,10 @@ Each card stays in one color family: a dark fill, light text and one stronger sp
 
 - **Make the others weaker first.** If the title is already white on black, it cannot get stronger. So mute the text around it ([2:50](https://youtu.be/9-oefwZ6Z74?t=170), [6:46](https://youtu.be/qyomWr_C_jA?t=406)).
 - **Start small and in this order:** color, then weight, then size. Little changes have a big effect ([6:18](https://youtu.be/qyomWr_C_jA?t=378), [6:37](https://youtu.be/qyomWr_C_jA?t=397) to [6:58](https://youtu.be/qyomWr_C_jA?t=418)).
-- **Ask what the user looks for.** Sometimes it is the title, sometimes the label, the value or an icon ([7:22](https://youtu.be/qyomWr_C_jA?t=442)).
+- **Ask what the user looks for.** Sometimes it is the title, sometimes the label, the value or an icon ([7:22](https://youtu.be/qyomWr_C_jA?t=442)). Only this one thing is strong. The rest stays calm:
+  - The value, on a bank card: dark card without a pattern, gray labels, white values. The balance is the biggest text, and its "$" is gray ([6:10](https://youtu.be/qyomWr_C_jA?t=370)).
+  - The label, in a list of bus facilities: "Wifi:" is bold and white, "No" is gray. One row for each, in two columns ([6:12](https://youtu.be/qyomWr_C_jA?t=372)).
+  - The icon, in a warning: a big yellow sign in the middle, one line of text below it, then a white button "Take action" ([7:33](https://youtu.be/qyomWr_C_jA?t=453)).
 - **One thing bold, one thing colored, the rest muted.** Then the eye has a clear place to land ([3:37](https://youtu.be/OCgt_ESKHk4?t=217)).
 - **Two buttons side by side need a main one.** "Add to cart" and "Buy now" compete until "Buy now" gets the color ([9:38](https://youtu.be/9zt__YPULm8?t=578)).
 - **In a list of people or channels, the name is bigger and bolder.** The user name and the number of followers are smaller and gray ([7:14](https://youtu.be/9-oefwZ6Z74?t=434)).
