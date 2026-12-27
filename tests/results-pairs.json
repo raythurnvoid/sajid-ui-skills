@@ -1,0 +1,137 @@
+[
+ {
+  "case": "c2",
+  "title": "Monthly revenue card",
+  "withSkills": {
+   "result": "pass",
+   "points": 8,
+   "of": 10,
+   "percent": 80,
+   "near": 3,
+   "quality": 4,
+   "model": "Claude Opus 5.6"
+  },
+  "withoutSkills": {
+   "result": "pass",
+   "points": 9,
+   "of": 10,
+   "percent": 90,
+   "near": 4,
+   "quality": 4,
+   "model": "Claude Opus 5.6"
+  },
+  "graders": [
+   {
+    "model": "Claude Opus 5.6",
+    "likesBetter": "without skills",
+    "why": "The main number is much stronger, the chart is quiet, the button is clear and there is no box in a box. The page with skills is better in one thing: its chart has axis values and works with the keyboard.",
+    "guessedRight": false,
+    "sure": 75
+   },
+   {
+    "model": "Claude Opus 5.6",
+    "likesBetter": "without skills",
+    "why": "The number is bigger, the button is clear, the chart is calmer, and there is no box in a box. The page with skills is better in one thing: its chart has an axis and works with the arrow keys.",
+    "guessedRight": true,
+    "sure": 90
+   },
+   {
+    "model": "GPT 6.3 Astra",
+    "likesBetter": "without skills",
+    "why": "The page without skills makes the monthly total and change easiest to read together. The page with skills is better for checking a past week by keyboard, but its blue bars compete with the total.",
+    "guessedRight": false,
+    "sure": 75
+   }
+  ]
+ },
+ {
+  "case": "d2",
+  "title": "Settings page",
+  "withSkills": {
+   "result": "pass",
+   "points": 10,
+   "of": 11,
+   "percent": 91,
+   "near": 4,
+   "quality": 4,
+   "model": "GPT 6.3 Astra"
+  },
+  "withoutSkills": {
+   "result": "close",
+   "points": 8.5,
+   "of": 11,
+   "percent": 77,
+   "near": 3,
+   "quality": 4,
+   "model": "GPT 6.3 Astra"
+  },
+  "graders": [
+   {
+    "model": "Claude Opus 5.6",
+    "likesBetter": "without skills",
+    "why": "A small lead. The parts are easier to tell apart, both main buttons are clear, and reset works. The page with skills is nearer to the reference and has the better depth, and its billing bar fits its text, but its slider is wrong after a reset and \"Submit\" is weak.",
+    "guessedRight": true,
+    "sure": 75
+   },
+   {
+    "model": "Claude Opus 5.6",
+    "likesBetter": "without skills",
+    "why": "Close. In the page without skills each part is found faster, Submit is clear, and Reset works. The page with skills has the better system of layers, a better sunk bar, and is nearer to the reference, but its slider is wrong after a reset.",
+    "guessedRight": true,
+    "sure": 90
+   },
+   {
+    "model": "GPT 6.3 Astra",
+    "likesBetter": "with skills",
+    "why": "The page with skills makes the remaining credit clear and separates controls from sections in both themes. The page without skills has clearer action buttons but shows credit used above a caption for credit left.",
+    "guessedRight": true,
+    "sure": 90
+   }
+  ]
+ },
+ {
+  "case": "w2",
+  "title": "Product page of a shoe shop",
+  "withSkills": {
+   "result": "pass",
+   "points": 10.5,
+   "of": 11,
+   "percent": 95,
+   "near": 3,
+   "quality": 4,
+   "model": "Claude Opus 5.6"
+  },
+  "withoutSkills": {
+   "result": "pass",
+   "points": 10.5,
+   "of": 11,
+   "percent": 95,
+   "near": 4,
+   "quality": 4,
+   "model": "Claude Opus 5.6"
+  },
+  "graders": [
+   {
+    "model": "Claude Opus 5.6",
+    "likesBetter": "the same",
+    "why": "The same points and the same functions, all work. The page without skills is tidier, has bigger pictures and size boxes and a clearer sold-out mark. The page with skills shows the shoe in each color, keeps the decision in one panel and gives the feedback next to the button.",
+    "guessedRight": true,
+    "sure": 60
+   },
+   {
+    "model": "Claude Opus 5.6",
+    "likesBetter": "with skills",
+    "why": "Close. The page with skills puts the whole decision in one card, shows each color on the shoe, and separates choices from buttons better. The page without skills has cleaner edges, writes 'Sold out' in the box itself, and is nearer to the reference.",
+    "guessedRight": true,
+    "sure": 90
+   },
+   {
+    "model": "GPT 6.3 Astra",
+    "likesBetter": "with skills",
+    "why": "The page with skills shows the shoe in each color and keeps the review, date and Change it button together. The page without skills has a clearer sold-out label inside the size grid and shows delivery again in the cart.",
+    "guessedRight": true,
+    "sure": 60
+   }
+  ]
+ }
+]

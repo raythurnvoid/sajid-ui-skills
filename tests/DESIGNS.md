@@ -1,12 +1,14 @@
 # All designs from the videos
 
-This list has every UI design that Sajid builds, redesigns or shows as his own finished example in the 21 UI videos: 319 different designs. 71 variants and 175 smaller parts inside them have their own mark. If he shows the same example again, it counts once.
+This list has every UI design that Sajid builds, redesigns or shows as his own finished example in the 21 UI videos: 319 different designs. If he shows the same example again, it counts once.
+
+Inside these designs there are 246 smaller ones: 71 variants and 175 parts. 225 have their own picture and mark, and 1 has its own request. 6 are scored in another place, 5 are steps that he removes himself, and **9 are not tested**, because our requests did not ask for them. [PARTS.md](PARTS.md) lists all 246.
 
 Each design has its own picture, its own checks and its own score. Only these 5 or 6 checks decide if it is a pass, a close or a miss. The marks of the smaller parts do not change the result. "Near" says how near the result is to the video, from 1 to 5.
 
 The checks of 267 designs were set before the build. The other 52 are parts of the pages of set 1, and their checks were set after the build. Each design says which one it is.
 
-To filter the designs by result, download this repo and open [gallery.html](gallery.html) in a browser.
+To filter the designs by result, by video or by the time of the checks, download this repo and open [gallery.html](gallery.html) in a browser.
 
 ## Videos
 
@@ -61,7 +63,7 @@ Open a video to see its designs with pictures.
 
 ## Looked at, but not tested
 
-37 things from the videos have no test of their own:
+38 things from the videos have no test of their own:
 
 | What | In the video | Why |
 |---|---|---|
@@ -89,6 +91,7 @@ Open a video to see its designs with pictures.
 | Five-item bottom menu sketch | [7:36](https://youtu.be/l04dDYW-QaI?t=456) | 456 s. Five circles without icons or names on a phone. A bottom bar with real icons is tested in travo-discover. |
 | Three info lines | [1:06](https://youtu.be/OCgt_ESKHk4?t=66) | 66 s. Three lines of text on a slide. The rule (space, not three colors) is tested in facts-list and line-space. |
 | Form with checkboxes and sliders (only bars) | [1:45](https://youtu.be/OCgt_ESKHk4?t=105) | 105 s. Bars, check boxes and sliders without names. Real forms with these controls are tested in model-form and light-settings. |
+| List of five months with amounts | [3:47](https://youtu.be/OCgt_ESKHk4?t=227) | 226 to 231 s. The weak version: he says that tables of numbers are too much to read, and puts a bar chart in its place. The bar chart is tested (bar-chart). |
 | Landing page card sketch | [2:04](https://youtu.be/OjEg0IBR_ak?t=124) | 124 s. Empty boxes to count cards. He then shows the real page (tested: travo-page). |
 | Thumbnail and avatar grid sketch | [3:06](https://youtu.be/OjEg0IBR_ak?t=186) | 186 s. Blue boxes with circles, sample shapes in a diagram. |
 | Image and button pair sketch | [3:07](https://youtu.be/OjEg0IBR_ak?t=187) | 187.6 s. Empty boxes, sample shapes in the same diagram. |

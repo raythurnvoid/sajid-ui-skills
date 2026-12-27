@@ -7,7 +7,7 @@ There are two sets of tests:
 1. **Whole requests.** 12 requests for components, dashboards and websites. 9 come from a video, 3 are invented. Three of them were also built without the skills.
 2. **All designs.** Every UI design that Sajid builds, redesigns or shows as his own finished example in the 21 UI videos. That is 319 different designs, from a small button to a whole page. Each one has its own checks and its own score.
 
-An agent gets a normal product request. It never sees the version that Sajid made. After the build, the result is compared with the frame of the video.
+An agent gets a normal product request. It never sees the version that Sajid made. After the build, three other agents compare the result with the frame of the video. The 3 invented requests have no frame. They get scores from 1 to 5.
 
 ## Results
 
@@ -17,6 +17,22 @@ First try, with the skills:
 |---|---|---|---|---|
 | Whole requests | 12 | 11 | 1 | 0 |
 | Designs from the videos | 319 | 234 | 69 | 16 |
+
+To look through all designs and filter them, download this repo and open [gallery.html](gallery.html) in a browser. Or read [the list with pictures](DESIGNS.md) here.
+
+### How many builds are behind this
+
+One build is one new agent that writes one page in one try. **The 319 designs come from 59 first builds**, because one page can hold many designs.
+
+| Builds | How many | What they are for |
+|---|---|---|
+| Set 1, with the skills | 12 | the 12 whole requests. 9 of these pages also hold 52 designs of set 2 |
+| Set 1, without the skills | 3 | the same request again, to compare |
+| Set 2, first builds | 51 | 50 pages with 267 designs, and one page for a [room card that opens](examples/designs/rooms-open.html). This card is a variant and does not count as a design |
+| Later builds | 4 | the same request with newer skills, for 26 designs. They are not in the totals |
+| **All** | **70** | 63 different requests |
+
+One more design has a second result: the shop header is also on the page [catalog](examples/designs/catalog.html). Its first result is the one on the shoe page.
 
 ### Set 1: whole requests
 
@@ -47,6 +63,43 @@ The three builds without skills:
 
 All scores per check and grader are in [results.json](results.json).
 
+### With or without the skills: which page is better?
+
+Three requests were built twice, with and without the skills. The three graders also said which of the two pages is better for the user. They saw the pages as X and Y and did not know which one had the skills.
+
+| Request | Score with skills | Score without | Better with skills | Better without | The same |
+|---|---|---|---|---|---|
+| Monthly revenue card | 8 of 10 (80%) | 9 of 10 (90%) | 0 | 3 | 0 |
+| Settings page | 10 of 11 (91%) | 8.5 of 11 (77%) | 1 | 2 | 0 |
+| Product page of a shoe shop | 10.5 of 11 (95%) | 10.5 of 11 (95%) | 2 | 0 | 1 |
+| **All votes** | | | **3** | **5** | **1** |
+
+**So the skills did not win here.** More votes went to the pages without the skills. These are only three pairs, with one build for each page. This is too few to say that the skills help, or that they do harm.
+
+What the graders wrote. Only the names X and Y are replaced:
+
+**Monthly revenue card**
+
+- Claude Opus 5.6 likes the page without skills better. "The main number is much stronger, the chart is quiet, the button is clear and there is no box in a box. The page with skills is better in one thing: its chart has axis values and works with the keyboard."
+- Claude Opus 5.6 likes the page without skills better. "The number is bigger, the button is clear, the chart is calmer, and there is no box in a box. The page with skills is better in one thing: its chart has an axis and works with the arrow keys."
+- GPT 6.3 Astra likes the page without skills better. "The page without skills makes the monthly total and change easiest to read together. The page with skills is better for checking a past week by keyboard, but its blue bars compete with the total."
+
+**Settings page**
+
+- Claude Opus 5.6 likes the page without skills better. "A small lead. The parts are easier to tell apart, both main buttons are clear, and reset works. The page with skills is nearer to the reference and has the better depth, and its billing bar fits its text, but its slider is wrong after a reset and "Submit" is weak."
+- Claude Opus 5.6 likes the page without skills better. "Close. In the page without skills each part is found faster, Submit is clear, and Reset works. The page with skills has the better system of layers, a better sunk bar, and is nearer to the reference, but its slider is wrong after a reset."
+- GPT 6.3 Astra likes the page with skills better. "The page with skills makes the remaining credit clear and separates controls from sections in both themes. The page without skills has clearer action buttons but shows credit used above a caption for credit left."
+
+**Product page of a shoe shop**
+
+- Claude Opus 5.6 says they are equally good. "The same points and the same functions, all work. The page without skills is tidier, has bigger pictures and size boxes and a clearer sold-out mark. The page with skills shows the shoe in each color, keeps the decision in one panel and gives the feedback next to the button."
+- Claude Opus 5.6 likes the page with skills better. "Close. The page with skills puts the whole decision in one card, shows each color on the shoe, and separates choices from buttons better. The page without skills has cleaner edges, writes 'Sold out' in the box itself, and is nearer to the reference."
+- GPT 6.3 Astra likes the page with skills better. "The page with skills shows the shoe in each color and keeps the review, date and Change it button together. The page without skills has a clearer sold-out label inside the size grid and shows delivery again in the cart."
+
+After the scores, each grader guessed which page had the skills. 7 of 9 guesses were right. So the skills leave marks that a grader can see, and the graders were not fully blind for these pairs.
+
+All of this is in [results-pairs.json](results-pairs.json).
+
 ### Set 2: all designs
 
 | Kind | Designs | Pass | Close | Miss |
@@ -59,8 +112,8 @@ All scores per check and grader are in [results.json](results.json).
 | **All** | **319** | 234 | 69 | 16 |
 
 - Checks written before the build: 267 designs, 192 pass, 59 close, 16 miss. Checks written after the build: 52 designs, 42 pass, 10 close, 0 miss.
-- 225 variants and smaller parts have their own mark: 134 yes, 82 partly, 9 no.
-- Later builds are not in these numbers: 27 designs were built a second time. The pages of the videos show both results.
+- The designs hold 246 smaller parts and variants. 225 of them have their own mark: 134 yes, 82 partly, 9 no. One has [its own request](examples/designs/rooms-open.html). The other 20 have no mark, and 9 of these are simply not tested. [PARTS.md](PARTS.md) says which ones and why.
+- Later results are not in these numbers. 27 designs have a second one: 26 were built again with better skills (see below), and the shop header is also part of another request. The pages of the videos show both results.
 
 **[See all designs with pictures, scores and differences](DESIGNS.md)**. The scores per check and grader are in [results-designs.json](results-designs.json).
 
@@ -70,7 +123,7 @@ Some first results were a miss or only close. The skills then got more detail fr
 
 Together, these 26 designs had 10 pass, 11 close, 5 miss in the first build and 20 pass, 4 close, 2 miss in the second.
 
-**[Wax, second build](examples/designs/wax-again.html)** ([first build](examples/designs/wax.html)), skills `fac6cf7` and then `e1d99ec`. New in the skills: `landing-page-design` got a table with the parts of the finished music page, and the tip to take away what adds no value.
+**[Wax, second build](examples/designs/wax-again.html)** ([first build](examples/designs/wax.html)), skills `fac6cf7` and then `e1d99ec`. New in the skills: `landing-page-design` got a table with the parts of this finished music page, a rule for sections with only text, and the tip to take away what adds no value. `ui-design-process` also says what to leave out at the end.
 
 | Design | First build | Second build |
 |---|---|---|
@@ -90,7 +143,7 @@ Together, these 26 designs had 10 pass, 11 close, 5 miss in the first build and 
 | Closing section with big text and a play button | Pass, 4 of 5 | Pass, 4 of 5 |
 | One line footer | Pass, 4.5 of 5 | Pass, 4 of 5 |
 
-**[Portfolio, second build](examples/designs/portfolio-again.html)** ([first build](examples/designs/portfolio.html)), skills `fac6cf7` and then `7599a09`. New in the skills: `landing-page-design` got the rule that the accent color covers about 5 or 10 percent of the page. Sajid does not explain his portfolio page, so the skills still have no rules for its parts.
+**[Portfolio, second build](examples/designs/portfolio-again.html)** ([first build](examples/designs/portfolio.html)), skills `fac6cf7` and then `7599a09`. New in the skills: `landing-page-design` got the same changes as for Wax, and the rule that the accent color covers about 5 or 10 percent of the page. Sajid does not explain his portfolio page, so the skills still have no rules for its parts.
 
 | Design | First build | Second build |
 |---|---|---|
@@ -102,13 +155,13 @@ Together, these 26 designs had 10 pass, 11 close, 5 miss in the first build and 
 | Footer with big outline icons that fill | Miss, 1.5 of 6 | Miss, 2.5 of 6 |
 | Round button back to the top | Pass, 4 of 5 | Close, 3.5 of 5 |
 
-**[Number card, second build](examples/designs/number-card-again.html)** ([first build](examples/c2-revenue-card.html)), skills `24a8193` and then `7599a09`. New in the skills: nothing new for this card. Other skills got tips about calm pages, and this build shows if they help here too.
+**[Number card, second build](examples/designs/number-card-again.html)** ([first build](examples/c2-revenue-card.html)), skills `24a8193` and then `7599a09`. New in the skills: Many small changes in all skills. The one for this card: rule 10 of `ui-cards`. Before, it was two sentences. Since `fac6cf7` it describes this finished card part by part: a small gray label, one big number with the change beside it, a thin gray line with a dot at the end, the other numbers in columns, and one filled button. The agent of the second build wrote that it used this rule the most.
 
 | Design | First build | Second build |
 |---|---|---|
 | Revenue card with a small line | Close, 3.5 of 5 | Pass, 5 of 5 |
 
-**[Info cards, second build](examples/designs/info-cards-again.html)** ([first build](examples/c1-info-cards.html)), skills `24a8193` and then `e1d99ec`. New in the skills: `ui-hierarchy` got a table with the parts of the doctor, package and yoga cards, and the rule that each card stays in one color family without a picture.
+**[Info cards, second build](examples/designs/info-cards-again.html)** ([first build](examples/c1-info-cards.html)), skills `24a8193` and then `e1d99ec`. New in the skills: Many small changes in all skills. The one for these cards: `ui-hierarchy` got a table with the parts of the doctor, package and yoga cards, and the rule that each card stays in one color family without a picture.
 
 | Design | First build | Second build |
 |---|---|---|
@@ -179,20 +232,21 @@ The checks of set 2 are the same for every design:
 | Close | 60% or more | average 3 or more |
 | Miss | the rest | the rest |
 
-The builders were Claude Opus 5.6 and GPT 6.3 Astra, both with the reasoning effort `xhigh`. The graders of each result were two Claude Opus 5.6 and one GPT 6.3 Astra. Set 1 used the skills at revision `24a8193`, set 2 at `fac6cf7`.
+The builders were Claude Opus 5.6 and GPT 6.3 Astra, both with the reasoning effort `xhigh`. The graders of each result were two Claude Opus 5.6 and one GPT 6.3 Astra. The pages of set 1 used the skills at revision `24a8193`. The pages of set 2 used `fac6cf7`, a later revision with more detail. So the 52 designs of set 2 that are parts of the pages of set 1 also used the older revision `24a8193`. Every design in the results names its revision.
 
 ## What the test does not show
 
 ### The numbers
 
-- **They do not prove that the skills are the reason for a good result.** In set 1, the three builds without skills were also good: two passed and one was close. Set 2 has no builds without skills.
+- **They do not prove that the skills are the reason for a good result.** In set 1, the three builds without skills were also good: two passed and one was close. The graders even liked them better more often than the builds with skills (5 votes to 3, one the same). Set 2 has no builds without skills.
 - **There is one build for each request.** A second build of the same request can be better or worse.
 - **The request names the parts and the text.** The test shows if the agent finds a layout, an order and a look like Sajid's. It does not show if the agent would choose the same content.
 - **Designs on the same page depend on each other.** They come from one build, so one bad idea can lower several scores.
-- **Some checks came later.** 52 designs are parts of the pages of set 1. Their checks were written after those pages were built. The results mark them, and the table above counts them apart.
+- **Some checks came later.** 52 designs are parts of the pages of set 1. Their checks were written after those pages were built, by an agent that knew these pages. So the checks can fit the result better than they should. None of these designs is a miss. The results mark them, and the table above counts them apart.
+- **Nine smaller parts are not tested.** They are in the videos, but our requests did not ask for them. [PARTS.md](PARTS.md) names them.
 - **Some frames show a step on the way.** For example, Sajid first shows three equal feature cards and later replaces them with tiles. A build that looks like his last version loses points against the earlier frame. The list says so at these designs.
 - **Some designs have no rule in the skills.** Sajid shows them, but he never explains how he made them. An example is his own portfolio page. The skills only have what he explains, so the agent had to guess the look of these designs.
-- **A retest shows less than a first test.** After the first results, the skills got more detail from the same videos. So a better second result shows that the missing tip is there now. It does not show that agents get better with every request. First results and retests are never mixed in the numbers.
+- **A retest shows less than a first test.** After the first results, the skills got more detail from the same videos. For the number card, the info cards and the music page, the new text describes the same finished design that the test compares with. So a better second result shows that an agent can follow this text. It does not show that agents get better with every request. First results and retests are never mixed in the numbers.
 - **No build has tested the newest text of the skills.** After the last build (revision `7599a09`), the skills got more details from the videos, for example how an empty screen, a list of bills and a warning look. These details come from the weak results of this test.
 
 ### The blind grading
@@ -201,7 +255,8 @@ The graders did not get the build number, the model, the skill version, earlier 
 
 - **The graders are AI agents.** Two of the three are the same model as some of the builders. When they did not agree, the middle score counts. [results-designs.json](results-designs.json) has every single score.
 - **The label "First build".** Many comparison pictures of the first 127 designs had this title. All six graders of these designs could see it, and two of them wrote that they did. All results in these groups were first builds. The pictures of all later groups say "The result".
-- **Titles of commits.** The tool that starts the agents shows the titles of the last five commits of this repo to each Claude agent. The GPT agents did not get them. So the Claude builders and the Claude graders could read titles like "Fix the skills after the first judge round" or "Describe the finished stat card in full". The Claude builders without skills could read that skills exist. The graders of the last group, which mixes first builds and retests, could read "Show how calm Sajid's finished sections and cards are". No title says which page is a retest.
+- **Titles of commits.** The tool that starts the agents shows the titles of the last five commits of this repo to each Claude agent. The GPT agents did not get them. So the Claude builders and the Claude graders could read titles like "Fix the skills after the first judge round" or "Describe the finished stat card in full". The Claude builders without skills could read that skills exist. The graders of the last group, which mixes first builds and retests, could read "Show how calm Sajid's finished sections and cards are". No title says which page is a retest. One grader of set 1 wrote that the tool also showed the names of changed files, for example `ui-depth`.
+- **The pages with skills look different.** For the three pairs of set 1, the graders guessed after the scores which page had the skills. 7 of 9 guesses were right. One grader had this idea already before the scores were written, from the names in the code.
 - **Names.** The folder and the job have the word "sajid" in their name, so all agents could see it.
 - **Folders were not locked.** Other folders were on the same computer. The agents had the rule not to open them, but nothing blocked it.
 
@@ -234,6 +289,6 @@ node tests/shots.mjs ../trial-menus/index.html ../trial-menus/shots 1280x720,375
 node tests/clicks/rooms-open.mjs tests/examples/designs/rooms-open.html ../rooms-clicks
 ```
 
-Then open the video at the second in the list, put it next to your pictures, and go through the checks. To use the same skills as in the results above, add `--commit 24a8193` (set 1) or `--commit fac6cf7` (set 2).
+Then open the video at the second in the list, put it next to your pictures, and go through the checks. To use the same skills as in the results above, add `--commit 24a8193` for a case of set 1 (`c1` to `w4`, also for the 52 designs on these pages) or `--commit fac6cf7` for a request of set 2 (like `menus`). Without `--commit`, the builder gets the newest skills.
 
 Give the grading to a person or to an agent that did not build the page.
