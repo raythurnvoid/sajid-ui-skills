@@ -30,7 +30,7 @@ const test = (s, i) => `## ${i + 1}. ${s.name}
 
 ${s.checks}
 
-**The request:** ${esc(s.request).replace(/\n/g, "<br>\n")}
+**The request:** ${esc(s.request).replace(/\n/g, "<br>")}
 
 ${s.older ? half(s, `${s.id}-older`, "Before", s.older) : `<table align="left"><tr><td><b>Before:</b> ${d.none}</td></tr></table>`}
 ${half(s, s.id, "Now", d.version)}

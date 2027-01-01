@@ -299,15 +299,7 @@ Can people choose a shoe and buy it?
 
 Is a list of songs easy to read, and is it clear how to play it?
 
-**The request:** Build this week’s playlist for my online record library in dark mode. We call it this week’s crate and Mara Okafor picked it. Every track is lossless 24/96.<br>
-Slow Static, Otis Vega, ambient, 3:07<br>
-Blue Hour, Mara Linden, downtempo, 3:34<br>
-Neon Pressing, Cassette Club, synth, 2:48<br>
-Green Room, Tidewell, dub, 3:23<br>
-Paper Sleeves, The Analogues, folk, 3:49<br>
-Midnight Press, Vela Cruz, house, 3:15<br>
-Warm Fold, Isaac Ren, soul, 2:56<br>
-Dust &amp; Grooves, Kaya Mbeki, jazz, 4:01
+**The request:** Build this week’s playlist for my online record library in dark mode. We call it this week’s crate and Mara Okafor picked it. Every track is lossless 24/96.<br>Slow Static, Otis Vega, ambient, 3:07<br>Blue Hour, Mara Linden, downtempo, 3:34<br>Neon Pressing, Cassette Club, synth, 2:48<br>Green Room, Tidewell, dub, 3:23<br>Paper Sleeves, The Analogues, folk, 3:49<br>Midnight Press, Vela Cruz, house, 3:15<br>Warm Fold, Isaac Ren, soul, 2:56<br>Dust &amp; Grooves, Kaya Mbeki, jazz, 4:01
 
 <table align="left"><tr><td><b>Before:</b> skill V25 · built by Claude Opus 5.6<br><a href="pictures/playlist-older.webp"><img src="pictures/playlist-older.webp" width="460" alt="Music playlist. Before: skill V25 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/playlist.webp"><img src="pictures/playlist.webp" width="460" alt="Music playlist. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
