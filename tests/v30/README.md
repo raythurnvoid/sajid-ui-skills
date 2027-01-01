@@ -12,13 +12,13 @@ Do the large number, its unit and the small texts work well together?
 
 **The request:** Show me how my site did this week compared with last week in dark mode. I want only four summary cards, one each for visitors, page views, bounce rate and average visit duration. Nothing else on the page. We had 9,240 visitors this week and 8,250 last week, 31,590 page views after 27,000, a bounce rate of 41% after 44%, and an average visit of 2 min 36 s after 2 min 48 s.
 
-<table align="left"><tr><td><b>Before:</b> skill V29 · built by Claude Opus 5.6<br><a href="pictures/week-older.webp"><img src="pictures/week-older.webp" width="846" alt="Weekly website report. Before: skill V29 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V29 · built by Claude Opus 5.6<br><a href="pictures/week-older.webp"><picture><source media="(max-width: 760px)" srcset="pictures/week-older-phone.webp"><img src="pictures/week-older.webp" width="846" alt="Weekly website report. Before: skill V29 · built by Claude Opus 5.6"></picture></a></td></tr></table>
 <br clear="all">
-<table align="left"><tr><td><b>Now:</b> skill V30 · built by Claude Opus 5.6<br><a href="pictures/week.webp"><img src="pictures/week.webp" width="840" alt="Weekly website report. Now: skill V30 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Now:</b> skill V30 · built by Claude Opus 5.6<br><a href="pictures/week.webp"><picture><source media="(max-width: 760px)" srcset="pictures/week-phone.webp"><img src="pictures/week.webp" width="840" alt="Weekly website report. Now: skill V30 · built by Claude Opus 5.6"></picture></a></td></tr></table>
 <br clear="all">
-<table align="left"><tr><td><b>Before:</b> skill V29 · built by GPT-6.3 Astra<br><a href="pictures/week-astra-older.webp"><img src="pictures/week-astra-older.webp" width="937" alt="Weekly website report. Before: skill V29 · built by GPT-6.3 Astra"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V29 · built by GPT-6.3 Astra<br><a href="pictures/week-astra-older.webp"><picture><source media="(max-width: 760px)" srcset="pictures/week-astra-older-phone.webp"><img src="pictures/week-astra-older.webp" width="937" alt="Weekly website report. Before: skill V29 · built by GPT-6.3 Astra"></picture></a></td></tr></table>
 <br clear="all">
-<table align="left"><tr><td><b>Now:</b> skill V30 · built by GPT-6.3 Astra<br><a href="pictures/week-astra.webp"><img src="pictures/week-astra.webp" width="940" alt="Weekly website report. Now: skill V30 · built by GPT-6.3 Astra"></a></td></tr></table>
+<table align="left"><tr><td><b>Now:</b> skill V30 · built by GPT-6.3 Astra<br><a href="pictures/week-astra.webp"><picture><source media="(max-width: 760px)" srcset="pictures/week-astra-phone.webp"><img src="pictures/week-astra.webp" width="940" alt="Weekly website report. Now: skill V30 · built by GPT-6.3 Astra"></picture></a></td></tr></table>
 <br clear="all">
 <br clear="all">
 
@@ -123,7 +123,7 @@ At the end, GPT-6.3 Astra looked at each pair in a new chat, without knowing whi
 <details>
 <summary>Where do the pictures come from?</summary>
 
-They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes.
+They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes. On a phone you see the wide pages as they look on a phone.
 
 People, shops and numbers are test content.
 

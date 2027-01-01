@@ -59,8 +59,8 @@ dialog[open] { display: grid; grid-template-rows: auto 1fr; }
 .view { overflow: auto; display: grid; padding: 0 16px 16px; }
 .view img { margin: auto; max-width: 100%; max-height: calc(100dvh - 90px); cursor: zoom-in; }
 .view.real img { max-width: none; max-height: none; cursor: zoom-out; }
-.tap { display: none; }
-@media (max-width: 760px) { header .tap { display: block; color: var(--quiet); } main { padding: 20px 16px 64px; } h1 { font-size: 24px; } .ask, .two, .two.three { grid-template-columns: 1fr; } .ask { gap: 12px; } dl > div { grid-template-columns: 1fr; } }
+.tap, .only { display: none; }
+@media (max-width: 760px) { header .tap { display: block; color: var(--quiet); } .again { display: none; } .only { display: inline; } .swap { width: 100% !important; } .view img { max-height: none; } main { padding: 20px 16px 64px; } h1 { font-size: 24px; } .ask, .two, .two.three { grid-template-columns: 1fr; } .ask { gap: 12px; } dl > div { grid-template-columns: 1fr; } }
 </style></head>
 <body><main>
 <header><h1>12 tests of our design skill: V28 and older versions</h1><p>We tested V28, a version of our design skill, with only one AI model: Claude Opus 5.6 built all 12 screens, and next to each one is an older page for the same request. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of that text, not AI models. Claude Opus 5.6 also scored the pages: 1 is better, 9 are about the same, 2 are partly worse.</p><p><a href="https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/v30/README.md">There is a newer version: see the tests of V30</a> · <a href="https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/v29/README.md">See the 4 tests of V29</a></p><p class="tap">Tap a picture to make it larger.</p></header>
@@ -388,9 +388,12 @@ Dust &amp; Grooves, Kaya Mbeki, jazz, 4:01</p></div>
 <dialog aria-label="Picture"><div class="bar"><div class="tabs"></div><button class="close">Close</button></div><div class="view"><img alt=""></div></dialog>
 <script>
 const box = document.querySelector("dialog"), tabs = box.querySelector(".tabs"), view = box.querySelector(".view"), big = view.querySelector("img");
-const show = (shot) => { big.src = shot.querySelector("img").src; big.alt = shot.dataset.label; view.classList.toggle("real", innerWidth < 760 && shot.querySelector("img").naturalWidth > 1200); for (const t of tabs.children) t.setAttribute("aria-pressed", t.shot === shot); };
+// The phone pictures of wide pages are in the file only once, in the open part.
+for (const img of document.querySelectorAll("img[data-from]")) img.src = document.getElementById(img.dataset.from).previousElementSibling.srcset;
+const small = matchMedia("(max-width: 760px)");
+const show = (shot) => { const img = shot.querySelector("img"); big.src = img.currentSrc || img.src; big.alt = shot.dataset.label; view.classList.toggle("real", small.matches && img.naturalWidth > 1200); for (const t of tabs.children) t.setAttribute("aria-pressed", t.shot === shot); };
 for (const shot of document.querySelectorAll(".shot")) shot.onclick = () => {
-  tabs.replaceChildren(...[...document.querySelectorAll('.shot[data-group="' + shot.dataset.group + '"]')].map((s) => { const b = document.createElement("button"); b.textContent = s.dataset.label; b.shot = s; b.onclick = () => show(s); return b; }));
+  tabs.replaceChildren(...[...document.querySelectorAll('.shot[data-group="' + shot.dataset.group + '"]')].filter((s) => !small.matches || !s.closest(".again")).map((s) => { const b = document.createElement("button"); b.textContent = s.dataset.label; b.shot = s; b.onclick = () => show(s); return b; }));
   show(shot); box.showModal(); tabs.querySelector("[aria-pressed=true]").focus();
 };
 big.onclick = () => view.classList.toggle("real");

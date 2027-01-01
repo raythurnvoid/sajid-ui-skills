@@ -49,11 +49,11 @@ Is it easy to compare this week with last week, with four cards and nothing else
 
 **The new request:** Show me how my site did this week compared with last week in dark mode. I want only four summary cards, one each for visitors, page views, bounce rate and average visit duration. Nothing else on the page. We had 9,240 visitors this week and 8,250 last week, 31,590 page views after 27,000, a bounce rate of 41% after 44%, and an average visit of 2 min 36 s after 2 min 48 s.
 
-<table align="left"><tr><td><b>Before:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/week-older.webp"><img src="pictures/week-older.webp" width="940" alt="Weekly website report. Before: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/week-older.webp"><picture><source media="(max-width: 760px)" srcset="pictures/week-older-phone.webp"><img src="pictures/week-older.webp" width="940" alt="Weekly website report. Before: skill V28 · built by Claude Opus 5.6"></picture></a></td></tr></table>
 <br clear="all">
-<table align="left"><tr><td><b>Now:</b> skill V29 · built by Claude Opus 5.6<br><a href="pictures/week.webp"><img src="pictures/week.webp" width="785" alt="Weekly website report. Now: skill V29 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Now:</b> skill V29 · built by Claude Opus 5.6<br><a href="pictures/week.webp"><picture><source media="(max-width: 760px)" srcset="pictures/week-phone.webp"><img src="pictures/week.webp" width="785" alt="Weekly website report. Now: skill V29 · built by Claude Opus 5.6"></picture></a></td></tr></table>
 <br clear="all">
-<table align="left"><tr><td><b>Now:</b> skill V29 · built by GPT-6.3 Astra<br><a href="pictures/week-astra.webp"><img src="pictures/week-astra.webp" width="870" alt="Weekly website report. Now: skill V29 · built by GPT-6.3 Astra"></a></td></tr></table>
+<table align="left"><tr><td><b>Now:</b> skill V29 · built by GPT-6.3 Astra<br><a href="pictures/week-astra.webp"><picture><source media="(max-width: 760px)" srcset="pictures/week-astra-phone.webp"><img src="pictures/week-astra.webp" width="870" alt="Weekly website report. Now: skill V29 · built by GPT-6.3 Astra"></picture></a></td></tr></table>
 <br clear="all">
 <br clear="all">
 
@@ -83,15 +83,15 @@ Can people compare three plans with many details, and is the recommended plan cl
 
 **The new request:** Build the pricing section for our deployment tool in dark mode, on a neutral dark background. Our brand color is blue. We offer Junior, Mid-level and Senior plans, and we recommend Senior. The prices are per month for a whole team, and people can cancel any time.<br>Junior is $12, with 3 projects, 300 build minutes a month and logs for 7 days.<br>Mid-level is $39, with 15 projects, 2,000 build minutes a month and logs for 30 days.<br>Senior is $89, with 60 projects, 10,000 build minutes a month and logs for 1 year.<br>On every plan, an extra build minute costs $0.02.<br>Every plan has the build cache, encrypted secrets and email support. Mid-level and Senior also have gradual releases and release approval. Only Senior has single sign-on, the audit log and phone support.<br>Customers often ask what some of these mean, so we want to explain them:<br>Build cache: We keep the packages from your last build. The next build only downloads what changed, so it starts sooner.<br>Encrypted secrets: We encrypt your keys and passwords before we store them. Your team sees their names, but only your running app can read the values.<br>Gradual releases: A new version goes to 5% of your visitors first. If errors go up, everyone gets the old version back.<br>Release approval: A second person has to say yes before a version goes live. You choose which projects need it.<br>Single sign-on: Your team signs in with the company account. When someone leaves the company, they lose access here too.<br>Audit log: You see who changed a setting or released a version, and when. You can export the list for an inspection.
 
-<table align="left"><tr><td><b>Before:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/plans-older.webp"><img src="pictures/plans-older.webp" width="932" alt="Price plans. Before: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/plans-older.webp"><picture><source media="(max-width: 760px)" srcset="pictures/plans-older-phone.webp"><img src="pictures/plans-older.webp" width="932" alt="Price plans. Before: skill V28 · built by Claude Opus 5.6"></picture></a></td></tr></table>
 <br clear="all">
-<table align="left"><tr><td><b>Now:</b> skill V29 · built by Claude Opus 5.6<br><a href="pictures/plans.webp"><img src="pictures/plans.webp" width="940" alt="Price plans. Now: skill V29 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Now:</b> skill V29 · built by Claude Opus 5.6<br><a href="pictures/plans.webp"><picture><source media="(max-width: 760px)" srcset="pictures/plans-phone.webp"><img src="pictures/plans.webp" width="940" alt="Price plans. Now: skill V29 · built by Claude Opus 5.6"></picture></a></td></tr></table>
 <br clear="all">
-<table align="left"><tr><td><b>Now:</b> skill V29 · built by GPT-6.3 Astra<br><a href="pictures/plans-astra.webp"><img src="pictures/plans-astra.webp" width="933" alt="Price plans. Now: skill V29 · built by GPT-6.3 Astra"></a></td></tr></table>
+<table align="left"><tr><td><b>Now:</b> skill V29 · built by GPT-6.3 Astra<br><a href="pictures/plans-astra.webp"><picture><source media="(max-width: 760px)" srcset="pictures/plans-astra-phone.webp"><img src="pictures/plans-astra.webp" width="933" alt="Price plans. Now: skill V29 · built by GPT-6.3 Astra"></picture></a></td></tr></table>
 <br clear="all">
 <br clear="all">
 
-**Result: as asked.** The brown color is gone: both new pages are dark gray with blue, and still only Senior has a filled button. Each feature has the same row on all three cards. If a plan does not have it, the row stays there in gray. All prices, limits and features are in view at once. An arrow opens only the explanation. Astra put Senior first, as Sajid does. On a computer, Claude put it last.
+**Result: as asked.** The brown color is gone: both new pages are dark gray with blue, and still only Senior has a filled button. Each feature has the same row on all three cards. If a plan does not have it, the row stays there in gray. All prices, limits and features are in view at once. An arrow opens only the explanation. Astra put Senior first, as Sajid does. Claude put it last on a computer and first on a phone.
 
 **Sajid’s design:** Senior comes first, with a blue border and the only filled button. Each feature is on the same row in all three plans and ends with an arrow. He does not open one or say what the arrows do. <a href="https://youtu.be/FAGDMbL5SHQ?t=498">Watch it in the video at&nbsp;8:18</a>.
 
@@ -100,7 +100,6 @@ Can people compare three plans with many details, and is the recommended plan cl
 
 <p>We opened every arrow with the mouse, the keyboard and by touch. The explanation opens under its own row, and the rows below still line up on all three cards.</p>
 <p>Astra added small bars beside the plan names. Nobody asked for them.</p>
-<p>Claude put Senior last on a computer and first on a phone. Astra put it first on both.</p>
 <p>It is a demo, and nothing is sold. Claude’s plan buttons open a small form for an email address. Astra’s open a summary of the plan.</p>
 <p><b>V29 by Claude Opus 5.6, on a phone</b><br><img src="pictures/plans-phone.webp" width="200" alt="Price plans. V29 by Claude Opus 5.6, on a phone"></p>
 <p><b>V29 by GPT-6.3 Astra, on a phone</b><br><img src="pictures/plans-astra-phone.webp" width="200" alt="Price plans. V29 by GPT-6.3 Astra, on a phone"></p>
@@ -196,7 +195,7 @@ Then we checked each page on a computer and a phone size: every fact of the requ
 <details>
 <summary>Where do the pictures come from?</summary>
 
-They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes.
+They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes. On a phone you see the wide pages as they look on a phone.
 
 People, shops and numbers are test content.
 

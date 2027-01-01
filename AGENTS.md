@@ -18,7 +18,7 @@ Each version has one overview in `tests/<version>/`. Someone who knows nothing a
 - From V29 on, every test shows one page by Claude Opus 5.6 and one page by GPT-6.3 Astra, from the same request, the same skill version and in the same state. If one of these pages is missing, the overview is not finished. Build the page, or ask. `overview.mjs` checks this and writes nothing when a page is missing. V28 is older and was tested with one model only.
 - Show no extra pictures, such as a second state or an enlarged part, and never one in place of a missing model. Write in the notes what people can do there.
 - Write in the result what people can see in the pictures, for both models. Name each fault.
-- Never cut off anything that the request or the result text names. Cut empty margins down to a small even one. All pictures of a test have the same scale, so people can compare text sizes. If text gets too small side by side, set `wide: true`, so the pages stand one under the other.
+- Never cut off anything that the request or the result text names. Cut empty margins down to a small even one. All pictures of a test have the same scale, so people can compare text sizes. If text gets too small side by side, set `wide: true`, so the pages stand one under the other. On a phone the open part then shows the phone picture of the same page, in full height (`<name>-phone`), so people can read it without a tap.
 - Close only scores, repeated tests, phone pictures, notes and how we tested. Say why tests were repeated, with numbers that add up.
 - Look at the page at 1440 and 390 px with everything closed before you publish it.
 - If the request changed too, show the old and the new request, and say that a gain can come from either one.

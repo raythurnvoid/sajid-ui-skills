@@ -55,9 +55,9 @@ Single sign-on: Your team signs in with the company account. When someone leaves
 Audit log: You see who changed a setting or released a version, and when. You can export the list for an inspection.`,
       changed: "It names the brand color and the background. It also gives the prices, limits and features, which the AI had to make up before. New are also six explanations for customers.",
       older: "V28", wide: true, by: opus, also: [["plans-astra", "Now", astra]],
-      result: "The brown color is gone: both new pages are dark gray with blue, and still only Senior has a filled button. Each feature has the same row on all three cards. If a plan does not have it, the row stays there in gray. All prices, limits and features are in view at once. An arrow opens only the explanation. Astra put Senior first, as Sajid does. On a computer, Claude put it last.",
+      result: "The brown color is gone: both new pages are dark gray with blue, and still only Senior has a filled button. Each feature has the same row on all three cards. If a plan does not have it, the row stays there in gray. All prices, limits and features are in view at once. An arrow opens only the explanation. Astra put Senior first, as Sajid does. Claude put it last on a computer and first on a phone.",
       sajid: "Senior comes first, with a blue border and the only filled button. Each feature is on the same row in all three plans and ends with an arrow. He does not open one or say what the arrows do.",
-      notes: ["We opened every arrow with the mouse, the keyboard and by touch. The explanation opens under its own row, and the rows below still line up on all three cards.", "Astra added small bars beside the plan names. Nobody asked for them.", "Claude put Senior last on a computer and first on a phone. Astra put it first on both.", "It is a demo, and nothing is sold. Claude’s plan buttons open a small form for an email address. Astra’s open a summary of the plan."],
+      notes: ["We opened every arrow with the mouse, the keyboard and by touch. The explanation opens under its own row, and the rows below still line up on all three cards.", "Astra added small bars beside the plan names. Nobody asked for them.", "It is a demo, and nothing is sold. Claude’s plan buttons open a small form for an email address. Astra’s open a summary of the plan."],
     },
     {
       id: "revenue", name: "Revenue card", label: "as asked, but the earlier months are made up", video: video("FAGDMbL5SHQ", 407),
@@ -115,7 +115,7 @@ Audit log: You see who changed a setting or released a version, and when. You ca
     {
       q: "Where do the pictures come from?",
       text: [
-        "They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes.",
+        "They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes. On a phone you see the wide pages as they look on a phone.",
         "People, shops and numbers are test content.",
       ],
     },

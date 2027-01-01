@@ -72,7 +72,7 @@ export default {
     {
       q: "Where do the pictures come from?",
       text: [
-        "They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes.",
+        "They are our own screenshots. The AI drew everything in them with code. We cut only empty space around the pages. All pictures of one test have the same scale, so you can compare the text sizes. On a phone you see the wide pages as they look on a phone.",
         "People, shops and numbers are test content.",
       ],
     },

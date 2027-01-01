@@ -17,10 +17,12 @@ const d = (await import(pathToFileURL(resolve(dir, "data.mjs")).href)).default;
 const MODELS = ["Claude Opus 5.6", "GPT-6.3 Astra"], ONE_MODEL = ["V28"]; // V28 is older and was tested with one model only
 const pages = (s) => [[s.id, "Now", s.by ?? d.model], ...(s.also ?? [])].map(([name, when, model]) => ({ name, when, model }));
 const olders = (s) => (s.each ? pages(s).map((p) => ({ name: `${p.name}-older`, model: p.model })) : [{ name: `${s.id}-older`, model: d.model }]);
+// A wide page is too small to read on a phone. There the open part shows the phone picture of the same page instead: `<name>-phone`.
+const swap = (s) => s.wide && !ONE_MODEL.includes(d.version);
 const others = (s) => [...(s.parts ?? []), ...(s.more ?? []), ...(s.phones ?? [])].map(([name]) => name);
 if (!ONE_MODEL.includes(d.version)) {
   const faults = d.screens.flatMap((s) => {
-    const phones = pages(s).map((p) => `${p.name}-phone`), shown = new Set([...pages(s), ...olders(s)].map((p) => p.name).concat(phones)), seen = new Map();
+    const phones = [...pages(s), ...(swap(s) ? olders(s) : [])].map((p) => `${p.name}-phone`), shown = new Set([...pages(s), ...olders(s)].map((p) => p.name).concat(phones)), seen = new Map();
     for (const name of shown) try { const bytes = readFileSync(join(dir, "pictures", `${name}.webp`), "base64"); seen.set(bytes, [...(seen.get(bytes) ?? []), name]); } catch { seen.set(name, [name, "no file"]); }
     return [
       ...MODELS.map((m) => [m, pages(s).filter((p) => p.model === m)]).filter(([, own]) => own.length !== 1).map(([m, own]) => (own.length ? `${own.length} pages by ${m}: ${own.map((p) => p.name).join(", ")}` : `no page by ${m}`)),
@@ -29,7 +31,7 @@ if (!ONE_MODEL.includes(d.version)) {
       ...[...seen.values()].filter((names) => names.length > 1).map((names) => (names[1] === "no file" ? `picture is missing: ${names[0]}` : `same picture twice: ${names.join(", ")}`)),
     ].map((fault) => `${s.id}: ${fault}`);
   });
-  const known = d.screens.flatMap((s) => [...pages(s).flatMap((p) => [p.name, `${p.name}-phone`]), ...olders(s).map((p) => p.name), ...others(s)]);
+  const known = d.screens.flatMap((s) => [...pages(s).flatMap((p) => [p.name, `${p.name}-phone`]), ...olders(s).flatMap((p) => (swap(s) ? [p.name, `${p.name}-phone`] : [p.name])), ...others(s)]);
   faults.push(...readdirSync(join(dir, "pictures")).map((f) => f.replace(".webp", "")).filter((f) => !known.includes(f)).map((f) => `picture that no test shows: ${f}`));
   if (faults.length) { console.error(`${d.version} is not finished. Nothing was written.\n${faults.map((x) => `- ${x}`).join("\n")}`); process.exit(1); }
 }
@@ -53,11 +55,13 @@ const scale = (s) => !s.scores ? "" : ["Points show the distance from Sajid’s 
 const asked = (s) => [...(s.before ? [["The old request", s.before]] : []), [s.before ? "The new request" : "The request", s.request]];
 const watch = (s) => `<a href="${s.video.url}">Watch it in the video at&nbsp;${s.video.at}</a>`;
 
+const phone = (s, src, img) => (swap(s) ? `<picture><source media="(max-width: 760px)" srcset="${src}">${img}</picture>` : img);
+
 /* GitHub page */
 const pic = (name, alt, width) => `<img src="pictures/${name}.webp" width="${width}" alt="${esc(alt)}">`;
 const more = (title, body) => `<details>\n<summary>${title}</summary>\n\n${body}\n\n</details>`;
 // Two small tables: side by side on a wide screen, one under the other on a phone.
-const half = (s, { name, when, v, model }, i) => `<table align="left"><tr><td><b>${when}:</b> ${by(v, model)}<br><a href="pictures/${name}.webp">${pic(name, `${s.name}. ${when}: ${by(v, model)}`, Math.round((s.wide ? 940 : 460) * share(s, name)))}</a></td></tr></table>${s.wide || (s.each ? i % 2 : !i && olders(s).length + pages(s).length > 2) ? `\n<br clear="all">` : ""}`;
+const half = (s, { name, when, v, model }, i) => `<table align="left"><tr><td><b>${when}:</b> ${by(v, model)}<br><a href="pictures/${name}.webp">${phone(s, `pictures/${name}-phone.webp`, pic(name, `${s.name}. ${when}: ${by(v, model)}`, Math.round((s.wide ? 940 : 460) * share(s, name))))}</a></td></tr></table>${s.wide || (s.each ? i % 2 : !i && olders(s).length + pages(s).length > 2) ? `\n<br clear="all">` : ""}`;
 const test = (s, i) => `## ${i + 1}. ${s.name}
 
 ${s.checks}
@@ -101,9 +105,9 @@ This page also works offline: download [overview.html](overview.html) and open i
 
 /* Offline page */
 const data = (name) => `data:image/webp;base64,${readFileSync(join(dir, "pictures", `${name}.webp`)).toString("base64")}`;
-const shot = (src, label, group, kind = "", part = 1) => `<button class="shot ${kind}"${part < 0.995 ? ` style="width:${(part * 100).toFixed(1)}%"` : ""} data-group="${group}" data-label="${esc(label)}" aria-label="Enlarge: ${esc(label)}"><img src="${src}" alt=""></button>`;
+const shot = (src, label, group, kind = "", part = 1, img = `<img src="${src}" alt="">`) => `<button class="shot ${kind}"${part < 0.995 ? ` style="width:${(part * 100).toFixed(1)}%"` : ""} data-group="${group}" data-label="${esc(label)}" aria-label="Enlarge: ${esc(label)}">${img}</button>`;
 const facts = (items) => `<dl>\n${items.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("\n")}\n</dl>`;
-const side = (s, { name, when, v, model }) => `<figure><figcaption><b>${when}:</b> ${by(v, model)}</figcaption>${shot(data(name), `${when}: skill ${v}, ${model}`, s.id, "", share(s, name))}</figure>`;
+const side = (s, { name, when, v, model }) => `<figure><figcaption><b>${when}:</b> ${by(v, model)}</figcaption>${shot(swap(s) ? "" : data(name), `${when}: skill ${v}, ${model}`, s.id, swap(s) ? "swap" : "", share(s, name), swap(s) ? phone(s, data(`${name}-phone`), `<img id="${s.id}-${name}" src="${data(name)}" alt="">`) : undefined)}</figure>`;
 const target = (s) => `<div class="sajid"><h3>Sajid’s design, the target</h3><p>${s.sajid} ${watch(s)}.</p>${frames ? shot(`${frames}/${s.id}.webp`, "Sajid’s design, the target", s.id, "frame") : ""}</div>`;
 // One older page and two new ones in two columns: Sajid’s design fills the place beside the older page.
 const beside = (s) => !s.wide && !s.three && open(s).length === 3;
@@ -120,10 +124,10 @@ ${s.note ? `<p class="note">${s.note}</p>` : ""}
 <div class="result"><h3${names[s.label] ? ` class="${s.label}"` : ""}>Result: ${title(s)}</h3><p>${s.result}</p></div>
 ${beside(s) ? "" : target(s)}
 </div>
-<details><summary>${closed}</summary>
+<details><summary>${swap(s) ? `<span class="again">${closed}</span><span class="only">Notes</span>` : closed}</summary>
 ${s.scores ? `<p>${scale(s)}</p>${facts(s.scores)}` : ""}
 ${(s.notes ?? []).map((n) => `<p>${n}</p>`).join("")}
-<div class="extra">${extra(s).map(([p, label]) => `<figure><figcaption>${label}</figcaption>${shot(data(p), label, s.id, p.includes("-phone") ? "phone" : "")}</figure>`).join("\n")}</div>
+<div class="extra">${extra(s).map(([p, label]) => `<figure${swap(s) ? ` class="again"` : ""}><figcaption>${label}</figcaption>${shot(swap(s) ? "" : data(p), label, s.id, p.includes("-phone") ? "phone" : "", 1, swap(s) ? `<img data-from="${s.id}-${p.replace("-phone", "")}" alt="">` : undefined)}</figure>`).join("\n")}</div>
 </details>
 </section>`;
 const css = `
@@ -185,14 +189,17 @@ dialog[open] { display: grid; grid-template-rows: auto 1fr; }
 .view { overflow: auto; display: grid; padding: 0 16px 16px; }
 .view img { margin: auto; max-width: 100%; max-height: calc(100dvh - 90px); cursor: zoom-in; }
 .view.real img { max-width: none; max-height: none; cursor: zoom-out; }
-.tap { display: none; }
-@media (max-width: 760px) { header .tap { display: block; color: var(--quiet); } main { padding: 20px 16px 64px; } h1 { font-size: 24px; } .ask, .two, .two.three { grid-template-columns: 1fr; } .ask { gap: 12px; } dl > div { grid-template-columns: 1fr; } }
+.tap, .only { display: none; }
+@media (max-width: 760px) { header .tap { display: block; color: var(--quiet); } .again { display: none; } .only { display: inline; } .swap { width: 100% !important; } .view img { max-height: none; } main { padding: 20px 16px 64px; } h1 { font-size: 24px; } .ask, .two, .two.three { grid-template-columns: 1fr; } .ask { gap: 12px; } dl > div { grid-template-columns: 1fr; } }
 `;
 const js = `
 const box = document.querySelector("dialog"), tabs = box.querySelector(".tabs"), view = box.querySelector(".view"), big = view.querySelector("img");
-const show = (shot) => { big.src = shot.querySelector("img").src; big.alt = shot.dataset.label; view.classList.toggle("real", innerWidth < 760 && shot.querySelector("img").naturalWidth > 1200); for (const t of tabs.children) t.setAttribute("aria-pressed", t.shot === shot); };
+// The phone pictures of wide pages are in the file only once, in the open part.
+for (const img of document.querySelectorAll("img[data-from]")) img.src = document.getElementById(img.dataset.from).previousElementSibling.srcset;
+const small = matchMedia("(max-width: 760px)");
+const show = (shot) => { const img = shot.querySelector("img"); big.src = img.currentSrc || img.src; big.alt = shot.dataset.label; view.classList.toggle("real", small.matches && img.naturalWidth > 1200); for (const t of tabs.children) t.setAttribute("aria-pressed", t.shot === shot); };
 for (const shot of document.querySelectorAll(".shot")) shot.onclick = () => {
-  tabs.replaceChildren(...[...document.querySelectorAll('.shot[data-group="' + shot.dataset.group + '"]')].map((s) => { const b = document.createElement("button"); b.textContent = s.dataset.label; b.shot = s; b.onclick = () => show(s); return b; }));
+  tabs.replaceChildren(...[...document.querySelectorAll('.shot[data-group="' + shot.dataset.group + '"]')].filter((s) => !small.matches || !s.closest(".again")).map((s) => { const b = document.createElement("button"); b.textContent = s.dataset.label; b.shot = s; b.onclick = () => show(s); return b; }));
   show(shot); box.showModal(); tabs.querySelector("[aria-pressed=true]").focus();
 };
 big.onclick = () => view.classList.toggle("real");
@@ -203,7 +210,7 @@ const html = `<!doctype html>
 <!-- Made by tests/overview.mjs from data.mjs. Change the text there. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${d.title}</title><style>${css}</style></head>
 <body><main>
-<header><h1>${d.title}</h1><p>${intro}</p><p>${d.others.map((o) => `<a href="${near[o.version] ?? `https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/${o.version}/README.md`}">${o.text}</a>`).join(" · ")}</p><p class="tap">Tap a picture to make it larger.</p></header>
+<header><h1>${d.title}</h1><p>${intro}</p><p>${d.others.map((o) => `<a href="${near[o.version] ?? `https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/${o.version}/README.md`}">${o.text}</a>`).join(" · ")}</p><p class="tap">Tap a picture to make it larger.${d.screens.some(swap) ? " Wide pages are shown here as they look on a phone." : ""}</p></header>
 ${d.screens.map(section).join("\n")}
 <section class="end">
 <h2>More about the tests</h2>
