@@ -6,7 +6,7 @@ A skill is a text with design rules that an AI reads before it designs a page, a
 
 Click a picture to make it larger.
 
-[See the 4 tests of V29](../v29/README.md) · [See the 12 tests of V28](../v28/README.md)
+[There is a newer version. See the 26 tests of V31](../v31/README.md) · [See the 4 tests of V29](../v29/README.md) · [See the 12 tests of V28](../v28/README.md)
 
 ## 1. Revenue card
 

@@ -8,7 +8,7 @@ export default {
   noLook: ["V20", "V21"], // these versions had no step where the AI looks at its own page
   title: "26 tests of V30 of our design skill",
   intro: "A skill is a text with design rules that an AI reads before it designs a page, and ours is made from the UI videos of Sajid. Two AI models designed the same 26 screens with an older version and with V30, our newest one.",
-  others: [{ version: "v29", text: "See the 4 tests of V29" }, { version: "v28", text: "See the 12 tests of V28" }],
+  others: [{ version: "v31", text: "There is a newer version. See the 26 tests of V31" }, { version: "v29", text: "See the 4 tests of V29" }, { version: "v28", text: "See the 12 tests of V28" }],
   screens: [
     {
       id: "revenue", older: "V29", label: "a bolder number, but also a smaller one",
