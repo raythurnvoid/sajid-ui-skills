@@ -2,7 +2,7 @@
 
 # 16 tests of our design skill: older versions and the new V28
 
-In each test, the same AI (Claude Opus 5.6) got the same request two times: with an older version of our skill and with the new one, V28. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of a text, not AI models. Claude Opus 5.6 also scored the pages: 2 are better, 11 are about the same, 2 are partly worse, and 1 has no older page.
+Claude Opus 5.6 built all 16 screens with V28, the new version of our design skill, and where an older page exists, you can compare both for the same request. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of that text, not AI models. Claude Opus 5.6 also scored the pages: 2 are better, 11 are about the same, 2 are partly worse, and 1 has no older page.
 
 ## 1. Revenue card
 

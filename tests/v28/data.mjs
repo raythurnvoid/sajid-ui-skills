@@ -6,7 +6,7 @@ export default {
   version: "V28",
   model: "Claude Opus 5.6",
   title: "16 tests of our design skill: older versions and the new V28",
-  intro: "In each test, the same AI (Claude Opus 5.6) got the same request two times: with an older version of our skill and with the new one, V28. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of a text, not AI models.",
+  intro: "Claude Opus 5.6 built all 16 screens with V28, the new version of our design skill, and where an older page exists, you can compare both for the same request. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of that text, not AI models.",
   none: "There is no older page for this request.",
   noVideo: "There is no video for this request, so there is no design to compare with.",
   screens: [
