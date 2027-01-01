@@ -2,11 +2,13 @@
 
 UI design skills for AI agents. A skill is a text that tells an AI how to do a job. These skills are made from the UI tips in the YouTube videos of [Sajid (@whosajid)](https://www.youtube.com/@whosajid), with his permission.
 
-**Use [ui-design](skills/ui-design/SKILL.md).** It is the newest version (V28), and it covers everything in one skill: layout, color, type, cards, data, controls and motion. [How to install it](#install).
+**Use [ui-design](skills/ui-design/SKILL.md).** It is the newest version (V29), and it covers everything in one skill: layout, color, type, cards, data, controls and motion. [How to install it](#install).
 
-[<img src="tests/v28/pictures/revenue.webp" width="400" alt="Revenue card, built with ui-design V28">](tests/v28/README.md)
+[<img src="tests/v29/pictures/plans.webp" width="600" alt="Three price plans, built with ui-design V29 by Claude Opus 5.6">](tests/v29/README.md)
 
-**[See all 16 tests of V28](tests/v28/README.md)** on one page: the request, the older page and the V28 page side by side, and the result.
+**[See the tests of V29](tests/v29/README.md)**: clearer requests for three screens, and a new rule for cards with a lot of data. Claude Opus 5.6 built all four screens, and GPT-6.3 Astra also built the price plans.
+
+**[See the 12 tests of V28](tests/v28/README.md)**: the request, the older page and the V28 page, and the result. We built 8 of these screens only with V28, not again with V29.
 
 Rules from his videos link to the second where he explains or shows them. In `ui-design`, advice marked "Application check" or without a video link is our own.
 
@@ -59,7 +61,7 @@ These are four of the first tries, not changed. The most common mistake: the age
 
 ## Install
 
-The skills use the open `SKILL.md` format. Clone the repo, then copy the folder `ui-design` into the skills folder of your agent. You can also download `ui-design-v28.zip` from the [latest release](https://github.com/raythurnvoid/sajid-ui-skills/releases/latest) and unzip it there.
+The skills use the open `SKILL.md` format. Clone the repo, then copy the folder `ui-design` into the skills folder of your agent. You can also download `ui-design-v29.zip` from the [latest release](https://github.com/raythurnvoid/sajid-ui-skills/releases/latest) and unzip it there.
 
 ```sh
 git clone https://github.com/raythurnvoid/sajid-ui-skills.git
@@ -111,7 +113,7 @@ Get-ChildItem sajid-ui-skills\skills -Directory | Where-Object Name -ne ui-desig
 
 ## Credit
 
-All design tips are from Sajid. Please watch the videos: they show much more than text can.
+The design tips are from Sajid, except for the advice that is marked as our own. Please watch the videos: they show much more than text can.
 
 - YouTube: https://www.youtube.com/@whosajid
 - Website: https://www.iamsajid.com
