@@ -4,7 +4,7 @@
 
 We tested V28, a version of our design skill, with only one AI model: Claude Opus 5.6 built all 12 screens, and next to each one is an older page for the same request. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of that text, not AI models. Claude Opus 5.6 also scored the pages: 1 is better, 9 are about the same, 2 are partly worse.
 
-[There is a newer version: see the tests of V29](../v29/README.md)
+[There is a newer version: see the tests of V30](../v30/README.md) · [See the 4 tests of V29](../v29/README.md)
 
 ## 1. Revenue card
 
@@ -12,10 +12,8 @@ Does one number lead, and is the main button easy to find?
 
 **The request:** Design a mockup of a revenue card for my app, Acme Analytics, in dark mode. Our brand colors are black, white and gray. It’s for November 2026. Revenue is $48,250, up 12.4% from last month. MRR is $4,100, churn is 1.2% and LTV is $980. It was updated 2 hours ago. The card opens the report’s detail page. That’s the main thing people should do here, and the button says “View report”. This card should catch the eye when someone opens the app.
 
-<table align="left"><tr><td><b>Before:</b> skill V27 · built by Claude Opus 5.6<br><a href="pictures/revenue-older.webp"><img src="pictures/revenue-older.webp" width="460" alt="Revenue card. Before: skill V27 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V27 · built by Claude Opus 5.6<br><a href="pictures/revenue-older.webp"><img src="pictures/revenue-older.webp" width="425" alt="Revenue card. Before: skill V27 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/revenue.webp"><img src="pictures/revenue.webp" width="460" alt="Revenue card. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 **Result: better.** The number is much larger: 56px instead of 36px. A new line shows how the revenue developed. The button moved to the right and now opens a report; before, it opened an almost empty page.
@@ -41,8 +39,6 @@ Can people add, search and filter bills, and what do they see when nothing match
 
 <table align="left"><tr><td><b>Before:</b> skill V20 · built by Claude Opus 5.6<br><a href="pictures/bills-older.webp"><img src="pictures/bills-older.webp" width="460" alt="Monthly bills. Before: skill V20 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/bills.webp"><img src="pictures/bills.webp" width="460" alt="Monthly bills. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 The request gives no amounts, so the AI made them up.
@@ -71,12 +67,10 @@ Is it easy to compare this week with last week?
 
 **The request:** Show me how my site did this week compared with last week. Visitors and page views went up, but bounce rate and average visit duration both went down. Use dark mode.
 
-<table align="left"><tr><td><b>Before:</b> skill V24 · built by Claude Opus 5.6<br><a href="pictures/week-older.webp"><img src="pictures/week-older.webp" width="940" alt="Weekly website report. Before: skill V24 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V24 · built by Claude Opus 5.6<br><a href="pictures/week-older.webp"><img src="pictures/week-older.webp" width="763" alt="Weekly website report. Before: skill V24 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/week.webp"><img src="pictures/week.webp" width="940" alt="Weekly website report. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
-
-
 <br clear="all">
 
 The request gives no numbers, so the AI made them up.
@@ -100,10 +94,8 @@ Is it clear which plan we recommend?
 
 **The request:** Build a pricing section for our deployment tool in dark mode. We offer Junior, Mid-level and Senior plans, and we recommend Senior.
 
-<table align="left"><tr><td><b>Before:</b> skill V20 · built by Claude Opus 5.6<br><a href="pictures/plans-older.webp"><img src="pictures/plans-older.webp" width="460" alt="Price plans. Before: skill V20 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V20 · built by Claude Opus 5.6<br><a href="pictures/plans-older.webp"><img src="pictures/plans-older.webp" width="429" alt="Price plans. Before: skill V20 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/plans.webp"><img src="pictures/plans.webp" width="460" alt="Price plans. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 The request gives no prices, so the AI made them up.
@@ -127,10 +119,8 @@ Do people see at once how much money is left?
 
 **The request:** Make a light mode billing account card for my Pro plan. I want to see at a glance how much credit I have left. I have $3,847 remaining out of a $10,000 limit.
 
-<table align="left"><tr><td><b>Before:</b> skill V20 · built by Claude Opus 5.6<br><a href="pictures/credit-older.webp"><img src="pictures/credit-older.webp" width="460" alt="Credit left card. Before: skill V20 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V20 · built by Claude Opus 5.6<br><a href="pictures/credit-older.webp"><img src="pictures/credit-older.webp" width="403" alt="Credit left card. Before: skill V20 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/credit.webp"><img src="pictures/credit.webp" width="460" alt="Credit left card. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 **Result: about the same.** Both cards show $3,847 and a bar. Only small things moved: “Pro plan” is now the title, and the limit is at the far right.
@@ -152,10 +142,8 @@ Are the doctor, the time and the place easy to find?
 
 **The request:** Make a dark mode card for my doctor’s appointment. I’m seeing Dr. Sins in Cardiology at Cleveland Clinic, Room 304, on Jul 25 at 3:30 PM. I need to bring my previous ECG reports.
 
-<table align="left"><tr><td><b>Before:</b> skill V20 · built by Claude Opus 5.6<br><a href="pictures/appointment-older.webp"><img src="pictures/appointment-older.webp" width="460" alt="Doctor’s appointment card. Before: skill V20 · built by Claude Opus 5.6"></a></td></tr></table>
+<table align="left"><tr><td><b>Before:</b> skill V20 · built by Claude Opus 5.6<br><a href="pictures/appointment-older.webp"><img src="pictures/appointment-older.webp" width="366" alt="Doctor’s appointment card. Before: skill V20 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/appointment.webp"><img src="pictures/appointment.webp" width="460" alt="Doctor’s appointment card. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 **Result: about the same.** The layout is the same: the doctor and the time at the top, the note in its own box. The color changed from dark gray to wine red.
@@ -181,8 +169,6 @@ Does a page with a lot of data stay clear?
 <br clear="all">
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/dashboard.webp"><img src="pictures/dashboard.webp" width="940" alt="Business dashboard. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
-
-
 <br clear="all">
 
 **Result: about the same.** Almost the same page: the balance and the deals at the top, one large chart below. The line in the chart is now smooth, so single days are harder to read. The card with the two limits is now narrower and stands at the right, above the transactions.
@@ -207,8 +193,6 @@ Can people choose a shoe and buy it?
 
 <table align="left"><tr><td><b>Before:</b> skill V27 · built by Claude Opus 5.6<br><a href="pictures/shoes-older.webp"><img src="pictures/shoes-older.webp" width="460" alt="Shoe shop page. Before: skill V27 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/shoes.webp"><img src="pictures/shoes.webp" width="460" alt="Shoe shop page. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 **Result: about the same.** Before, the four small photos were under the large one, as in Sajid’s design. Now they are to the left of it, and the product text moved below. “Buy now” stands out on both pages.
@@ -232,8 +216,6 @@ Is a list of songs easy to read, and is it clear how to play it?
 
 <table align="left"><tr><td><b>Before:</b> skill V25 · built by Claude Opus 5.6<br><a href="pictures/playlist-older.webp"><img src="pictures/playlist-older.webp" width="460" alt="Music playlist. Before: skill V25 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/playlist.webp"><img src="pictures/playlist.webp" width="460" alt="Music playlist. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 **Result: about the same.** The layout is the same: the title and the play button at the left, eight songs at the right. The background changed from blue-green to dark red.
@@ -256,9 +238,7 @@ Do people see at once where the package is?
 **The request:** Make a dark mode card that shows where my package is. It’s a pair of Nike Air Max, order 3972467, and it’s out for delivery. It left the Ohio warehouse and gets to my home by 8:00 PM. Johnny delivers it by bike.
 
 <table align="left"><tr><td><b>Before:</b> skill V25 · built by Claude Opus 5.6<br><a href="pictures/package-older.webp"><img src="pictures/package-older.webp" width="460" alt="Package tracking card. Before: skill V25 · built by Claude Opus 5.6"></a></td></tr></table>
-<table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/package.webp"><img src="pictures/package.webp" width="460" alt="Package tracking card. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
+<table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/package.webp"><img src="pictures/package.webp" width="459" alt="Package tracking card. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
 
 **Result: about the same.** Before, “Out for delivery” was the largest text. Now the shoe and “By 8:00 PM” are the largest, and the status is small and orange. Both cards show a bike between the warehouse and the home.
@@ -281,8 +261,6 @@ Does a short text catch the eye?
 
 <table align="left"><tr><td><b>Before:</b> skill V27 · built by Claude Opus 5.6<br><a href="pictures/review-older.webp"><img src="pictures/review-older.webp" width="460" alt="Customer review. Before: skill V27 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/review.webp"><img src="pictures/review.webp" width="460" alt="Customer review. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 **Result: about the same.** Before, the review stood directly on the page. Now it is in a large box, with more space for the cat’s photo. The blue quotation mark stands out on both pages.
@@ -305,8 +283,6 @@ Do people see where to start reading?
 
 <table align="left"><tr><td><b>Before:</b> skill V27 · built by Claude Opus 5.6<br><a href="pictures/blog-older.webp"><img src="pictures/blog-older.webp" width="460" alt="Blog start page. Before: skill V27 · built by Claude Opus 5.6"></a></td></tr></table>
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/blog.webp"><img src="pictures/blog.webp" width="460" alt="Blog start page. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
-
-
 <br clear="all">
 
 **Result: about the same.** The newest article is the largest on both pages. Before, it was in a bright orange box. Now it has no box, but a larger picture and an orange “Read article” button.
@@ -394,7 +370,7 @@ It is a different AI model, made by OpenAI. We did not test V28 with it: it did 
 <details>
 <summary>Where do the pictures come from?</summary>
 
-They are our own screenshots. The AI drew everything in them with code. We cut only empty space around some pages. The phone pictures show only the first screen, without scrolling.
+They are our own screenshots. The AI drew everything in them with code. We cut only empty space around some pages. The pictures of one test have the same scale. The phone pictures show only the first screen, without scrolling.
 
 People, shops and numbers are test content. Real brand names appear only as words. These companies have nothing to do with this test.
 
@@ -402,7 +378,7 @@ People, shops and numbers are test content. Real brand names appear only as word
 
 ## Use the skill
 
-You need only one folder: ui-design. On GitHub it now has the newest version, V29. The ZIP here has V28, the version of these tests. Copy the folder into the skills folder of your AI agent. Our GitHub project also has 14 older skills. Do not install them together with this one.
+You need only one folder: ui-design. On GitHub it now has the newest version, V30. The ZIP here has V28, the version of these tests. Copy the folder into the skills folder of your AI agent. Our GitHub project also has 14 older skills. Do not install them together with this one.
 
 [Open the folder](../../skills/ui-design) · [How to install](../../README.md#install) · [Download it as a ZIP](https://github.com/raythurnvoid/sajid-ui-skills/releases/download/ui-design-v28/ui-design-v28.zip)
 

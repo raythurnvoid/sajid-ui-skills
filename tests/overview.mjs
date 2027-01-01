@@ -1,16 +1,38 @@
 // Makes the overview of one skill version: README.md for GitHub and overview.html for offline use.
-// node tests/overview.mjs <folder with data.mjs and pictures/> [--local <file.html> [--frames <address of a folder>] [--link <address>=<text>] [--other <address>]]
+// node tests/overview.mjs <folder with data.mjs and pictures/> [--local <file.html> [--frames <address of a folder>] [--link <address>=<text>] [--other <version>=<address>]]
 // --local writes only a copy for your own computer. --frames shows frames from the videos in that copy, --link adds a link at its end,
-// --other is the address of the other version's page there.
-import { readFileSync, writeFileSync } from "node:fs";
+// --other is the address of another version's page there. --link and --other can stand there more than once.
+// From V29 on it writes nothing when a test does not show exactly one page by each of the two models.
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const [dir, ...args] = process.argv.slice(2);
-if (!dir) { console.log("Usage: node tests/overview.mjs <folder> [--local <file.html> [--frames <address>] [--link <address>=<text>] [--other <address>]]"); process.exit(1); }
-const option = (name) => args[args.indexOf(name) + 1 || args.length], local = option("--local"), frames = local && option("--frames"), other = local && option("--other");
-const links = args.flatMap((a, i) => (args[i - 1] === "--link" ? [a.split("=")] : []));
+if (!dir) { console.log("Usage: node tests/overview.mjs <folder> [--local <file.html> [--frames <address>] [--link <address>=<text>] [--other <version>=<address>]]"); process.exit(1); }
+const option = (name) => args[args.indexOf(name) + 1 || args.length], local = option("--local"), frames = local && option("--frames");
+const pairs = (name) => args.flatMap((a, i) => (args[i - 1] === name ? [a.split("=")] : [])), links = pairs("--link"), near = Object.fromEntries(pairs("--other"));
 const d = (await import(pathToFileURL(resolve(dir, "data.mjs")).href)).default;
+
+// One test: its pages of this version, one by each model, and the older page or pages. With `each` every model has its own older page.
+const MODELS = ["Claude Opus 5.6", "GPT-6.3 Astra"], ONE_MODEL = ["V28"]; // V28 is older and was tested with one model only
+const pages = (s) => [[s.id, "Now", s.by ?? d.model], ...(s.also ?? [])].map(([name, when, model]) => ({ name, when, model }));
+const olders = (s) => (s.each ? pages(s).map((p) => ({ name: `${p.name}-older`, model: p.model })) : [{ name: `${s.id}-older`, model: d.model }]);
+const others = (s) => [...(s.parts ?? []), ...(s.more ?? []), ...(s.phones ?? [])].map(([name]) => name);
+if (!ONE_MODEL.includes(d.version)) {
+  const faults = d.screens.flatMap((s) => {
+    const phones = pages(s).map((p) => `${p.name}-phone`), shown = new Set([...pages(s), ...olders(s)].map((p) => p.name).concat(phones)), seen = new Map();
+    for (const name of shown) try { const bytes = readFileSync(join(dir, "pictures", `${name}.webp`), "base64"); seen.set(bytes, [...(seen.get(bytes) ?? []), name]); } catch { seen.set(name, [name, "no file"]); }
+    return [
+      ...MODELS.map((m) => [m, pages(s).filter((p) => p.model === m)]).filter(([, own]) => own.length !== 1).map(([m, own]) => (own.length ? `${own.length} pages by ${m}: ${own.map((p) => p.name).join(", ")}` : `no page by ${m}`)),
+      ...pages(s).filter((p) => !MODELS.includes(p.model)).map((p) => `page by another model: ${p.name}`),
+      ...others(s).filter((name) => !shown.has(name)).map((name) => `extra picture: ${name}`),
+      ...[...seen.values()].filter((names) => names.length > 1).map((names) => (names[1] === "no file" ? `picture is missing: ${names[0]}` : `same picture twice: ${names.join(", ")}`)),
+    ].map((fault) => `${s.id}: ${fault}`);
+  });
+  const known = d.screens.flatMap((s) => [...pages(s).flatMap((p) => [p.name, `${p.name}-phone`]), ...olders(s).map((p) => p.name), ...others(s)]);
+  faults.push(...readdirSync(join(dir, "pictures")).map((f) => f.replace(".webp", "")).filter((f) => !known.includes(f)).map((f) => `picture that no test shows: ${f}`));
+  if (faults.length) { console.error(`${d.version} is not finished. Nothing was written.\n${faults.map((x) => `- ${x}`).join("\n")}`); process.exit(1); }
+}
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const names = { Better: "better", Weak: "partly worse", Same: "about the same", Asked: "as asked", Almost: "as asked, except for one thing" };
@@ -18,9 +40,14 @@ const count = (l) => d.screens.filter((s) => s.label === l).length;
 const scored = d.screens.some((s) => s.scores);
 const intro = !scored ? d.intro : `${d.intro} ${d.model} also scored the pages: ${[["Better", "better"], ["Same", "about the same"], ["Weak", "partly worse"]].map(([l, t]) => `${count(l)} ${count(l) === 1 ? "is" : "are"} ${t}`).join(", ")}.`;
 const by = (v, model = d.model) => `skill ${v} · built by ${model}`;
-// The first pictures of a test always show the whole page. Wide ones stand one under the other. `parts` adds parts below them, for example an open row.
-const old = d.screens.find((s) => s.part); if (old) throw new Error(`${old.id}: "part" cuts the page. Use "wide" to show both pages whole, and "parts" for an enlarged part below them.`);
-const extra = (s) => [...(s.more ?? []), ...(s.phones ?? [[`${s.id}-phone`, s.more ? `${d.version}, first build, on a phone` : `${d.version} on a phone`]])];
+// The pictures of a test in their order. They show the whole page and differ only in the empty space that was cut.
+// `wide`: one under the other. `three`: three small ones side by side. `each`: one row for each model, older page first.
+const open = (s) => { const old = olders(s).map((p) => ({ ...p, when: "Before", v: s.older })), now = pages(s).map((p) => ({ ...p, v: d.version })); return s.each ? now.flatMap((p, i) => [old[i], p]) : [...old, ...now]; };
+// Width of a WebP file in pixels. All pictures of a test have the same number of pixels for one pixel of the page, so their widths give them the same scale.
+const width = (name) => { const b = readFileSync(join(dir, "pictures", `${name}.webp`)); return b.toString("latin1", 12, 16) === "VP8X" ? b.readUIntLE(24, 3) + 1 : b.readUInt16LE(26) & 0x3fff; };
+const share = (s, name) => width(name) / Math.max(...open(s).map((p) => width(p.name)));
+const extra = (s) => [...(s.more ?? []), ...pages(s).map((p) => [`${p.name}-phone`, !ONE_MODEL.includes(d.version) ? `${d.version} by ${p.model}, on a phone` : s.more ? `${d.version}, first build, on a phone` : `${d.version} on a phone`])];
+const title = (s) => names[s.label] ?? s.label;
 const closed = scored ? "Scores, phone picture and notes" : "Phone pictures and notes";
 const scale = (s) => !s.scores ? "" : ["Points show the distance from Sajid’s design: 0 is best, 21 is worst.", s.scores.some(([, b]) => b.includes("checks")) && "For checks, 9 of 9 is best."].filter(Boolean).join(" ");
 const asked = (s) => [...(s.before ? [["The old request", s.before]] : []), [s.before ? "The new request" : "The request", s.request]];
@@ -30,20 +57,17 @@ const watch = (s) => `<a href="${s.video.url}">Watch it in the video at&nbsp;${s
 const pic = (name, alt, width) => `<img src="pictures/${name}.webp" width="${width}" alt="${esc(alt)}">`;
 const more = (title, body) => `<details>\n<summary>${title}</summary>\n\n${body}\n\n</details>`;
 // Two small tables: side by side on a wide screen, one under the other on a phone.
-const half = (s, name, when, v, model) => `<table align="left"><tr><td><b>${when}:</b> ${by(v, model)}<br><a href="pictures/${name}.webp">${pic(name, `${s.name}. ${when}: ${by(v, model)}`, s.wide ? 940 : 460)}</a></td></tr></table>${s.wide ? `\n<br clear="all">` : ""}`;
+const half = (s, { name, when, v, model }, i) => `<table align="left"><tr><td><b>${when}:</b> ${by(v, model)}<br><a href="pictures/${name}.webp">${pic(name, `${s.name}. ${when}: ${by(v, model)}`, Math.round((s.wide ? 940 : 460) * share(s, name)))}</a></td></tr></table>${s.wide || (s.each ? i % 2 : !i && olders(s).length + pages(s).length > 2) ? `\n<br clear="all">` : ""}`;
 const test = (s, i) => `## ${i + 1}. ${s.name}
 
 ${s.checks}
 ${s.changed ? `\n**What changed in the request:** ${s.changed}\n` : ""}
 ${asked(s).map(([name, text]) => `**${name}:** ${esc(text).replace(/\n/g, "<br>")}`).join("\n\n")}
 
-${half(s, `${s.id}-older`, "Before", s.older)}
-${half(s, s.id, "Now", d.version, s.by)}
-${(s.also ?? []).map(([p, when, model]) => half(s, p, when, d.version, model)).join("\n")}
-${(s.parts ?? []).map(([p, when, model]) => half(s, p, when, d.version, model)).join("\n")}
+${open(s).map((p, i) => half(s, p, i)).join("\n")}
 <br clear="all">
 ${s.note ? `\n${s.note}\n` : ""}
-**Result: ${names[s.label]}.** ${s.result}
+**Result: ${title(s)}.** ${s.result}
 
 **Sajid’s design:** ${s.sajid} ${watch(s)}.
 
@@ -59,7 +83,7 @@ const md = `<!-- Made by tests/overview.mjs from data.mjs. Change the text there
 
 ${intro}
 
-[${d.other.text}](../${d.other.version}/README.md)
+${d.others.map((o) => `[${o.text}](../${o.version}/README.md)`).join(" · ")}
 
 ${d.screens.map(test).join("\n")}
 ## More about the tests
@@ -77,24 +101,24 @@ This page also works offline: download [overview.html](overview.html) and open i
 
 /* Offline page */
 const data = (name) => `data:image/webp;base64,${readFileSync(join(dir, "pictures", `${name}.webp`)).toString("base64")}`;
-const shot = (src, label, group, kind = "") => `<button class="shot ${kind}" data-group="${group}" data-label="${esc(label)}" aria-label="Enlarge: ${esc(label)}"><img src="${src}" alt=""></button>`;
+const shot = (src, label, group, kind = "", part = 1) => `<button class="shot ${kind}"${part < 0.995 ? ` style="width:${(part * 100).toFixed(1)}%"` : ""} data-group="${group}" data-label="${esc(label)}" aria-label="Enlarge: ${esc(label)}"><img src="${src}" alt=""></button>`;
 const facts = (items) => `<dl>\n${items.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("\n")}\n</dl>`;
-const side = (s, name, when, v, model) => `<figure class="${when.split(",")[0].toLowerCase()}"><figcaption><b>${when}:</b> ${by(v, model)}</figcaption>${shot(data(name), `${when}: skill ${v}${model ? `, ${model}` : ""}`, s.id)}</figure>`;
+const side = (s, { name, when, v, model }) => `<figure><figcaption><b>${when}:</b> ${by(v, model)}</figcaption>${shot(data(name), `${when}: skill ${v}, ${model}`, s.id, "", share(s, name))}</figure>`;
+const target = (s) => `<div class="sajid"><h3>Sajid’s design, the target</h3><p>${s.sajid} ${watch(s)}.</p>${frames ? shot(`${frames}/${s.id}.webp`, "Sajid’s design, the target", s.id, "frame") : ""}</div>`;
+// One older page and two new ones in two columns: Sajid’s design fills the place beside the older page.
+const beside = (s) => !s.wide && !s.three && open(s).length === 3;
 const section = (s, i) => `<section class="test" id="${s.id}">
 <div class="ask">
 <div><h2>${i + 1}. ${s.name}</h2><p class="checks">${s.checks}</p>${s.changed ? `<p class="changed"><b>What changed in the request:</b> ${s.changed}</p>` : ""}</div>
 <div>${asked(s).map(([name, text]) => `<p class="request"><b>${name}:</b> ${esc(text)}</p>`).join("")}</div>
 </div>
-<div class="two${s.wide ? " wide" : ""}">
-${side(s, `${s.id}-older`, "Before", s.older)}
-${side(s, s.id, "Now", d.version, s.by)}
-${(s.also ?? []).map(([p, when, model]) => side(s, p, when, d.version, model)).join("\n")}
+<div class="two${s.wide ? " wide" : s.three ? " three" : ""}">
+${open(s).map((p, i) => side(s, p) + (beside(s) && !i ? `\n${target(s)}` : "")).join("\n")}
 </div>
-${s.parts ? `<div class="two parts${s.wide ? " wide" : ""}">${s.parts.map(([p, when, model]) => side(s, p, when, d.version, model)).join("\n")}</div>` : ""}
 ${s.note ? `<p class="note">${s.note}</p>` : ""}
 <div class="two after">
-<div class="result"><h3 class="${s.label}">Result: ${names[s.label]}</h3><p>${s.result}</p></div>
-<div class="sajid"><h3>Sajid’s design, the target</h3><p>${s.sajid} ${watch(s)}.</p>${frames ? shot(`${frames}/${s.id}.webp`, "Sajid’s design, the target", s.id, "frame") : ""}</div>
+<div class="result"><h3${names[s.label] ? ` class="${s.label}"` : ""}>Result: ${title(s)}</h3><p>${s.result}</p></div>
+${beside(s) ? "" : target(s)}
 </div>
 <details><summary>${closed}</summary>
 ${s.scores ? `<p>${scale(s)}</p>${facts(s.scores)}` : ""}
@@ -122,7 +146,7 @@ header + .test { margin-top: 20px; padding-top: 20px; }
 .request + .request, .changed { margin-top: 12px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .two.wide { grid-template-columns: 1fr; }
-.parts { margin-top: 20px; }
+.two.three { grid-template-columns: 1fr 1fr 1fr; }
 figcaption { margin-bottom: 8px; }
 figcaption b { color: var(--text); }
 .shot { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line); cursor: zoom-in; }
@@ -161,11 +185,12 @@ dialog[open] { display: grid; grid-template-rows: auto 1fr; }
 .view { overflow: auto; display: grid; padding: 0 16px 16px; }
 .view img { margin: auto; max-width: 100%; max-height: calc(100dvh - 90px); cursor: zoom-in; }
 .view.real img { max-width: none; max-height: none; cursor: zoom-out; }
-@media (max-width: 760px) { main { padding: 20px 16px 64px; } h1 { font-size: 24px; } .ask, .two { grid-template-columns: 1fr; } .ask { gap: 12px; } dl > div { grid-template-columns: 1fr; } }
+.tap { display: none; }
+@media (max-width: 760px) { header .tap { display: block; color: var(--quiet); } main { padding: 20px 16px 64px; } h1 { font-size: 24px; } .ask, .two, .two.three { grid-template-columns: 1fr; } .ask { gap: 12px; } dl > div { grid-template-columns: 1fr; } }
 `;
 const js = `
 const box = document.querySelector("dialog"), tabs = box.querySelector(".tabs"), view = box.querySelector(".view"), big = view.querySelector("img");
-const show = (shot) => { big.src = shot.querySelector("img").src; big.alt = shot.dataset.label; view.classList.remove("real"); for (const t of tabs.children) t.setAttribute("aria-pressed", t.shot === shot); };
+const show = (shot) => { big.src = shot.querySelector("img").src; big.alt = shot.dataset.label; view.classList.toggle("real", innerWidth < 760 && shot.querySelector("img").naturalWidth > 1200); for (const t of tabs.children) t.setAttribute("aria-pressed", t.shot === shot); };
 for (const shot of document.querySelectorAll(".shot")) shot.onclick = () => {
   tabs.replaceChildren(...[...document.querySelectorAll('.shot[data-group="' + shot.dataset.group + '"]')].map((s) => { const b = document.createElement("button"); b.textContent = s.dataset.label; b.shot = s; b.onclick = () => show(s); return b; }));
   show(shot); box.showModal(); tabs.querySelector("[aria-pressed=true]").focus();
@@ -178,7 +203,7 @@ const html = `<!doctype html>
 <!-- Made by tests/overview.mjs from data.mjs. Change the text there. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${d.title}</title><style>${css}</style></head>
 <body><main>
-<header><h1>${d.title}</h1><p>${intro}</p><p><a href="${other || `https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/${d.other.version}/README.md`}">${d.other.text}</a></p></header>
+<header><h1>${d.title}</h1><p>${intro}</p><p>${d.others.map((o) => `<a href="${near[o.version] ?? `https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/${o.version}/README.md`}">${o.text}</a>`).join(" · ")}</p><p class="tap">Tap a picture to make it larger.</p></header>
 ${d.screens.map(section).join("\n")}
 <section class="end">
 <h2>More about the tests</h2>

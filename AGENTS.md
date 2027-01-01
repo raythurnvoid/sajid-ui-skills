@@ -14,10 +14,11 @@ Each version has one overview in `tests/<version>/`. Someone who knows nothing a
 - The tests come first, after a title and at most three short sentences. People must see every test by scrolling only, without a click.
 - Give each test its own section over the full width, one under the other. Never make a grid of tests.
 - Show only screens that Sajid shows in a video. Give each one the link to the second. Do not add invented screens.
-- Show these parts of each test open: its name and what it checks, the full request, the older page and the new page side by side, and the result.
-- Write in the result what people can see in the two pictures. Show both in the same framing.
-- Never cut off anything that the request or the result text names. You may cut only empty space. If text gets too small, set `wide: true`, so the two whole pages stand one under the other. If it is still too small, add an enlarged part next to the whole page, never in its place.
-- Say which AI models tested this version. If only one did, say so at the top.
+- Show these parts of each test open: its name and what it checks, the full request, the older page, the new page by each of the two AI models, and the result.
+- From V29 on, every test shows one page by Claude Opus 5.6 and one page by GPT-6.3 Astra, from the same request, the same skill version and in the same state. If one of these pages is missing, the overview is not finished. Build the page, or ask. `overview.mjs` checks this and writes nothing when a page is missing. V28 is older and was tested with one model only.
+- Show no extra pictures, such as a second state or an enlarged part, and never one in place of a missing model. Write in the notes what people can do there.
+- Write in the result what people can see in the pictures, for both models. Name each fault.
+- Never cut off anything that the request or the result text names. Cut empty margins down to a small even one. All pictures of a test have the same scale, so people can compare text sizes. If text gets too small side by side, set `wide: true`, so the pages stand one under the other.
 - Close only scores, repeated tests, phone pictures, notes and how we tested. Say why tests were repeated, with numbers that add up.
 - Look at the page at 1440 and 390 px with everything closed before you publish it.
 - If the request changed too, show the old and the new request, and say that a gain can come from either one.
