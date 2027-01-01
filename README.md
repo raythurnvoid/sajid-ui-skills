@@ -8,7 +8,7 @@ UI design skills for AI agents. A skill is a text that tells an AI how to do a j
 
 **[See what V28 makes better, and what is still weak](tests/v28/README.md)**: one short page with pictures of 16 screens.
 
-Each rule links to the second in the video where Sajid explains it.
+Rules from his videos link to the second where he explains or shows them. In `ui-design`, advice marked "Application check" or without a video link is our own.
 
 ## The first version: 14 separate skills
 
