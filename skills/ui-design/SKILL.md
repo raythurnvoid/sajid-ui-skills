@@ -2,7 +2,7 @@
 name: ui-design
 description: Design, build or improve a website, store, dashboard, app, form, chart, card, menu or small control. Use for layout, type, color, spacing, responsive design, interaction, motion and UI review.
 metadata:
-  version: "28"
+  version: "29"
 ---
 
 # UI design
