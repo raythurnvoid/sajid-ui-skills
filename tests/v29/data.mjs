@@ -10,7 +10,7 @@ export default {
   model: opus,
   title: "4 tests of V29 of our design skill",
   intro: "A skill is a text with design rules that an AI reads before it designs a page. In each test you see an older page, and then one page by Claude Opus 5.6 and one by GPT-6.3 Astra, both with V29 and built one time, so this is no contest. In three tests the request is new too, so a better page can come from the request or from the text.",
-  others: [{ version: "v30", text: "There is a newer version: see the tests of V30" }, { version: "v28", text: "See the 12 tests of V28, the version before" }],
+  others: [{ version: "v30", text: "This page shows only some screens. See the full test of V30 with all 26 screens" }, { version: "v28", text: "See the 12 tests of V28, the version before" }],
   screens: [
     {
       id: "bills", name: "Monthly bills", label: "as asked, with one mistake in the form", video: video("3OxMNHG4usM", 199),

@@ -4,7 +4,7 @@
 
 We tested V28, a version of our design skill, with only one AI model: Claude Opus 5.6 built all 12 screens, and next to each one is an older page for the same request. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of that text, not AI models. Claude Opus 5.6 also scored the pages: 1 is better, 9 are about the same, 2 are partly worse.
 
-[There is a newer version: see the tests of V30](../v30/README.md) · [See the 4 tests of V29](../v29/README.md)
+[This page shows only some screens. See the full test of V30 with all 26 screens](../v30/README.md) · [See the 4 tests of V29](../v29/README.md)
 
 ## 1. Revenue card
 

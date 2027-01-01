@@ -7,7 +7,7 @@ export default {
   model: "Claude Opus 5.6",
   title: "12 tests of our design skill: V28 and older versions",
   intro: "We tested V28, a version of our design skill, with only one AI model: Claude Opus 5.6 built all 12 screens, and next to each one is an older page for the same request. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of that text, not AI models.",
-  others: [{ version: "v30", text: "There is a newer version: see the tests of V30" }, { version: "v29", text: "See the 4 tests of V29" }],
+  others: [{ version: "v30", text: "This page shows only some screens. See the full test of V30 with all 26 screens" }, { version: "v29", text: "See the 4 tests of V29" }],
   screens: [
     {
       id: "revenue", name: "Revenue card", label: "Better", video: video("FAGDMbL5SHQ", 407),

@@ -6,11 +6,9 @@ UI design skills for AI agents. A skill is a text that tells an AI how to do a j
 
 [<img src="tests/v30/pictures/week.webp" width="700" alt="Four cards of a weekly website report, built with ui-design V30 by Claude Opus 5.6">](tests/v30/README.md)
 
-**[See the 2 tests of V30](tests/v30/README.md)**: text sizes that work better together on cards with a number. Claude Opus 5.6 and GPT-6.3 Astra each built both screens with V29 and with V30.
+**[See the full test of V30: all 26 screens](tests/v30/README.md)**. Claude Opus 5.6 and GPT-6.3 Astra each designed every screen with V30. Next to each page is an older one by the same AI model, for the same request.
 
-**[See the 4 tests of V29](tests/v29/README.md)**: clearer requests for three screens, and a new rule for cards with a lot of data. Each screen has one page by each of the two AI models.
-
-**[See the 12 tests of V28](tests/v28/README.md)**: the request, the older page and the V28 page, and the result. We built 8 of these screens only with V28, not again with a newer version.
+Older and smaller tests: [4 screens with V29](tests/v29/README.md) and [12 screens with V28](tests/v28/README.md).
 
 Rules from his videos link to the second where he explains or shows them. In `ui-design`, advice marked "Application check" or without a video link is our own.
 

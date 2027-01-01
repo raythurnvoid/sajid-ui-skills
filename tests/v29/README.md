@@ -4,7 +4,7 @@
 
 A skill is a text with design rules that an AI reads before it designs a page. In each test you see an older page, and then one page by Claude Opus 5.6 and one by GPT-6.3 Astra, both with V29 and built one time, so this is no contest. In three tests the request is new too, so a better page can come from the request or from the text.
 
-[There is a newer version: see the tests of V30](../v30/README.md) · [See the 12 tests of V28, the version before](../v28/README.md)
+[This page shows only some screens. See the full test of V30 with all 26 screens](../v30/README.md) · [See the 12 tests of V28, the version before](../v28/README.md)
 
 ## 1. Monthly bills
 

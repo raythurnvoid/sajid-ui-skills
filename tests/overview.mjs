@@ -222,7 +222,7 @@ const html = `<!doctype html>
 <!-- Made by tests/overview.mjs from data.mjs. Change the text there. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${d.title}</title><style>${css}</style></head>
 <body><main>
-<header><h1>${d.title}</h1><p>${intro}</p><p>${d.others.map((o) => `<a href="${near[o.version] ?? `https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/${o.version}/README.md`}">${o.text}</a>`).join(" · ")}</p><p class="tap">Tap a picture to make it larger.${d.screens.some(swap) ? " Wide pages are shown here as they look on a phone." : ""}</p></header>
+<header><h1>${d.title}</h1><p>${intro}</p><p>${d.others.map((o) => `<a href="${near[o.version] ?? `https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/${o.version}/README.md`}">${o.text}</a>`).join(" · ")}</p><p class="tap">Tap a picture to make it larger.${d.screens.some(swap) ? ` Wide pages are shown here as they look on a phone.${FULL ? " The results describe them on a computer." : ""}` : ""}</p></header>
 ${d.screens.map(section).join("\n")}
 <section class="end">
 <h2>More about the tests</h2>
