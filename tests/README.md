@@ -292,6 +292,8 @@ The instructions of the graders did not have the build number, the model, the sk
 
 You need Node 22 or newer, and Edge or Chrome for the pictures. There is nothing to install.
 
+**New tests are visual only.** The page is a picture of a UI, and its controls are only drawn. Do not build or test working features. The click tests in [clicks](clicks) are a record of the old tests. Do not run them for a new page.
+
 ```sh
 # 1. Make a folder for the builder, outside of this repo. "c2" is a case of set 1, "menus" is a request of set 2.
 #    Add --no-skills for a build without skills.
@@ -300,15 +302,13 @@ node tests/new-trial.mjs menus ../trial-menus
 # 2. If the script names a "before" picture, take a screenshot of the video at that second
 #    and save it in the new folder. The frames are not in this repo.
 
-# 3. Start a new session of your agent and give it the task that the script printed.
+# 3. Start a new session of your agent and give it the task that the script printed. Add this line:
+#    "Draw the UI only. Buttons, inputs, menus and links do nothing. Write no app logic."
 
 # 4. Take pictures of the result. The sizes are in tests/cases.mjs and tests/designs.mjs.
 node tests/shots.mjs ../trial-menus/index.html ../trial-menus/shots 1280x720,375x812 --dark "--part=#p1,#p2,#p3,#p4"
-
-# 5. Only for rooms-open, ai-settings and travo-app: run the click test. It prints yes or NO for each step.
-node tests/clicks/rooms-open.mjs tests/examples/designs/rooms-open.html ../rooms-clicks
 ```
 
-Then open the video at the second in the list, put it next to your pictures, and go through the checks. To use the same skills as in the results above, add `--commit 24a8193` for a case of set 1 (`c1` to `w4`, also for the 52 designs on these pages) or `--commit fac6cf7` for a request of set 2 (like `menus`). Without `--commit`, the builder gets the newest skills.
+Then open the video at the second in the list, put it next to your pictures, and go through the checks. Leave out check 6, the states that need a click. To use the same skills as in the results above, add `--commit 24a8193` for a case of set 1 (`c1` to `w4`, also for the 52 designs on these pages) or `--commit fac6cf7` for a request of set 2 (like `menus`). Without `--commit`, the builder gets the newest skills.
 
 Give the grading to a person or to an agent that did not build the page.

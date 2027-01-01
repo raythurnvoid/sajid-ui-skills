@@ -8,6 +8,7 @@
 
 ## Tests
 
+- **Tests, benchmarks and evals of this skill are visual only.** We test layout and UI design. Pages do not have to work: static layout, sample data, controls that are only drawn. Never build, test or score app features, sound or other real actions. Show a needed state, such as an empty search, as a static picture.
 - Read [.agents/skills/ui-design-evals/SKILL.md](.agents/skills/ui-design-evals/SKILL.md) before you run a test, build a test page, change a request or change an overview. It has all rules for tests and overviews.
 - Each version has one overview in `tests/<version>/`. It shows every screen from the list in that skill. A smaller round is a draft and stays local.
 

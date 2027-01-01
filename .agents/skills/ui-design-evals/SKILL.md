@@ -7,6 +7,17 @@ description: How to test a version of the ui-design skill in this repo and show 
 
 One question is behind every test: did the new text make the pages better or worse? You can only see that when nothing else changes. So the screens, the requests, the models and the layout of the overview stay the same from version to version.
 
+## Visual only
+
+This is a skill for layout and UI design, so a test page is only a picture of a UI. It is a static layout with sample data. Buttons, inputs, menus, players and links are only drawn and do nothing.
+
+- Never build, test or score app features, sound, storage or other real actions. No script that clicks or types, and no result about it.
+- If a request asks for a state, such as a search with no results, the page shows that state from the start.
+- Responsive CSS and plain CSS hover styles are fine.
+- Judge only what people see: layout, hierarchy, spacing, type and color.
+
+The user had to say this more than once. In the V30 test, one AI built a music player that made real sound. Nobody needed it.
+
 ## The fixed pattern
 
 Every full test has all screens from [references/screens.md](references/screens.md). Each screen shows these pictures, in this order:
@@ -43,15 +54,21 @@ Do not change this pattern on your own. If you think it must change, show the us
 - The request of a screen is frozen. Use it word for word, for both models and in every version.
 - Change it only when the user asks for it, or agrees to it. Then build the older version again with the new request too, with both models. If you do not, you cannot know if the text or the request made the difference.
 - A weak request is a finding. Write down what is missing, such as the brand color, and propose the new sentence to the user.
+- A request can sound like a working app, for example “Let visitors change the base” in the request for Ratio. Do not change it. The brief for the builder says: draw it only. See step 3.
 - Use only screens that Sajid shows as a design to follow. No invented screens, no slides, no "before" examples.
 
 ## Do a full test
 
 1. Freeze the skill text. Save its hash. No text change until the test is finished.
 2. Make a table: screen × model → build folder, model from the log, picture, checked. Every cell must be full at the end.
-3. Give each builder one folder with the request, the skill and a script that takes screenshots of its own page. It may look and correct up to three times. It must not see older pages, Sajid's design, our notes or what we hope to see.
+3. Give each builder one folder with the request, the skill and a script that takes screenshots of its own page. The builder only looks at these screenshots, in the window from the list of screens and at 390 px, and corrects the layout and the design up to three times. It does not use or test the controls. It must not see older pages, Sajid's design, our notes or what we hope to see. Put this text in its brief:
+
+   ```text
+   Draw the UI only. It is a static layout with sample data. Buttons, inputs, menus, players and links are only drawn and do nothing. Write no app logic, no sound, no storage, no real actions. If the request asks for a state, such as a search with no results, draw the page in that state. If the request or the skill asks for something that works, draw how it looks. Responsive CSS and plain CSS hover styles are fine.
+   ```
+
 4. Build each page one time. Build again only when a page is broken or a part of the request is missing, not because it looks weak. Say on the page which one you built again and why.
-5. Check each page at 1440 and 390 px: the facts of the request, and the main controls with mouse, keyboard and touch. Check in the log which model and which skill text made it. Never change a built page by hand.
+5. Look at screenshots of each page at 1440 and 390 px. Are all facts of the request there? Is anything cut off, or on top of something else? Do layout, hierarchy, spacing, type and color work? Check in the log which model and which skill text made it. Never change a built page by hand.
 6. Write the texts in `tests/<version>/data.mjs`. Then run `node tests/overview.mjs tests/<version>`. It makes `README.md` and `overview.html`. Do not edit these two by hand. It writes nothing when a screen, a model or an older page is missing.
 7. Count the screens and the pictures on the finished page yourself, at both sizes, with everything closed. Compare them with the table. Do not trust the report of a helper or an earlier count.
 8. Let a fresh reader try the page. They get only the page.
