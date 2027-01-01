@@ -1,8 +1,8 @@
 <!-- Made by tests/overview.mjs from data.mjs. Change the text there. -->
 
-# 16 tests: our older design text and the new one, V28
+# 16 tests of our design skill: older versions and the new V28
 
-In each test, the same AI (Claude Opus 5.6) got the same request two times: once with an older version of our design text, called a skill, and once with the new one, V28. V20 to V28 are versions of our text, not AI models. The result: 2 pages are better, 11 are about the same, 2 are partly worse, and 1 has no older page.
+In each test, the same AI (Claude Opus 5.6) got the same request two times: with an older version of our skill and with the new one, V28. A skill is a text with design rules that the AI reads first, so V20 to V28 are versions of a text, not AI models. Claude Opus 5.6 also scored the pages: 2 are better, 11 are about the same, 2 are partly worse, and 1 has no older page.
 
 ## 1. Revenue card
 
@@ -39,7 +39,7 @@ Is the energy use clear, and do people see how to use less?
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/energy.webp"><img src="pictures/energy.webp" width="460" alt="Home energy card. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
 
-**Result: better.** A small line now shows the last eight weeks. “See ideas” now opens a page with ideas; before, it opened an almost empty page. One thing got weaker: the number 84 is smaller and thinner.
+**Result: better.** The biggest gain is behind the button: “See ideas” now opens a page with ideas, not an almost empty page. A small line now shows the last eight weeks. One thing got weaker: the number 84 is smaller and thinner.
 
 **Sajid’s design:** There is no video for this request, so there is no design to compare with.
 
@@ -62,7 +62,9 @@ Can people add, search and filter bills, and what do they see when nothing match
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/bills.webp"><img src="pictures/bills.webp" width="460" alt="Monthly bills. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
 
-**Result: partly worse.** Before, the search was at the top, next to “Add bill”, as in Sajid’s design. Now it is under the card, with one more row of filters, so “No bills match” is further down. We built this page three times with V28: two are weaker than the older page, and one is about the same.
+The request gives no amounts, so the AI made them up.
+
+**Result: partly worse.** Before, the search was at the top, next to “Add bill”, as in Sajid’s design. Now it is under the card, with one more row of filters, so “No bills match” is further down. We built this page three times with V28: two are weaker than the older page, also the one shown here, and one is about the same.
 
 **Sajid’s design:** The title, the search and a plus button share the top row. The donut chart stands between the two amounts. <a href="https://youtu.be/3OxMNHG4usM?t=199">Watch it in the video at&nbsp;3:19</a>.
 
@@ -72,7 +74,6 @@ Can people add, search and filter bills, and what do they see when nothing match
 <p>Points show the distance from Sajid’s design: 0 is best, 21 is worst.<br>V20: 4 points, then 7<br>V20, built again for this test: 6 points, then 9<br>V27, built for this test: 10 points, then 11<br>V28, first build: 7 points, then 11<br>V28, second build: 10 points, then 12<br>V28, third build: 9 points, scored once</p>
 <p>We scored these pages two times. The first two V28 pages were more than 3 points further than the V20 page at least once. The third was built later and is 2 points further.</p>
 <p>Before that, the V20 page also got 6 and 4 points.</p>
-<p>The amounts are made-up data.</p>
 <p>A new button style works: “Clear search” is plain on all three V28 pages.</p>
 <p>For the V20 page we did not ask the AI to look at its own page and fix it. So this comparison is not fully equal.</p>
 <p><b>V28, second build</b><br><img src="pictures/bills-build-2.webp" width="460" alt="Monthly bills. V28, second build"></p>
@@ -91,9 +92,9 @@ Is it easy to compare this week with last week?
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/week.webp"><img src="pictures/week-part.webp" width="460" alt="Weekly website report. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
 
-The pictures show the left half of both pages. Click one to see the whole page.
+The pictures show the left half of both pages. Click one to see the whole page. The request gives no numbers, so the AI made them up.
 
-**Result: partly worse.** Before, the page had only four cards, each with a small line. Now a large chart that nobody asked for takes more space than the cards. We built this page twice with V28: the other one has no large chart and is about as good as the older page.
+**Result: partly worse.** Before, the page had four cards and nothing else; you see two of them here. Now a large chart that nobody asked for takes more space than the cards. We built this page twice with V28: the other one has no large chart and is about as good as the older page.
 
 **Sajid’s design:** Only four cards. Each one has a value, its change and a small line. <a href="https://youtu.be/H0hhK4wP7pU?t=421">Watch it in the video at&nbsp;7:01</a>.
 
@@ -101,7 +102,6 @@ The pictures show the left half of both pages. Click one to see the whole page.
 <summary>Scores, phone picture and notes</summary>
 
 <p>Points show the distance from Sajid’s design: 0 is best, 21 is worst.<br>V24: 4 points<br>V28, two pages: 8 and 4 points</p>
-<p>All numbers on the page are made-up data. The request gives none.</p>
 <p><b>V28, second build</b><br><img src="pictures/week-build-2.webp" width="460" alt="Weekly website report. V28, second build"></p>
 <p><b>V28, first build, on a phone</b><br><img src="pictures/week-phone.webp" width="200" alt="Weekly website report. V28, first build, on a phone"></p>
 
@@ -185,7 +185,9 @@ Is it clear which plan we recommend?
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/plans.webp"><img src="pictures/plans.webp" width="460" alt="Price plans. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
 
-**Result: about the same.** Senior, the plan we recommend, moved from the last place to the first and got an orange border. The page now has an orange glow. It is only decoration.
+The request gives no prices, so the AI made them up.
+
+**Result: about the same.** Senior, the plan we recommend, moved from the last place to the first, as in Sajid’s design. But the colors moved away from his design: the page is now brown, with an orange glow.
 
 **Sajid’s design:** Senior comes first, with a blue border and the only filled button. <a href="https://youtu.be/FAGDMbL5SHQ?t=498">Watch it in the video at&nbsp;8:18</a>.
 
@@ -193,7 +195,6 @@ Is it clear which plan we recommend?
 <summary>Scores, phone picture and notes</summary>
 
 <p>Points show the distance from Sajid’s design: 0 is best, 21 is worst.<br>V20: 6 points<br>V28: 8 points</p>
-<p>The prices and the features are made-up data.</p>
 <p>For the V20 page we did not ask the AI to look at its own page and fix it. So this comparison is not fully equal.</p>
 <p><b>V28 on a phone</b><br><img src="pictures/plans-phone.webp" width="200" alt="Price plans. V28 on a phone"></p>
 
@@ -257,7 +258,7 @@ Does a page with a lot of data stay clear?
 
 The pictures show the middle of both pages. Click one to see the whole page.
 
-**Result: about the same.** Almost the same page: the balance and the deals at the top, one large chart below. The line in the chart is now smooth, so single days are harder to read.
+**Result: about the same.** Almost the same page: the balance and the deals at the top, one large chart below. The line in the chart is now smooth, so single days are harder to read. The card with the limits moved to the right, outside this picture.
 
 **Sajid’s design:** One line chart is in the middle, and two limit cards are at the right. A wide table of transactions is below. <a href="https://youtu.be/9-oefwZ6Z74?t=670">Watch it in the video at&nbsp;11:10</a>.
 
@@ -281,7 +282,7 @@ Can people choose a shoe and buy it?
 <table align="left"><tr><td><b>Now:</b> skill V28 · built by Claude Opus 5.6<br><a href="pictures/shoes.webp"><img src="pictures/shoes.webp" width="460" alt="Shoe shop page. Now: skill V28 · built by Claude Opus 5.6"></a></td></tr></table>
 <br clear="all">
 
-**Result: about the same.** Before, the four small photos were under the large photo. Now they are to the left of it, and the product details moved below the photo. “Buy now” stands out on both pages.
+**Result: about the same.** Before, the four small photos were under the large one, as in Sajid’s design. Now they are to the left of it, and the product text moved below. “Buy now” stands out on both pages.
 
 **Sajid’s design:** Four small photos are under the large one. The yellow “Buy now” is the brightest thing on the page. <a href="https://youtu.be/9zt__YPULm8?t=600">Watch it in the video at&nbsp;10:00</a>.
 
@@ -478,7 +479,7 @@ People, shops and numbers are test content. Real brand names appear only as word
 
 ## Use the skill
 
-You need only one folder: ui-design. It is V28, in nine text files. Copy it into the skills folder of your AI agent. Do not also install the 14 older skills from our GitHub project.
+You need only one folder: ui-design. It is V28, in nine text files. Copy it into the skills folder of your AI agent. Our GitHub project also has 14 older skills. Do not install them together with this one.
 
 [Open the folder](../../skills/ui-design) · [How to install](../../README.md#install) · [Download it as a ZIP](https://github.com/raythurnvoid/sajid-ui-skills/releases/download/ui-design-v28/ui-design-v28.zip)
 

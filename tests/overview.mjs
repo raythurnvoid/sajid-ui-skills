@@ -14,10 +14,11 @@ const d = (await import(pathToFileURL(resolve(dir, "data.mjs")).href)).default;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const names = { Better: "better", Weak: "partly worse", New: "nothing to compare", Same: "about the same" };
 const count = (l) => d.screens.filter((s) => s.label === l).length;
-const intro = `${d.intro} The result: ${count("Better")} pages are better, ${count("Same")} are about the same, ${count("Weak")} are partly worse, and ${count("New")} has no older page.`;
+const intro = `${d.intro} ${d.model} also scored the pages: ${count("Better")} are better, ${count("Same")} are about the same, ${count("Weak")} are partly worse, and ${count("New")} has no older page.`;
 const by = (v) => `skill ${v} · built by ${d.model}`;
 const extra = (s) => [...(s.more ?? []), [`${s.id}-phone`, s.more ? `${d.version}, first build, on a phone` : `${d.version} on a phone`]];
 const scale = (s) => [s.video && "Points show the distance from Sajid’s design: 0 is best, 21 is worst.", s.scores.some(([, b]) => b.includes("checks")) && "For checks, 9 of 9 is best."].filter(Boolean).join(" ");
+const note = (s) => [s.part && `${s.part.text} Click one to see the whole page.`, s.note].filter(Boolean).join(" ");
 const watch = (s) => `<a href="${s.video.url}">Watch it in the video at&nbsp;${s.video.at}</a>`;
 
 /* GitHub page */
@@ -34,7 +35,7 @@ ${s.checks}
 ${s.older ? half(s, `${s.id}-older`, "Before", s.older) : `<table align="left"><tr><td><b>Before:</b> ${d.none}</td></tr></table>`}
 ${half(s, s.id, "Now", d.version)}
 <br clear="all">
-${s.part ? `\n${s.part.text} Click one to see the whole page.\n` : ""}
+${note(s) && `\n${note(s)}\n`}
 **Result: ${names[s.label]}.** ${s.result}
 
 **Sajid’s design:** ${s.video ? `${s.sajid} ${watch(s)}.` : d.noVideo}
@@ -79,7 +80,7 @@ const section = (s, i) => `<section class="test" id="${s.id}">
 ${s.older ? side(s, `${s.id}-older`, "Before", s.older) : `<figure class="before"><figcaption><b>Before:</b> no older page</figcaption><p class="none">${d.none}</p></figure>`}
 ${side(s, s.id, "Now", d.version)}
 </div>
-${s.part ? `<p class="note">${s.part.text} Click one to see the whole page.</p>` : ""}
+${note(s) && `<p class="note">${note(s)}</p>`}
 <div class="two after">
 <div class="result"><h3 class="${s.label}">Result: ${names[s.label]}</h3><p>${s.result}</p></div>
 <div class="sajid"><h3>Sajid’s design${s.video ? ", the target" : ""}</h3>${s.video ? `<p>${s.sajid} ${watch(s)}.</p>${frames ? shot(`${frames}/${s.id}.webp`, "Sajid’s design, the target", s.id, { kind: "frame" }) : ""}` : `<p>${d.noVideo}</p>`}</div>
