@@ -2,13 +2,15 @@
 
 UI design skills for AI agents. A skill is a text that tells an AI how to do a job. These skills are made from the UI tips in the YouTube videos of [Sajid (@whosajid)](https://www.youtube.com/@whosajid), with his permission.
 
-**Use [ui-design](skills/ui-design/SKILL.md).** It is the newest version (V29), and it covers everything in one skill: layout, color, type, cards, data, controls and motion. [How to install it](#install).
+**Use [ui-design](skills/ui-design/SKILL.md).** It is the newest version (V30), and it covers everything in one skill: layout, color, type, cards, data, controls and motion. [How to install it](#install).
 
-[<img src="tests/v29/pictures/plans.webp" width="600" alt="Three price plans, built with ui-design V29 by Claude Opus 5.6">](tests/v29/README.md)
+[<img src="tests/v30/pictures/week.webp" width="700" alt="Four cards of a weekly website report, built with ui-design V30 by Claude Opus 5.6">](tests/v30/README.md)
 
-**[See the tests of V29](tests/v29/README.md)**: clearer requests for three screens, and a new rule for cards with a lot of data. Claude Opus 5.6 built all four screens, and GPT-6.3 Astra also built the price plans.
+**[See the 2 tests of V30](tests/v30/README.md)**: text sizes that work better together on cards with a number. Claude Opus 5.6 and GPT-6.3 Astra each built both screens with V29 and with V30.
 
-**[See the 12 tests of V28](tests/v28/README.md)**: the request, the older page and the V28 page, and the result. We built 8 of these screens only with V28, not again with V29.
+**[See the 4 tests of V29](tests/v29/README.md)**: clearer requests for three screens, and a new rule for cards with a lot of data. Each screen has one page by each of the two AI models.
+
+**[See the 12 tests of V28](tests/v28/README.md)**: the request, the older page and the V28 page, and the result. We built 8 of these screens only with V28, not again with a newer version.
 
 Rules from his videos link to the second where he explains or shows them. In `ui-design`, advice marked "Application check" or without a video link is our own.
 
