@@ -1,10 +1,18 @@
 # sajid-ui-skills
 
-UI design skills for AI agents. They are made from the UI tips in the YouTube videos of [Sajid (@whosajid)](https://www.youtube.com/@whosajid), with his permission.
+UI design skills for AI agents. A skill is a text that tells an AI how to do a job. These skills are made from the UI tips in the YouTube videos of [Sajid (@whosajid)](https://www.youtube.com/@whosajid), with his permission.
 
-Each skill is a folder with a `SKILL.md`. It says when to use it, gives the rules with exact values, and shows short before and after examples. Each rule links to the second in the video where Sajid explains it.
+**Use [ui-design](skills/ui-design/SKILL.md).** It is the newest version (V28), and it covers everything in one skill: layout, color, type, cards, data, controls and motion. [How to install it](#install).
 
-## Skills
+[<img src="tests/v28/pictures/revenue.webp" width="400" alt="Revenue card, built with ui-design V28">](tests/v28/README.md)
+
+**[See what V28 makes better, and what is still weak](tests/v28/README.md)**: one short page with pictures of 16 screens.
+
+Each rule links to the second in the video where Sajid explains it.
+
+## The first version: 14 separate skills
+
+These are older and still available. Use them, or `ui-design`, but do not install both.
 
 Not sure where to start? Take `ui-design-process`. It gives the order of work and names the skill for each problem.
 
@@ -25,7 +33,9 @@ Not sure where to start? Take `ui-design-process`. It gives the order of work an
 | [native-html-features](skills/native-html-features/SKILL.md) | Uses what the browser already has: dialog, details, datalist, picture, dark mode |
 | [web-animation](skills/web-animation/SKILL.md) | Adds motion with a purpose: hover, sliding tabs, card flip, fly to cart, SVG lines, morphing |
 
-## Do they work?
+## Tests of the 14 first skills
+
+This part is only about the 14 first skills, not about `ui-design`. Two different AI models built these pages: Claude Opus 5.6 and GPT-6.3 Astra. The tests do not compare the two models.
 
 New AI agents got a normal product request and these skills. They never saw Sajid's version. They had one try. Then three other agents compared each result with the frame of the video. The 3 invented requests have no frame, so there the agents gave scores from 1 to 5.
 
@@ -49,7 +59,7 @@ These are four of the first tries, not changed. The most common mistake: the age
 
 ## Install
 
-The skills use the open `SKILL.md` format. Clone the repo, then copy the folders you want into the skills folder of your agent.
+The skills use the open `SKILL.md` format. Clone the repo, then copy the folder `ui-design` into the skills folder of your agent. You can also download `ui-design-v28.zip` from the [latest release](https://github.com/raythurnvoid/sajid-ui-skills/releases/latest) and unzip it there.
 
 ```sh
 git clone https://github.com/raythurnvoid/sajid-ui-skills.git
@@ -60,21 +70,44 @@ git clone https://github.com/raythurnvoid/sajid-ui-skills.git
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 
-Example for Claude Code, all skills (macOS, Linux, Git Bash):
+Example for Claude Code (macOS, Linux, Git Bash):
 
 ```sh
 mkdir -p ~/.claude/skills
-cp -r sajid-ui-skills/skills/* ~/.claude/skills/
+cp -r sajid-ui-skills/skills/ui-design ~/.claude/skills/
 ```
 
 The same in PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills"
-Copy-Item -Recurse -Force sajid-ui-skills\skills\* "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force sajid-ui-skills\skills\ui-design "$HOME\.claude\skills\"
 ```
 
-Start a new session after you copy them. The agent opens a skill by itself when the task fits. You can also ask for it by name, for example "use the ui-spacing skill on this page".
+Start a new session after you copy it. The agent opens the skill by itself when the task fits. You can also ask for it by name, for example "use the ui-design skill on this page".
+
+Do you have some of the 14 first skills installed? Remove them first. Both sets cover the same work, and the agent would read both.
+
+<details>
+<summary>Install only the 14 first skills</summary>
+
+macOS, Linux, Git Bash:
+
+```sh
+mkdir -p ~/.claude/skills
+for s in sajid-ui-skills/skills/*; do
+  [ "$(basename "$s")" = ui-design ] || cp -r "$s" ~/.claude/skills/
+done
+```
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills"
+Get-ChildItem sajid-ui-skills\skills -Directory | Where-Object Name -ne ui-design | Copy-Item -Recurse -Force -Destination "$HOME\.claude\skills\"
+```
+
+</details>
 
 ## Credit
 

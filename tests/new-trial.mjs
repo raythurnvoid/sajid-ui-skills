@@ -1,10 +1,11 @@
 // Makes the folder for one builder: the brief, and the skills if you want them.
 // node tests/new-trial.mjs <case id or request> <new folder> [--no-skills] [--commit <git revision>]
+// These tests are for the 14 first skills, so the folder ui-design stays out.
 // Case ids are in cases.mjs (for example c2), requests are in designs.mjs (for example menus).
 import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, rmSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cases } from "./cases.mjs";
 import { briefs } from "./designs.mjs";
@@ -24,11 +25,12 @@ const rules = readFileSync(join(here, c ? "prompts/_rules.md" : "prompts/_rules-
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, "brief.md"), readFileSync(join(here, c ? `prompts/${c.id}-${c.name}.md` : `prompts/designs/${id}.md`), "utf8") + "\n" + rules);
 
-if (withSkills && !commit) cpSync(join(repo, "skills"), join(dir, "skills"), { recursive: true });
+const first = { recursive: true, filter: (from) => basename(from) !== "ui-design" };
+if (withSkills && !commit) cpSync(join(repo, "skills"), join(dir, "skills"), first);
 if (withSkills && commit) {
   const tmp = mkdtempSync(join(tmpdir(), "skills-"));
   execFileSync("git", ["-C", repo, "worktree", "add", "--detach", join(tmp, "repo"), commit], { stdio: "ignore" });
-  cpSync(join(tmp, "repo/skills"), join(dir, "skills"), { recursive: true });
+  cpSync(join(tmp, "repo/skills"), join(dir, "skills"), first);
   execFileSync("git", ["-C", repo, "worktree", "remove", "--force", join(tmp, "repo")], { stdio: "ignore" });
   rmSync(tmp, { recursive: true, force: true });
 }

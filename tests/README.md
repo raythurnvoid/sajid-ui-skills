@@ -1,5 +1,7 @@
 # Do the skills work?
 
+> This page is about the 14 first skills. For the newest skill, `ui-design`, see [the V28 overview](v28/README.md). Claude Opus 5.6 and GPT 6.3 Astra built the pages here. They are two different AI models, and this test does not compare them.
+
 This folder tests one question: can an AI agent with these skills build a UI like the ones in Sajid's videos, in one try?
 
 There are two sets of tests:
