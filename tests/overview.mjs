@@ -1,49 +1,56 @@
 // Makes the overview of one skill version: README.md for GitHub and overview.html for offline use.
-// node tests/overview.mjs <folder with data.mjs and pictures/> [--local <file.html> [--frames <address of a folder>] [--link <address>=<text>]]
-// --local writes only a copy for your own computer. --frames shows frames from the videos in that copy, --link adds a link at its end.
+// node tests/overview.mjs <folder with data.mjs and pictures/> [--local <file.html> [--frames <address of a folder>] [--link <address>=<text>] [--other <address>]]
+// --local writes only a copy for your own computer. --frames shows frames from the videos in that copy, --link adds a link at its end,
+// --other is the address of the other version's page there.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const [dir, ...args] = process.argv.slice(2);
-if (!dir) { console.log("Usage: node tests/overview.mjs <folder> [--local <file.html> [--frames <address>] [--link <address>=<text>]]"); process.exit(1); }
-const option = (name) => args[args.indexOf(name) + 1 || args.length], local = option("--local"), frames = local && option("--frames");
+if (!dir) { console.log("Usage: node tests/overview.mjs <folder> [--local <file.html> [--frames <address>] [--link <address>=<text>] [--other <address>]]"); process.exit(1); }
+const option = (name) => args[args.indexOf(name) + 1 || args.length], local = option("--local"), frames = local && option("--frames"), other = local && option("--other");
 const links = args.flatMap((a, i) => (args[i - 1] === "--link" ? [a.split("=")] : []));
 const d = (await import(pathToFileURL(resolve(dir, "data.mjs")).href)).default;
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const names = { Better: "better", Weak: "partly worse", New: "nothing to compare", Same: "about the same" };
+const names = { Better: "better", Weak: "partly worse", Same: "about the same", Asked: "as asked", Almost: "as asked, except for one thing" };
 const count = (l) => d.screens.filter((s) => s.label === l).length;
-const intro = `${d.intro} ${d.model} also scored the pages: ${count("Better")} are better, ${count("Same")} are about the same, ${count("Weak")} are partly worse, and ${count("New")} has no older page.`;
-const by = (v) => `skill ${v} · built by ${d.model}`;
-const extra = (s) => [...(s.more ?? []), [`${s.id}-phone`, s.more ? `${d.version}, first build, on a phone` : `${d.version} on a phone`]];
-const scale = (s) => [s.video && "Points show the distance from Sajid’s design: 0 is best, 21 is worst.", s.scores.some(([, b]) => b.includes("checks")) && "For checks, 9 of 9 is best."].filter(Boolean).join(" ");
-const note = (s) => [s.part && `${s.part.text} Click one to see the whole page.`, s.note].filter(Boolean).join(" ");
+const scored = d.screens.some((s) => s.scores);
+const intro = !scored ? d.intro : `${d.intro} ${d.model} also scored the pages: ${[["Better", "better"], ["Same", "about the same"], ["Weak", "partly worse"]].map(([l, t]) => `${count(l)} ${count(l) === 1 ? "is" : "are"} ${t}`).join(", ")}.`;
+const by = (v, model = d.model) => `skill ${v} · built by ${model}`;
+// The first pictures of a test always show the whole page. Wide ones stand one under the other. `parts` adds parts below them, for example an open row.
+const old = d.screens.find((s) => s.part); if (old) throw new Error(`${old.id}: "part" cuts the page. Use "wide" to show both pages whole, and "parts" for an enlarged part below them.`);
+const extra = (s) => [...(s.more ?? []), ...(s.phones ?? [[`${s.id}-phone`, s.more ? `${d.version}, first build, on a phone` : `${d.version} on a phone`]])];
+const closed = scored ? "Scores, phone picture and notes" : "Phone pictures and notes";
+const scale = (s) => !s.scores ? "" : ["Points show the distance from Sajid’s design: 0 is best, 21 is worst.", s.scores.some(([, b]) => b.includes("checks")) && "For checks, 9 of 9 is best."].filter(Boolean).join(" ");
+const asked = (s) => [...(s.before ? [["The old request", s.before]] : []), [s.before ? "The new request" : "The request", s.request]];
 const watch = (s) => `<a href="${s.video.url}">Watch it in the video at&nbsp;${s.video.at}</a>`;
 
 /* GitHub page */
 const pic = (name, alt, width) => `<img src="pictures/${name}.webp" width="${width}" alt="${esc(alt)}">`;
 const more = (title, body) => `<details>\n<summary>${title}</summary>\n\n${body}\n\n</details>`;
 // Two small tables: side by side on a wide screen, one under the other on a phone.
-const half = (s, name, when, v) => `<table align="left"><tr><td><b>${when}:</b> ${by(v)}<br><a href="pictures/${name}.webp">${pic(s.part ? `${name}-part` : name, `${s.name}. ${when}: ${by(v)}`, 460)}</a></td></tr></table>`;
+const half = (s, name, when, v, model) => `<table align="left"><tr><td><b>${when}:</b> ${by(v, model)}<br><a href="pictures/${name}.webp">${pic(name, `${s.name}. ${when}: ${by(v, model)}`, s.wide ? 940 : 460)}</a></td></tr></table>${s.wide ? `\n<br clear="all">` : ""}`;
 const test = (s, i) => `## ${i + 1}. ${s.name}
 
 ${s.checks}
+${s.changed ? `\n**What changed in the request:** ${s.changed}\n` : ""}
+${asked(s).map(([name, text]) => `**${name}:** ${esc(text).replace(/\n/g, "<br>")}`).join("\n\n")}
 
-**The request:** ${esc(s.request).replace(/\n/g, "<br>")}
-
-${s.older ? half(s, `${s.id}-older`, "Before", s.older) : `<table align="left"><tr><td><b>Before:</b> ${d.none}</td></tr></table>`}
-${half(s, s.id, "Now", d.version)}
+${half(s, `${s.id}-older`, "Before", s.older)}
+${half(s, s.id, "Now", d.version, s.by)}
+${(s.also ?? []).map(([p, when, model]) => half(s, p, when, d.version, model)).join("\n")}
+${(s.parts ?? []).map(([p, when, model]) => half(s, p, when, d.version, model)).join("\n")}
 <br clear="all">
-${note(s) && `\n${note(s)}\n`}
+${s.note ? `\n${s.note}\n` : ""}
 **Result: ${names[s.label]}.** ${s.result}
 
-**Sajid’s design:** ${s.video ? `${s.sajid} ${watch(s)}.` : d.noVideo}
+**Sajid’s design:** ${s.sajid} ${watch(s)}.
 
-${more("Scores, phone picture and notes", [
-  `${scale(s)}<br>${s.scores.map(([a, b]) => `${a}: ${b}`).join("<br>")}`,
+${more(closed, [
+  ...(s.scores ? [`${scale(s)}<br>${s.scores.map(([a, b]) => `${a}: ${b}`).join("<br>")}`] : []),
   ...(s.notes ?? []),
-  ...extra(s).map(([p, label]) => `<b>${label}</b><br>${pic(p, `${s.name}. ${label}`, p.endsWith("-phone") ? 200 : 460)}`),
+  ...extra(s).map(([p, label]) => `<b>${label}</b><br>${pic(p, `${s.name}. ${label}`, p.includes("-phone") ? 200 : 460)}`),
 ].map((p) => `<p>${p}</p>`).join("\n"))}
 `;
 const md = `<!-- Made by tests/overview.mjs from data.mjs. Change the text there. -->
@@ -51,6 +58,8 @@ const md = `<!-- Made by tests/overview.mjs from data.mjs. Change the text there
 # ${d.title}
 
 ${intro}
+
+[${d.other.text}](../${d.other.version}/README.md)
 
 ${d.screens.map(test).join("\n")}
 ## More about the tests
@@ -68,27 +77,29 @@ This page also works offline: download [overview.html](overview.html) and open i
 
 /* Offline page */
 const data = (name) => `data:image/webp;base64,${readFileSync(join(dir, "pictures", `${name}.webp`)).toString("base64")}`;
-const shot = (src, label, group, { part, kind = "" } = {}) => `<button class="shot ${kind}" data-group="${group}" data-label="${esc(label)}" aria-label="Enlarge: ${esc(label)}"${part ? ` style="aspect-ratio: ${part.box[2]} / ${part.box[3]}"` : ""}><img src="${src}" alt=""${part ? ` style="width: ${(part.of / part.box[2]) * 100}%; margin: ${(-part.box[1] / part.box[2]) * 100}% 0 0 ${(-part.box[0] / part.box[2]) * 100}%"` : ""}></button>`;
+const shot = (src, label, group, kind = "") => `<button class="shot ${kind}" data-group="${group}" data-label="${esc(label)}" aria-label="Enlarge: ${esc(label)}"><img src="${src}" alt=""></button>`;
 const facts = (items) => `<dl>\n${items.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("\n")}\n</dl>`;
-const side = (s, name, when, v) => `<figure class="${when.toLowerCase()}"><figcaption><b>${when}:</b> ${by(v)}</figcaption>${shot(data(name), `${when}: skill ${v}`, s.id, s)}</figure>`;
+const side = (s, name, when, v, model) => `<figure class="${when.split(",")[0].toLowerCase()}"><figcaption><b>${when}:</b> ${by(v, model)}</figcaption>${shot(data(name), `${when}: skill ${v}${model ? `, ${model}` : ""}`, s.id)}</figure>`;
 const section = (s, i) => `<section class="test" id="${s.id}">
 <div class="ask">
-<div><h2>${i + 1}. ${s.name}</h2><p class="checks">${s.checks}</p></div>
-<p class="request"><b>The request:</b> ${esc(s.request)}</p>
+<div><h2>${i + 1}. ${s.name}</h2><p class="checks">${s.checks}</p>${s.changed ? `<p class="changed"><b>What changed in the request:</b> ${s.changed}</p>` : ""}</div>
+<div>${asked(s).map(([name, text]) => `<p class="request"><b>${name}:</b> ${esc(text)}</p>`).join("")}</div>
 </div>
-<div class="two">
-${s.older ? side(s, `${s.id}-older`, "Before", s.older) : `<figure class="before"><figcaption><b>Before:</b> no older page</figcaption><p class="none">${d.none}</p></figure>`}
-${side(s, s.id, "Now", d.version)}
+<div class="two${s.wide ? " wide" : ""}">
+${side(s, `${s.id}-older`, "Before", s.older)}
+${side(s, s.id, "Now", d.version, s.by)}
+${(s.also ?? []).map(([p, when, model]) => side(s, p, when, d.version, model)).join("\n")}
 </div>
-${note(s) && `<p class="note">${note(s)}</p>`}
+${s.parts ? `<div class="two parts${s.wide ? " wide" : ""}">${s.parts.map(([p, when, model]) => side(s, p, when, d.version, model)).join("\n")}</div>` : ""}
+${s.note ? `<p class="note">${s.note}</p>` : ""}
 <div class="two after">
 <div class="result"><h3 class="${s.label}">Result: ${names[s.label]}</h3><p>${s.result}</p></div>
-<div class="sajid"><h3>Sajid’s design${s.video ? ", the target" : ""}</h3>${s.video ? `<p>${s.sajid} ${watch(s)}.</p>${frames ? shot(`${frames}/${s.id}.webp`, "Sajid’s design, the target", s.id, { kind: "frame" }) : ""}` : `<p>${d.noVideo}</p>`}</div>
+<div class="sajid"><h3>Sajid’s design, the target</h3><p>${s.sajid} ${watch(s)}.</p>${frames ? shot(`${frames}/${s.id}.webp`, "Sajid’s design, the target", s.id, "frame") : ""}</div>
 </div>
-<details><summary>Scores, phone picture and notes</summary>
-<p>${scale(s)}</p>${facts(s.scores)}
+<details><summary>${closed}</summary>
+${s.scores ? `<p>${scale(s)}</p>${facts(s.scores)}` : ""}
 ${(s.notes ?? []).map((n) => `<p>${n}</p>`).join("")}
-<div class="extra">${extra(s).map(([p, label]) => `<figure><figcaption>${label}</figcaption>${shot(data(p), label, s.id, { kind: p.endsWith("-phone") ? "phone" : "" })}</figure>`).join("\n")}</div>
+<div class="extra">${extra(s).map(([p, label]) => `<figure><figcaption>${label}</figcaption>${shot(data(p), label, s.id, p.includes("-phone") ? "phone" : "")}</figure>`).join("\n")}</div>
 </details>
 </section>`;
 const css = `
@@ -108,12 +119,14 @@ header + .test { margin-top: 20px; padding-top: 20px; }
 .checks, .note, figcaption { color: var(--quiet); }
 .checks { margin-top: 4px; }
 .request { white-space: pre-line; }
+.request + .request, .changed { margin-top: 12px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two.wide { grid-template-columns: 1fr; }
+.parts { margin-top: 20px; }
 figcaption { margin-bottom: 8px; }
 figcaption b { color: var(--text); }
 .shot { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line); cursor: zoom-in; }
 .shot img { display: block; width: 100%; }
-.none { display: grid; place-content: center; text-align: center; height: calc(100% - 32px); min-height: 120px; padding: 16px; border: 2px dashed var(--line); border-radius: 12px; color: var(--quiet); }
 .note { margin-top: 8px; font-size: 14px; }
 .after { margin-top: 20px; }
 .after p { max-width: 72ch; }
@@ -165,7 +178,7 @@ const html = `<!doctype html>
 <!-- Made by tests/overview.mjs from data.mjs. Change the text there. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${d.title}</title><style>${css}</style></head>
 <body><main>
-<header><h1>${d.title}</h1><p>${intro}</p></header>
+<header><h1>${d.title}</h1><p>${intro}</p><p><a href="${other || `https://github.com/raythurnvoid/sajid-ui-skills/blob/main/tests/${d.other.version}/README.md`}">${d.other.text}</a></p></header>
 ${d.screens.map(section).join("\n")}
 <section class="end">
 <h2>More about the tests</h2>
