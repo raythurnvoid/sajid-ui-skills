@@ -6,7 +6,7 @@ UI design skills for AI agents. A skill is a text that tells an AI how to do a j
 
 [<img src="tests/v28/pictures/revenue.webp" width="400" alt="Revenue card, built with ui-design V28">](tests/v28/README.md)
 
-**[See what V28 makes better, and what is still weak](tests/v28/README.md)**: one short page with pictures of 16 screens.
+**[See all 16 tests of V28](tests/v28/README.md)** on one page: the request, the older page and the V28 page side by side, and the result.
 
 Rules from his videos link to the second where he explains or shows them. In `ui-design`, advice marked "Application check" or without a video link is our own.
 

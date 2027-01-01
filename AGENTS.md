@@ -11,10 +11,14 @@
 Each version has one overview in `tests/<version>/`. Someone who knows nothing about our tests must understand it in a few seconds.
 
 - Write all texts and numbers in `data.mjs`. Then run `node tests/overview.mjs tests/<version>`. It makes `README.md` and `overview.html`. Do not edit these two by hand.
-- Show this first, in this order: what we tested, which AI built the pages, one clear before and after, what changed in the text, what is still weak, and one picture for each screen.
-- Put requests, older pages, scores and repeated tests in closed details. Say why tests were repeated, with numbers that add up.
+- The tests come first, after a title and at most three short sentences. People must see every test by scrolling only, without a click.
+- Give each test its own section over the full width, one under the other. Never make a grid of tests.
+- Show these parts of each test open: its name and what it checks, the full request, the older page and the new page side by side, and the result. If there is no older page, say so in its place.
+- Write in the result what people can see in the two pictures. Use the same crop for both. If text is too small to read, crop both to the same part.
+- Close only scores, repeated tests, phone pictures, notes and how we tested. Say why tests were repeated, with numbers that add up.
+- Look at the page at 1440 and 390 px with everything closed before you publish it.
 - Label each page with its text version and its AI model. A text version such as V28 is not an AI model. Never make it look like a contest between two models.
-- Do not use case numbers, folder letters or scores in the open part.
+- Do not use folder letters or scores in the open part.
 - Call a page better only when the difference is larger than the normal difference between two builds.
 - Count every number from the test files. Write "unknown" when there is no record.
 - Keep `overview.html` under 1.5 MB. It must work offline and load nothing from outside.
