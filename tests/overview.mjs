@@ -17,7 +17,9 @@ const pairs = (name) => args.flatMap((a, i) => (args[i - 1] === name ? [a.split(
 const d = (await import(pathToFileURL(resolve(dir, "data.mjs")).href)).default;
 const FULL = !["V28", "V29"].includes(d.version), missing = []; // V28 and V29 are older and showed only some screens
 if (FULL) {
-  const list = readFileSync(join(import.meta.dirname, "../.agents/skills/ui-design-evals/references/screens.md"), "utf8").replace(/\r/g, "").split(/^## (?=\d+\. )/m).slice(1).map((t) => ({ name: t.match(/^\d+\. (.+)/)[1], id: t.match(/Id: `(.+?)`/)[1], video: { at: t.match(/\[(\d+:\d+)\]/)[1], url: t.match(/\]\((https:.+?)\)/)[1] }, request: t.match(/```text\n([^]+?)\n```/)[1] }));
+  const file = readFileSync(join(import.meta.dirname, "../.agents/skills/ui-design-evals/references/screens.md"), "utf8").replace(/\r/g, "");
+  const was = new Map([...file.matchAll(/^### `(.+?)`, until V(\d+)\n\n```text\n([^]+?)\n```/gm)].filter((m) => +d.version.slice(1) <= +m[2]).map((m) => [m[1], m[3]])); // an older overview keeps the request its pages were built with
+  const list = file.split(/^## (?=\d+\. )/m).slice(1).map((t) => ({ name: t.match(/^\d+\. (.+)/)[1], id: t.match(/Id: `(.+?)`/)[1], video: { at: t.match(/\[(\d+:\d+)\]/)[1], url: t.match(/\]\((https:.+?)\)/)[1] }, request: t.match(/```text\n([^]+?)\n```/)[1] })).map((s) => ({ ...s, request: was.get(s.id) ?? s.request }));
   const own = new Map(d.screens.map((s) => [s.id, s]));
   missing.push(...list.filter((s) => !own.has(s.id)).map((s) => `screen is missing: ${s.id}, ${s.name}`), ...d.screens.filter((s) => !list.some((l) => l.id === s.id)).map((s) => `screen is not in the list: ${s.id}`));
   d.screens = list.filter((s) => own.has(s.id)).map((s) => ({ ...own.get(s.id), ...s, each: true, also: [[`${s.id}-astra`, "Now", "GPT-6.3 Astra"]] }));

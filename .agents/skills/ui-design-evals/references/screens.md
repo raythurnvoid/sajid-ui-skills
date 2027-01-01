@@ -40,7 +40,7 @@ Still to pay: electricity $76 on Dec 22, car insurance $118 on Dec 27, music $11
 - Window: 1440 × 810, dark mode
 
 ```text
-Show me how my site did this week compared with last week in dark mode. I want only four summary cards, one each for visitors, page views, bounce rate and average visit duration. Nothing else on the page. We had 9,240 visitors this week and 8,250 last week, 31,590 page views after 27,000, a bounce rate of 41% after 44%, and an average visit of 2 min 36 s after 2 min 48 s.
+Show me how my site did this week compared with last week in dark mode. I want only four summary cards, one each for visitors, page views, bounce rate and average visit duration. Nothing else on the page. We had 9,240 visitors this week and 8,250 last week, 31,590 page views after 27,000, a bounce rate of 41% after 44%, and an average visit of 2 min 36 s after 2 min 48 s. Show this week’s value on each card. Under it, show only the percentage change followed by ‘vs last week’. Use last week’s values only to calculate the change. Don’t display them. Use relative percentages for all four metrics, including bounce rate and visit duration.
 ```
 
 ## 4. Price plans
@@ -50,19 +50,40 @@ Show me how my site did this week compared with last week in dark mode. I want o
 - Window: 1280 × 900, dark mode
 
 ```text
-Build the pricing section for our deployment tool in dark mode, on a neutral dark background. Our brand color is blue. We offer Junior, Mid-level and Senior plans, and we recommend Senior. The prices are per month for a whole team, and people can cancel any time.
-Junior is $12, with 3 projects, 300 build minutes a month and logs for 7 days.
-Mid-level is $39, with 15 projects, 2,000 build minutes a month and logs for 30 days.
-Senior is $89, with 60 projects, 10,000 build minutes a month and logs for 1 year.
-On every plan, an extra build minute costs $0.02.
-Every plan has the build cache, encrypted secrets and email support. Mid-level and Senior also have gradual releases and release approval. Only Senior has single sign-on, the audit log and phone support.
-Customers often ask what some of these mean, so we want to explain them:
-Build cache: We keep the packages from your last build. The next build only downloads what changed, so it starts sooner.
-Encrypted secrets: We encrypt your keys and passwords before we store them. Your team sees their names, but only your running app can read the values.
-Gradual releases: A new version goes to 5% of your visitors first. If errors go up, everyone gets the old version back.
-Release approval: A second person has to say yes before a version goes live. You choose which projects need it.
-Single sign-on: Your team signs in with the company account. When someone leaves the company, they lose access here too.
-Audit log: You see who changed a setting or released a version, and when. You can export the list for an inspection.
+Build three promotional pricing cards for our deployment tool in dark mode, on a neutral dark background. Nothing else on the page. Our brand color is blue. The plans are Junior, Mid-level and Senior, and we recommend Senior. Use exactly this copy. The payment term stands below the button. The features are rows that people can expand. Show them all closed.
+
+Junior
+Works on your machine
+$69
+Button: Select
+Payment term: One payment
+Features:
+Unlimited deploys
+Preview link for every branch
+
+Mid-level
+Reads the docs, sometimes. Has opinions about tabs. Still googles how to center a div, and will deny it in the standup.
+$99
+Button: Select
+Payment term: One payment
+Features:
+Unlimited deploys
+Preview link for every branch
+One-click rollback
+Custom domains
+
+Senior
+For when prod is your problem now
+$9 /month
+Button: Select
+Payment term: Paid yearly
+Features:
+Unlimited deploys
+Preview link for every branch
+One-click rollback
+Custom domains
+Deploys on Fridays
+Someone else to blame
 ```
 
 ## 5. Business dashboard
@@ -72,7 +93,7 @@ Audit log: You see who changed a setting or released a version, and when. You ca
 - Window: 1600 × 900, dark mode
 
 ```text
-Build the home page of my business app, Grow, in dark mode. Show my account balance ($1,633,782.48), how many deals are upcoming (6), open (58) and closed (69), a chart of my activity for the last 24 days, how much of my 1,000 limit I used in the last 28 days (394) and the last 3 months (143), and my latest transactions. I also need search, an export to Excel, and links to Reports, Analytics, Community, Billing, Coupons and Settings.
+Build the home page of my business app, Grow, in dark mode. Use a light periwinkle blue as the only accent color, and keep everything else neutral black and gray. At the top I want an overview with my account balance ($1,633,782.48), how many deals are upcoming (6), open (58) and closed (69), a chart of my activity for the last 24 days, and how much of my 1,000 limit I used in the last 28 days (394) and the last 3 months (143). The activity chart is the main thing in the overview. Below the overview, show my full transaction history in a table over the full width of the main content. It has thousands of records, newest first, and seven columns: ID, date, payee or sender, description, status, amount and balance. I scroll down the page to see every row of the current page, and the pagination is right below the last row. I don’t want a short list at the side. I also need search, an export to Excel, and links to Reports, Analytics, Community, Billing, Coupons and Settings.
 ```
 
 ## 6. Shoe shop page
@@ -83,6 +104,8 @@ Build the home page of my business app, Grow, in dark mode. Show my account bala
 
 ```text
 Build a dark mode product page for my shoe shop, Shooz. The shoe is the Allen Edmonds Plain Toe Oxford for $110, rated 4 stars with 503 ratings. It has four photos, comes in black, gray and red, and in sizes 6 to 9 with half sizes. Delivery to Los Angeles 90001 arrives Mon, Jan 06. People can buy it now or add it to the cart, and read the product details. Keep the shop’s links to Men, Women and Kids, search and login. Use placeholders for the photos.
+On a computer, the gallery at the left stays in place: one large view of the chosen photo and the four small photos. Nothing stands below the gallery. Only the product panel at the right scrolls, so all product information, choices and buttons are there. The product details come below the buy buttons. They start with an image of their own, also a placeholder. More content follows below that image. I have not decided it yet, so show it as plain placeholder blocks without text, and do not make up facts about the shoe. On a phone everything stacks and scrolls normally.
+Buy now is the one button that must stand out, in yellow. Other filled buttons, such as Add to cart, are white.
 ```
 
 ## 7. Blog start page
@@ -92,7 +115,7 @@ Build a dark mode product page for my shoe shop, Shooz. The shoe is the Allen Ed
 - Window: 1600 × 900, dark mode
 
 ```text
-Build the blog page of my developer platform, Nova, in dark mode. The menu has Product, Docs, Changelog and Pricing, plus log in and sign up. There are four articles. “How we built multi-region support for Nova” by Maya and Theo, Nov 4, Craft, 8 min read. “Rethinking the startup MVP: What if it just worked” by Priya, Oct 29, Practices for product building, 12 min read. “A design reset (part I of 69)” by Sam, Oct 21, Craft, 6 min read. “Why we stopped asking people to invert a binary tree” by the Hiring team, Oct 14, Company building, 5 min read. Use placeholders for the pictures. People don’t know where to start reading, so something should catch their eye.
+Build the blog page of my developer platform, Nova, in dark mode. The menu has Product, Docs, Changelog and Pricing, plus log in and sign up. There are four articles. “How we built multi-region support for Nova” by Maya and Theo, Nov 4, Craft, 8 min read. “Rethinking the startup MVP: What if it just worked” by Priya, Oct 29, Practices for product building, 12 min read. “A design reset (part I of 69)” by Sam, Oct 21, Craft, 6 min read. “Why we stopped asking people to invert a binary tree” by the Hiring team, Oct 14, Company building, 5 min read. Use placeholders for the pictures. Give the blog the feel of a project portfolio. On desktop, use a masonry-style grid with three columns and two rows. Put the newest article in the left column, one column wide and two rows tall. Put the next two articles side by side at the top right, with the middle card wider than the far-right one. Below those two, place one medium-sized, horizontal card spanning both right columns. Let the tall card’s image give it a slight lead. Keep all four headlines easy to read and similar in size. Skip the full-width hero. On a phone the cards stack normally, newest first.
 ```
 
 ## 8. Credit left card
@@ -102,7 +125,7 @@ Build the blog page of my developer platform, Nova, in dark mode. The menu has P
 - Window: 478 × 480, light mode
 
 ```text
-Make a light mode billing account card for my Pro plan. I want to see at a glance how much credit I have left. I have $3,847 remaining out of a $10,000 limit.
+Make a light mode card titled “Billing Account”. The second line says “Credit limit: $10,000”. A small chip with “PRO” shows my plan. Our logo is at the top right: a simple yellow lightning bolt in a black circle. Draw it yourself. I want to see at a glance how much credit I have left: $3,847 remaining of $10,000, with a bar that shows what remains. Nothing else on the card.
 ```
 
 ## 9. Doctor’s appointment card
@@ -301,8 +324,60 @@ Build UI Colors, my tool for picking the colors of an app, in light mode. One sl
 Build the last part of the home page for my web agency, Almost…, in light mode. We don’t take ourselves too seriously. Ask people to hire us, then end with the footer. It says we build websites that load in under a minute, links to our GitHub, LinkedIn, X and YouTube, and gives our address (3 Way, 69th Street, Somewhere), phone (123-456-7890) and email (bye@almost.dev).
 ```
 
+## Older requests
+
+The user changed these six requests for V31. Use them only to read old results. `tests/overview.mjs` takes the request from here for the overview of V30. When a request changes again, put its old text at the top of this list, with the last version that used it.
+
+### `week`, until V30
+
+```text
+Show me how my site did this week compared with last week in dark mode. I want only four summary cards, one each for visitors, page views, bounce rate and average visit duration. Nothing else on the page. We had 9,240 visitors this week and 8,250 last week, 31,590 page views after 27,000, a bounce rate of 41% after 44%, and an average visit of 2 min 36 s after 2 min 48 s.
+```
+
+### `plans`, until V30
+
+```text
+Build the pricing section for our deployment tool in dark mode, on a neutral dark background. Our brand color is blue. We offer Junior, Mid-level and Senior plans, and we recommend Senior. The prices are per month for a whole team, and people can cancel any time.
+Junior is $12, with 3 projects, 300 build minutes a month and logs for 7 days.
+Mid-level is $39, with 15 projects, 2,000 build minutes a month and logs for 30 days.
+Senior is $89, with 60 projects, 10,000 build minutes a month and logs for 1 year.
+On every plan, an extra build minute costs $0.02.
+Every plan has the build cache, encrypted secrets and email support. Mid-level and Senior also have gradual releases and release approval. Only Senior has single sign-on, the audit log and phone support.
+Customers often ask what some of these mean, so we want to explain them:
+Build cache: We keep the packages from your last build. The next build only downloads what changed, so it starts sooner.
+Encrypted secrets: We encrypt your keys and passwords before we store them. Your team sees their names, but only your running app can read the values.
+Gradual releases: A new version goes to 5% of your visitors first. If errors go up, everyone gets the old version back.
+Release approval: A second person has to say yes before a version goes live. You choose which projects need it.
+Single sign-on: Your team signs in with the company account. When someone leaves the company, they lose access here too.
+Audit log: You see who changed a setting or released a version, and when. You can export the list for an inspection.
+```
+
+### `dashboard`, until V30
+
+```text
+Build the home page of my business app, Grow, in dark mode. Show my account balance ($1,633,782.48), how many deals are upcoming (6), open (58) and closed (69), a chart of my activity for the last 24 days, how much of my 1,000 limit I used in the last 28 days (394) and the last 3 months (143), and my latest transactions. I also need search, an export to Excel, and links to Reports, Analytics, Community, Billing, Coupons and Settings.
+```
+
+### `shoes`, until V30
+
+```text
+Build a dark mode product page for my shoe shop, Shooz. The shoe is the Allen Edmonds Plain Toe Oxford for $110, rated 4 stars with 503 ratings. It has four photos, comes in black, gray and red, and in sizes 6 to 9 with half sizes. Delivery to Los Angeles 90001 arrives Mon, Jan 06. People can buy it now or add it to the cart, and read the product details. Keep the shop’s links to Men, Women and Kids, search and login. Use placeholders for the photos.
+```
+
+### `blog`, until V30
+
+```text
+Build the blog page of my developer platform, Nova, in dark mode. The menu has Product, Docs, Changelog and Pricing, plus log in and sign up. There are four articles. “How we built multi-region support for Nova” by Maya and Theo, Nov 4, Craft, 8 min read. “Rethinking the startup MVP: What if it just worked” by Priya, Oct 29, Practices for product building, 12 min read. “A design reset (part I of 69)” by Sam, Oct 21, Craft, 6 min read. “Why we stopped asking people to invert a binary tree” by the Hiring team, Oct 14, Company building, 5 min read. Use placeholders for the pictures. People don’t know where to start reading, so something should catch their eye.
+```
+
+### `credit`, until V30
+
+```text
+Make a light mode billing account card for my Pro plan. I want to see at a glance how much credit I have left. I have $3,847 remaining out of a $10,000 limit.
+```
+
 ## Screens that are out
 
 - Two slides, "How the work is split" and "A rule from a lesson": they are not user interfaces.
 - Stop button of a 3D printer, bottles from used plastic, home energy, rent, playground roof, empty first screen and rental cars: we invented them. Sajid shows no such screen.
-- Older requests for the revenue card, bills, weekly report, plans and customer review: the requests above replaced them.
+- Requests from before V30 for the revenue card, bills, weekly report, plans and customer review: later requests replaced them.

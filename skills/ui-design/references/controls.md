@@ -4,7 +4,7 @@
 
 **Width.** In a row of settings a dropdown with a short value is narrower than one with a long value. A number box holds its digits. Two buttons side by side each end after their own words. [8:46](https://youtu.be/-O1ds-kPUZg?t=526) [10:00](https://youtu.be/9zt__YPULm8?t=600)
 
-**Application check.** Size each of these from its value and padding. Do not type one width for all of them, and keep a grid or flex row from stretching them. For a `select` or a number input add `field-sizing: content`, or set the number’s width from its digits. Equal widths fit equal choices such as sizes, and full-row fields below their labels. [7:01](https://youtu.be/H0hhK4wP7pU?t=421) On a phone the main action may fill the row.
+**Application check.** Size each of these from its value and padding. Do not type one width for all of them, and keep a grid or flex row from stretching them. For a `select` or a number input add `field-sizing: content`, or set the number’s width from its digits. Equal widths fit equal choices such as sizes, the same action on offer cards side by side, and full-row fields below their labels. [7:01](https://youtu.be/H0hhK4wP7pU?t=421) On a phone the main action may fill the row.
 
 **Height.** On his finished desktop screens, ordinary buttons, fields, tabs and dropdowns are about 32–40px tall, counting line height, padding and border together. A main action on a landing page is about 50px and a visual choice such as a size about 60px. A short set of tabs stays compact at the start of its row. **Application check.** On touch screens make the targets about 44px. [15:05](https://youtu.be/NJGLR5gl6m4?t=905) [3:06](https://youtu.be/-O1ds-kPUZg?t=186) [8:46](https://youtu.be/-O1ds-kPUZg?t=526) [7:01](https://youtu.be/H0hhK4wP7pU?t=421)
 
