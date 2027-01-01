@@ -3,6 +3,8 @@
 // --local writes only a copy for your own computer. --frames shows frames from the videos in that copy, --link adds a link at its end,
 // --other is the address of another version's page there. --link and --other can stand there more than once.
 // From V29 on it writes nothing when a test does not show exactly one page by each of the two models.
+// From V30 on the list in .agents/skills/ui-design-evals/references/screens.md says which screens a test has, in which order and with which request.
+// Then data.mjs has only the texts of each screen, and every model also needs its own older page: <id>-older, <id>, <id>-astra-older, <id>-astra.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,6 +14,13 @@ if (!dir) { console.log("Usage: node tests/overview.mjs <folder> [--local <file.
 const option = (name) => args[args.indexOf(name) + 1 || args.length], local = option("--local"), frames = local && option("--frames");
 const pairs = (name) => args.flatMap((a, i) => (args[i - 1] === name ? [a.split("=")] : [])), links = pairs("--link"), near = Object.fromEntries(pairs("--other"));
 const d = (await import(pathToFileURL(resolve(dir, "data.mjs")).href)).default;
+const FULL = !["V28", "V29"].includes(d.version), missing = []; // V28 and V29 are older and showed only some screens
+if (FULL) {
+  const list = readFileSync(join(import.meta.dirname, "../.agents/skills/ui-design-evals/references/screens.md"), "utf8").replace(/\r/g, "").split(/^## (?=\d+\. )/m).slice(1).map((t) => ({ name: t.match(/^\d+\. (.+)/)[1], id: t.match(/Id: `(.+?)`/)[1], video: { at: t.match(/\[(\d+:\d+)\]/)[1], url: t.match(/\]\((https:.+?)\)/)[1] }, request: t.match(/```text\n([^]+?)\n```/)[1] }));
+  const own = new Map(d.screens.map((s) => [s.id, s]));
+  missing.push(...list.filter((s) => !own.has(s.id)).map((s) => `screen is missing: ${s.id}, ${s.name}`), ...d.screens.filter((s) => !list.some((l) => l.id === s.id)).map((s) => `screen is not in the list: ${s.id}`));
+  d.screens = list.filter((s) => own.has(s.id)).map((s) => ({ ...own.get(s.id), ...s, each: true, also: [[`${s.id}-astra`, "Now", "GPT-6.3 Astra"]] }));
+}
 
 // One test: its pages of this version, one by each model, and the older page or pages. With `each` every model has its own older page.
 const MODELS = ["Claude Opus 5.6", "GPT-6.3 Astra"], ONE_MODEL = ["V28"]; // V28 is older and was tested with one model only
@@ -20,6 +29,7 @@ const olders = (s) => (s.each ? pages(s).map((p) => ({ name: `${p.name}-older`, 
 // A wide page is too small to read on a phone. There the open part shows the phone picture of the same page instead: `<name>-phone`.
 const swap = (s) => s.wide && !ONE_MODEL.includes(d.version);
 const others = (s) => [...(s.parts ?? []), ...(s.more ?? []), ...(s.phones ?? [])].map(([name]) => name);
+const lost = (s, name) => { const now = pages(s).find((p) => p.name === name), old = FULL && olders(s).find((p) => p.name === name); return now ? `no ${d.version} page by ${now.model}, picture ${name}` : old ? `no older page by ${old.model}, picture ${name}` : `picture is missing: ${name}`; };
 if (!ONE_MODEL.includes(d.version)) {
   const faults = d.screens.flatMap((s) => {
     const phones = [...pages(s), ...(swap(s) ? olders(s) : [])].map((p) => `${p.name}-phone`), shown = new Set([...pages(s), ...olders(s)].map((p) => p.name).concat(phones)), seen = new Map();
@@ -28,9 +38,11 @@ if (!ONE_MODEL.includes(d.version)) {
       ...MODELS.map((m) => [m, pages(s).filter((p) => p.model === m)]).filter(([, own]) => own.length !== 1).map(([m, own]) => (own.length ? `${own.length} pages by ${m}: ${own.map((p) => p.name).join(", ")}` : `no page by ${m}`)),
       ...pages(s).filter((p) => !MODELS.includes(p.model)).map((p) => `page by another model: ${p.name}`),
       ...others(s).filter((name) => !shown.has(name)).map((name) => `extra picture: ${name}`),
-      ...[...seen.values()].filter((names) => names.length > 1).map((names) => (names[1] === "no file" ? `picture is missing: ${names[0]}` : `same picture twice: ${names.join(", ")}`)),
+      ...[...seen.values()].filter((names) => names.length > 1).map((names) => (names[1] === "no file" ? lost(s, names[0]) : `same picture twice: ${names.join(", ")}`)),
     ].map((fault) => `${s.id}: ${fault}`);
   });
+  faults.unshift(...missing);
+  if (FULL) faults.push(...d.screens.flatMap((s) => ["older", "checks", "label", "result", "sajid"].filter((k) => !s[k]).map((k) => `${s.id}: no text for "${k}"`)));
   const known = d.screens.flatMap((s) => [...pages(s).flatMap((p) => [p.name, `${p.name}-phone`]), ...olders(s).flatMap((p) => (swap(s) ? [p.name, `${p.name}-phone`] : [p.name])), ...others(s)]);
   faults.push(...readdirSync(join(dir, "pictures")).map((f) => f.replace(".webp", "")).filter((f) => !known.includes(f)).map((f) => `picture that no test shows: ${f}`));
   if (faults.length) { console.error(`${d.version} is not finished. Nothing was written.\n${faults.map((x) => `- ${x}`).join("\n")}`); process.exit(1); }
@@ -41,7 +53,7 @@ const names = { Better: "better", Weak: "partly worse", Same: "about the same", 
 const count = (l) => d.screens.filter((s) => s.label === l).length;
 const scored = d.screens.some((s) => s.scores);
 const intro = !scored ? d.intro : `${d.intro} ${d.model} also scored the pages: ${[["Better", "better"], ["Same", "about the same"], ["Weak", "partly worse"]].map(([l, t]) => `${count(l)} ${count(l) === 1 ? "is" : "are"} ${t}`).join(", ")}.`;
-const by = (v, model = d.model) => `skill ${v} · built by ${model}`;
+const by = (v, model = d.model) => `skill ${v} · built by ${model}${d.noLook?.includes(v) ? " · no self-check" : ""}`;
 // The pictures of a test in their order. They show the whole page and differ only in the empty space that was cut.
 // `wide`: one under the other. `three`: three small ones side by side. `each`: one row for each model, older page first.
 const open = (s) => { const old = olders(s).map((p) => ({ ...p, when: "Before", v: s.older })), now = pages(s).map((p) => ({ ...p, v: d.version })); return s.each ? now.flatMap((p, i) => [old[i], p]) : [...old, ...now]; };
@@ -62,19 +74,19 @@ const pic = (name, alt, width) => `<img src="pictures/${name}.webp" width="${wid
 const more = (title, body) => `<details>\n<summary>${title}</summary>\n\n${body}\n\n</details>`;
 // Two small tables: side by side on a wide screen, one under the other on a phone.
 const half = (s, { name, when, v, model }, i) => `<table align="left"><tr><td><b>${when}:</b> ${by(v, model)}<br><a href="pictures/${name}.webp">${phone(s, `pictures/${name}-phone.webp`, pic(name, `${s.name}. ${when}: ${by(v, model)}`, Math.round((s.wide ? 940 : 460) * share(s, name))))}</a></td></tr></table>${s.wide || (s.each ? i % 2 : !i && olders(s).length + pages(s).length > 2) ? `\n<br clear="all">` : ""}`;
+const sajidLine = (s) => `**Sajid’s design:** ${s.sajid} ${watch(s)}.`;
 const test = (s, i) => `## ${i + 1}. ${s.name}
 
 ${s.checks}
 ${s.changed ? `\n**What changed in the request:** ${s.changed}\n` : ""}
 ${asked(s).map(([name, text]) => `**${name}:** ${esc(text).replace(/\n/g, "<br>")}`).join("\n\n")}
 
-${open(s).map((p, i) => half(s, p, i)).join("\n")}
+${FULL ? `${sajidLine(s)}\n\n` : ""}${open(s).map((p, i) => half(s, p, i)).join("\n")}
 <br clear="all">
 ${s.note ? `\n${s.note}\n` : ""}
 **Result: ${title(s)}.** ${s.result}
 
-**Sajid’s design:** ${s.sajid} ${watch(s)}.
-
+${FULL ? "" : `${sajidLine(s)}\n`}
 ${more(closed, [
   ...(s.scores ? [`${scale(s)}<br>${s.scores.map(([a, b]) => `${a}: ${b}`).join("<br>")}`] : []),
   ...(s.notes ?? []),
@@ -116,13 +128,13 @@ const section = (s, i) => `<section class="test" id="${s.id}">
 <div><h2>${i + 1}. ${s.name}</h2><p class="checks">${s.checks}</p>${s.changed ? `<p class="changed"><b>What changed in the request:</b> ${s.changed}</p>` : ""}</div>
 <div>${asked(s).map(([name, text]) => `<p class="request"><b>${name}:</b> ${esc(text)}</p>`).join("")}</div>
 </div>
-<div class="two${s.wide ? " wide" : s.three ? " three" : ""}">
+${FULL ? `${target(s)}\n` : ""}<div class="two${s.wide ? " wide" : s.three ? " three" : ""}">
 ${open(s).map((p, i) => side(s, p) + (beside(s) && !i ? `\n${target(s)}` : "")).join("\n")}
 </div>
 ${s.note ? `<p class="note">${s.note}</p>` : ""}
 <div class="two after">
 <div class="result"><h3${names[s.label] ? ` class="${s.label}"` : ""}>Result: ${title(s)}</h3><p>${s.result}</p></div>
-${beside(s) ? "" : target(s)}
+${FULL || beside(s) ? "" : target(s)}
 </div>
 <details><summary>${swap(s) ? `<span class="again">${closed}</span><span class="only">Notes</span>` : closed}</summary>
 ${s.scores ? `<p>${scale(s)}</p>${facts(s.scores)}` : ""}
@@ -160,7 +172,7 @@ figcaption b { color: var(--text); }
 .after p { max-width: 72ch; }
 .Better { color: var(--good); }
 .Weak { color: var(--weak); }
-.frame { width: auto; max-width: 100%; margin-top: 12px; }
+${FULL ? ".ask + .sajid { margin-bottom: 20px; }\n" : ""}.frame { width: auto; max-width: 100%; margin-top: 12px; }
 .frame img { width: auto; max-width: 100%; max-height: 340px; }
 details { margin-top: 16px; }
 summary { cursor: pointer; width: fit-content; padding: 4px 0; color: var(--link); }
