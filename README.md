@@ -63,7 +63,7 @@ These are four of the first tries, not changed. The most common mistake: the age
 
 ## Install
 
-The skills use the open `SKILL.md` format. Clone the repo, then copy the folder `ui-design` into the skills folder of your agent. You can also download `ui-design-v29.zip` from the [latest release](https://github.com/raythurnvoid/sajid-ui-skills/releases/latest) and unzip it there.
+The skills use the open `SKILL.md` format. Clone the repo, then copy the folder `ui-design` into the skills folder of your agent. You can also download `ui-design-v30.zip` from the [latest release](https://github.com/raythurnvoid/sajid-ui-skills/releases/latest) and unzip it there.
 
 ```sh
 git clone https://github.com/raythurnvoid/sajid-ui-skills.git
